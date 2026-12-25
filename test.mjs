@@ -11,7 +11,7 @@ const NOW = new Date(2026, 11, 25, 15).getTime();
 test("content is complete and consistent", () => {
   assert.equal(byId.size, TERMS.length, "duplicate ids");
   for (const t of TERMS) {
-    for (const k of ["term", "plain", "def", "precise"]) assert.ok(t[k]?.length > 2, `${t.id}: ${k}`);
+    for (const k of ["term", "plain", "def", "precise", "eg", "why"]) assert.ok(t[k]?.length > 2, `${t.id}: ${k}`);
     assert.ok([1, 2, 3].includes(t.level), t.id);
     assert.ok(!mentions(t.plain, t), `${t.id}: situation gives the word away`);
     assert.ok(checkPrompt(t.precise, t).every((c) => c.ok), `${t.id}: model prompt fails its own check`);
@@ -28,7 +28,7 @@ test("playbooks link to real words", () => {
 test("scheduling", () => {
   assert.equal(grade(undefined, true, "beginner", NOW).box, 1);
   assert.equal(grade(undefined, true, "engineer", NOW).box, 3);
-  assert.deepEqual(grade({ box: 5 }, false, "engineer", NOW), { box: 3, due: startOfDay(NOW + DAY) });
+  assert.deepEqual(grade({ box: 5 }, false, "engineer", NOW), { n: 6, box: 3, due: startOfDay(NOW + DAY) });
   assert.equal(grade({ box: 1 }, false, "beginner", NOW).box, 1);
   assert.equal(grade({ box: 3 }, true, "beginner", NOW, true).box, 3);
   assert.equal(grade(undefined, true, "engineer", NOW, true).box, 1);
@@ -45,6 +45,10 @@ test("every word has several different questions that do not give it away", () =
     assert.ok(all.length >= 2, `${t.id}: only one question`);
     for (const c of all) assert.ok(!mentions(c.text, t), `${t.id}: ${c.kind} gives the word away`);
     assert.notEqual(cueFor(t, undefined, false).kind, cueFor(t, undefined, true).kind, t.id);
+    for (const track of ["beginner", "engineer"]) for (const pattern of [[1], [0], [1, 0], [1, 1, 0]]) {
+      let card, before = cueFor(t, card, false).kind;
+      for (let i = 0; i < 8; i++) { card = grade(card, !!pattern[i % pattern.length], track, NOW); const now = cueFor(t, card, false).kind; assert.notEqual(now, before, `${t.id}: ${track} gets the same question twice in a row`); before = now; }
+    }
   }
   assert.equal(hint(byId.get("feel/coyote-time")), "C····· T···".replace("T", "t"));
 });

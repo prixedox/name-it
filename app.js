@@ -8,7 +8,7 @@ const KEY = "name-it.v1", app = document.querySelector("#app");
 const blank = () => ({ track: null, areas: [], cards: {}, picked: [], day: null });
 const valid = (s) => s && typeof s === "object" && [null, "beginner", "engineer"].includes(s.track) && Array.isArray(s.areas) && s.cards && typeof s.cards === "object";
 function clean(s) {
-  const cards = Object.fromEntries(Object.entries(s.cards).filter(([id, c]) => byId.has(id) && Number.isInteger(c?.box) && c.box >= 1 && c.box <= 6 && Number.isFinite(c.due)).map(([id, c]) => [id, { box: c.box, due: c.due }]));
+  const cards = Object.fromEntries(Object.entries(s.cards).filter(([id, c]) => byId.has(id) && Number.isInteger(c?.box) && c.box >= 1 && c.box <= 6 && Number.isFinite(c.due)).map(([id, c]) => [id, { box: c.box, due: c.due, ...(Number.isInteger(c.n) && c.n >= 0 && { n: c.n }) }]));
   return { track: s.track, areas: s.areas.filter((a) => AREAS.some((x) => x.id === a)), cards,
     picked: Array.isArray(s.picked) ? s.picked.filter((id) => byId.has(id)) : [],
     day: Number.isFinite(s.day?.start) && Number.isInteger(s.day?.count) ? { start: s.day.start, count: s.day.count } : null };
@@ -32,6 +32,7 @@ const demo = (t, controls) => (t.demo ? `<div class="demo" data-demo="${t.demo}"
 const correction = (t) => `<div class="fix">${t.vague ? `<p class="vague"><span class="sr">Vague prompt: </span><s>${esc(t.vague)}</s></p>` : ""}<p class="precise"><span class="sr">Precise prompt: </span>${esc(t.precise)}</p><button class="link" type="button" data-copy="${esc(t.precise)}">Copy prompt</button></div>`;
 const names = (t) => `${t.aka.length ? `<p class="note">Also called: ${esc(t.aka.join(", "))}</p>` : ""}${t.rel.length ? `<p class="note">Related, not the same: ${esc(t.rel.join(", "))}</p>` : ""}`;
 const trap = (t) => (t.trap ? `<h2>Watch out</h2><p>${esc(t.trap)}</p>` : "");
+const remember = (t) => `<dl class="remember"><dt>Example</dt><dd>${esc(t.eg)}</dd><dt>Remember it</dt><dd>${esc(t.why)}</dd></dl>`;
 const speech = "speechSynthesis" in window;
 const listen = (t, wrap = true) => { const b = speech ? `<button class="link" type="button" data-say="${esc(t.term.replace(/ \(.*\)/, ""))}">Listen</button>` : ""; return wrap && b ? `<p>${b}</p>` : b; };
 const pick = (t) => (state.cards[t.id] ? "" : `<button class="link" type="button" data-pick="${t.id}">${state.picked.includes(t.id) ? "Remove from next practice" : "Add to next practice"}</button>`);
@@ -82,7 +83,7 @@ function step() {
     show(`${head()}${verdict()}<h1 tabindex="-1" class="ask">Write a better prompt with <em>${esc(t.term)}</em></h1><p>${esc(t.def)}</p>${t.vague ? `<p class="vague big"><span class="sr">Vague prompt: </span><s>${esc(t.vague)}</s></p>` : `<p class="vague big">${esc(t.plain)}</p>`}<form id="write"><label for="w">Your version</label><textarea id="w" rows="4" autofocus></textarea><button class="btn">Compare</button> <button class="link" type="submit" name="skip">Skip writing</button></form>`);
   } else reveal();
 }
-const ask = () => { const { cue, t } = session; return cue.kind === "gap" ? `<h1 tabindex="-1" class="ask">Complete the prompt</h1><p class="precise">${esc(cue.text).replace(/_____/g, `<span class="gap"><span class="sr">missing word</span></span>`)}</p>` : `<h1 tabindex="-1" class="ask">${esc(cue.text)}</h1>${cue.kind === "situation" ? demo(t, false) : ""}`; };
+const ask = () => { const { cue, t } = session; return cue.kind === "gap" ? `<h1 tabindex="-1" class="ask">Complete the prompt</h1><p class="precise">${esc(cue.text).replace(/_____/g, `<span class="gap"><span class="sr">missing word</span></span>`)}</p>` : cue.kind === "example" ? `<h1 tabindex="-1" class="ask">What is this an example of?</h1><p class="lead eg">${esc(cue.text)}</p>` : `<h1 tabindex="-1" class="ask">${esc(cue.text)}</h1>${cue.kind === "situation" ? demo(t, false) : ""}`; };
 function verdict() {
   const { ok, answer, t, typed } = session; if (ok === null) return "";
   if (ok) return `<p class="verdict good" role="status">Correct${session.hinted ? ", with a hint" : ""}.</p>`;
@@ -91,7 +92,7 @@ function verdict() {
 }
 function reveal() {
   const { t, draft } = session;
-  show(`${head()}${verdict()}<p class="where">${esc(areaName(t))}</p><h1 tabindex="-1">${esc(t.term)}</h1>${listen(t)}<p class="lead">${esc(t.def)}</p>${session.cue.kind !== "situation" || session.retry ? `<p>${esc(t.plain)}</p>` : ""}${demo(t, true)}
+  show(`${head()}${verdict()}<p class="where">${esc(areaName(t))}</p><h1 tabindex="-1">${esc(t.term)}</h1>${listen(t)}<p class="lead">${esc(t.def)}</p>${session.cue.kind !== "situation" || session.retry ? `<p>${esc(t.plain)}</p>` : ""}${remember(t)}${demo(t, true)}
   ${draft ? `<h2>Your prompt</h2><p class="mine">${esc(draft)}</p><ul class="checks">${checkPrompt(draft, t).map((c) => `<li class="${c.ok ? "yes" : "no"}">${c.ok ? "Yes" : "Missing"}: ${esc(c.label)}</li>`).join("")}</ul><p>Now judge it yourself: could someone else tell when it is done? Did you say how much, where, and what must not change?</p>` : ""}
   <h2>In a prompt</h2>${correction(t)}${trap(t)}<p><button class="btn" data-act="next">Continue</button></p>`);
 }
@@ -144,7 +145,7 @@ function drawDictionary() {
 }
 function wordView(id) {
   const t = byId.get(id); if (!t) return missing();
-  show(`<p class="where"><a href="#/words/${t.area}">${esc(areaName(t))}</a>, ${LEVEL[t.level].toLowerCase()}</p><h1 tabindex="-1">${esc(t.term)}</h1><p class="row">${listen(t, false)} ${pick(t)}</p><p class="lead">${esc(t.def)}</p><p>${esc(t.plain)}</p>${demo(t, true)}<h2>In a prompt</h2>${correction(t)}${trap(t)}${names(t)}`);
+  show(`<p class="where"><a href="#/words/${t.area}">${esc(areaName(t))}</a>, ${LEVEL[t.level].toLowerCase()}</p><h1 tabindex="-1">${esc(t.term)}</h1><p class="row">${listen(t, false)} ${pick(t)}</p><p class="lead">${esc(t.def)}</p><p>${esc(t.plain)}</p>${remember(t)}${demo(t, true)}<h2>In a prompt</h2>${correction(t)}${trap(t)}${names(t)}`);
 }
 let draft = "";
 const choice = (id) => { const t = byId.get(id); return `<li><label><input type="checkbox" name="use" value="${id}"><span><strong>${esc(t.term)}</strong> ${esc(t.def)}</span></label><a href="#/word/${id}" aria-label="More about ${esc(t.term)}">More</a></li>`; };
@@ -176,7 +177,9 @@ function settings() {
   setup(); app.querySelector("h1").outerHTML = `<h1 tabindex="-1">Settings</h1>`; app.querySelector(".lead").remove();
   app.insertAdjacentHTML("beforeend", `<h2>Your progress</h2><p>It is stored only in this browser. Save a file to move it to another device.</p><p class="row"><button class="btn quiet" data-act="export">Save to file</button><label class="btn quiet">Load from file<input class="sr" type="file" id="import" accept="application/json"></label><button class="btn quiet danger" data-act="reset">Delete progress</button></p><p id="msg" role="status"></p>
   <h2>Why it works this way</h2><ul class="why"><li><strong>You type each word correctly once per practice, on several days.</strong> This is <a href="https://journals.sagepub.com/doi/full/10.1177/09637214221100484">successive relearning</a>. Recall spread over days also beats recall in one block (<a href="https://link.springer.com/10.1007/s10648-020-09572-8">29 studies</a>).</li>
-  <li><strong>The question changes.</strong> You get a situation, a prompt with a gap, or the meaning. <a href="https://www.researchgate.net/publication/321988375_Retrieving_and_applying_knowledge_to_different_examples_promotes_transfer_of_learning">Different examples</a> help you use an idea in new places.</li>
+  <li><strong>The question changes.</strong> You get a situation, a prompt with a gap, an example, or the meaning. <a href="https://www.researchgate.net/publication/321988375_Retrieving_and_applying_knowledge_to_different_examples_promotes_transfer_of_learning">Different examples</a> help you use an idea in new places.</li>
+  <li><strong>Every word has a concrete example.</strong> Students who got <a href="https://www.researchgate.net/publication/271922117_The_Power_of_Examples_Illustrative_Examples_Enhance_Conceptual_Learning_of_Declarative_Concepts">examples with definitions</a> understood new terms better than students who reread the definitions. Ready examples also <a href="https://eric.ed.gov/?id=EJ1170236">worked better than ones they made up</a>.</li>
+  <li><strong>“Remember it” explains the name or gives you a picture.</strong> In a study of <a href="https://e-flt.nus.edu.sg/wp-content/uploads/docroot/v12n12015/vasiljevic.pdf">foreign idioms</a>, the origin of a phrase helped people keep its meaning. Memory tricks alone <a href="https://stars.library.ucf.edu/facultybib1990/1773/">can fade quickly</a>, so you still have to recall the word.</li>
   <li><strong>You guess before you learn.</strong> A wrong guess followed by the answer <a href="https://www.sciencedirect.com/science/article/abs/pii/S1041608025000597">helps you remember it</a>.</li>
   <li><strong>New words come from different areas,</strong> because <a href="https://www.sciencedirect.com/science/article/pii/S0346251X26001727">words with similar meanings</a> are slower to learn together.</li>
   <li><strong>Two tracks.</strong> Beginners need examples first, experienced people <a href="https://www.doi.org/10.1007/S10648-007-9054-3">need less help</a>.</li></ul>`);
@@ -232,7 +235,7 @@ document.addEventListener("change", async (e) => {
 // Entries fill in when opened, so 900 closed rows stay light.
 document.addEventListener("toggle", (e) => {
   const d = e.target, t = d.dataset?.id && byId.get(d.dataset.id), box = d.querySelector?.(".entry");
-  if (t && d.open && !box.innerHTML) box.innerHTML = `<p>${esc(t.plain)}</p>${correction(t)}${t.trap ? `<p><strong>Watch out:</strong> ${esc(t.trap)}</p>` : ""}${names(t)}<p class="row"><a class="link" href="#/word/${t.id}">${t.demo ? "Try the live demo" : "Open its page"}</a> ${pick(t)}</p>`;
+  if (t && d.open && !box.innerHTML) box.innerHTML = `<p>${esc(t.plain)}</p>${remember(t)}${correction(t)}${t.trap ? `<p><strong>Watch out:</strong> ${esc(t.trap)}</p>` : ""}${names(t)}<p class="row"><a class="link" href="#/word/${t.id}">${t.demo ? "Try the live demo" : "Open its page"}</a> ${pick(t)}</p>`;
 }, true);
 addEventListener("hashchange", route);
 route();

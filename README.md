@@ -7,9 +7,10 @@ Static site, no build step, no dependencies, no tracking. Progress stays in the 
     node --test test.mjs          # content and learning-logic checks
 
 - `data/*.js`: vocabulary by area. Files named `more-*` use short `Term|level|situation|definition|prompt|aliases` lines, `data/playbooks.js`: build guides
+- `data/remember/*.js`: `Term|example|why the name or a picture to remember it by`, one line for every word
 - `core.js`: scheduling, answer matching, prompt checks, plain-language search
 - `demos.js`: interactive canvas demos, `app.js`: views and routing
 
-Add a word: add a row in `data/`, then run the tests. They reject a situation that gives the word away.
+Add a word: add a row in `data/`, then run the tests. They reject a word without a memory aid, and a situation or example that gives the word away.
 
 Fonts: Bricolage Grotesque and Instrument Sans, SIL Open Font License 1.1.

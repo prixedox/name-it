@@ -8,12 +8,15 @@ const DUE_PER_SESSION = 12;
 export const startOfDay = (ms) => { const d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); };
 const addDays = (ms, n) => { const d = new Date(startOfDay(ms)); d.setDate(d.getDate() + n); return d.getTime(); };
 
+/** How many times the word was reviewed. Progress saved before this was counted falls back to the level. */
+const asked = (card) => card?.n ?? card?.box ?? 0;
+
 /** Next card state. A hint keeps the word at its level, a miss drops it two levels and brings it back tomorrow. */
 export function grade(card, ok, track, now, hinted = false) {
-  const last = INTERVALS.length - 1;
-  if (!ok) return { box: Math.max(1, (card?.box ?? 0) - 2), due: addDays(now, 1) };
+  const last = INTERVALS.length - 1, n = asked(card) + 1;
+  if (!ok) return { n, box: Math.max(1, (card?.box ?? 0) - 2), due: addDays(now, 1) };
   const box = hinted ? card?.box ?? 1 : !card ? (track === "engineer" ? 3 : 1) : Math.min(card.box + 1, last);
-  return { box, due: addDays(now, INTERVALS[box]) };
+  return { n, box, due: addDays(now, INTERVALS[box]) };
 }
 
 /** Exercise steps. Beginners guess and see a worked example first; engineers must produce the answer first. */
@@ -30,13 +33,14 @@ export function cues(term) {
   const gap = names.reduce((s, n) => s.replace(new RegExp(`(?<![a-z0-9])${escapeRe(n).replace(/[ -]/g, "[ -]")}(?:e?s)?(?: \\([a-z]+\\))?(?![a-z0-9])`, "gi"), BLANK), term.precise);
   const all = [{ kind: "situation", text: term.plain }];
   if (gap.includes(BLANK) && !mentions(gap, term)) all.push({ kind: "gap", text: gap });
+  all.push({ kind: "example", text: term.eg });
   if (!mentions(term.def, term)) all.push({ kind: "meaning", text: term.def });
   return all;
 }
-/** New word: situation, then its meaning later in the session. After that the question changes with each review. */
+/** New word: situation, then its meaning later in the session. The review count, not the level, picks the question, so two reviews in a row never ask the same one. */
 export function cueFor(term, card, again) {
   const all = cues(term);
-  return all[((card?.box ?? 0) + (again ? all.length - 1 : 0)) % all.length];
+  return all[(asked(card) + (again ? all.length - 1 : 0)) % all.length];
 }
 
 export const hint = (term) => term.term.replace(/ \([^)]*\)/, "").split(" ").map((w) => w[0] + "·".repeat(w.length - 1)).join(" ");

@@ -8,6 +8,11 @@ import moreGames from "./more-games.js";
 import moreWeb from "./more-web.js";
 import moreEngineering from "./more-engineering.js";
 import moreWork from "./more-work.js";
+import rememberAi from "./remember/ai.js";
+import rememberGames from "./remember/games.js";
+import rememberWeb from "./remember/web.js";
+import rememberEngineering from "./remember/engineering.js";
+import rememberWork from "./remember/work.js";
 
 const MORE = { ...moreAi, ...moreGames, ...moreWeb, ...moreEngineering, ...moreWork };
 
@@ -41,10 +46,13 @@ export const AREAS = [
   { id: "teaching", group: "Other jobs", name: "Teaching and learning", rows: [] },
 ];
 
+/** Memory aids by term: [everyday or well-known example, why it has this name or a picture to remember it by]. */
+const REMEMBER = new Map([rememberAi, rememberGames, rememberWeb, rememberEngineering, rememberWork].join("\n").split("\n").filter(Boolean).map((l) => { const [term, eg, why] = l.split("|"); return [term, { eg, why }]; }));
+
 export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const make = (area, term, level, plain, def, vague, precise, trap, extra = {}) => ({
-  id: `${area}/${slug(term)}`, area, term, level, plain, def, vague, precise, trap, demo: extra.demo, aka: extra.aka ?? [], rel: extra.rel ?? [],
+  id: `${area}/${slug(term)}`, area, term, level, plain, def, vague, precise, trap, demo: extra.demo, aka: extra.aka ?? [], rel: extra.rel ?? [], ...REMEMBER.get(term),
 });
 /** Dictionary row "Term|level|situation|definition|prompt|aliases|related". Related words are searchable but not accepted as answers. It has no vague prompt and no trap. */
 const parse = (area, line) => {
