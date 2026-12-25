@@ -79,6 +79,9 @@ progress::-moz-progress-bar { background: var(--blue); }
 .choices a { padding: 10px 0; }
 #review:focus { outline: none; }
 .gap { display: inline-block; width: 5em; border-bottom: 3px solid var(--blue); height: 1em; vertical-align: baseline; }
+.own { overflow-wrap: anywhere; white-space: pre-wrap; }
+#note { margin: 28px 0; }
+#noted { margin-left: 10px; }
 .remember { margin: 18px 0; padding-left: 16px; border-left: 3px solid var(--blue); }
 .remember dt { font-weight: 600; }
 .remember dd { margin: 0 0 10px; }

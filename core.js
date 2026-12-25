@@ -14,9 +14,11 @@ const asked = (card) => card?.n ?? card?.box ?? 0;
 /** Next card state. A hint keeps the word at its level, a miss drops it two levels and brings it back tomorrow. */
 export function grade(card, ok, track, now, hinted = false) {
   const last = INTERVALS.length - 1, n = asked(card) + 1;
-  if (!ok) return { n, box: Math.max(1, (card?.box ?? 0) - 2), due: addDays(now, 1) };
+  // The first guess at an unknown word is no mistake.
+  const miss = (card?.miss ?? 0) + (card && !ok ? 1 : 0);
+  if (!ok) return { n, miss, box: Math.max(1, (card?.box ?? 0) - 2), due: addDays(now, 1) };
   const box = hinted ? card?.box ?? 1 : !card ? (track === "engineer" ? 3 : 1) : Math.min(card.box + 1, last);
-  return { n, box, due: addDays(now, INTERVALS[box]) };
+  return { n, miss, box, due: addDays(now, INTERVALS[box]) };
 }
 
 /** Exercise steps. Beginners guess and see a worked example first; engineers must produce the answer first. */
@@ -44,6 +46,9 @@ export function cueFor(term, card, again) {
 }
 
 export const hint = (term) => term.term.replace(/ \([^)]*\)/, "").split(" ").map((w) => w[0] + "·".repeat(w.length - 1)).join(" ");
+
+/** Words missed at least twice and not known yet, worst first. */
+export const hardWords = (cards) => Object.keys(cards).filter((id) => cards[id].miss >= 2 && cards[id].box < 4).sort((a, b) => cards[b].miss - cards[a].miss);
 
 export function isDue(card, now) { return !!card && card.due <= now; }
 

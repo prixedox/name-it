@@ -8,7 +8,7 @@ import { VAGUE } from "./data/vague.js";
 import { PAIRS } from "./data/pairs.js";
 import tips from "./data/tips.js";
 import { DEMOS } from "./demos.js";
-import { cues, cueFor, hint, NEW_PER_DAY, grade, stepsFor, buildSession, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
+import { cues, cueFor, hardWords, hint, NEW_PER_DAY, grade, stepsFor, buildSession, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
 
@@ -45,12 +45,19 @@ test("playbooks link to real words", () => {
 test("scheduling", () => {
   assert.equal(grade(undefined, true, "beginner", NOW).box, 1);
   assert.equal(grade(undefined, true, "engineer", NOW).box, 3);
-  assert.deepEqual(grade({ box: 5 }, false, "engineer", NOW), { n: 6, box: 3, due: startOfDay(NOW + DAY) });
+  assert.deepEqual(grade({ box: 5 }, false, "engineer", NOW), { n: 6, miss: 1, box: 3, due: startOfDay(NOW + DAY) });
   assert.equal(grade({ box: 1 }, false, "beginner", NOW).box, 1);
   assert.equal(grade({ box: 3 }, true, "beginner", NOW, true).box, 3);
   assert.equal(grade(undefined, true, "engineer", NOW, true).box, 1);
   assert.equal(grade({ box: 6 }, true, "beginner", NOW).box, 6);
   assert.equal(grade(undefined, true, "beginner", NOW).due, startOfDay(NOW + DAY));
+});
+test("words missed twice are hard until they are known", () => {
+  let c = grade(undefined, false, "beginner", NOW); assert.equal(c.miss, 0, "a first guess is no mistake");
+  c = grade(c, false, "beginner", NOW); assert.deepEqual(hardWords({ a: c }), []);
+  c = grade(c, false, "beginner", NOW); assert.deepEqual(hardWords({ x: { box: 1 }, b: { box: 2, miss: 5 }, a: c }), ["b", "a"]);
+  for (let i = 0; i < 3; i++) c = grade(c, true, "beginner", NOW);
+  assert.equal(c.miss, 2); assert.deepEqual(hardWords({ a: c }), []);
 });
 test("tracks get different exercises", () => {
   assert.deepEqual(stepsFor(undefined, "beginner"), ["choose", "reveal"]);

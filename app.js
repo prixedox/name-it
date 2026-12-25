@@ -2,17 +2,18 @@ import { AREAS, TERMS, byId, slug } from "./data/index.js";
 import { PLAYBOOKS } from "./data/playbooks.js";
 import { VAGUE } from "./data/vague.js";
 import { PAIRS, pairsOf } from "./data/pairs.js";
-import { buildSession, checkPrompt, cueFor, grade, hint, isDue, matches, newToday, review, search, startOfDay, stepsFor } from "./core.js";
+import { buildSession, checkPrompt, cueFor, grade, hardWords, hint, isDue, matches, newToday, review, search, startOfDay, stepsFor } from "./core.js";
 import { mount } from "./demos.js";
 
 const KEY = "name-it.v1", app = document.querySelector("#app");
-const blank = () => ({ track: null, areas: [], cards: {}, picked: [], day: null, mine: {} });
+const blank = () => ({ track: null, areas: [], cards: {}, picked: [], day: null, mine: {}, notes: {} });
 const valid = (s) => s && typeof s === "object" && [null, "beginner", "engineer"].includes(s.track) && Array.isArray(s.areas) && s.cards && typeof s.cards === "object";
 function clean(s) {
-  const cards = Object.fromEntries(Object.entries(s.cards).filter(([id, c]) => byId.has(id) && Number.isInteger(c?.box) && c.box >= 1 && c.box <= 6 && Number.isFinite(c.due)).map(([id, c]) => [id, { box: c.box, due: c.due, ...(Number.isInteger(c.n) && c.n >= 0 && { n: c.n }) }]));
+  const cards = Object.fromEntries(Object.entries(s.cards).filter(([id, c]) => byId.has(id) && Number.isInteger(c?.box) && c.box >= 1 && c.box <= 6 && Number.isFinite(c.due)).map(([id, c]) => [id, { box: c.box, due: c.due, ...(Number.isInteger(c.n) && c.n >= 0 && { n: c.n }), ...(Number.isInteger(c.miss) && c.miss > 0 && { miss: c.miss }) }]));
+  const texts = (o) => Object.fromEntries(Object.entries(o ?? {}).filter(([id, text]) => byId.has(id) && typeof text === "string"));
   return { track: s.track, areas: s.areas.filter((a) => AREAS.some((x) => x.id === a)), cards,
     picked: Array.isArray(s.picked) ? s.picked.filter((id) => byId.has(id)) : [],
-    mine: Object.fromEntries(Object.entries(s.mine ?? {}).filter(([id, text]) => byId.has(id) && typeof text === "string")),
+    mine: texts(s.mine), notes: texts(s.notes),
     day: Number.isFinite(s.day?.start) && Number.isInteger(s.day?.count) ? { start: s.day.start, count: s.day.count } : null };
 }
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); return valid(s) ? clean(s) : blank(); } catch { return blank(); } }
@@ -34,7 +35,8 @@ const demo = (t, controls) => (t.demo ? `<div class="demo" data-demo="${t.demo}"
 const correction = (t) => `<div class="fix">${t.vague ? `<p class="vague"><span class="sr">Vague prompt: </span><s>${esc(t.vague)}</s></p>` : ""}<p class="precise"><span class="sr">Precise prompt: </span>${esc(t.precise)}</p><button class="link" type="button" data-copy="${esc(t.precise)}">Copy prompt</button></div>`;
 const names = (t) => `${t.aka.length ? `<p class="note">Also called: ${esc(t.aka.join(", "))}</p>` : ""}${t.rel.length ? `<p class="note">Related, not the same: ${esc(t.rel.join(", "))}</p>` : ""}`;
 const trap = (t) => (t.trap ? `<h2>Watch out</h2><p>${esc(t.trap)}</p>` : "");
-const remember = (t) => `<dl class="remember"><dt>Example</dt><dd>${esc(t.eg)}</dd><dt>Remember it</dt><dd>${esc(t.why)}</dd></dl>`;
+const remember = (t) => `<dl class="remember"><dt>Example</dt><dd>${esc(t.eg)}</dd><dt>Remember it</dt><dd>${esc(t.why)}</dd>${state.notes[t.id] ? `<dt>Your own</dt><dd class="own">${esc(state.notes[t.id])}</dd>` : ""}</dl>`;
+const noteForm = (t) => `<form id="note" data-id="${t.id}"><label for="n">Your own way to remember it</label><textarea id="n" rows="2" placeholder="A person, a place or a project where you saw this">${esc(state.notes[t.id] ?? "")}</textarea><button class="btn quiet">Save</button> <span id="noted" role="status"></span></form>`;
 /** `link` is off during practice, where leaving the page would end the session. */
 const mine = (t) => (state.mine[t.id] ? `<h2>Your last prompt</h2><p class="mine">${esc(state.mine[t.id])}</p>` : "");
 const twins = (t, link = true) => { const l = pairsOf(t); return l.length ? `<h2>Easy to confuse</h2><ul class="twins">${l.map((p) => `<li><span>${[p.a, p.b].map((x) => (x === t || !link ? `<strong>${esc(x.term)}</strong>` : wordLink(x))).join(" or ")}</span> <span>${esc(p.diff)}</span></li>`).join("")}</ul>` : ""; };
@@ -45,11 +47,12 @@ const wordLink = (t) => `<a class="word" href="#/word/${t.id}">${esc(t.term)}</a
 
 function home() {
   if (!state.track || !state.areas.length) return setup();
-  const now = Date.now(), due = TERMS.filter((t) => isDue(state.cards[t.id], now)).length, seen = Object.keys(state.cards).length, plan = buildSession(TERMS, state, now), more = plan.length ? 0 : buildSession(TERMS, state, now, true).length;
+  const now = Date.now(), due = TERMS.filter((t) => isDue(state.cards[t.id], now)).length, seen = Object.keys(state.cards).length, plan = buildSession(TERMS, state, now), hard = hardWords(state.cards), more = plan.length ? 0 : buildSession(TERMS, state, now, true).length;
   const next = Object.values(state.cards).map((c) => c.due).filter((d) => d > now).sort((a, b) => a - b)[0];
   show(`<h1 tabindex="-1">${plan.length ? "Today’s practice" : "Nothing left for today"}</h1>
   ${plan.length ? `<p class="lead">${due ? `${Math.min(due, 12)} to repeat, ` : ""}${plan.length - Math.min(due, 12)} new. About ${Math.max(2, Math.round(plan.length * 0.9))} minutes.</p><p><button class="btn" data-act="start">Start practice</button></p>`
     : `<p class="lead">${next ? `The next words come back on ${new Date(next).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}.` : ""} ${more ? "A short practice every day works better than a long one once a week." : `You have started every word in your areas. <a href="#/settings">Add an area</a>.`}</p>${more ? `<p><button class="btn quiet" data-act="more">Learn ${more} more now</button></p>` : ""}`}
+  ${hard.length ? `<h2>Words you keep missing</h2><p class="wordlist">${hard.slice(0, 10).map((id) => wordLink(byId.get(id))).join(" ")}</p><p><button class="btn quiet" data-act="hard">Practise ${hard.length === 1 ? "it" : "them"} now</button></p><p class="note">Extra practice does not change when a word comes back. A word leaves this list when you know it.</p>` : ""}
   <h2>Your areas</h2><ul class="areas">${state.areas.map((id) => { const all = TERMS.filter((t) => t.area === id), k = all.filter((t) => known(t.id)).length, s = all.filter((t) => state.cards[t.id]).length; return `<li><a href="#/words/${id}"><span>${esc(area(id).name)}</span><span class="count">${s} of ${all.length} started, ${k} known</span><span class="bar" aria-hidden="true"><i style="width:${(s / all.length) * 100}%"></i><b style="width:${(k / all.length) * 100}%"></b></span></a></li>`; }).join("")}</ul>
   <h2>Easy to confuse</h2><p>Hitstop or slow motion? Ten short cases, two similar words each.</p><p><a class="btn quiet" href="#/pairs">Tell them apart</a></p>
   <h2>Building something now?</h2><p>Describe what you see and <a href="#/words">find the word</a>, <a href="#/improve">improve a prompt</a> you want to send, or follow a <a href="#/build">build guide</a>.</p>
@@ -67,12 +70,13 @@ function setup() {
   <p class="error" role="alert" hidden>Choose at least one area.</p><button class="btn">Save and continue</button></form>`);
 }
 
-function startSession(extra = false) { const ids = buildSession(TERMS, state, Date.now(), extra); if (!ids.length) return home(); session = { queue: ids, total: ids.length, done: 0, right: 0, missed: [], again: new Set(), boxes: new Map(), drafts: new Map(), i: 0 }; begin(); }
+/** `drill` holds word ids for extra practice, which leaves the schedule alone. */
+function startSession(extra = false, drill = null) { const ids = drill ?? buildSession(TERMS, state, Date.now(), extra); if (!ids.length) return home(); session = { drill: !!drill, queue: ids, total: ids.length, done: 0, right: 0, missed: [], again: new Set(), boxes: new Map(), drafts: new Map(), i: 0 }; begin(); }
 function begin() {
   const id = session.queue[0]; if (!id) return finish();
   const t = byId.get(id), retry = session.again.has(id);
   if (!retry) session.boxes.set(id, state.cards[id]);
-  Object.assign(session, { t, retry, steps: retry ? ["type", "reveal"] : stepsFor(state.cards[id], state.track), i: 0, ok: null, answer: "", draft: "", hinted: false, prev: session.boxes.get(id), cue: cueFor(t, session.boxes.get(id), retry) });
+  Object.assign(session, { t, retry, steps: retry || session.drill ? ["type", "reveal"] : stepsFor(state.cards[id], state.track), i: 0, ok: null, answer: "", draft: "", hinted: false, prev: session.boxes.get(id), cue: cueFor(t, session.boxes.get(id), retry) });
   step();
 }
 const head = () => `<div class="progress"><span>${session.done + 1} of ${session.total}</span><progress max="${session.total}" value="${session.done}">${session.done}</progress><button class="link" data-act="quit">End practice</button></div>`;
@@ -99,11 +103,12 @@ function reveal() {
   const { t, draft } = session;
   show(`${head()}${verdict()}<p class="where">${esc(areaName(t))}</p><h1 tabindex="-1">${esc(t.term)}</h1>${listen(t)}<p class="lead">${esc(t.def)}</p>${session.cue.kind !== "situation" || session.retry ? `<p>${esc(t.plain)}</p>` : ""}${remember(t)}${demo(t, true)}
   ${draft ? `<h2>Your prompt</h2><p class="mine">${esc(draft)}</p><ul class="checks">${checkPrompt(draft, t).map((c) => `<li class="${c.ok ? "yes" : "no"}">${c.ok ? "Yes" : "Missing"}: ${esc(c.label)}</li>`).join("")}</ul><p>Now judge it yourself: could someone else tell when it is done? Did you say how much, where, and what must not change?</p>${feedback("Copy for feedback from the AI")}` : ""}
-  <h2>In a prompt</h2>${correction(t)}${trap(t)}${twins(t, false)}<p><button class="btn" data-act="next">Continue</button></p>`);
+  <h2>In a prompt</h2>${correction(t)}${trap(t)}${twins(t, false)}${state.cards[t.id]?.miss >= 2 ? `<h2>Still hard?</h2><p>You have missed this word ${state.cards[t.id].miss} times. Link it to something you know.</p>${noteForm(t)}` : ""}<p><button class="btn" data-act="next">Continue</button></p>`);
 }
 function record(ok) {
   const s = session, id = s.t.id, now = Date.now();
   if (s.retry) return;
+  if (s.drill) { if (ok) s.right++; return; }
   if (!state.cards[id]) { state.day = { start: startOfDay(now), count: newToday(state, now) + 1 }; state.picked = state.picked.filter((x) => x !== id); }
   state.cards[id] = grade(s.prev, ok, state.track, now, s.hinted); if (ok) s.right++; save();
 }
@@ -121,7 +126,7 @@ function advance() {
 }
 function finish() {
   const s = session; session = null; toGrade = [...s.drafts];
-  show(`<h1 tabindex="-1">Practice finished</h1><p class="lead">${s.right} of ${s.total} right on the first try.</p>${s.missed.length ? `<h2>These come back tomorrow</h2><p class="wordlist">${s.missed.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}${s.drafts.size ? `<h2>Get feedback on your prompts</h2><p>You wrote ${s.drafts.size === 1 ? "one prompt" : `${s.drafts.size} prompts`}. An AI can tell you if you used the words correctly.</p>${feedback("Copy for the AI")}` : ""}<h2>Use one today</h2><p>Pick one of these words and use it in a real prompt. Practice on your own work matters more than another round here.</p><p><a class="btn" href="#/">Back to today</a></p>`);
+  show(`<h1 tabindex="-1">Practice finished</h1><p class="lead">${s.right} of ${s.total} right on the first try.</p>${s.missed.length ? `<h2>${s.drill ? "Still hard" : "These come back tomorrow"}</h2><p class="wordlist">${s.missed.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}${s.drafts.size ? `<h2>Get feedback on your prompts</h2><p>You wrote ${s.drafts.size === 1 ? "one prompt" : `${s.drafts.size} prompts`}. An AI can tell you if you used the words correctly.</p>${feedback("Copy for the AI")}` : ""}<h2>Use one today</h2><p>Pick one of these words and use it in a real prompt. Practice on your own work matters more than another round here.</p><p><a class="btn" href="#/">Back to today</a></p>`);
 }
 
 const GROUPS = [...new Set(AREAS.map((a) => a.group))].map((name) => ({ id: slug(name), name, areas: AREAS.filter((a) => a.group === name) }));
@@ -150,7 +155,7 @@ function drawDictionary() {
 }
 function wordView(id) {
   const t = byId.get(id); if (!t) return missing();
-  show(`<p class="where"><a href="#/words/${t.area}">${esc(areaName(t))}</a>, ${LEVEL[t.level].toLowerCase()}</p><h1 tabindex="-1">${esc(t.term)}</h1><p class="row">${listen(t, false)} ${pick(t)}</p><p class="lead">${esc(t.def)}</p><p>${esc(t.plain)}</p>${remember(t)}${demo(t, true)}<h2>In a prompt</h2>${correction(t)}${mine(t)}${trap(t)}${twins(t)}${names(t)}`);
+  show(`<p class="where"><a href="#/words/${t.area}">${esc(areaName(t))}</a>, ${LEVEL[t.level].toLowerCase()}</p><h1 tabindex="-1">${esc(t.term)}</h1><p class="row">${listen(t, false)} ${pick(t)}</p><p class="lead">${esc(t.def)}</p><p>${esc(t.plain)}</p>${remember(t)}${demo(t, true)}<h2>In a prompt</h2>${correction(t)}${mine(t)}${trap(t)}${twins(t)}${names(t)}${noteForm(t)}`);
 }
 let draft = "", toGrade = [];
 const feedback = (label) => `<p><button class="btn quiet" type="button" data-act="grade">${label}</button></p><div id="done" role="status"></div>`;
@@ -244,6 +249,7 @@ document.addEventListener("click", async (e) => {
   else if (b.dataset.act === "pairs") pairs();
   else if (b.dataset.act === "start") startSession();
   else if (b.dataset.act === "more") startSession(true);
+  else if (b.dataset.act === "hard") startSession(false, hardWords(state.cards).slice(0, 10));
   else if (b.dataset.act === "ask-ai") await copyFor(aiRequest(), "Copied. Paste it into Claude or another AI.");
   else if (b.dataset.act === "grade") await copyFor(gradeRequest(session ? [[session.t.id, session.draft]] : toGrade), "Copied. Paste it into Claude or another AI.");
   else if (b.dataset.act === "learn") { const ids = ticked(), add = ids.filter((id) => !state.cards[id] && !state.picked.includes(id)); state.picked.push(...add); save(); document.querySelector("#done").textContent = !ids.length ? "Tick at least one word first." : add.length ? `${add.length} added to your next practice.` : "You are already learning these."; }
@@ -260,6 +266,7 @@ document.addEventListener("click", async (e) => {
 document.addEventListener("submit", (e) => {
   e.preventDefault(); const f = e.target;
   if (f.id === "setup") { const d = new FormData(f), areas = d.getAll("area"); if (!areas.length) { f.querySelector(".error").hidden = false; return; } state.track = d.get("track"); state.areas = areas; save(); if (location.hash && location.hash !== "#/") location.hash = "#/"; else route(); }
+  if (f.id === "note") { const v = f.querySelector("textarea").value.trim(), id = f.dataset.id; if (v) state.notes[id] = v; else delete state.notes[id]; save(); document.querySelector(".remember").outerHTML = remember(byId.get(id)); f.querySelector("#noted").textContent = v ? "Saved." : "Removed."; return; }
   if (f.id === "improve") { draft = f.querySelector("textarea").value.trim(); if (draft) { drawReview(); document.querySelector("#review").focus(); } }
   if (f.id === "type") { const v = f.querySelector("input").value.trim(); if (e.submitter?.name === "dunno") return answer(false, ""); if (v) answer(matches(v, session.t), v, true); }
   if (f.id === "write") { const v = f.querySelector("textarea").value.trim(); if (e.submitter?.name !== "skip" && !v) return; session.draft = e.submitter?.name === "skip" ? "" : v; if (session.draft) { session.drafts.set(session.t.id, v); state.mine[session.t.id] = v; save(); } session.i++; step(); }
