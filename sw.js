@@ -1,5 +1,5 @@
 // Keeps one complete copy of the app for offline use. `node version.mjs` updates the two lines below.
-const VERSION = "ff20ea57239e";
+const VERSION = "2d431c4106e2";
 const FILES = ["app.js","core.js","data/ai.js","data/engineering.js","data/games.js","data/index.js","data/more-ai.js","data/more-engineering.js","data/more-games.js","data/more-web.js","data/more-work.js","data/pairs.js","data/playbooks.js","data/remember/ai.js","data/remember/engineering.js","data/remember/games.js","data/remember/web.js","data/remember/work.js","data/tips.js","data/vague.js","data/web.js","data/work.js","demos.js","fonts/bricolage.woff2","fonts/instrument.woff2","icons/192.png","icons/512.png","icons/apple.png","icons/maskable.png","index.html","manifest.webmanifest","style.css"];
 
 const CACHE = `name-it-${VERSION}`;

@@ -298,4 +298,99 @@ Vertical scaling|Get a stronger server.|It often needs a restart, and there is a
 DNS record|Connect my domain.|Old values stay remembered for a while. Lower that time before you move.
 Reverse proxy|Run two sites on one server.|Without the right header, all visitors seem to come from one address. Trust that header only when your own proxy sets it, because visitors can fake it.
 SSL certificate|Make the site show as secure.|It proves the address and encrypts the way. A fraud site can have one too.
+Bokeh|Make the background pretty.|It needs small lights far behind the subject. A plain wall gives only a plain blur.
+Backlighting|Make the light more dramatic.|The face goes dark. Say if you want that, or ask for some light from the front too.
+Softbox lighting|Make the product photo look professional.|Soft light hides texture. For leather or fabric, let it come from the side.
+Chiaroscuro|Make it dark and artistic.|Dark alone is not enough. Name the one light and what it touches.
+Blue hour|A town in the evening.|It is not night: the sky still has colour. Ask for lit windows, or it looks cold and empty.
+Overcast light|Make the light natural.|Without strong shadows the picture can look flat. Add mist, layers or one strong colour for depth.
+Volumetric light|Make the library magical.|Beams need dust, smoke or fog to be seen. Name it in the prompt.
+Macro shot|A close picture of a bee.|Only a thin slice can be sharp. Say which part it should be.
+Bird's-eye view|Show it from above.|From straight above you see the tops of heads, not faces. For faces, ask for a high angle instead.
+Dutch angle|Make it feel scary.|In every shot it stops meaning anything and only tires the eye.
+Isometric view|Draw a cute little bakery in 3D.|AI images often mix in normal perspective. Check that parallel edges stay parallel.
+Flat illustration|Draw a simple cyclist.|The generic version looks like every company website. Name colours and one odd detail.
+Line art|Draw a plant for a tattoo.|Ask for one line thickness and no shading, or grey areas creep in.
+Monochrome|Make it stylish, without many colours.|It does not have to be black and white. Name the colour.
+Film grain|Make the photo look old.|It cannot rescue a picture that looks artificial for other reasons, such as plastic skin.
+Double exposure|Combine a woman and a forest.|It needs one clear outline. With two busy pictures you see neither.
+Composition|Make the picture look better.|"Good" says nothing. Say where the subject is and what stays empty.
+Leading lines|Make people look at the station.|Lines that run out of the picture take the eye with them.
+Color grading|Make the video look like a film.|First make the shots match each other. The style comes after that.
+Outpainting|Make the photo wider.|The new part is invented. Do not use it where the photo should be proof of something.
+Upscaling|Make the photo sharper.|AI upscalers guess the missing detail, even if you ask them not to. Compare faces with the original.
+Seed|Make the same picture, but with a green coat.|The same number helps only with the same model and settings. A changed prompt can still change more than you asked.
+Negative prompt|Do not put text in it.|Not every tool has this field. Where it is missing, describe what should be there instead.
+Character sheet|Draw the fox from more sides.|Small details differ between the views. Compare buttons, stripes and ears before you use it.
+Storyboard|Plan the ad.|Simple sketches are enough. Pretty frames make people discuss style instead of the story.
+Establishing shot|Start the video nicely.|If the place does not matter, it only slows the start.
+Jump cut|Make the interview shorter.|Check that the cut sentence still means what the person said.
+Match cut|Make a cool transition.|The shapes or movements must line up in the frame. A link in meaning makes it stronger.
+B-roll|Make the interview less boring.|Plan time to film it. Listen to the interview first, then choose shots that match what is said.
+Foley|Add sounds to the kitchen scene.|Not every movement needs a sound. Choose those that tell something.
+Ambience|Add some background noise.|One clear repeated detail, such as the same bird, gives the loop away.
+Adaptive music|Make the music fit the action.|If it changes with every enemy, it jumps back and forth. Let each state last a while.
+Sound cue|Add sounds to the app.|Never the only sign. Many people have the sound off or cannot hear it.
+Ducking|The voices are hard to hear.|If the music comes back too fast, you hear it pumping between sentences.
+Reverb|Make it sound bigger.|Too much of it makes speech hard to understand.
+Equalization|Make the voice clearer.|Cut what disturbs before you raise what you like. And compare at the same loudness.
+Compression (audio)|Make the quiet parts louder.|Too much makes everything equally loud and tiring. It also lifts the background noise.
+Loudness normalization|Make all episodes sound the same.|It changes the level of the whole file. It does not fix a quiet guest beside a loud host.
+Seamless loop|The music should play all the time.|MP3 can add a short silence at the ends. Use WAV or OGG and listen to the join.
+Tempo|Make the music faster.|Tools can hear 70 as 140. Tap along and check.
+Leitmotif|Give the thief some music.|If it is too long, nobody recognises it. A few notes are enough.
+Instrumentation|Make the song sound warm.|Too many instruments at the same height cover each other.
+Major and minor|Make the music sad.|Slow and quiet matter as much. Fast music in minor can sound wild and happy.
+Chord progression|Write a nice melody background.|The same four chords fit a thousand songs. Rhythm and melody make yours different.
+Verse and chorus|Write me a song.|If both parts are equally loud and full, nobody notices the change.
+Pitch variation|The footsteps sound annoying.|A few percent are enough. More, and the person seems to change size.
+Spatial audio|I want to hear where the enemies are.|Do not move menus, music or the narrator around. And test on speakers too, not only on headphones.
+Low-pass filter|Make it sound like under water.|If it switches on at once, you hear a click or a jump. Move it over time.
+Voice direction|Read it with more emotion.|Describe the situation, not only the feeling. "Sad" gives you a cliché.
+Stem|Send me the music files.|Export them with the same start and length, or they will not fit together.
+Audio bus|Let the player change the volume.|Every new sound must be sent to the right one, or the slider misses it.
+Topology|The arm bends strangely.|Neat faces matter where the model bends. A stone that never moves does not need them.
+Retopology|The model is too heavy.|Automatic tools are often fine for props. A face that should talk needs planned loops around the eyes and mouth.
+Polygon count|Make the model faster.|It is often not the problem. Many materials or huge textures can cost more.
+Low poly|Make a simple fox.|Few faces need a strong outline and good colours, or it only looks unfinished.
+UV unwrapping|Put a texture on the crate.|Each seam can show. Hide them on edges and at the back.
+Rigging|Make the robot move.|Fix the shape first. Later changes to the model can break the whole setup.
+Skinning|The shoulder looks broken when it moves.|Test in extreme poses. At rest everything looks fine.
+Keyframe|Animate the door.|More of them is not better. Too many set by hand can make the movement uneven and hard to edit.
+Inverse kinematics|The feet hang in the air on stairs.|If the target is too far, the leg snaps straight. Limit the reach.
+Blend tree|Walking and running switch too suddenly.|If the feet are not in step in both clips, the legs slide in between.
+Animation state machine|The guard's animations are a mess.|With every state joined to every other, nobody can read it. Give each change one clear condition.
+Root motion|The feet slide during the attack.|It feels heavier but answers the player less directly. In online games it is also harder to keep in sync.
+Idle animation|The character looks dead when standing.|A big gesture every three seconds soon annoys. Keep the special ones rare.
+Walk cycle|Make him walk.|The speed over the ground must match the steps, or the feet slide.
+Tweening|Make the number count up.|A person who clicks quickly should not have to wait for it to end.
+Arc|The movement looks like a robot.|Not everything needs a curve. A lift or a sliding drawer should move in a straight line.
+Boolean operation|Cut holes into the plate.|It leaves messy faces around the cut, and shading errors there.
+Bevel|The edges look too sharp.|On small, distant objects nobody sees it, but it still costs polygons.
+Pivot point|The door turns around its middle.|Set it before you animate. Moving it later shifts everything already done.
+Modular kit|Make me some houses.|Repeated pieces are noticed soon. Add a few special ones and small decorations.
+High-poly bake|Put the details on the simple model.|Black spots and smeared detail often mean a wrong ray distance or cage. Check that first, then look for overlapping UVs.
+Manifold mesh|Prepare it for 3D printing.|A closed shape is not enough. Walls that are too thin will still break.
+Premise|Give me a story idea.|A setting is not enough. "A city under water" has no question in it yet.
+Inciting incident|Make the beginning more exciting.|An explosion that changes nothing for the hero does not count.
+Stakes|Make it more dramatic.|We do not fear for the whole world. We fear for somebody we know.
+Character arc|Make the hero more interesting.|A change without a price feels false. Show what the old habit gave them.
+Foreshadowing|The twist comes from nowhere.|If early readers guess it, make the hint smaller, not the twist stranger.
+Red herring|Make the mystery harder.|Without a fair explanation the reader feels cheated.
+Show, don't tell|Make the text more alive.|Not everything deserves a scene. Unimportant days can be told in one sentence.
+Subtext|The dialogue sounds wooden.|The reader must know what they really want, or it is just talk about packing.
+Exposition|The beginning explains too much.|Give a fact when the reader already wants it, not before.
+Point of view|I get lost in whose head we are.|A slip is easy: she cannot see her own face turn red.
+Unreliable narrator|Let the narrator lie.|Leave traces that can be found on a second reading. Otherwise it is only a trick.
+World-building|Invent a fantasy world.|Most of it should stay in your notes. The reader needs only what touches the story.
+Branching dialogue|Let the player talk to the guard.|The number of lines explodes. Bring the paths back together.
+Bark|The enemies should say something.|A joke is funny once. Lines heard fifty times must be short and plain.
+Plot hole|Does my story make sense?|Not every open question is one. Some things a character simply does not know.
+Cliffhanger|Make people watch the next part.|If you solve it in the first minute with a trick, people stop trusting you.
+Pacing (story)|The middle is boring.|Slow is not the same as boring. Boring means that nothing changes.
+Conflict|Make the breakfast scene interesting.|It does not mean shouting. Two people who both mean well can want opposite things.
+Three-act structure|Give the story some order.|The percentages are a guide, not a rule. A good scene matters more than its place.
+Chekhov's gun|Is there anything useless in my story?|If every object pays off, the end becomes easy to guess. Some things may just be there.
+Quest hook|Give the player a mission.|"Bring me ten herbs" is a task. The player needs a reason to care.
+Voice (character)|Everybody talks the same.|Do not build it from dialect and catchphrases only. That soon becomes a caricature.
 `;
