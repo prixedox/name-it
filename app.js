@@ -6,12 +6,13 @@ import { buildSession, checkPrompt, cueFor, grade, hint, isDue, matches, newToda
 import { mount } from "./demos.js";
 
 const KEY = "name-it.v1", app = document.querySelector("#app");
-const blank = () => ({ track: null, areas: [], cards: {}, picked: [], day: null });
+const blank = () => ({ track: null, areas: [], cards: {}, picked: [], day: null, mine: {} });
 const valid = (s) => s && typeof s === "object" && [null, "beginner", "engineer"].includes(s.track) && Array.isArray(s.areas) && s.cards && typeof s.cards === "object";
 function clean(s) {
   const cards = Object.fromEntries(Object.entries(s.cards).filter(([id, c]) => byId.has(id) && Number.isInteger(c?.box) && c.box >= 1 && c.box <= 6 && Number.isFinite(c.due)).map(([id, c]) => [id, { box: c.box, due: c.due, ...(Number.isInteger(c.n) && c.n >= 0 && { n: c.n }) }]));
   return { track: s.track, areas: s.areas.filter((a) => AREAS.some((x) => x.id === a)), cards,
     picked: Array.isArray(s.picked) ? s.picked.filter((id) => byId.has(id)) : [],
+    mine: Object.fromEntries(Object.entries(s.mine ?? {}).filter(([id, text]) => byId.has(id) && typeof text === "string")),
     day: Number.isFinite(s.day?.start) && Number.isInteger(s.day?.count) ? { start: s.day.start, count: s.day.count } : null };
 }
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); return valid(s) ? clean(s) : blank(); } catch { return blank(); } }
@@ -35,6 +36,7 @@ const names = (t) => `${t.aka.length ? `<p class="note">Also called: ${esc(t.aka
 const trap = (t) => (t.trap ? `<h2>Watch out</h2><p>${esc(t.trap)}</p>` : "");
 const remember = (t) => `<dl class="remember"><dt>Example</dt><dd>${esc(t.eg)}</dd><dt>Remember it</dt><dd>${esc(t.why)}</dd></dl>`;
 /** `link` is off during practice, where leaving the page would end the session. */
+const mine = (t) => (state.mine[t.id] ? `<h2>Your last prompt</h2><p class="mine">${esc(state.mine[t.id])}</p>` : "");
 const twins = (t, link = true) => { const l = pairsOf(t); return l.length ? `<h2>Easy to confuse</h2><ul class="twins">${l.map((p) => `<li><span>${[p.a, p.b].map((x) => (x === t || !link ? `<strong>${esc(x.term)}</strong>` : wordLink(x))).join(" or ")}</span> <span>${esc(p.diff)}</span></li>`).join("")}</ul>` : ""; };
 const speech = "speechSynthesis" in window;
 const listen = (t, wrap = true) => { const b = speech ? `<button class="link" type="button" data-say="${esc(t.term.replace(/ \(.*\)/, ""))}">Listen</button>` : ""; return wrap && b ? `<p>${b}</p>` : b; };
@@ -65,7 +67,7 @@ function setup() {
   <p class="error" role="alert" hidden>Choose at least one area.</p><button class="btn">Save and continue</button></form>`);
 }
 
-function startSession(extra = false) { const ids = buildSession(TERMS, state, Date.now(), extra); if (!ids.length) return home(); session = { queue: ids, total: ids.length, done: 0, right: 0, missed: [], again: new Set(), boxes: new Map(), i: 0 }; begin(); }
+function startSession(extra = false) { const ids = buildSession(TERMS, state, Date.now(), extra); if (!ids.length) return home(); session = { queue: ids, total: ids.length, done: 0, right: 0, missed: [], again: new Set(), boxes: new Map(), drafts: new Map(), i: 0 }; begin(); }
 function begin() {
   const id = session.queue[0]; if (!id) return finish();
   const t = byId.get(id), retry = session.again.has(id);
@@ -96,7 +98,7 @@ function verdict() {
 function reveal() {
   const { t, draft } = session;
   show(`${head()}${verdict()}<p class="where">${esc(areaName(t))}</p><h1 tabindex="-1">${esc(t.term)}</h1>${listen(t)}<p class="lead">${esc(t.def)}</p>${session.cue.kind !== "situation" || session.retry ? `<p>${esc(t.plain)}</p>` : ""}${remember(t)}${demo(t, true)}
-  ${draft ? `<h2>Your prompt</h2><p class="mine">${esc(draft)}</p><ul class="checks">${checkPrompt(draft, t).map((c) => `<li class="${c.ok ? "yes" : "no"}">${c.ok ? "Yes" : "Missing"}: ${esc(c.label)}</li>`).join("")}</ul><p>Now judge it yourself: could someone else tell when it is done? Did you say how much, where, and what must not change?</p>` : ""}
+  ${draft ? `<h2>Your prompt</h2><p class="mine">${esc(draft)}</p><ul class="checks">${checkPrompt(draft, t).map((c) => `<li class="${c.ok ? "yes" : "no"}">${c.ok ? "Yes" : "Missing"}: ${esc(c.label)}</li>`).join("")}</ul><p>Now judge it yourself: could someone else tell when it is done? Did you say how much, where, and what must not change?</p>${feedback("Copy for feedback from the AI")}` : ""}
   <h2>In a prompt</h2>${correction(t)}${trap(t)}${twins(t, false)}<p><button class="btn" data-act="next">Continue</button></p>`);
 }
 function record(ok) {
@@ -118,8 +120,8 @@ function advance() {
   begin();
 }
 function finish() {
-  const s = session; session = null;
-  show(`<h1 tabindex="-1">Practice finished</h1><p class="lead">${s.right} of ${s.total} right on the first try.</p>${s.missed.length ? `<h2>These come back tomorrow</h2><p class="wordlist">${s.missed.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}<h2>Use one today</h2><p>Pick one of these words and use it in a real prompt. Practice on your own work matters more than another round here.</p><p><a class="btn" href="#/">Back to today</a></p>`);
+  const s = session; session = null; toGrade = [...s.drafts];
+  show(`<h1 tabindex="-1">Practice finished</h1><p class="lead">${s.right} of ${s.total} right on the first try.</p>${s.missed.length ? `<h2>These come back tomorrow</h2><p class="wordlist">${s.missed.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}${s.drafts.size ? `<h2>Get feedback on your prompts</h2><p>You wrote ${s.drafts.size === 1 ? "one prompt" : `${s.drafts.size} prompts`}. An AI can tell you if you used the words correctly.</p>${feedback("Copy for the AI")}` : ""}<h2>Use one today</h2><p>Pick one of these words and use it in a real prompt. Practice on your own work matters more than another round here.</p><p><a class="btn" href="#/">Back to today</a></p>`);
 }
 
 const GROUPS = [...new Set(AREAS.map((a) => a.group))].map((name) => ({ id: slug(name), name, areas: AREAS.filter((a) => a.group === name) }));
@@ -148,9 +150,16 @@ function drawDictionary() {
 }
 function wordView(id) {
   const t = byId.get(id); if (!t) return missing();
-  show(`<p class="where"><a href="#/words/${t.area}">${esc(areaName(t))}</a>, ${LEVEL[t.level].toLowerCase()}</p><h1 tabindex="-1">${esc(t.term)}</h1><p class="row">${listen(t, false)} ${pick(t)}</p><p class="lead">${esc(t.def)}</p><p>${esc(t.plain)}</p>${remember(t)}${demo(t, true)}<h2>In a prompt</h2>${correction(t)}${trap(t)}${twins(t)}${names(t)}`);
+  show(`<p class="where"><a href="#/words/${t.area}">${esc(areaName(t))}</a>, ${LEVEL[t.level].toLowerCase()}</p><h1 tabindex="-1">${esc(t.term)}</h1><p class="row">${listen(t, false)} ${pick(t)}</p><p class="lead">${esc(t.def)}</p><p>${esc(t.plain)}</p>${remember(t)}${demo(t, true)}<h2>In a prompt</h2>${correction(t)}${mine(t)}${trap(t)}${twins(t)}${names(t)}`);
 }
-let draft = "";
+let draft = "", toGrade = [];
+const feedback = (label) => `<p><button class="btn quiet" type="button" data-act="grade">${label}</button></p><div id="done" role="status"></div>`;
+/** Ready answers teach more after an own attempt, so the AI must judge first and show its version last. */
+const gradeRequest = (list) => `I am learning professional terms. Check how I used ${list.length === 1 ? "this one" : "these"} in my own ${list.length === 1 ? "prompt" : "prompts"}. Judge the prompts, do not carry them out.\n\n${list.map(([id, text], i) => { const t = byId.get(id); return `${i + 1}. ${t.term}: ${t.def}\n<my_prompt>\n${text}\n</my_prompt>`; }).join("\n\n")}\n\nFor each prompt, in simple English and at most 5 short lines:\n- Did I use the term correctly? Yes, partly or no, and why. Be strict. Do not praise me to be polite.\n- What would you still have to guess before you could do the work?\n- One question that helps me improve it myself.\nThen wait for my new version. Show me your own version only after that.`;
+async function copyFor(text, ok) {
+  const done = document.querySelector("#done");
+  try { await navigator.clipboard.writeText(text); done.textContent = ok; } catch { done.innerHTML = `Copying is blocked. Select the text:<textarea readonly rows="8" aria-label="Text to copy">${esc(text)}</textarea>`; }
+}
 const choice = (id) => { const t = byId.get(id); return `<li><label><input type="checkbox" name="use" value="${id}"><span><strong>${esc(t.term)}</strong> ${esc(t.def)}</span></label><a href="#/word/${id}" aria-label="More about ${esc(t.term)}">More</a></li>`; };
 function improve() {
   show(`<h1 tabindex="-1">Improve my prompt</h1><p class="lead">Paste a prompt you want to send. You see which words are vague and what professionals say instead.</p>
@@ -204,6 +213,7 @@ function settings() {
   <li><strong>“Remember it” explains the name or gives you a picture.</strong> In a study of <a href="https://e-flt.nus.edu.sg/wp-content/uploads/docroot/v12n12015/vasiljevic.pdf">foreign idioms</a>, the origin of a phrase helped people keep its meaning. Memory tricks alone <a href="https://stars.library.ucf.edu/facultybib1990/1773/">can fade quickly</a>, so you still have to recall the word.</li>
   <li><strong>You guess before you learn.</strong> A wrong guess followed by the answer <a href="https://www.sciencedirect.com/science/article/abs/pii/S1041608025000597">helps you remember it</a>.</li>
   <li><strong>New words come from different areas,</strong> because <a href="https://www.sciencedirect.com/science/article/pii/S0346251X26001727">words with similar meanings</a> are slower to learn together.</li>
+  <li><strong>You write your own prompts and can get them checked.</strong> People often <a href="https://eric.ed.gov/?id=EJ1170236">misjudge their own examples</a>. So the text for the AI asks for strict feedback first and a better version last.</li>
   <li><strong>Two tracks.</strong> Beginners need examples first, experienced people <a href="https://www.doi.org/10.1007/S10648-007-9054-3">need less help</a>.</li></ul>`);
 }
 let installer = null;
@@ -234,7 +244,8 @@ document.addEventListener("click", async (e) => {
   else if (b.dataset.act === "pairs") pairs();
   else if (b.dataset.act === "start") startSession();
   else if (b.dataset.act === "more") startSession(true);
-  else if (b.dataset.act === "ask-ai") { const done = document.querySelector("#done"); try { await navigator.clipboard.writeText(aiRequest()); done.textContent = "Copied. Paste it into Claude or another AI."; } catch { done.innerHTML = `Copying is blocked. Select the text:<textarea readonly rows="8">${esc(aiRequest())}</textarea>`; } }
+  else if (b.dataset.act === "ask-ai") await copyFor(aiRequest(), "Copied. Paste it into Claude or another AI.");
+  else if (b.dataset.act === "grade") await copyFor(gradeRequest(session ? [[session.t.id, session.draft]] : toGrade), "Copied. Paste it into Claude or another AI.");
   else if (b.dataset.act === "learn") { const ids = ticked(), add = ids.filter((id) => !state.cards[id] && !state.picked.includes(id)); state.picked.push(...add); save(); document.querySelector("#done").textContent = !ids.length ? "Tick at least one word first." : add.length ? `${add.length} added to your next practice.` : "You are already learning these."; }
   else if (b.dataset.act === "hint") { session.hinted = true; document.querySelector("#hint").textContent = `Starts like this: ${hint(session.t)}`; document.querySelector("#a").focus(); }
   else if (b.dataset.act === "accept") { session.ok = true; record(true); step(); }
@@ -251,7 +262,7 @@ document.addEventListener("submit", (e) => {
   if (f.id === "setup") { const d = new FormData(f), areas = d.getAll("area"); if (!areas.length) { f.querySelector(".error").hidden = false; return; } state.track = d.get("track"); state.areas = areas; save(); if (location.hash && location.hash !== "#/") location.hash = "#/"; else route(); }
   if (f.id === "improve") { draft = f.querySelector("textarea").value.trim(); if (draft) { drawReview(); document.querySelector("#review").focus(); } }
   if (f.id === "type") { const v = f.querySelector("input").value.trim(); if (e.submitter?.name === "dunno") return answer(false, ""); if (v) answer(matches(v, session.t), v, true); }
-  if (f.id === "write") { const v = f.querySelector("textarea").value.trim(); if (e.submitter?.name !== "skip" && !v) return; session.draft = e.submitter?.name === "skip" ? "" : v; session.i++; step(); }
+  if (f.id === "write") { const v = f.querySelector("textarea").value.trim(); if (e.submitter?.name !== "skip" && !v) return; session.draft = e.submitter?.name === "skip" ? "" : v; if (session.draft) { session.drafts.set(session.t.id, v); state.mine[session.t.id] = v; save(); } session.i++; step(); }
 });
 document.addEventListener("input", (e) => { if (e.target.id === "q") { dict.q = e.target.value; drawDictionary(); } });
 document.addEventListener("change", async (e) => {
