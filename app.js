@@ -1,14 +1,16 @@
-import { AREAS, TERMS, byId } from "./data/index.js";
+import { AREAS, TERMS, byId, slug } from "./data/index.js";
 import { PLAYBOOKS } from "./data/playbooks.js";
-import { buildSession, checkPrompt, grade, isDue, matches, search, stepsFor } from "./core.js";
+import { buildSession, checkPrompt, cueFor, grade, hint, isDue, matches, newToday, search, startOfDay, stepsFor } from "./core.js";
 import { mount } from "./demos.js";
 
 const KEY = "name-it.v1", app = document.querySelector("#app");
-const blank = () => ({ track: null, areas: [], cards: {} });
+const blank = () => ({ track: null, areas: [], cards: {}, picked: [], day: null });
 const valid = (s) => s && typeof s === "object" && [null, "beginner", "engineer"].includes(s.track) && Array.isArray(s.areas) && s.cards && typeof s.cards === "object";
 function clean(s) {
   const cards = Object.fromEntries(Object.entries(s.cards).filter(([id, c]) => byId.has(id) && Number.isInteger(c?.box) && c.box >= 1 && c.box <= 6 && Number.isFinite(c.due)).map(([id, c]) => [id, { box: c.box, due: c.due }]));
-  return { track: s.track, areas: s.areas.filter((a) => AREAS.some((x) => x.id === a)), cards };
+  return { track: s.track, areas: s.areas.filter((a) => AREAS.some((x) => x.id === a)), cards,
+    picked: Array.isArray(s.picked) ? s.picked.filter((id) => byId.has(id)) : [],
+    day: Number.isFinite(s.day?.start) && Number.isInteger(s.day?.count) ? { start: s.day.start, count: s.day.count } : null };
 }
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); return valid(s) ? clean(s) : blank(); } catch { return blank(); } }
 let state = load(), session = null, stops = [], guideTrack = null;
@@ -16,7 +18,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } c
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const area = (id) => AREAS.find((a) => a.id === id);
 const areaName = (t) => area(t.area).name;
-const LEVEL = ["", "Basic", "Builder", "Engineer"];
+const LEVEL = ["", "Basic", "Intermediate", "Advanced"];
 const known = (id) => (state.cards[id]?.box ?? 0) >= 4;
 
 function show(html, { focus = true } = {}) {
@@ -26,18 +28,23 @@ function show(html, { focus = true } = {}) {
   if (focus) { window.scrollTo(0, 0); (app.querySelector("[autofocus]") ?? app.querySelector("h1"))?.focus({ preventScroll: true }); }
 }
 const demo = (t, controls) => (t.demo ? `<div class="demo" data-demo="${t.demo}" data-controls="${controls ? "yes" : "no"}" data-label="${esc(controls ? `Live demo: ${t.def}` : t.plain)}"></div>` : "");
-const correction = (t) => `<div class="fix"><p class="vague"><span class="sr">Vague prompt: </span><s>${esc(t.vague)}</s></p><p class="precise"><span class="sr">Precise prompt: </span>${esc(t.precise)}</p><button class="link" type="button" data-copy="${esc(t.precise)}">Copy prompt</button></div>`;
+const correction = (t) => `<div class="fix">${t.vague ? `<p class="vague"><span class="sr">Vague prompt: </span><s>${esc(t.vague)}</s></p>` : ""}<p class="precise"><span class="sr">Precise prompt: </span>${esc(t.precise)}</p><button class="link" type="button" data-copy="${esc(t.precise)}">Copy prompt</button></div>`;
+const names = (t) => `${t.aka.length ? `<p class="note">Also called: ${esc(t.aka.join(", "))}</p>` : ""}${t.rel.length ? `<p class="note">Related, not the same: ${esc(t.rel.join(", "))}</p>` : ""}`;
+const trap = (t) => (t.trap ? `<h2>Watch out</h2><p>${esc(t.trap)}</p>` : "");
+const speech = "speechSynthesis" in window;
+const listen = (t, wrap = true) => { const b = speech ? `<button class="link" type="button" data-say="${esc(t.term.replace(/ \(.*\)/, ""))}">Listen</button>` : ""; return wrap && b ? `<p>${b}</p>` : b; };
+const pick = (t) => (state.cards[t.id] ? "" : `<button class="link" type="button" data-pick="${t.id}">${state.picked.includes(t.id) ? "Remove from next practice" : "Add to next practice"}</button>`);
 const wordLink = (t) => `<a class="word" href="#/word/${t.id}">${esc(t.term)}</a>`;
 
 function home() {
   if (!state.track || !state.areas.length) return setup();
-  const now = Date.now(), due = TERMS.filter((t) => isDue(state.cards[t.id], now)).length, seen = Object.keys(state.cards).length, plan = buildSession(TERMS, state, now);
+  const now = Date.now(), due = TERMS.filter((t) => isDue(state.cards[t.id], now)).length, seen = Object.keys(state.cards).length, plan = buildSession(TERMS, state, now), more = plan.length ? 0 : buildSession(TERMS, state, now, true).length;
   const next = Object.values(state.cards).map((c) => c.due).filter((d) => d > now).sort((a, b) => a - b)[0];
   show(`<h1 tabindex="-1">${plan.length ? "Today’s practice" : "Nothing left for today"}</h1>
-  ${plan.length ? `<p class="lead">${due ? `${Math.min(due, 12)} to repeat, ` : ""}${plan.length - Math.min(due, 12)} new. About ${Math.max(2, Math.round(plan.length * (state.track === "engineer" ? 1 : 0.7)))} minutes.</p><p><button class="btn" data-act="start">Start practice</button></p>`
-    : `<p class="lead">${next ? `The next words come back on ${new Date(next).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}.` : ""} You have started every word in your areas. <a href="#/settings">Add an area</a>.</p>`}
+  ${plan.length ? `<p class="lead">${due ? `${Math.min(due, 12)} to repeat, ` : ""}${plan.length - Math.min(due, 12)} new. About ${Math.max(2, Math.round(plan.length * 0.9))} minutes.</p><p><button class="btn" data-act="start">Start practice</button></p>`
+    : `<p class="lead">${next ? `The next words come back on ${new Date(next).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}.` : ""} ${more ? "A short practice every day works better than a long one once a week." : `You have started every word in your areas. <a href="#/settings">Add an area</a>.`}</p>${more ? `<p><button class="btn quiet" data-act="more">Learn ${more} more now</button></p>` : ""}`}
   <h2>Your areas</h2><ul class="areas">${state.areas.map((id) => { const all = TERMS.filter((t) => t.area === id), k = all.filter((t) => known(t.id)).length, s = all.filter((t) => state.cards[t.id]).length; return `<li><a href="#/words/${id}"><span>${esc(area(id).name)}</span><span class="count">${s} of ${all.length} started, ${k} known</span><span class="bar" aria-hidden="true"><i style="width:${(s / all.length) * 100}%"></i><b style="width:${(k / all.length) * 100}%"></b></span></a></li>`; }).join("")}</ul>
-  <h2>Building something now?</h2><p>Describe what you see and <a href="#/find">find the word</a>, or follow a <a href="#/build">build guide</a> with ready prompts.</p>
+  <h2>Building something now?</h2><p>Describe what you see and <a href="#/words">find the word</a>, or follow a <a href="#/build">build guide</a> with ready prompts.</p>
   ${seen ? "" : `<p class="note">A word counts as known after you recall it several times over about two weeks.</p>`}`);
 }
 
@@ -46,47 +53,63 @@ function setup() {
   show(`<h1 tabindex="-1" class="hero"><s>Make it feel better.</s><span>Add 80 ms of hitstop.</span></h1>
   <p class="lead">AI builds what you can name. Learn the words that people in the field use, and practise putting them into prompts.</p>
   <form id="setup"><fieldset><legend>How much have you built before?</legend>
-  <label class="pick"><input type="radio" name="track" value="beginner" ${state.track !== "engineer" ? "checked" : ""}><span><strong>I am new to this</strong>You choose from four words, see an example, and recall it on later days.</span></label>
+  <label class="pick"><input type="radio" name="track" value="beginner" ${state.track !== "engineer" ? "checked" : ""}><span><strong>I am new to this</strong>You guess from four words, see an example, then type the word from memory.</span></label>
   <label class="pick"><input type="radio" name="track" value="engineer" ${state.track === "engineer" ? "checked" : ""}><span><strong>I build software already</strong>You answer from memory and write the prompt first. Words you know get skipped quickly.</span></label></fieldset>
   <fieldset><legend>What do you want to build?</legend>${groups.map((g) => `<div class="group"><h3>${g}</h3>${AREAS.filter((a) => a.group === g).map((a) => `<label class="chip"><input type="checkbox" name="area" value="${a.id}" ${(state.areas.length ? state.areas : ["prompting"]).includes(a.id) ? "checked" : ""}><span>${esc(a.name)}</span></label>`).join("")}</div>`).join("")}</fieldset>
   <p class="error" role="alert" hidden>Choose at least one area.</p><button class="btn">Save and continue</button></form>`);
 }
 
-function startSession() { const ids = buildSession(TERMS, state, Date.now()); if (!ids.length) return home(); session = { queue: ids, total: ids.length, done: 0, right: 0, missed: [], i: 0 }; begin(); }
+function startSession(extra = false) { const ids = buildSession(TERMS, state, Date.now(), extra); if (!ids.length) return home(); session = { queue: ids, total: ids.length, done: 0, right: 0, missed: [], again: new Set(), boxes: new Map(), i: 0 }; begin(); }
 function begin() {
   const id = session.queue[0]; if (!id) return finish();
-  const t = byId.get(id), retry = session.missed.includes(id);
-  Object.assign(session, { t, retry, steps: retry ? ["type", "reveal"] : stepsFor(state.cards[id], state.track), i: 0, ok: null, answer: "", draft: "" });
+  const t = byId.get(id), retry = session.again.has(id);
+  if (!retry) session.boxes.set(id, state.cards[id]);
+  Object.assign(session, { t, retry, steps: retry ? ["type", "reveal"] : stepsFor(state.cards[id], state.track), i: 0, ok: null, answer: "", draft: "", hinted: false, prev: session.boxes.get(id), cue: cueFor(t, session.boxes.get(id), retry) });
   step();
 }
 const head = () => `<div class="progress"><span>${session.done + 1} of ${session.total}</span><progress max="${session.total}" value="${session.done}">${session.done}</progress><button class="link" data-act="quit">End practice</button></div>`;
 function step() {
   const { t } = session, kind = session.steps[session.i];
   if (kind === "choose") {
-    const pool = TERMS.filter((x) => x.area === t.area && x.id !== t.id).sort((a, b) => Math.abs(a.level - t.level) - Math.abs(b.level - t.level)).slice(0, 7).sort(() => Math.random() - 0.5).slice(0, 3);
-    const opts = [t, ...pool].sort(() => Math.random() - 0.5);
+    const shuffle = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+    const pool = shuffle(TERMS.filter((x) => x.area === t.area && x.id !== t.id && Math.abs(x.level - t.level) <= 1)).slice(0, 3);
+    const opts = shuffle([t, ...pool]);
     show(`${head()}<p class="where">${esc(areaName(t))}</p><h1 tabindex="-1" class="ask">${esc(t.plain)}</h1>${demo(t, false)}<p>What is this called? A guess is fine.</p><div class="opts">${opts.map((o) => `<button class="opt" data-choose="${o.id}">${esc(o.term)}</button>`).join("")}</div>`);
   } else if (kind === "type") {
-    show(`${head()}<p class="where">${esc(areaName(t))}</p><h1 tabindex="-1" class="ask">${esc(t.plain)}</h1>${demo(t, false)}<form id="type"><label for="a">What is this called?</label><div class="row"><input id="a" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus><button class="btn">Check</button></div><button class="link" type="submit" name="dunno">I don’t know</button></form>`);
+    show(`${head()}<p class="where">${esc(areaName(t))}</p>${ask()}<form id="type"><label for="a">${session.cue.kind === "gap" ? "Which word is missing?" : "What is this called?"}</label><div class="row"><input id="a" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus><button class="btn">Check</button></div><p id="hint" role="status"></p><button class="link" type="button" data-act="hint">Hint</button> &nbsp; <button class="link" type="submit" name="dunno">I don’t know</button></form>`);
   } else if (kind === "write") {
-    show(`${head()}${verdict()}<h1 tabindex="-1" class="ask">Write a better prompt with <em>${esc(t.term)}</em></h1><p>${esc(t.def)}</p><p class="vague big"><span class="sr">Vague prompt: </span><s>${esc(t.vague)}</s></p><form id="write"><label for="w">Your version</label><textarea id="w" rows="4" autofocus></textarea><button class="btn">Compare</button> <button class="link" type="submit" name="skip">Skip writing</button></form>`);
+    show(`${head()}${verdict()}<h1 tabindex="-1" class="ask">Write a better prompt with <em>${esc(t.term)}</em></h1><p>${esc(t.def)}</p>${t.vague ? `<p class="vague big"><span class="sr">Vague prompt: </span><s>${esc(t.vague)}</s></p>` : `<p class="vague big">${esc(t.plain)}</p>`}<form id="write"><label for="w">Your version</label><textarea id="w" rows="4" autofocus></textarea><button class="btn">Compare</button> <button class="link" type="submit" name="skip">Skip writing</button></form>`);
   } else reveal();
 }
-const verdict = () => (session.ok === null ? "" : session.ok ? `<p class="verdict good" role="status">Correct.</p>` : `<p class="verdict bad" role="status">${session.answer ? `Not “${esc(session.answer)}”. ` : ""}The word is ${esc(session.t.term)}.</p>`);
+const ask = () => { const { cue, t } = session; return cue.kind === "gap" ? `<h1 tabindex="-1" class="ask">Complete the prompt</h1><p class="precise">${esc(cue.text).replace(/_____/g, `<span class="gap"><span class="sr">missing word</span></span>`)}</p>` : `<h1 tabindex="-1" class="ask">${esc(cue.text)}</h1>${cue.kind === "situation" ? demo(t, false) : ""}`; };
+function verdict() {
+  const { ok, answer, t, typed } = session; if (ok === null) return "";
+  if (ok) return `<p class="verdict good" role="status">Correct${session.hinted ? ", with a hint" : ""}.</p>`;
+  const other = answer && TERMS.find((x) => x.id !== t.id && matches(answer, x));
+  return `<p class="verdict bad" role="status">${answer ? `Not “${esc(answer)}”. ` : ""}The word is ${esc(t.term)}.</p>${other ? `<dl class="versus"><dt>${esc(other.term)}</dt><dd>${esc(other.def)}</dd><dt>${esc(t.term)}</dt><dd>${esc(t.def)}</dd></dl>` : ""}${typed && answer ? `<p><button class="link" type="button" data-act="accept">My answer means the same, count it</button></p>` : ""}`;
+}
 function reveal() {
   const { t, draft } = session;
-  show(`${head()}${verdict()}<p class="where">${esc(areaName(t))}</p><h1 tabindex="-1">${esc(t.term)}</h1><p class="lead">${esc(t.def)}</p>${demo(t, true)}
+  show(`${head()}${verdict()}<p class="where">${esc(areaName(t))}</p><h1 tabindex="-1">${esc(t.term)}</h1>${listen(t)}<p class="lead">${esc(t.def)}</p>${session.cue.kind !== "situation" || session.retry ? `<p>${esc(t.plain)}</p>` : ""}${demo(t, true)}
   ${draft ? `<h2>Your prompt</h2><p class="mine">${esc(draft)}</p><ul class="checks">${checkPrompt(draft, t).map((c) => `<li class="${c.ok ? "yes" : "no"}">${c.ok ? "Yes" : "Missing"}: ${esc(c.label)}</li>`).join("")}</ul><p>Now judge it yourself: could someone else tell when it is done? Did you say how much, where, and what must not change?</p>` : ""}
-  <h2>In a prompt</h2>${correction(t)}<h2>Watch out</h2><p>${esc(t.trap)}</p><p><button class="btn" data-act="next">Continue</button></p>`);
+  <h2>In a prompt</h2>${correction(t)}${trap(t)}<p><button class="btn" data-act="next">Continue</button></p>`);
 }
-function answer(ok, text) {
-  const s = session, id = s.t.id; s.ok = ok; s.answer = text;
-  if (!s.retry) { state.cards[id] = grade(state.cards[id], ok, state.track, Date.now()); if (ok) s.right++; save(); }
+function record(ok) {
+  const s = session, id = s.t.id, now = Date.now();
+  if (s.retry) return;
+  if (!state.cards[id]) { state.day = { start: startOfDay(now), count: newToday(state, now) + 1 }; state.picked = state.picked.filter((x) => x !== id); }
+  state.cards[id] = grade(s.prev, ok, state.track, now, s.hinted); if (ok) s.right++; save();
+}
+function answer(ok, text, typed = false) {
+  const s = session; s.ok = ok; s.answer = text; s.typed = typed;
+  record(ok);
   s.i++; step();
 }
 function advance() {
   const s = session, id = s.queue.shift();
-  if (!s.ok) { if (!s.missed.includes(id)) s.missed.push(id); s.queue.splice(Math.min(3, s.queue.length), 0, id); } else s.done++;
+  if (!s.ok && !s.missed.includes(id)) s.missed.push(id);
+  // Every word must be typed correctly once per session. Clicking the right option is not enough.
+  if (s.ok && s.typed) { s.again.delete(id); s.done++; } else { s.again.add(id); s.queue.splice(Math.min(3, s.queue.length), 0, id); }
   begin();
 }
 function finish() {
@@ -94,22 +117,33 @@ function finish() {
   show(`<h1 tabindex="-1">Practice finished</h1><p class="lead">${s.right} of ${s.total} right on the first try.</p>${s.missed.length ? `<h2>These come back tomorrow</h2><p class="wordlist">${s.missed.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}<h2>Use one today</h2><p>Pick one of these words and use it in a real prompt. Practice on your own work matters more than another round here.</p><p><a class="btn" href="#/">Back to today</a></p>`);
 }
 
-function find(q = "") {
-  show(`<h1 tabindex="-1">Find the word</h1><p class="lead">Describe it in your own words. You get the proper term and a prompt.</p><label for="q">What do you see or want?</label><input id="q" type="search" value="${esc(q)}" placeholder="the page jumps when the picture loads" autofocus autocomplete="off"><div id="results" aria-live="polite"></div>`);
-  results(q);
+const GROUPS = [...new Set(AREAS.map((a) => a.group))].map((name) => ({ id: slug(name), name, areas: AREAS.filter((a) => a.group === name) }));
+let dict = { filter: "all", level: 0, q: "" };
+const groupOf = (f) => GROUPS.find((g) => g.id === f || g.areas.some((a) => a.id === f));
+const inFilter = (f) => { const g = GROUPS.find((x) => x.id === f); return f === "all" ? TERMS : TERMS.filter((t) => (g ? g.areas.some((a) => a.id === t.area) : t.area === f)); };
+const chip = (id, name) => `<button type="button" class="tag" data-filter="${id}" aria-pressed="${dict.filter === id || (GROUPS.some((g) => g.id === id) && groupOf(dict.filter)?.id === id)}">${esc(name)} <small>${inFilter(id).length}</small></button>`;
+
+/** Address: #/words/<filter>/<level>/<query>. Every part is optional. */
+function dictionary(arg) {
+  const [filter = "", level = "0", ...q] = arg.split("/");
+  dict = { filter: groupOf(filter) ? filter : "all", level: [1, 2, 3].includes(+level) ? +level : 0, q: q.join("/") };
+  show(`<h1 tabindex="-1">Dictionary</h1><p class="lead">${TERMS.length} words in ${AREAS.length} areas. Type a word, or describe what you mean.</p>
+  <label for="q">Search</label><input id="q" type="search" value="${esc(dict.q)}" placeholder="the page jumps when the picture loads" autocomplete="off"><div id="filters"></div><div id="results"></div>`);
+  drawDictionary();
 }
-function results(q) {
-  const el = document.querySelector("#results"); if (!el) return;
-  const r = search(q, TERMS);
-  el.innerHTML = !q.trim() ? `<p class="note">Try: “enemy attack without warning”, “user paid twice”, “text hard to read”.</p>` : r.length ? r.map((t) => `<article class="hit"><h2>${wordLink(t)}</h2><p>${esc(t.def)} <span class="where">${esc(areaName(t))}</span></p>${correction(t)}</article>`).join("") : `<p>No match. Ask the AI: “What is the professional term for this: ${esc(q)}? Give me 3 candidates and how they differ.”</p>`;
-}
-function wordsView(id) {
-  const list = id && area(id) ? [area(id)] : AREAS;
-  show(`<h1 tabindex="-1">${id && area(id) ? esc(area(id).name) : "All words"}</h1>${id ? `<p><a href="#/words">All areas</a></p>` : `<p class="lead">${TERMS.length} words in ${AREAS.length} areas.</p>`}${list.map((a) => `${id ? "" : `<h2>${esc(a.name)}</h2>`}<ul class="terms">${TERMS.filter((t) => t.area === a.id).map((t) => `<li>${wordLink(t)}<span>${esc(t.def)}</span><small>${LEVEL[t.level]}${known(t.id) ? ", known" : state.cards[t.id] ? ", started" : ""}</small></li>`).join("")}</ul>`).join("")}`);
+function drawDictionary() {
+  const g = groupOf(dict.filter), q = dict.q.trim(), base = inFilter(dict.filter).filter((t) => !dict.level || t.level === dict.level);
+  document.querySelector("#filters").innerHTML = `<div class="tags" role="group" aria-label="Field">${chip("all", "All")}${GROUPS.map((x) => chip(x.id, x.name)).join("")}</div>${g ? `<div class="tags sub" role="group" aria-label="Area in ${esc(g.name)}">${g.areas.map((a) => chip(a.id, a.name)).join("")}</div>` : ""}<div class="tags sub" role="group" aria-label="Level">${["All levels", ...LEVEL.slice(1)].map((n, i) => `<button type="button" class="tag" data-level="${i}" aria-pressed="${dict.level === i}">${n}</button>`).join("")}</div>`;
+  const list = q ? search(q, base) : [...base].sort((a, b) => a.term.localeCompare(b.term, "en", { sensitivity: "base" }));
+  const row = (t) => `<details data-id="${t.id}"><summary><span class="word">${esc(t.term)}</span><span>${esc(t.def)}</span><small>${esc(areaName(t))}${known(t.id) ? ", known" : state.cards[t.id] ? ", started" : ""}</small></summary><div class="entry"></div></details>`;
+  const letter = (t) => (/^[a-z]/i.test(t.term) ? t.term[0].toUpperCase() : "#"), letters = [...new Set(list.map(letter))];
+  const none = `<p>No match here.${dict.filter !== "all" || dict.level ? ` <button type="button" class="link" data-filter="all" data-clear>Search the whole dictionary</button>` : ` Ask the AI: “What is the professional term for this: ${esc(q)}? Give me 3 candidates and how they differ.”`}</p>`;
+  document.querySelector("#results").innerHTML = `<p class="note" role="status">${list.length} ${list.length === 1 ? "word" : "words"}${q && list.length === 40 ? ", best matches" : ""}</p>${!list.length ? none : q ? list.map(row).join("") : `<div class="letters" role="group" aria-label="Jump to letter">${letters.map((l) => `<button type="button" data-letter="${l}">${l}</button>`).join("")}</div>${letters.map((l) => `<section><h2 id="letter-${l}" tabindex="-1">${l}</h2>${list.filter((t) => letter(t) === l).map(row).join("")}</section>`).join("")}`}`;
+  history.replaceState(null, "", `#/words/${dict.filter}/${dict.level}${q ? `/${encodeURIComponent(q)}` : ""}`);
 }
 function wordView(id) {
   const t = byId.get(id); if (!t) return missing();
-  show(`<p class="where"><a href="#/words/${t.area}">${esc(areaName(t))}</a>, ${LEVEL[t.level].toLowerCase()}</p><h1 tabindex="-1">${esc(t.term)}</h1><p class="lead">${esc(t.def)}</p><p>${esc(t.plain)}</p>${demo(t, true)}<h2>In a prompt</h2>${correction(t)}<h2>Watch out</h2><p>${esc(t.trap)}</p>${t.aka.length ? `<p class="note">Also: ${esc(t.aka.join(", "))}</p>` : ""}`);
+  show(`<p class="where"><a href="#/words/${t.area}">${esc(areaName(t))}</a>, ${LEVEL[t.level].toLowerCase()}</p><h1 tabindex="-1">${esc(t.term)}</h1><p class="row">${listen(t, false)} ${pick(t)}</p><p class="lead">${esc(t.def)}</p><p>${esc(t.plain)}</p>${demo(t, true)}<h2>In a prompt</h2>${correction(t)}${trap(t)}${names(t)}`);
 }
 function build(id) {
   const p = PLAYBOOKS.find((x) => x.id === id);
@@ -121,23 +155,39 @@ function build(id) {
 function settings() {
   setup(); app.querySelector("h1").outerHTML = `<h1 tabindex="-1">Settings</h1>`; app.querySelector(".lead").remove();
   app.insertAdjacentHTML("beforeend", `<h2>Your progress</h2><p>It is stored only in this browser. Save a file to move it to another device.</p><p class="row"><button class="btn quiet" data-act="export">Save to file</button><label class="btn quiet">Load from file<input class="sr" type="file" id="import" accept="application/json"></label><button class="btn quiet danger" data-act="reset">Delete progress</button></p><p id="msg" role="status"></p>
-  <h2>Why it works this way</h2><p>Recalling a word on several days beats reading it many times: a <a href="https://link.springer.com/10.1007/s10648-020-09572-8">2020 meta-analysis of 29 studies</a> found a strong benefit. Beginners learn more with an example first, while experienced people need less help. That is the <a href="https://www.doi.org/10.1007/S10648-007-9054-3">expertise reversal effect</a>, and the reason for two tracks.</p>`);
+  <h2>Why it works this way</h2><ul class="why"><li><strong>You type each word correctly once per practice, on several days.</strong> This is <a href="https://journals.sagepub.com/doi/full/10.1177/09637214221100484">successive relearning</a>. Recall spread over days also beats recall in one block (<a href="https://link.springer.com/10.1007/s10648-020-09572-8">29 studies</a>).</li>
+  <li><strong>The question changes.</strong> You get a situation, a prompt with a gap, or the meaning. <a href="https://www.researchgate.net/publication/321988375_Retrieving_and_applying_knowledge_to_different_examples_promotes_transfer_of_learning">Different examples</a> help you use an idea in new places.</li>
+  <li><strong>You guess before you learn.</strong> A wrong guess followed by the answer <a href="https://www.sciencedirect.com/science/article/abs/pii/S1041608025000597">helps you remember it</a>.</li>
+  <li><strong>New words come from different areas,</strong> because <a href="https://www.sciencedirect.com/science/article/pii/S0346251X26001727">words with similar meanings</a> are slower to learn together.</li>
+  <li><strong>Two tracks.</strong> Beginners need examples first, experienced people <a href="https://www.doi.org/10.1007/S10648-007-9054-3">need less help</a>.</li></ul>`);
 }
 const missing = () => show(`<h1 tabindex="-1">This page does not exist</h1><p><a href="#/">Back to today</a></p>`);
 
+const decode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
 function route() {
   session = null;
-  const [, page = "", ...rest] = location.hash.split("/"), arg = decodeURIComponent(rest.join("/"));
-  document.querySelectorAll("nav a").forEach((a) => (a.getAttribute("href") === `#/${page === "word" ? "words" : page}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
-  ({ "": home, find: () => find(arg), words: () => wordsView(arg), word: () => wordView(arg), build: () => build(arg), settings }[page] ?? missing)();
+  const [, page = "", ...rest] = location.hash.split("/"), arg = decode(rest.join("/"));
+  document.querySelectorAll("nav a").forEach((a) => (a.getAttribute("href") === `#/${["word", "find"].includes(page) ? "words" : page}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  ({ "": home, find: () => dictionary(`all/0/${arg}`), words: () => dictionary(arg), word: () => wordView(arg), build: () => build(arg), settings }[page] ?? missing)();
 }
 
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.copy) { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; } catch { b.textContent = "Copy failed. Select the text instead."; } setTimeout(() => { b.textContent = "Copy prompt"; }, 1800); }
   else if (b.dataset.choose) { const ok = b.dataset.choose === session.t.id; answer(ok, ok ? "" : byId.get(b.dataset.choose).term); }
+  else if (b.dataset.filter || b.dataset.level) {
+    if (b.dataset.filter) dict.filter = b.dataset.filter; else dict.level = Number(b.dataset.level);
+    if ("clear" in b.dataset) dict.level = 0;
+    const sel = b.dataset.filter ? `[data-filter="${dict.filter}"]` : `[data-level="${dict.level}"]`; drawDictionary(); document.querySelector(`#filters ${sel}`)?.focus({ preventScroll: true });
+  }
+  else if (b.dataset.letter) { const h = document.getElementById(`letter-${b.dataset.letter}`); h.scrollIntoView(); h.focus({ preventScroll: true }); }
   else if (b.dataset.track) { guideTrack = b.dataset.track; route(); }
   else if (b.dataset.act === "start") startSession();
+  else if (b.dataset.act === "more") startSession(true);
+  else if (b.dataset.act === "hint") { session.hinted = true; document.querySelector("#hint").textContent = `Starts like this: ${hint(session.t)}`; document.querySelector("#a").focus(); }
+  else if (b.dataset.act === "accept") { session.ok = true; record(true); step(); }
+  else if (b.dataset.say) { const u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = "en-US"; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+  else if (b.dataset.pick) { const id = b.dataset.pick, on = state.picked.includes(id); state.picked = on ? state.picked.filter((x) => x !== id) : [...state.picked, id]; save(); b.textContent = on ? "Add to next practice" : "Remove from next practice"; }
   else if (b.dataset.act === "next") advance();
   else if (b.dataset.act === "quit") { session = null; home(); }
   else if (b.dataset.act === "export") { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(state)], { type: "application/json" })); a.download = "name-it-progress.json"; a.click(); URL.revokeObjectURL(a.href); }
@@ -146,15 +196,20 @@ document.addEventListener("click", async (e) => {
 document.addEventListener("submit", (e) => {
   e.preventDefault(); const f = e.target;
   if (f.id === "setup") { const d = new FormData(f), areas = d.getAll("area"); if (!areas.length) { f.querySelector(".error").hidden = false; return; } state.track = d.get("track"); state.areas = areas; save(); if (location.hash && location.hash !== "#/") location.hash = "#/"; else route(); }
-  if (f.id === "type") { const v = f.querySelector("input").value.trim(); if (e.submitter?.name === "dunno") return answer(false, ""); if (v) answer(matches(v, session.t), v); }
+  if (f.id === "type") { const v = f.querySelector("input").value.trim(); if (e.submitter?.name === "dunno") return answer(false, ""); if (v) answer(matches(v, session.t), v, true); }
   if (f.id === "write") { const v = f.querySelector("textarea").value.trim(); if (e.submitter?.name !== "skip" && !v) return; session.draft = e.submitter?.name === "skip" ? "" : v; session.i++; step(); }
 });
-document.addEventListener("input", (e) => { if (e.target.id === "q") results(e.target.value); });
+document.addEventListener("input", (e) => { if (e.target.id === "q") { dict.q = e.target.value; drawDictionary(); } });
 document.addEventListener("change", async (e) => {
   if (e.target.id !== "import" || !e.target.files[0]) return;
   let s; try { s = JSON.parse(await e.target.files[0].text()); } catch { /* reported below */ }
   const ok = valid(s); if (ok) { state = clean(s); save(); settings(); }
   document.querySelector("#msg").textContent = ok ? "Progress loaded." : "This file is not a progress file from this app.";
 });
+// Entries fill in when opened, so 900 closed rows stay light.
+document.addEventListener("toggle", (e) => {
+  const d = e.target, t = d.dataset?.id && byId.get(d.dataset.id), box = d.querySelector?.(".entry");
+  if (t && d.open && !box.innerHTML) box.innerHTML = `<p>${esc(t.plain)}</p>${correction(t)}${t.trap ? `<p><strong>Watch out:</strong> ${esc(t.trap)}</p>` : ""}${names(t)}<p class="row"><a class="link" href="#/word/${t.id}">${t.demo ? "Try the live demo" : "Open its page"}</a> ${pick(t)}</p>`;
+}, true);
 addEventListener("hashchange", route);
 route();

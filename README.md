@@ -6,7 +6,7 @@ Static site, no build step, no dependencies, no tracking. Progress stays in the 
     python3 -m http.server 8000   # open http://localhost:8000
     node --test test.mjs          # content and learning-logic checks
 
-- `data/*.js`: vocabulary rows by area, `data/playbooks.js`: build guides
+- `data/*.js`: vocabulary by area. Files named `more-*` use short `Term|level|situation|definition|prompt|aliases` lines, `data/playbooks.js`: build guides
 - `core.js`: scheduling, answer matching, prompt checks, plain-language search
 - `demos.js`: interactive canvas demos, `app.js`: views and routing
 

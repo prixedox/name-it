@@ -2,28 +2,52 @@
 export const DAY = 86400000;
 // Growing gaps keep the daily workload small; research finds them no better than equal gaps for memory.
 export const INTERVALS = [0, 1, 3, 7, 16, 35, 90];
-const NEW_PER_SESSION = 5;
+export const NEW_PER_DAY = 5;
 const DUE_PER_SESSION = 12;
 
 export const startOfDay = (ms) => { const d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); };
 const addDays = (ms, n) => { const d = new Date(startOfDay(ms)); d.setDate(d.getDate() + n); return d.getTime(); };
 
-/** Next card state. An engineer who recalls a brand-new word unaided skips the early repetitions. */
-export function grade(card, ok, track, now) {
-  const box = !ok ? 1 : !card ? (track === "engineer" ? 3 : 1) : Math.min(card.box + 1, INTERVALS.length - 1);
+/** Next card state. A hint keeps the word at its level, a miss drops it two levels and brings it back tomorrow. */
+export function grade(card, ok, track, now, hinted = false) {
+  const last = INTERVALS.length - 1;
+  if (!ok) return { box: Math.max(1, (card?.box ?? 0) - 2), due: addDays(now, 1) };
+  const box = hinted ? card?.box ?? 1 : !card ? (track === "engineer" ? 3 : 1) : Math.min(card.box + 1, last);
   return { box, due: addDays(now, INTERVALS[box]) };
 }
 
-/** Exercise steps. Beginners see a worked example first; engineers must produce the answer first. */
+/** Exercise steps. Beginners guess and see a worked example first; engineers must produce the answer first. */
 export function stepsFor(card, track) {
   if (!card) return track === "engineer" ? ["type", "write", "reveal"] : ["choose", "reveal"];
-  if (card.box === 1) return [track === "engineer" ? "type" : "choose", "reveal"];
   return card.box % 2 === 0 ? ["type", "write", "reveal"] : ["type", "reveal"];
 }
 
+const BLANK = "_____";
+const escapeRe = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** Different questions for one word, so that the learner recalls the idea and not one memorised sentence. */
+export function cues(term) {
+  const names = [term.term.replace(/ \([^)]*\)/, ""), term.term, ...term.aka].sort((a, b) => b.length - a.length);
+  const gap = names.reduce((s, n) => s.replace(new RegExp(`(?<![a-z0-9])${escapeRe(n).replace(/[ -]/g, "[ -]")}(?:e?s)?(?: \\([a-z]+\\))?(?![a-z0-9])`, "gi"), BLANK), term.precise);
+  const all = [{ kind: "situation", text: term.plain }];
+  if (gap.includes(BLANK) && !mentions(gap, term)) all.push({ kind: "gap", text: gap });
+  if (!mentions(term.def, term)) all.push({ kind: "meaning", text: term.def });
+  return all;
+}
+/** New word: situation, then its meaning later in the session. After that the question changes with each review. */
+export function cueFor(term, card, again) {
+  const all = cues(term);
+  return all[((card?.box ?? 0) + (again ? all.length - 1 : 0)) % all.length];
+}
+
+export const hint = (term) => term.term.replace(/ \([^)]*\)/, "").split(" ").map((w) => w[0] + "·".repeat(w.length - 1)).join(" ");
+
 export function isDue(card, now) { return !!card && card.due <= now; }
 
-export function buildSession(terms, state, now) {
+export const newToday = (state, now) => (state.day?.start === startOfDay(now) ? state.day.count : 0);
+
+/** `extra` asks for more new words after today's share is used up. */
+export function buildSession(terms, state, now, extra = false) {
+  const share = extra ? NEW_PER_DAY : Math.max(0, NEW_PER_DAY - newToday(state, now));
   const inAreas = terms.filter((t) => state.areas.includes(t.area));
   const due = terms.filter((t) => isDue(state.cards[t.id], now))
     .sort((a, b) => state.cards[a.id].due - state.cards[b.id].due).slice(0, DUE_PER_SESSION);
@@ -31,8 +55,10 @@ export function buildSession(terms, state, now) {
   const rank = (t) => (state.track === "engineer" ? [0, 3, 1, 2][t.level] : t.level);
   const queues = state.areas.map((a) => inAreas.filter((t) => t.area === a && !state.cards[t.id]).sort((x, y) => rank(x) - rank(y)));
   const learned = state.areas.map((a) => inAreas.filter((t) => t.area === a && state.cards[t.id]).length);
-  const fresh = [];
-  while (fresh.length < NEW_PER_SESSION && queues.some((q) => q.length)) {
+  // Words the learner picked come first, whatever their area.
+  const fresh = (state.picked ?? []).map((id) => terms.find((t) => t.id === id)).filter((t) => t && !state.cards[t.id]).slice(0, share);
+  queues.forEach((q, i) => { queues[i] = q.filter((t) => !fresh.includes(t)); });
+  while (fresh.length < share && queues.some((q) => q.length)) {
     let best = -1;
     queues.forEach((q, i) => { if (q.length && (best < 0 || learned[i] < learned[best])) best = i; });
     fresh.push(queues[best].shift());
@@ -87,12 +113,19 @@ const words = (s) => s.toLowerCase().replace(/[^a-z0-9+ ]/g, " ").split(/\s+/).f
 const stem = (w) => w.replace(/(ing|ies|ed|es|s|e|y)$/, "");
 
 /** Find the proper word from a plain-language description. */
-export function search(query, terms) {
+const index = new WeakMap();
+const entry = (t) => {
+  if (!index.has(t)) index.set(t, { t, names: [t.term, ...t.aka].map(norm), name: words([t.term, ...t.aka].join(" ")).map(stem), body: words(`${t.plain} ${t.def} ${t.vague} ${t.rel.join(" ")}`).map(stem), rel: t.rel.map(norm) });
+  return index.get(t);
+};
+export function search(query, terms, limit = 40) {
   const q = [...new Set(words(query).map(stem))].filter((w) => w.length > 1);
-  if (!q.length) return [];
-  const docs = terms.map((t) => ({ t, name: words([t.term, ...t.aka].join(" ")).map(stem), body: words(`${t.plain} ${t.def} ${t.vague}`).map(stem) }));
+  const typed = norm(query), docs = terms.map(entry);
+  if (!typed) return [];
+  // A typed name wins over a description: exact, then beginning of a name.
+  const named = (d) => (d.names[0] === typed ? 2000 : d.names.includes(typed) ? 1000 : d.rel.includes(typed) ? 700 : d.names.some((n) => n.startsWith(typed)) ? 500 : 0);
   const hit = (list, w) => list.some((x) => x === w || (w.length > 3 && x.startsWith(w)));
   const weight = new Map(q.map((w) => [w, Math.log(1 + terms.length / (1 + docs.filter((d) => hit(d.body, w) || hit(d.name, w)).length))]));
-  return docs.map((d) => ({ t: d.t, s: q.reduce((s, w) => s + weight.get(w) * (hit(d.name, w) ? 2.5 : hit(d.body, w) ? 1 : 0), 0) }))
-    .filter((r) => r.s > 0).sort((a, b) => b.s - a.s).slice(0, 8).map((r) => r.t);
+  return docs.map((d) => ({ t: d.t, s: q.reduce((s, w) => s + weight.get(w) * (hit(d.name, w) ? 1.3 : hit(d.body, w) ? 1 : 0), named(d)) }))
+    .filter((r) => r.s > 0).sort((a, b) => b.s - a.s).slice(0, limit).map((r) => r.t);
 }

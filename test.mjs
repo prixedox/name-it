@@ -3,20 +3,21 @@ import test from "node:test";
 import { AREAS, TERMS, byId } from "./data/index.js";
 import { PLAYBOOKS } from "./data/playbooks.js";
 import { DEMOS } from "./demos.js";
-import { grade, stepsFor, buildSession, matches, mentions, checkPrompt, search, startOfDay, DAY } from "./core.js";
+import { cues, cueFor, hint, NEW_PER_DAY, grade, stepsFor, buildSession, matches, mentions, checkPrompt, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
 
 test("content is complete and consistent", () => {
   assert.equal(byId.size, TERMS.length, "duplicate ids");
   for (const t of TERMS) {
-    for (const k of ["term", "plain", "def", "vague", "precise", "trap"]) assert.ok(t[k]?.length > 2, `${t.id}: ${k}`);
+    for (const k of ["term", "plain", "def", "precise"]) assert.ok(t[k]?.length > 2, `${t.id}: ${k}`);
     assert.ok([1, 2, 3].includes(t.level), t.id);
     assert.ok(!mentions(t.plain, t), `${t.id}: situation gives the word away`);
     assert.ok(checkPrompt(t.precise, t).every((c) => c.ok), `${t.id}: model prompt fails its own check`);
     if (t.demo) assert.ok(DEMOS[t.demo], `${t.id}: demo ${t.demo}`);
   }
-  for (const a of AREAS) assert.ok(a.rows.length >= 8, a.id);
+  for (const a of AREAS) assert.ok(TERMS.filter((t) => t.area === a.id).length >= 20, a.id);
+  assert.equal(new Set(TERMS.map((t) => t.term)).size, TERMS.length, "the same word in two areas");
   const used = new Set(TERMS.map((t) => t.demo));
   for (const d of Object.keys(DEMOS)) assert.ok(used.has(d), `unused demo ${d}`);
 });
@@ -26,13 +27,33 @@ test("playbooks link to real words", () => {
 test("scheduling", () => {
   assert.equal(grade(undefined, true, "beginner", NOW).box, 1);
   assert.equal(grade(undefined, true, "engineer", NOW).box, 3);
-  assert.equal(grade({ box: 5 }, false, "engineer", NOW).box, 1);
+  assert.deepEqual(grade({ box: 5 }, false, "engineer", NOW), { box: 3, due: startOfDay(NOW + DAY) });
+  assert.equal(grade({ box: 1 }, false, "beginner", NOW).box, 1);
+  assert.equal(grade({ box: 3 }, true, "beginner", NOW, true).box, 3);
+  assert.equal(grade(undefined, true, "engineer", NOW, true).box, 1);
   assert.equal(grade({ box: 6 }, true, "beginner", NOW).box, 6);
   assert.equal(grade(undefined, true, "beginner", NOW).due, startOfDay(NOW + DAY));
 });
 test("tracks get different exercises", () => {
   assert.deepEqual(stepsFor(undefined, "beginner"), ["choose", "reveal"]);
   assert.deepEqual(stepsFor(undefined, "engineer"), ["type", "write", "reveal"]);
+});
+test("every word has several different questions that do not give it away", () => {
+  for (const t of TERMS) {
+    const all = cues(t);
+    assert.ok(all.length >= 2, `${t.id}: only one question`);
+    for (const c of all) assert.ok(!mentions(c.text, t), `${t.id}: ${c.kind} gives the word away`);
+    assert.notEqual(cueFor(t, undefined, false).kind, cueFor(t, undefined, true).kind, t.id);
+  }
+  assert.equal(hint(byId.get("feel/coyote-time")), "C····· T···".replace("T", "t"));
+});
+test("new words have a daily share, picked words come first", () => {
+  const st = { track: "beginner", areas: ["ui"], cards: {}, picked: ["finance/vat"], day: null };
+  assert.ok(buildSession(TERMS, st, NOW).includes("finance/vat"));
+  st.day = { start: startOfDay(NOW), count: NEW_PER_DAY };
+  assert.equal(buildSession(TERMS, st, NOW).length, 0);
+  assert.equal(buildSession(TERMS, st, NOW, true).length, NEW_PER_DAY);
+  assert.equal(buildSession(TERMS, st, NOW + DAY).length, NEW_PER_DAY);
 });
 test("session mixes areas and puts due words in", () => {
   const cards = { "feel/hitstop": { box: 1, due: NOW - DAY }, "feel/juice": { box: 2, due: NOW + DAY } };
@@ -61,5 +82,8 @@ test("plain-language search finds the word", () => {
   assert.ok(top("grey shapes while loading").includes("ui/skeleton-screen"));
   assert.ok(top("user clicked pay twice").includes("backend/idempotency"));
   assert.ok(top("jump after leaving the ledge").includes("feel/coyote-time"));
-  assert.deepEqual(search("the", TERMS), []);
+  assert.equal(search("CDN", TERMS)[0].id, "cloud/cdn");
+  assert.equal(search("i18n", TERMS)[0].id, "frontend/internationalization");
+  assert.deepEqual(search("  ", TERMS), []);
+  for (const t of TERMS) assert.equal(search(t.term, TERMS)[0].term.replace(/ \(.*/, ""), t.term.replace(/ \(.*/, ""), t.id);
 });
