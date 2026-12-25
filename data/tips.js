@@ -1,4 +1,4 @@
-// Term|vague prompt it replaces|common mistake. For words from the short more-*.js lines.
+// Term|vague prompt it replaces|common mistake. One line for every word from the more-*.js files.
 export default `
 System prompt|Make the bot behave well.|It guides the model, but it is no lock. Do not put passwords or secrets in it.
 Role prompting|Review my taxes.|A role sets the point of view, not the knowledge. It does not make the facts right.
@@ -393,4 +393,312 @@ Three-act structure|Give the story some order.|The percentages are a guide, not 
 Chekhov's gun|Is there anything useless in my story?|If every object pays off, the end becomes easy to guess. Some things may just be there.
 Quest hook|Give the player a mission.|"Bring me ten herbs" is a task. The player needs a reason to care.
 Voice (character)|Everybody talks the same.|Do not build it from dialect and catchphrases only. That soon becomes a caricature.
+Temperature|Be more creative.|Low does not mean correct, only more repeatable. And some newer models do not let you set it.
+Steelman|Tell me why the other side is wrong.|Test it: would a real supporter agree with your summary?
+Second-order effect|What will happen if we do it?|After the second step it becomes guessing. Mark what is only likely.
+Structured output|Give me the data so my program can read it.|The right shape does not mean the right values. Check the content too.
+Step-back question|Improve my app.|Come back to the concrete task, or you end with general wisdom.
+Path-scoped rule|Claude should know our API rules.|If the path pattern is wrong, the rule silently never loads. Test it once.
+Headless mode|Let Claude do it every night.|Nobody is there to say no. Allow only the tools it needs.
+Orchestrator|Do the whole big audit.|Helpers do not know what you know. Each needs a full brief.
+Spec-driven development|Here is my idea, write the code.|If you change only the code, the document starts to lie.
+Reranking|The search finds too much rubbish.|It can only sort what the first search found. What is missing stays missing.
+Hybrid search|Search does not find product codes.|The two result lists have different scores. Decide how they are joined.
+Golden dataset|Test if the AI reads invoices well.|One wrong "right answer" spoils every later test. Let a second person check.
+LLM as judge|Let the AI check the answers.|Judges tend to like long answers. Compare with human marks first.
+Fine-tuning|Teach the AI our company.|It is good for style and form, weak for facts that change.
+Prompt caching|Make the AI calls cheaper.|One changed character near the start, such as today's date, and the rest is paid in full.
+Model routing|Use the cheap AI when possible.|Wrong sorting is the risk. A hard question at the weak model costs you a customer.
+Latency budget|The assistant must answer fast.|Averages hide the slow ones. Watch the slowest 5% too.
+Red teaming|Check that the bot is OK.|Once is not enough. Repeat it after each larger change.
+Ledge magnetism|Jumping on platforms is annoying.|Too strong, and the player feels pulled by an invisible hand.
+Recovery frames|The heavy attack is too good.|Too long, and nobody uses the attack at all.
+Camera punch|Make critical hits feel special.|Do not add it to every hit. Give people a switch, since some feel sick.
+Rumble pattern|Make the controller shake.|Keep it short, and add an off switch. Long shaking tires the hands.
+Pity timer|Players complain about bad luck.|If random drops are sold for money, check the law first. Some countries require you to show the odds, and some restrict such sales.
+Power creep|Make the new cards exciting.|Only weakening new things is not the way. Give them other strengths, not bigger ones.
+Diegetic UI|Remove the ugly bars from the screen.|Beautiful but slow to read. In a fast fight, the player needs numbers at once.
+Soft lock|Can the player get stuck?|Test with a player who does silly things: sells the key, saves in a bad place.
+Albedo|Make the colour of the stone.|A photo of a wall already has light in it. Remove it first.
+Shadow acne|There are strange stripes on the floor.|Too much correction, and the shadow floats away from the object.
+Chromatic aberration|Make the poison effect trippy.|Used all the time, it only looks like a bad lens and tires the eyes.
+Tone mapping|The sky is all white.|It cannot fix lights that are set wrong. Check their strength first.
+Dithering|The sky has ugly stripes.|If you scale or compress the picture later, the pattern turns to mud.
+Billboard|The grass is too slow to draw.|From above, you can see that it is flat.
+Z-fighting|The poster flickers on the wall.|It is often worse far away. Raising the camera's near distance helps the whole scene.
+Occlusion culling|The game draws too much.|In an open field nothing hides anything, so it only costs time there.
+Kerning|The logo letters look uneven.|Good fonts do it for text. By hand it is worth it only for logos and big titles.
+Widow|The title breaks in an ugly way.|A fixed line break looks right on your screen and wrong on every other.
+Baseline alignment|The price and "Kč" do not sit well together.|Icons have no letters, so centre those instead.
+Memoization|The filter is slow.|If the inputs are new on every call, it saves nothing and only takes memory.
+Prop drilling|I have to pass the user everywhere.|Two levels are fine. Do not add a library for that.
+Container query|The card looks bad in the narrow column.|An element cannot ask about itself. It needs a parent marked as the container.
+Service worker|Make it work without internet.|A mistake here can keep people on an old version for weeks. Plan the update first.
+Tree shaking|The library makes the site too big.|It works only with modern import and export, and not when files do something on loading.
+Largest Contentful Paint|The page feels slow at the start.|Do not load the main image lazily. That makes it worse.
+Error boundary|One error breaks the whole page.|In React it does not catch errors in click handlers or in delayed code.
+Web component|Make it work on any site.|Page styles stay out only if you use Shadow DOM. Even then font and text colour are inherited, so test it on a page with different styles.
+Offline-first|It should work in the warehouse too.|The hard part is not saving. It is two people changing the same thing.
+Background sync|Send the photos later.|The phone decides when it runs. Do not promise a time.
+Conflict resolution|Two people changed the same thing.|"The last one wins" quietly throws away somebody's work.
+Adaptive icon|The logo is cut on some phones.|Do not put text near the edge. Every phone cuts a different shape.
+Universal link|Open the app when they click the link.|It needs a file on your website that names the app. Without it, the browser opens.
+Server-sent events|Show live progress.|They go one way only. If the page must send often too, use a WebSocket.
+JWT|Make a login token.|Anyone can read what is inside. It is signed, not secret.
+Message broker|Connect our systems.|Messages can come twice or in another order. The receiver must cope.
+Event-driven architecture|Make the parts independent.|It is hard to see what happens after an order. Plan how you will trace it.
+Dead letter queue|Some jobs keep failing.|If nobody looks inside, it is only a quiet bin.
+Deadlock|The database sometimes freezes.|Repeating the transaction helps, but the same order of locks cures it.
+Graceful shutdown|Users get errors when we deploy.|Set a limit. One endless request must not block the release.
+Stateless service|I want to run more copies.|The state does not vanish. It moves to a database or cache, which must cope.
+DTO|Send the customer to the frontend.|If you copy every field without thinking, you leak the internal ones anyway.
+Coupling|Every change breaks something else.|Zero is impossible. Aim for few and clear connections.
+API versioning|We need to rename a field.|Old versions never die alone. Set an end date and watch who still uses them.
+Window function|Add a running total.|You cannot filter by its result in the same WHERE. Wrap the query first.
+Materialized view|The report takes too long.|It shows old data. Write the time of the last refresh beside it.
+Query plan|Why is the query slow?|With ten test rows it looks fine. Look at it with real amounts of data.
+Replication|Make a copy of the database.|It is no backup. A wrong delete is copied too, within seconds.
+Sharding|The database is getting big.|It is hard to undo. Try indexes, a bigger server and partitions first.
+Partitioning|Old data slows us down.|It helps only when queries use the dividing column.
+Connection pool|The database says "too many clients".|Bigger is not faster. Too many at once slow the database.
+Optimistic locking|People overwrite each other's edits.|If conflicts are frequent, people lose work again and again. Then lock earlier.
+Isolation level|Sometimes the stock is wrong.|The strictest one can refuse a transaction. Your code must try again.
+Data warehouse|We want better reports.|Bad data in means bad reports out, only faster.
+Star schema|Organise the sales data.|Decide first what one row means. Everything else depends on it.
+Change data capture|Keep the search up to date.|Think of deleted rows and changed columns. Those break it most often.
+Flaky test|The test sometimes fails, run it again.|Running it again hides the problem, and it may be a real bug in the app.
+Snapshot test|Check that nothing changed.|People approve the new saved version without reading what changed. Keep it small, so that each difference is easy to check.
+Visual regression test|Check that the design is not broken.|Fonts differ between computers. Always run it on the same one.
+Structured logging|Make the logs searchable.|Use the same field names everywhere, or you cannot search across services.
+Bisecting|It worked last month.|You need a test that says yes or no. If it fails by chance, you find the wrong change.
+Blue-green deployment|Release without risk.|Both versions share one database, so its changes must suit both.
+Canary release|Release it slowly.|With few visitors you see no errors only because nobody came.
+Service level objective|It should always work.|100% is a bad goal. It forbids every change.
+End-to-end encryption|Make the chat private.|If a user loses the key, you cannot help them. And others still see who writes to whom.
+CSRF|Protect our forms.|Login by cookie is the risky case. And never change data with a simple link.
+SSRF|Users can enter an image address.|Checking the text of the address is not enough. A harmless name can point inside.
+Path traversal|Let users download their files.|Removing "../" is not enough, as it can be written in other ways. Check the final path.
+Insecure direct object reference|Can someone see other people's orders?|Long random ids only make guessing harder. The permission check is the cure.
+Content Security Policy|Protect the site from bad scripts.|With "unsafe-inline" for scripts, most of the protection is gone.
+Zero trust|Secure our company.|It is a way of working, not a product you can buy.
+Security header|Make the site more secure.|They are the second layer. They do not repair a hole in the code.
+Key rotation|Change the password sometimes.|Practise it before you need it. After a leak, change at once and allow no overlap.
+Principle of defense in depth|Make uploads safe.|Three layers that fail for the same reason are one layer.
+Kubernetes|Host our app professionally.|Somebody must look after it every week. For a few services it is usually too much.
+Infrastructure as code|Set up the server.|If somebody clicks a change by hand, the code no longer tells the truth.
+Staging environment|Let me test it somewhere first.|If it differs from the live one, a passed test proves little.
+Environment|It works on my computer.|Never use live keys in a test one. One wrong click then hits real customers.
+Zero-downtime deployment|Update it without stopping the shop.|Old and new code run together for a while. The database must suit both.
+Region|Where should the server be?|Moving later is expensive. Check that all services you need exist there.
+Cost alert|Do not let the bill grow.|It only tells you. It usually does not stop the spending.
+Vendor lock-in|We do not want to depend on one company.|Avoiding it everywhere is expensive too. Protect data and the key parts.
+Edge computing|Make it fast for everyone.|If each request still goes to a distant database, you gain nothing.
+Disaster recovery|What if the server burns down?|A plan nobody has tried usually fails on something small, such as a missing password.
+Headline|Make people click on the article.|If it promises more than the text gives, readers leave and remember it.
+Outline|Write the report.|Check the order of the sections before you write. Later you must repair it in a finished text.
+Call-out quote|Make the page less heavy.|Do not repeat the sentence right beside itself.
+Plain language|Make this easier to read.|Simple does not mean less exact. In contracts, have the meaning checked.
+Jargon|Make it understandable for customers.|For experts, their own words are the shortest way. Think of who reads.
+Filler words|Make the text tighter.|Do not cut words that carry doubt, such as "probably". They change the meaning.
+Transition|The text jumps around.|"Moreover" repairs nothing if the ideas do not belong together.
+Parallel structure|The list reads badly.|Do not force it on items that say different kinds of things.
+Metaphor|Explain caching simply.|One is enough. Two in a sentence fight each other.
+Storytelling|Make the text more emotional.|A made-up customer is a lie. Use a real one, or say that it is an example.
+Inverted pyramid|Write a news item.|Good for news, bad for a story whose end should surprise.
+AIDA|Write an email that sells.|People do not always decide in this order. It is a checklist, not a law.
+Social proof|Make people trust us.|Invented reviews are illegal in the EU. An empty "0 reviews" hurts too.
+Unique selling point|Say why we are the best.|"Quality and experience" is said by everybody. Could a competitor say your sentence too?
+Buyer persona|Who is our customer?|Invented ones confirm what you already think. Start from real conversations.
+Newsletter|Let us send emails to customers.|You need their permission in most cases, and an easy way to leave.
+Subject line|Write a good email title.|Tricks such as a false "Re:" work once and cost trust.
+Landing page|Make a page for our course.|One page, one goal. Every extra link takes people away.
+Lead magnet|Get more email addresses.|If anyone wants it, you collect people who will never buy.
+Meta description|Make us look good in Google.|Google often shows its own text instead. It still pays to write it.
+Keyword|Get us to the top of Google.|Repeating it many times harms. Answer the question behind it.
+Backlink|Make our site more important for Google.|Bought links can get you punished.
+Content calendar|We should post more.|Leave free places. Plans for three months are old after three weeks.
+Repurposing|Use the webinar again.|Copying is not enough. Each place needs its own beginning and length.
+Press release|Tell the newspapers about us.|"We have a new website" is not news. Why should a stranger care?
+Microcopy|The form texts are confusing.|A joke in an error message is not funny to someone who has just lost work.
+Ghostwriting|Write a post as if you were our director.|She must read and approve it. Her name stands under it.
+Readability score|Is the text easy enough?|It counts lengths, not sense. Nonsense in short words scores well. And English formulas do not fit Czech.
+Key performance indicator|Measure how well we work.|People do what is measured. Ask how one could cheat it.
+Vanity metric|Show how successful we are.|Ask: what will we do differently if it falls?
+North star metric|What is our main number?|Revenue alone is a poor one. It comes too late and says nothing about why.
+Trend|Is it going up?|Two points are no direction. And a cut-off axis makes small changes look big.
+Seasonality|Why did sales fall in January?|One year of data is not enough to see it.
+Moving average|The chart is too jumpy.|It reacts late. A sudden fall shows only days after.
+Year over year|Are we better than before?|If last year was strange, the comparison is strange too.
+Standard deviation|How reliable are the deliveries?|A few extreme values blow it up. Look at the chart as well.
+Percentile|How long do people wait?|You cannot average them. The average of ten branches' 90th is not the 90th of all.
+Distribution|What do customers usually spend?|The same average can hide two quite different groups.
+Confidence interval|How sure is the result?|It covers only chance. It knows nothing about a badly chosen sample.
+Statistical significance|Did version A really win?|With many visitors even a useless difference passes. Ask how large it is.
+Regression analysis|What makes flats expensive?|It shows links, not causes. And do not use it far outside your data.
+Forecast|How much will we sell?|One number looks certain. Always ask for a range.
+Segmentation|Who are our customers?|Groups that you would treat the same are useless.
+Sampling bias|Is the survey good?|More answers do not help if the same people are always missing.
+Confounding variable|Does the app increase sales?|In data you already have, you can only correct for what was measured. A test that gives the app to random people also balances the hidden factors on average.
+Missing data|Fill in the empty cells.|An empty cell is not zero. Filling it with the average hides the problem.
+Data cleaning|Fix the messy table.|Keep the original. One day you will ask what was changed.
+Data dictionary|What do these columns mean?|If nobody owns it, it is out of date in a month.
+Dashboard|Show me all our numbers.|Twenty charts mean that nobody looks. Which decision does each one help?
+Bar chart|Compare our shops.|If it does not start at zero, it lies.
+Line chart|Show how it changes.|It is for time. Joining shops or cities with a line makes no sense.
+Scatter plot|Do visits and sales belong together?|With thousands of points you see one spot. Make them transparent.
+Heatmap|When do people order?|Red and green are the same for some readers. Use one colour, light to dark.
+Causal inference|Did the new price work?|Every method rests on something you must believe. Ask what that is.
+Grain|The totals are too high.|If one order has three item rows, joining them repeats the order total three times. Add up before you join.
+Roadmap|What are we going to do?|An exact date in it becomes a promise, even if you did not mean it.
+Backlog|Write down all the ideas.|A list of 400 items is a graveyard. Delete.
+Sprint|Let us work faster.|It is not about running. A plan filled to 100% has no room for surprises, so it often fails.
+Milestone|Tell me how far we are.|"90% done" can last for months. Ask what one can see.
+Critical path|How do we finish sooner?|It can move. When you speed up one task, another chain of tasks may become the longest.
+Dependency|What are we waiting for from the others?|A date from someone else is a hope until they confirm it.
+Scope creep|Can you also add this small thing?|Not every change is bad. Bad is the one without a new date or price.
+Product-market fit|Do people like our product?|Praise is cheap. Watch who comes back and who pays.
+Hypothesis|I think it is a good idea.|Write down before the test what result would prove you wrong.
+Customer interview|Ask people if they would buy it.|People are polite about the future. Ask what they did last time.
+Jobs to be done|What do customers want?|"They want an app" is not a job. Ask what they would do without it.
+Pain point|What is wrong with our service?|The loudest complaint is not always the most common one.
+Customer journey|Improve the customer experience.|Drawn in the office, it shows how you wish it were. Check it with real customers.
+Wireframe|Design the booking screen.|If it already has colours, people talk about colours.
+Prototype|Build the first version.|It is made to be thrown away. Do not let it slip into real use.
+Usability test|Do people like the design?|Do not help and do not explain. Silence is the hardest part.
+Business model|How do we make money?|"Advertising" works only with very many visitors.
+Unit economics|Do we earn anything?|If you lose on each order, more orders make it worse.
+Customer acquisition cost|Is our advertising worth it?|People often count only the ads and forget wages and tools.
+Lifetime value|How much is a customer worth?|A young company does not know yet. Do not count on ten years.
+Retention|Do users stay?|Say what counts as "came back". Opening a notification is not much.
+Activation|People sign up and disappear.|Registering is not it. It is the first moment when the product helped.
+Go-to-market plan|How do we launch?|"Everybody" is no customer group. Start with one narrow one.
+Competitive analysis|Are we better than the others?|Doing nothing, or using a spreadsheet, is often the strongest rival.
+SWOT analysis|Look at our business.|Without a decision at the end, it is only four lists.
+Decision log|Why did we do it this way?|Write also what you rejected, or the same debate returns in a year.
+RACI matrix|Who does what?|Two people who decide means that nobody does.
+Retrospective|What went wrong?|Ten agreed changes mean none. Choose one or two.
+OKR|Set goals for the team.|"Launch the website" is a task, not a result.
+Cell reference|The formula breaks when I copy it.|Dollar before the letter holds the column, before the number the row.
+Lookup formula|Fill in the prices from the other sheet.|VLOOKUP without FALSE at the end may return a wrong neighbour with no warning.
+Conditional formatting|Make the late ones red.|Copying cells copies the rules too. After a year there are hundreds.
+Data validation|People write nonsense in the column.|Pasting over the cell usually skips the check.
+Named range|The formulas are unreadable.|New rows below may not be included. Check where it ends.
+Conditional sum|How much did we sell in Brno?|"Brno" with a space at the end is not "Brno", and it is left out silently.
+Macro|Do this formatting for me every week.|Undo usually does not work after it. Try it on a copy. And never open ones from strangers.
+Data import|Copy the bank data into Excel.|If the bank renames a column, it breaks or fills in nonsense.
+Mail merge|Send a letter to all parents.|Test with three rows, including the longest name and an empty field.
+CSV file|Export it for Excel.|Opened with a double click, Excel can turn codes into dates and drop leading zeros.
+Workflow automation|Make the orders handle themselves.|A bad process will only go wrong faster. Repair it first.
+Trigger|Send an email when something changes.|An automation that changes the row that starts it can run forever.
+Approval workflow|The boss must see the invoices.|If five people must sign, each thinks that another has read it.
+Meeting agenda|Let us meet about the project.|If you cannot name the goal, write an email instead.
+Meeting minutes|Write down what we said.|Nobody reads a transcript. Decisions and tasks are enough.
+Action item|We should call the plumber.|"We" is nobody. One name.
+Checklist|Do not forget anything.|With fifty items, people tick without looking.
+Knowledge base|Put our know-how somewhere.|An old wrong article is worse than none. Each needs an owner.
+Slide deck|Turn this report into something I can show the board.|If the slides say everything, people read and do not listen.
+Speaker notes|Help me with my talk.|Do not read them aloud. Key words are better than sentences.
+Eisenhower matrix|What should I do first?|Most people mark everything as important. Allow only a few.
+Time blocking|I never get anything done.|A full calendar breaks at the first phone call. Leave gaps.
+Version control|Which contract is the latest one?|"final_final2" is not it. One place, one current file.
+Naming convention|Put the files in order.|It must fit on one line, or nobody keeps to it.
+Text recognition|Type these scans for me.|1 and 7, 0 and O get mixed up. Check amounts and account numbers by hand.
+Lead|Find us customers.|A thousand addresses are not a thousand interested people.
+Lead qualification|Is this customer worth our time?|Saying no early is a success, not a failure.
+Sales pipeline|How are our deals going?|Deals in which nothing has moved for months only make you feel good. Remove them.
+Cold email|Write to companies and offer our services.|The law on unasked business emails differs by country. Check it before you send.
+Elevator pitch|Tell people what we do.|It should start a conversation, not finish it.
+Discovery call|Call the customer and present the product.|If you talk more than they do, you learn nothing.
+Follow-up|Remind them of my email.|After three without an answer, send a polite goodbye and stop.
+Upsell|Sell them something more expensive.|If they do not need it, you win one sale and lose a customer.
+Cross-sell|Sell them more things.|Ten suggestions are noise. One that fits is help.
+Price anchoring|Make the price look good.|In the EU, a discount on goods must usually show the lowest price of the last 30 days.
+Quote|Tell them how much it costs.|Write what is not included. That is where quarrels start.
+Request for proposal|A company wants an offer from us.|Sometimes the winner is already chosen. Ask before you spend a week on it.
+Win rate|Are we good at selling?|It rises if you stop recording lost deals. Agree on what counts.
+Decision maker|Who is the boss there?|Do not go behind your contact's back. They can stop everything.
+Negotiation|Get me a better price.|If you give something, ask for something. A free concession invites the next one.
+BATNA|What if they say no?|A wish is not one. It must be something you can really do tomorrow.
+Customer onboarding|Welcome the new customer.|Ten emails in the first week drive people away. Lead them to the first success.
+Support ticket|Answer the customers.|"Closed" does not mean solved. Ask the customer.
+First response time|Do we answer quickly?|A robot's "we got your message" improves the number, not the service.
+Canned response|I write the same answer every day.|A forgotten "Dear [NAME]" is worse than a slow reply.
+De-escalation|Write back to this angry customer.|"Calm down" does the opposite. So does "but" after an apology.
+Service recovery|We made a mistake, say sorry.|A voucher without a repair of the cause buys only one more chance.
+Net promoter score|Are the customers happy?|With 20 answers it jumps by chance. The reasons tell you more than the number.
+Case study|Write that our customer is satisfied.|Get written permission for the name, the numbers and the quote.
+Cash flow|Do we have enough money?|A company can make a profit and still be unable to pay wages.
+Profit margin|How much do we earn on it?|Say which one: before or after rent and wages. They differ a lot.
+Markup|Add 30% to the price.|30% on top is only 23% of the selling price.
+Break-even point|When will the cafe start to earn?|A higher price moves it, but it also changes how many people come.
+Fixed costs|What do we pay every month?|They are not fixed forever. A second shop adds rent and wages at once.
+Variable costs|What does one pizza cost us?|Do not forget the small ones: packaging, card fees, waste.
+Budget|We spend too much.|Without irregular costs, such as insurance and repairs, it fails in the third month.
+Variance analysis|Why did we spend more?|Two large differences can cancel out. Look below the total too.
+Balance sheet|Is the company healthy?|It shows one day only. A week later it can look different.
+Income statement|How did we do this year?|Profit is not money in the bank. Unpaid invoices count as income here.
+Accounts receivable|Who owes us money?|The older the debt, the smaller the chance. Call in the first week.
+Accounts payable|What do we have to pay?|Paying everything at once can leave you without cash. Paying late costs trust.
+Depreciation|How do I put the van into costs?|Tax rules and accounting rules can differ. Ask your accountant which one you need.
+VAT|Add the tax.|To get it out of a price of 121, do not take 21% of 121. Divide by 1.21.
+Invoice|Write a bill.|A changed bank account number in an email is a common fraud. Call the supplier on a number you already had, never the one in the email.
+Payment terms|When should they pay?|Say what happens when payment is late. Between EU businesses, the law usually allows late interest and a fixed fee even if the contract says nothing.
+Reconciliation|Does the bank account match?|Equal totals can hide two mistakes that cancel out.
+Accrual|The heating bill comes in January, but it is for December.|Remember to reverse it, or the cost is counted twice.
+Return on investment|Is the new oven worth it?|It says nothing about time. 30% in one year and in ten years are not the same.
+Payback period|When will the panels pay for themselves?|It ignores everything after that day, and so the longer life of the better product.
+Net present value|Which project is better?|A small change in the interest rate can turn the result. Try several.
+Compound interest|How much will I save in 20 years?|Fees grow in the same way, only against you.
+Liquidity|Can we pay the bills?|Stock in the warehouse is not cash. It must be sold first.
+Burn rate|How long will our money last?|Leave out one-time income, or you feel safer than you are.
+Diversification|Is my money safe?|Ten technology companies are not ten different things.
+Scenario planning|What if things go badly?|Three versions close to each other are one version. Make them really different.
+Job description|Write a job ad.|A list of 20 must-haves scares good people away.
+Structured interview|Help me interview people.|Write what a good answer is before the first person comes.
+STAR method|Prepare me for the interview.|People talk too long about the situation. Most of the time belongs to what you did.
+Cover letter|Write why I want the job.|If you can change the company name and it still fits, it is too general.
+Applicant tracking system|Make my CV pass the filter.|Hidden white keywords are found, and they look like cheating.
+Employee onboarding|A new colleague starts on Monday.|A week of presentations is not a welcome. Give a small real task.
+Performance review|Write an evaluation of my colleague.|Nothing in it should be a surprise. Say problems when they happen.
+Constructive feedback|Tell him that his work is bad.|"You are careless" is a label. Say what happened and when.
+One-on-one|I should talk to my people more.|If you keep cancelling it, you say that it does not matter.
+Delegation|Give this to somebody else.|If you say how to do each step, you have kept the job.
+Conflict mediation|Two colleagues are fighting, solve it.|Do not say who is right. And in cases of bullying, this is the wrong tool.
+Exit interview|Ask why she is leaving.|People stay polite for the reference. Look for what repeats.
+Employee turnover|Too many people leave.|The average hides one team that everybody runs from.
+Non-disclosure agreement|Make sure they do not tell anyone.|If "everything" is secret, it is hard to enforce. Name what it is.
+Contract clause|What does this paragraph mean?|Read the definitions at the beginning. A common word can have a special meaning.
+Liability|Who pays if something goes wrong?|Some limits are not valid by law, even if both sides signed.
+Termination clause|How can we get out of the contract?|Look for automatic renewal. If you miss the date, you may have to pay for another period.
+Terms and conditions|What am I agreeing to on this website?|A summary can miss an important point. Read the parts on payment, cancelling and your data yourself.
+GDPR|Make the shop legal.|A cookie banner is not the whole of it. It covers paper files and employees too.
+Legal basis|Can we use these data?|Consent is not always the best one, because people can take it back.
+Informed consent|Let people sign that we may record them.|A box ticked in advance does not count. And no must be a real option.
+Intellectual property|Is the logo ours?|Paying the bill does not always give you all the rights. It must be in the contract.
+Compliance|Are we following the rules?|A folder of signed papers proves little if the work is done differently.
+Company culture|Write our values.|Look at who gets promoted. That says more than a poster.
+Learning objective|Teach them fractions.|"Understand" cannot be seen. Use a verb you can watch: draws, compares, explains.
+Lesson plan|Prepare a lesson.|Plan what you will skip when time runs out.
+Prior knowledge|Start from the basics.|"Do you know this?" gets a nod. Let them solve something.
+Scaffolding (learning)|Help the weaker pupils with the essay.|If you never take the help away, they learn to need it.
+Worked example|Explain how to solve it.|For those who already can do it, it is boring and even slows them.
+Retrieval practice|Help me study this chapter.|Recognising an answer among four is easier than recalling it. Close the book.
+Spaced repetition|I have to learn 60 words.|If you stop for two weeks, the pile scares you. Lower the number of new ones.
+Interleaving|Give me some practice problems.|It feels harder and slower. That is no sign that it does not work.
+Formative assessment|Check if they understand.|If the result does not change your next step, it was a waste of time.
+Summative assessment|Make a test.|Test what you taught, not what was easy to write a question about.
+Misconception|They keep making the same mistake.|Telling the right answer is rarely enough. Let them see where the old idea fails.
+Differentiation|The class is too mixed.|Do not lower the goal for some. Change the way to it.
+Socratic questioning|Explain it to me.|Without any knowledge it is only guessing. Learn the basics first.
+Cognitive load|The slide is confusing.|The aim is not to make everything easy. Remove the needless effort, keep the useful one.
+Bloom's taxonomy|Write different questions about the topic.|It is no ladder on which facts are worthless. You cannot analyse what you do not know.
+Flashcard|Help me memorise this text.|First understand, then memorise. Copied paragraphs do not work.
+Mnemonic|I cannot remember the order.|If it is harder than the thing itself, drop it.
+Distractor|Write a multiple-choice test.|If it is partly true, good pupils choose it and are right.
+Metacognition|Make them think about their learning.|A feeling of "I know it" is often false. Check it with a small test.
+Project-based learning|Let the pupils make something.|A nice poster is not proof of learning. Check what each person knows.
+Microlearning|Nobody finishes our long training.|Cutting a long video into pieces is not enough. Each piece needs its own point.
+Curriculum|Teach the children programming.|More topics mean less of each. Say what you leave out.
+Transfer|They can do it only in class.|It does not come by itself. Practise with different kinds of tasks.
+Comprehensible input|Give me something in Spanish.|If you must look up more than about one word in 20, it is probably too hard to read without help.
 `;

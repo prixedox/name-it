@@ -15,7 +15,7 @@ const NOW = new Date(2026, 11, 25, 15).getTime();
 test("content is complete and consistent", () => {
   assert.equal(byId.size, TERMS.length, "duplicate ids");
   for (const t of TERMS) {
-    for (const k of ["term", "plain", "def", "precise", "eg", "why"]) assert.ok(t[k]?.length > 2, `${t.id}: ${k}`);
+    for (const k of ["term", "plain", "def", "precise", "eg", "why", "vague", "trap"]) assert.ok(t[k]?.length > 2, `${t.id}: ${k}`);
     assert.ok([1, 2, 3].includes(t.level), t.id);
     assert.ok(!mentions(t.plain, t), `${t.id}: situation gives the word away`);
     assert.ok(checkPrompt(t.precise, t).every((c) => c.ok), `${t.id}: model prompt fails its own check`);
