@@ -3,6 +3,7 @@ import test from "node:test";
 import { AREAS, TERMS, byId } from "./data/index.js";
 import { PLAYBOOKS } from "./data/playbooks.js";
 import { VAGUE } from "./data/vague.js";
+import { PAIRS } from "./data/pairs.js";
 import { DEMOS } from "./demos.js";
 import { cues, cueFor, hint, NEW_PER_DAY, grade, stepsFor, buildSession, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
@@ -75,6 +76,12 @@ test("answers accept typos and aliases, not wrong words", () => {
   for (const a of ["", "knockback", "shake"]) assert.ok(!matches(a, t), a);
   assert.ok(!matches("authentication", byId.get("security/authorization")));
   assert.ok(!matches("authorization", byId.get("security/authentication")));
+});
+test("confusable pairs have a case for each word that does not name it", () => {
+  for (const p of PAIRS) {
+    assert.ok(p.a && p.b && p.a !== p.b && p.diff && p.cases.length === 2, `${p.a?.term} / ${p.b?.term}: ${p.diff}`);
+    for (const c of p.cases) for (const t of [p.a, p.b]) assert.ok(c && !mentions(c, t), `${t.term}: ${c}`);
+  }
 });
 test("prompt review", () => {
   for (const [p, q, ids] of VAGUE) { assert.doesNotThrow(() => new RegExp(p)); assert.ok(q.endsWith("?") || q.endsWith(".")); for (const id of ids) assert.ok(byId.has(id), id); }

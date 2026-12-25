@@ -33,7 +33,7 @@ Recovery frames|You missed with the big hammer, and the opponent has time to pun
 Combo|Jab, jab, uppercut: the opponent has no time to answer.|Short for combination.
 Slow motion|In Max Payne you dive sideways and see single bullets.|The motion is slow, but filming was fast: more pictures per second.
 Camera punch|On a critical strike, the picture jerks toward the enemy and back.|As if the camera itself threw a punch.
-Look-ahead camera|When Sonic runs right in Sonic CD, he is drawn more to the left, so you see what is coming.|The camera looks ahead, as a driver does.
+Look-ahead camera|When Sonic runs fast to the right in Sonic CD, he is drawn more to the left, so you see what is coming.|The camera looks ahead, as a driver does.
 Rumble pattern|A heartbeat in your palms: two short pulses, a pause, two short pulses.|A rumble is a distant thunder, and its rhythm is a pattern.
 Input lag|You shoot on the TV, and the bang comes a moment later.|To lag is to stay behind.
 Core loop|Monster Hunter: hunt, collect parts, make better armour, hunt something bigger.|The core of an apple, going around in a loop.
@@ -68,7 +68,7 @@ Player agency|In Baldur's Gate 3 you can befriend, rob or push off a cliff nearl
 Meaningful choice|Save the scientist or the medicine? You cannot do both.|It means something: you would tell a friend about it.
 Flow state|You look up from the game, and it is three in the morning.|Psychologist Csikszentmihalyi's word: people said it felt like being carried by water.
 Pacing|After the storm of zombies, there is a quiet room with a typewriter.|A pace is a step: how fast does the game walk?
-Environmental storytelling|Two skeletons in Fallout hold hands on a bed.|The environment is the storyteller.
+Environmental storytelling|An abandoned kitchen: two plates on the table, one still full, and a packed suitcase by the door.|The environment is the storyteller.
 Diegetic UI|In Dead Space, health glows on the spine of the suit.|Greek "diegesis", narration: it exists inside the story, so the hero sees it too.
 Soft lock|You saved with no ammo behind a door that needs a grenade.|The game is locked, but softly: it still runs. A hard lock freezes it.
 Backtracking|In Resident Evil you find a key and return to a door from the beginning.|Back along your own tracks.
@@ -79,7 +79,7 @@ Global illumination|A white room with a red carpet has slightly pink walls.|Glob
 Ambient occlusion|The corner between wall and ceiling is slightly darker than the middle.|Occlude is to block: the surrounding (ambient) light cannot get in.
 Rim light|In a concert photo, a thin bright line runs around the singer's hair.|The rim is the edge, as of a glass.
 Bloom|Headlights in fog have a big shining cloud around them.|The light opens like a flower.
-Field of view|A horse sees almost all around, and you see less than half.|How wide the field is that you view.
+Field of view|A horse sees almost all the way around itself, and you see only about half of the circle.|How wide the field is that you view.
 Camera dead zone|Mario takes two steps left, and the picture does not move at all.|A zone in which the camera plays dead.
 Parallax|From a train, the fence rushes by and the hills hardly move.|Greek "change of position": near things shift more when you move.
 Silhouette|You recognise Pikachu or Batman from a black shadow alone.|Named after Étienne de Silhouette, a French minister when cut-paper portraits were popular.
@@ -105,7 +105,7 @@ Cel shading|Zelda: The Wind Waker looks like a cartoon, though it is 3D.|From ce
 Pixel art|Stardew Valley characters are made of visible little squares.|Pixel = picture element. Art placed one by one.
 Dithering|Return of the Obra Dinn makes greys from only black and white dots.|To dither is to hesitate: the dots cannot decide between two colours.
 Color palette|A painter puts eight paints on the board and mixes nothing else.|The board a painter holds.
-Billboard|In old Doom, monsters always face you, whichever way you walk around them.|Like an advertising board: flat, and turned to the viewer.
+Billboard|In old Doom, a medkit on the floor looks the same from whichever side you walk up to it.|Like an advertising board: flat, and turned to the viewer.
 Sprite sheet|Twelve poses of a running dog in one picture file.|A sprite is a small fairy floating over the background, and a sheet holds many.
 Tileset|Bathroom floor: a few kinds of squares, and any pattern you want.|A set of tiles.
 Z-fighting|A carpet and the floor flicker through each other as you walk.|Two surfaces fight for the same depth, the z axis.
@@ -157,7 +157,7 @@ Bevel|The edge of a phone or a mirror is slightly cut and shines.|A joiner's wor
 Pivot point|A door turns at the hinges, a wheel at its centre.|A pivot is the pin on which something turns.
 Modular kit|From one box of Lego you build a castle and a harbour.|Module: a small measure that repeats.
 High-poly bake|Wrinkles of a detailed face are photographed onto a simple one.|Detail from the heavy model is baked into a picture.
-Manifold mesh|Could you fill it with water? If it leaks, the printer refuses it.|A mathematician's word for a surface without holes and loose ends.
+Manifold mesh|Could you fill it with water? If it leaks, the printer refuses it.|A word from mathematics. Here it means a closed surface without gaps, loose ends or badly joined edges.
 Premise|What if dinosaurs were brought back to life for a park?|Latin "put before": what stands before the story starts.
 Inciting incident|Harry gets a letter from a school of magic.|To incite is to set in motion.
 Stakes|If she loses the case, she loses her daughter.|In gambling, the stake is what lies on the table.

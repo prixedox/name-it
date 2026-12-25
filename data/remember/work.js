@@ -230,7 +230,7 @@ Bloom's taxonomy|Name the parts of a plant, explain them, compare two, design yo
 Flashcard|Front: "dog". Back: "der Hund".|You see it only for a flash.
 Mnemonic|"My Very Educated Mother Just Served Us Noodles" for the planets.|Mnemosyne was the Greek goddess of memory.
 Distractor|Capital of Australia: Sydney, Canberra, Melbourne. Many choose the first.|It distracts, pulls you away from the right one.
-Metacognition|"I understand it when you explain it, but I could not do it alone."|Meta, above: you watch your own mind from above.
+Metacognition|"I understand it when you explain it, but I could not do it alone."|Greek "meta", used here as "about": thinking about your own thinking.
 Project-based learning|A class runs its own cafe for a month and learns to count, write and argue.|The project is the base of learning.
 Microlearning|Three minutes of Spanish at the tram stop.|Micro: a tiny bite.
 Curriculum|First grade reading, second multiplication, seventh chemistry.|Latin for a race course: the track you run.

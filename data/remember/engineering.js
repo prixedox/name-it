@@ -135,7 +135,7 @@ Threat model|Before a holiday you think: who would break in, where, and what wou
 Password hashing|You can turn a cow into a burger, but not a burger into a cow.|To hash is to chop up, as hash browns.
 Dependency audit|A toy recall list: is one of ours on it?|You audit what you depend on.
 Two-factor authentication|A bank card and a PIN: one alone is useless.|Two factors: something you have, something you know.
-Passkey|You sign in to a shop with your fingerprint, and there is nothing to type or steal.|A key in place of a password.
+Passkey|You sign in to a shop with your fingerprint, and there is no password to type or give away.|A key in place of a password.
 Single sign-on|One festival wristband for all stages and the campsite.|You sign on a single time.
 OAuth|A valet key starts the car, but does not open the boot.|Open Authorization.
 Role-based access control|Everybody in a white coat may enter the lab.|Rights belong to the role, not to the person.
@@ -177,7 +177,7 @@ Vertical scaling|The bus is full, so you buy a double-decker.|One machine grows 
 Infrastructure as code|An exact recipe from which any cook bakes the same cake.|The infrastructure is written as code.
 DNS record|Your phone knows that "Mum" is 777 123 456.|Domain Name System: the phone book of the internet.
 Reverse proxy|A receptionist takes all calls and connects the right office.|A proxy speaks for the visitor. The reverse one speaks for the server.
-SSL certificate|The small lock beside the address.|Like an ID card issued by an authority.
+SSL certificate|The browser checks a site's papers before it shows you the page.|Like an ID card issued by an authority.
 Staging environment|The dress rehearsal, with costumes and lights, but no audience.|The stage before the premiere.
 Environment|A play is tried at home, in the hall, and then before people.|The surroundings in which the program lives.
 Zero-downtime deployment|They replace the bridge lane by lane, and the traffic never stops.|Zero time when it is down.

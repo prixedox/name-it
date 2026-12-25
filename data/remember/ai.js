@@ -98,8 +98,8 @@ Overcast light|On a grey November day, nobody has a shadow.|The sky is cast over
 Volumetric light|The sun cuts visible beams through a dusty church.|The light seems to have volume, as if you could touch it.
 Macro shot|The eye of a fly fills the whole poster.|Greek "makros", large: the small thing becomes large.
 Bird's-eye view|A drone photo of a beach with tiny umbrellas.|What a bird sees when it looks down.
-Dutch angle|In a thriller the room leans to one side as the killer enters.|Not from Holland: from "Deutsch", as German films used it.
-Isometric view|Old SimCity and Monument Valley show buildings from a corner, all equally large.|Greek "equal measure": lengths do not shrink with distance.
+Dutch angle|In a thriller the room leans to one side as the killer enters.|Probably not from Holland: the usual explanation is a mix-up with "Deutsch", German, because German films used it.
+Isometric view|SimCity 2000 and Monument Valley show buildings from a corner, and far ones are drawn as large as near ones.|Greek "equal measure": lengths do not shrink with distance.
 Flat illustration|Airport signs with a simple plane in one colour.|Flat as paper: no light, no shadow.
 Line art|A colouring book before the child starts.|Art made only from lines.
 Monochrome|A photo printed only in shades of brown.|Greek: "monos" is one, "chroma" is colour.

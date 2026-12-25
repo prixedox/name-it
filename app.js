@@ -1,6 +1,7 @@
 import { AREAS, TERMS, byId, slug } from "./data/index.js";
 import { PLAYBOOKS } from "./data/playbooks.js";
 import { VAGUE } from "./data/vague.js";
+import { PAIRS, pairsOf } from "./data/pairs.js";
 import { buildSession, checkPrompt, cueFor, grade, hint, isDue, matches, newToday, review, search, startOfDay, stepsFor } from "./core.js";
 import { mount } from "./demos.js";
 
@@ -33,6 +34,8 @@ const correction = (t) => `<div class="fix">${t.vague ? `<p class="vague"><span 
 const names = (t) => `${t.aka.length ? `<p class="note">Also called: ${esc(t.aka.join(", "))}</p>` : ""}${t.rel.length ? `<p class="note">Related, not the same: ${esc(t.rel.join(", "))}</p>` : ""}`;
 const trap = (t) => (t.trap ? `<h2>Watch out</h2><p>${esc(t.trap)}</p>` : "");
 const remember = (t) => `<dl class="remember"><dt>Example</dt><dd>${esc(t.eg)}</dd><dt>Remember it</dt><dd>${esc(t.why)}</dd></dl>`;
+/** `link` is off during practice, where leaving the page would end the session. */
+const twins = (t, link = true) => { const l = pairsOf(t); return l.length ? `<h2>Easy to confuse</h2><ul class="twins">${l.map((p) => `<li><span>${[p.a, p.b].map((x) => (x === t || !link ? `<strong>${esc(x.term)}</strong>` : wordLink(x))).join(" or ")}</span> <span>${esc(p.diff)}</span></li>`).join("")}</ul>` : ""; };
 const speech = "speechSynthesis" in window;
 const listen = (t, wrap = true) => { const b = speech ? `<button class="link" type="button" data-say="${esc(t.term.replace(/ \(.*\)/, ""))}">Listen</button>` : ""; return wrap && b ? `<p>${b}</p>` : b; };
 const pick = (t) => (state.cards[t.id] ? "" : `<button class="link" type="button" data-pick="${t.id}">${state.picked.includes(t.id) ? "Remove from next practice" : "Add to next practice"}</button>`);
@@ -46,6 +49,7 @@ function home() {
   ${plan.length ? `<p class="lead">${due ? `${Math.min(due, 12)} to repeat, ` : ""}${plan.length - Math.min(due, 12)} new. About ${Math.max(2, Math.round(plan.length * 0.9))} minutes.</p><p><button class="btn" data-act="start">Start practice</button></p>`
     : `<p class="lead">${next ? `The next words come back on ${new Date(next).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}.` : ""} ${more ? "A short practice every day works better than a long one once a week." : `You have started every word in your areas. <a href="#/settings">Add an area</a>.`}</p>${more ? `<p><button class="btn quiet" data-act="more">Learn ${more} more now</button></p>` : ""}`}
   <h2>Your areas</h2><ul class="areas">${state.areas.map((id) => { const all = TERMS.filter((t) => t.area === id), k = all.filter((t) => known(t.id)).length, s = all.filter((t) => state.cards[t.id]).length; return `<li><a href="#/words/${id}"><span>${esc(area(id).name)}</span><span class="count">${s} of ${all.length} started, ${k} known</span><span class="bar" aria-hidden="true"><i style="width:${(s / all.length) * 100}%"></i><b style="width:${(k / all.length) * 100}%"></b></span></a></li>`; }).join("")}</ul>
+  <h2>Easy to confuse</h2><p>Hitstop or slow motion? Ten short cases, two similar words each.</p><p><a class="btn quiet" href="#/pairs">Tell them apart</a></p>
   <h2>Building something now?</h2><p>Describe what you see and <a href="#/words">find the word</a>, <a href="#/improve">improve a prompt</a> you want to send, or follow a <a href="#/build">build guide</a>.</p>
   ${seen ? "" : `<p class="note">A word counts as known after you recall it several times over about two weeks.</p>`}`);
 }
@@ -73,9 +77,8 @@ const head = () => `<div class="progress"><span>${session.done + 1} of ${session
 function step() {
   const { t } = session, kind = session.steps[session.i];
   if (kind === "choose") {
-    const shuffle = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
-    const pool = shuffle(TERMS.filter((x) => x.area === t.area && x.id !== t.id && Math.abs(x.level - t.level) <= 1)).slice(0, 3);
-    const opts = shuffle([t, ...pool]);
+    const pool = shuffled(TERMS.filter((x) => x.area === t.area && x.id !== t.id && Math.abs(x.level - t.level) <= 1)).slice(0, 3);
+    const opts = shuffled([t, ...pool]);
     show(`${head()}<p class="where">${esc(areaName(t))}</p><h1 tabindex="-1" class="ask">${esc(t.plain)}</h1>${demo(t, false)}<p>What is this called? A guess is fine.</p><div class="opts">${opts.map((o) => `<button class="opt" data-choose="${o.id}">${esc(o.term)}</button>`).join("")}</div>`);
   } else if (kind === "type") {
     show(`${head()}<p class="where">${esc(areaName(t))}</p>${ask()}<form id="type"><label for="a">${session.cue.kind === "gap" ? "Which word is missing?" : "What is this called?"}</label><div class="row"><input id="a" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus><button class="btn">Check</button></div><p id="hint" role="status"></p><button class="link" type="button" data-act="hint">Hint</button> &nbsp; <button class="link" type="submit" name="dunno">I don’t know</button></form>`);
@@ -94,7 +97,7 @@ function reveal() {
   const { t, draft } = session;
   show(`${head()}${verdict()}<p class="where">${esc(areaName(t))}</p><h1 tabindex="-1">${esc(t.term)}</h1>${listen(t)}<p class="lead">${esc(t.def)}</p>${session.cue.kind !== "situation" || session.retry ? `<p>${esc(t.plain)}</p>` : ""}${remember(t)}${demo(t, true)}
   ${draft ? `<h2>Your prompt</h2><p class="mine">${esc(draft)}</p><ul class="checks">${checkPrompt(draft, t).map((c) => `<li class="${c.ok ? "yes" : "no"}">${c.ok ? "Yes" : "Missing"}: ${esc(c.label)}</li>`).join("")}</ul><p>Now judge it yourself: could someone else tell when it is done? Did you say how much, where, and what must not change?</p>` : ""}
-  <h2>In a prompt</h2>${correction(t)}${trap(t)}<p><button class="btn" data-act="next">Continue</button></p>`);
+  <h2>In a prompt</h2>${correction(t)}${trap(t)}${twins(t, false)}<p><button class="btn" data-act="next">Continue</button></p>`);
 }
 function record(ok) {
   const s = session, id = s.t.id, now = Date.now();
@@ -145,7 +148,7 @@ function drawDictionary() {
 }
 function wordView(id) {
   const t = byId.get(id); if (!t) return missing();
-  show(`<p class="where"><a href="#/words/${t.area}">${esc(areaName(t))}</a>, ${LEVEL[t.level].toLowerCase()}</p><h1 tabindex="-1">${esc(t.term)}</h1><p class="row">${listen(t, false)} ${pick(t)}</p><p class="lead">${esc(t.def)}</p><p>${esc(t.plain)}</p>${remember(t)}${demo(t, true)}<h2>In a prompt</h2>${correction(t)}${trap(t)}${names(t)}`);
+  show(`<p class="where"><a href="#/words/${t.area}">${esc(areaName(t))}</a>, ${LEVEL[t.level].toLowerCase()}</p><h1 tabindex="-1">${esc(t.term)}</h1><p class="row">${listen(t, false)} ${pick(t)}</p><p class="lead">${esc(t.def)}</p><p>${esc(t.plain)}</p>${remember(t)}${demo(t, true)}<h2>In a prompt</h2>${correction(t)}${trap(t)}${twins(t)}${names(t)}`);
 }
 let draft = "";
 const choice = (id) => { const t = byId.get(id); return `<li><label><input type="checkbox" name="use" value="${id}"><span><strong>${esc(t.term)}</strong> ${esc(t.def)}</span></label><a href="#/word/${id}" aria-label="More about ${esc(t.term)}">More</a></li>`; };
@@ -165,6 +168,24 @@ const ticked = () => [...document.querySelectorAll("[name=use]:checked")].map((x
 function aiRequest() {
   const words = ticked().map((id) => byId.get(id));
   return `Rewrite my prompt so that it is precise. Do not do the task yet.\n\n<prompt>\n${draft}\n</prompt>\n\n${words.length ? `I mean these terms:\n${words.map((t) => `- ${t.term}: ${t.def}`).join("\n")}\n\n` : ""}First ask me up to 5 short questions about what is missing: numbers, limits, examples, and how we check that it is done. Then write the final prompt, and list the professional terms you used with a one-line meaning for each.`;
+}
+let duel = null;
+const shuffled = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+/** Two similar words, one case: which is it? Pairs from the learner's areas come first, a missed case returns at the end. */
+function pairs() {
+  const mine = (p) => state.areas.includes(p.a.area) || state.areas.includes(p.b.area);
+  const list = shuffled(PAIRS).sort((x, y) => mine(y) - mine(x)).slice(0, 10);
+  duel = { queue: shuffled(list).map((p) => ({ p, i: Math.random() < 0.5 ? 0 : 1 })), total: list.length, right: 0, picked: null };
+  drawPair();
+}
+function drawPair() {
+  const d = duel, q = d.queue[0];
+  if (!q) return show(`<h1 tabindex="-1">Round finished</h1><p class="lead">${d.right} of ${d.total} right on the first try.</p><p class="row"><button class="btn" data-act="pairs">Another round</button><a class="btn quiet" href="#/">Back to today</a></p>`);
+  const { p, i } = q, options = [p.a, p.b], ok = d.picked === i;
+  show(`<div class="progress"><span>${d.total - d.queue.length + 1} of ${d.total}</span><progress max="${d.total}" value="${d.total - d.queue.length}"></progress><a href="#/">End round</a></div>
+  ${d.picked === null ? "" : `<p class="verdict ${ok ? "good" : "bad"}" role="status">${ok ? "Correct" : "No"}. This is ${esc(options[i].term)}.</p>`}<h1 tabindex="-1" class="ask">${esc(p.cases[i])}</h1>
+  ${d.picked === null ? `<p>Which one is it?</p><div class="opts">${options.map((t, n) => `<button class="opt" data-duel="${n}">${esc(t.term)}</button>`).join("")}</div>`
+    : `<p><strong>${esc(p.a.term)} or ${esc(p.b.term)}?</strong> ${esc(p.diff)}</p><dl class="versus">${options.map((t, n) => `<dt>${esc(t.term)}</dt><dd>${esc(t.def)}<br><small>${n === i ? "This case" : `Case: ${esc(p.cases[n])}`}</small></dd>`).join("")}</dl><p><button class="btn" data-act="pair-next">Continue</button></p>`}`);
 }
 function build(id) {
   const p = PLAYBOOKS.find((x) => x.id === id);
@@ -188,10 +209,10 @@ const missing = () => show(`<h1 tabindex="-1">This page does not exist</h1><p><a
 
 const decode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
 function route() {
-  session = null;
+  session = null; duel = null;
   const [, page = "", ...rest] = location.hash.split("/"), arg = decode(rest.join("/"));
   document.querySelectorAll("nav a").forEach((a) => (a.getAttribute("href") === `#/${["word", "find"].includes(page) ? "words" : page}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
-  ({ "": home, find: () => dictionary(`all/0/${arg}`), words: () => dictionary(arg), word: () => wordView(arg), build: () => build(arg), improve, settings }[page] ?? missing)();
+  ({ "": home, find: () => dictionary(`all/0/${arg}`), words: () => dictionary(arg), word: () => wordView(arg), build: () => build(arg), improve, pairs, settings }[page] ?? missing)();
 }
 
 document.addEventListener("click", async (e) => {
@@ -205,6 +226,9 @@ document.addEventListener("click", async (e) => {
   }
   else if (b.dataset.letter) { const h = document.getElementById(`letter-${b.dataset.letter}`); h.scrollIntoView(); h.focus({ preventScroll: true }); }
   else if (b.dataset.track) { guideTrack = b.dataset.track; route(); }
+  else if (b.dataset.duel) { const d = duel, q = d.queue[0]; d.picked = Number(b.dataset.duel); if (d.picked === q.i && !q.missed) d.right++; if (d.picked !== q.i) q.missed = q.again = true; drawPair(); }
+  else if (b.dataset.act === "pair-next") { const q = duel.queue.shift(); if (q.again) { q.again = false; duel.queue.push(q); } duel.picked = null; drawPair(); }
+  else if (b.dataset.act === "pairs") pairs();
   else if (b.dataset.act === "start") startSession();
   else if (b.dataset.act === "more") startSession(true);
   else if (b.dataset.act === "ask-ai") { const done = document.querySelector("#done"); try { await navigator.clipboard.writeText(aiRequest()); done.textContent = "Copied. Paste it into Claude or another AI."; } catch { done.innerHTML = `Copying is blocked. Select the text:<textarea readonly rows="8">${esc(aiRequest())}</textarea>`; } }
