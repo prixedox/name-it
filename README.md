@@ -1,0 +1,15 @@
+# Name It
+
+Learn the professional words that make AI prompts precise, and practise using them.
+Static site, no build step, no dependencies, no tracking. Progress stays in the browser.
+
+    python3 -m http.server 8000   # open http://localhost:8000
+    node --test test.mjs          # content and learning-logic checks
+
+- `data/*.js`: vocabulary rows by area, `data/playbooks.js`: build guides
+- `core.js`: scheduling, answer matching, prompt checks, plain-language search
+- `demos.js`: interactive canvas demos, `app.js`: views and routing
+
+Add a word: add a row in `data/`, then run the tests. They reject a situation that gives the word away.
+
+Fonts: Bricolage Grotesque and Instrument Sans, SIL Open Font License 1.1.
