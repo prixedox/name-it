@@ -72,6 +72,12 @@ progress::-moz-progress-bar { background: var(--blue); }
 .vague s { text-decoration: line-through var(--red) 2px; }
 .vague.big { font-size: 22px; }
 .precise { font-size: 19px; line-height: 1.45; padding: 14px 16px; background: var(--bluebg); border-radius: 8px; overflow-wrap: anywhere; }
+.vague-item h3 { font-size: 20px; margin-top: 22px; }
+.vague-item h3 s { text-decoration: line-through var(--red) 2px; margin-right: 8px; }
+.choices li { display: flex; justify-content: space-between; align-items: start; gap: 12px; border-top: 1px solid var(--line); }
+.choices label { display: flex; gap: 12px; padding: 10px 0; cursor: pointer; flex: 1; }
+.choices a { padding: 10px 0; }
+#review:focus { outline: none; }
 .gap { display: inline-block; width: 5em; border-bottom: 3px solid var(--blue); height: 1em; vertical-align: baseline; }
 .versus { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; padding: 14px 16px; background: var(--card); border: 1.5px solid var(--line); border-radius: 8px; margin: 0 0 14px; }
 .versus dt { font-weight: 600; }

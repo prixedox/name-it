@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { AREAS, TERMS, byId } from "./data/index.js";
 import { PLAYBOOKS } from "./data/playbooks.js";
+import { VAGUE } from "./data/vague.js";
 import { DEMOS } from "./demos.js";
-import { cues, cueFor, hint, NEW_PER_DAY, grade, stepsFor, buildSession, matches, mentions, checkPrompt, search, startOfDay, DAY } from "./core.js";
+import { cues, cueFor, hint, NEW_PER_DAY, grade, stepsFor, buildSession, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
 
@@ -70,6 +71,15 @@ test("answers accept typos and aliases, not wrong words", () => {
   for (const a of ["", "knockback", "shake"]) assert.ok(!matches(a, t), a);
   assert.ok(!matches("authentication", byId.get("security/authorization")));
   assert.ok(!matches("authorization", byId.get("security/authentication")));
+});
+test("prompt review", () => {
+  for (const [p, q, ids] of VAGUE) { assert.doesNotThrow(() => new RegExp(p)); assert.ok(q.endsWith("?") || q.endsWith(".")); for (const id of ids) assert.ok(byId.has(id), id); }
+  const r = review("Make the combat more satisfying. The page jumps when the image loads.", TERMS, VAGUE);
+  assert.ok(r.vague.some((v) => v.found.includes("satisfying") && v.ids.includes("feel/hitstop")));
+  assert.ok(r.fit.includes("frontend/layout-shift"), r.fit.join());
+  const ok = review("Add hitstop of 80 ms on sword hits.", TERMS, VAGUE);
+  assert.deepEqual([ok.vague.length, ok.used], [0, ["feel/hitstop"]]);
+  assert.ok(!review("Put them each in a row", TERMS, VAGUE).used.includes("sound/leitmotif"));
 });
 test("prompt check", () => {
   const t = byId.get("feel/hitstop");

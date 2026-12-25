@@ -112,6 +112,31 @@ const STOP = new Set("a an the and or but of to in on at for with is are was be 
 const words = (s) => s.toLowerCase().replace(/[^a-z0-9+ ]/g, " ").split(/\s+/).filter((w) => w.length > 1 && !STOP.has(w));
 const stem = (w) => w.replace(/(ing|ies|ed|es|s|e|y)$/, "");
 
+/** Whole-word pattern for the term and its other names, longest first. */
+const nameRe = (term) => new RegExp(`(?<![a-z0-9])(?:${[term.term.replace(/ \([^)]*\)/, ""), ...term.aka].sort((a, b) => b.length - a.length).map((n) => escapeRe(n).replace(/[ -]/g, "[ -]")).join("|")})s?(?![a-z0-9])`, "i");
+
+const MIN_FIT = 8;
+/** Look through a real prompt: vague words, dictionary words already used, and words that may fit. */
+export function review(text, terms, vagueRows) {
+  const vague = vagueRows.flatMap(([pattern, question, ids]) => {
+    const found = [...new Set([...text.matchAll(new RegExp(`(?<![a-z0-9])(?:${pattern})(?![a-z0-9])`, "gi"))].map((m) => m[0].toLowerCase()))];
+    return found.length ? [{ found, question, ids }] : [];
+  });
+  const used = terms.filter((t) => nameRe(t).test(text)).map((t) => t.id), taken = new Set([...used, ...vague.flatMap((v) => v.ids)]);
+  const fit = new Map(), docs = terms.map(entry), rarity = new Map();
+  const has = (d, w) => d.body.includes(w) || d.name.includes(w);
+  for (const sentence of text.split(/[.!?;\n]+/)) {
+    const q = [...new Set(words(sentence).map(stem))].filter((w) => w.length > 2);
+    for (const w of q) if (!rarity.has(w)) rarity.set(w, Math.log(terms.length / (1 + docs.filter((d) => has(d, w)).length)));
+    for (const d of docs) {
+      const hits = q.filter((w) => has(d, w)), score = hits.reduce((s, w) => s + rarity.get(w), 0);
+      // One shared word, or two common ones such as "write" and "app", are a coincidence.
+      if (hits.length >= 2 && score >= MIN_FIT && !taken.has(d.t.id)) fit.set(d.t.id, Math.max(fit.get(d.t.id) ?? 0, score));
+    }
+  }
+  return { vague, used, fit: [...fit].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id]) => id) };
+}
+
 /** Find the proper word from a plain-language description. */
 const index = new WeakMap();
 const entry = (t) => {

@@ -1,6 +1,7 @@
 import { AREAS, TERMS, byId, slug } from "./data/index.js";
 import { PLAYBOOKS } from "./data/playbooks.js";
-import { buildSession, checkPrompt, cueFor, grade, hint, isDue, matches, newToday, search, startOfDay, stepsFor } from "./core.js";
+import { VAGUE } from "./data/vague.js";
+import { buildSession, checkPrompt, cueFor, grade, hint, isDue, matches, newToday, review, search, startOfDay, stepsFor } from "./core.js";
 import { mount } from "./demos.js";
 
 const KEY = "name-it.v1", app = document.querySelector("#app");
@@ -44,7 +45,7 @@ function home() {
   ${plan.length ? `<p class="lead">${due ? `${Math.min(due, 12)} to repeat, ` : ""}${plan.length - Math.min(due, 12)} new. About ${Math.max(2, Math.round(plan.length * 0.9))} minutes.</p><p><button class="btn" data-act="start">Start practice</button></p>`
     : `<p class="lead">${next ? `The next words come back on ${new Date(next).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}.` : ""} ${more ? "A short practice every day works better than a long one once a week." : `You have started every word in your areas. <a href="#/settings">Add an area</a>.`}</p>${more ? `<p><button class="btn quiet" data-act="more">Learn ${more} more now</button></p>` : ""}`}
   <h2>Your areas</h2><ul class="areas">${state.areas.map((id) => { const all = TERMS.filter((t) => t.area === id), k = all.filter((t) => known(t.id)).length, s = all.filter((t) => state.cards[t.id]).length; return `<li><a href="#/words/${id}"><span>${esc(area(id).name)}</span><span class="count">${s} of ${all.length} started, ${k} known</span><span class="bar" aria-hidden="true"><i style="width:${(s / all.length) * 100}%"></i><b style="width:${(k / all.length) * 100}%"></b></span></a></li>`; }).join("")}</ul>
-  <h2>Building something now?</h2><p>Describe what you see and <a href="#/words">find the word</a>, or follow a <a href="#/build">build guide</a> with ready prompts.</p>
+  <h2>Building something now?</h2><p>Describe what you see and <a href="#/words">find the word</a>, <a href="#/improve">improve a prompt</a> you want to send, or follow a <a href="#/build">build guide</a>.</p>
   ${seen ? "" : `<p class="note">A word counts as known after you recall it several times over about two weeks.</p>`}`);
 }
 
@@ -145,6 +146,25 @@ function wordView(id) {
   const t = byId.get(id); if (!t) return missing();
   show(`<p class="where"><a href="#/words/${t.area}">${esc(areaName(t))}</a>, ${LEVEL[t.level].toLowerCase()}</p><h1 tabindex="-1">${esc(t.term)}</h1><p class="row">${listen(t, false)} ${pick(t)}</p><p class="lead">${esc(t.def)}</p><p>${esc(t.plain)}</p>${demo(t, true)}<h2>In a prompt</h2>${correction(t)}${trap(t)}${names(t)}`);
 }
+let draft = "";
+const choice = (id) => { const t = byId.get(id); return `<li><label><input type="checkbox" name="use" value="${id}"><span><strong>${esc(t.term)}</strong> ${esc(t.def)}</span></label><a href="#/word/${id}" aria-label="More about ${esc(t.term)}">More</a></li>`; };
+function improve() {
+  show(`<h1 tabindex="-1">Improve my prompt</h1><p class="lead">Paste a prompt you want to send. You see which words are vague and what professionals say instead.</p>
+  <form id="improve"><label for="p">Your prompt</label><textarea id="p" rows="6" placeholder="Make the combat feel better and the page more modern">${esc(draft)}</textarea><button class="btn">Check my prompt</button></form><p class="note">It is checked in your browser and not sent anywhere.</p><div id="review" tabindex="-1"></div>`);
+  if (draft) drawReview();
+}
+function drawReview() {
+  const r = review(draft, TERMS, VAGUE), any = r.vague.length + r.fit.length;
+  document.querySelector("#review").innerHTML = `${r.vague.length ? `<h2>Vague words</h2>${r.vague.map((v) => `<section class="vague-item"><h3>${v.found.map((w) => `<s>${esc(w)}</s>`).join(" ")}</h3><p>${esc(v.question)}</p><ul class="choices">${v.ids.map(choice).join("")}</ul></section>`).join("")}` : `<h2>No vague words found</h2><p>Check yourself: could someone else tell when it is done?</p>`}
+  ${r.fit.length ? `<h2>These may fit too</h2><ul class="choices">${r.fit.map(choice).join("")}</ul>` : ""}
+  ${r.used.length ? `<h2>Precise words you already use</h2><p class="wordlist">${r.used.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}
+  <h2>Next</h2><p>${any ? "Tick the words that match what you mean. Then let the AI ask you for the missing details." : "Let the AI ask you for the missing details."}</p><p class="row"><button class="btn" type="button" data-act="ask-ai">Copy request for the AI</button>${any ? `<button class="btn quiet" type="button" data-act="learn">Practise ticked words</button>` : ""}</p><p id="done" role="status"></p>`;
+}
+const ticked = () => [...document.querySelectorAll("[name=use]:checked")].map((x) => x.value).filter((v, i, a) => a.indexOf(v) === i);
+function aiRequest() {
+  const words = ticked().map((id) => byId.get(id));
+  return `Rewrite my prompt so that it is precise. Do not do the task yet.\n\n<prompt>\n${draft}\n</prompt>\n\n${words.length ? `I mean these terms:\n${words.map((t) => `- ${t.term}: ${t.def}`).join("\n")}\n\n` : ""}First ask me up to 5 short questions about what is missing: numbers, limits, examples, and how we check that it is done. Then write the final prompt, and list the professional terms you used with a one-line meaning for each.`;
+}
 function build(id) {
   const p = PLAYBOOKS.find((x) => x.id === id);
   if (!id) return show(`<h1 tabindex="-1">Build guides</h1><p class="lead">The order of steps that saves the most rework, with a prompt for each step.</p><ul class="guides">${PLAYBOOKS.map((x) => `<li><a href="#/build/${x.id}"><strong>${esc(x.name)}</strong><span>${esc(x.for)}</span><small>${x.steps.length} steps</small></a></li>`).join("")}</ul>`);
@@ -168,7 +188,7 @@ function route() {
   session = null;
   const [, page = "", ...rest] = location.hash.split("/"), arg = decode(rest.join("/"));
   document.querySelectorAll("nav a").forEach((a) => (a.getAttribute("href") === `#/${["word", "find"].includes(page) ? "words" : page}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
-  ({ "": home, find: () => dictionary(`all/0/${arg}`), words: () => dictionary(arg), word: () => wordView(arg), build: () => build(arg), settings }[page] ?? missing)();
+  ({ "": home, find: () => dictionary(`all/0/${arg}`), words: () => dictionary(arg), word: () => wordView(arg), build: () => build(arg), improve, settings }[page] ?? missing)();
 }
 
 document.addEventListener("click", async (e) => {
@@ -184,6 +204,8 @@ document.addEventListener("click", async (e) => {
   else if (b.dataset.track) { guideTrack = b.dataset.track; route(); }
   else if (b.dataset.act === "start") startSession();
   else if (b.dataset.act === "more") startSession(true);
+  else if (b.dataset.act === "ask-ai") { const done = document.querySelector("#done"); try { await navigator.clipboard.writeText(aiRequest()); done.textContent = "Copied. Paste it into Claude or another AI."; } catch { done.innerHTML = `Copying is blocked. Select the text:<textarea readonly rows="8">${esc(aiRequest())}</textarea>`; } }
+  else if (b.dataset.act === "learn") { const ids = ticked(), add = ids.filter((id) => !state.cards[id] && !state.picked.includes(id)); state.picked.push(...add); save(); document.querySelector("#done").textContent = !ids.length ? "Tick at least one word first." : add.length ? `${add.length} added to your next practice.` : "You are already learning these."; }
   else if (b.dataset.act === "hint") { session.hinted = true; document.querySelector("#hint").textContent = `Starts like this: ${hint(session.t)}`; document.querySelector("#a").focus(); }
   else if (b.dataset.act === "accept") { session.ok = true; record(true); step(); }
   else if (b.dataset.say) { const u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = "en-US"; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }
@@ -196,6 +218,7 @@ document.addEventListener("click", async (e) => {
 document.addEventListener("submit", (e) => {
   e.preventDefault(); const f = e.target;
   if (f.id === "setup") { const d = new FormData(f), areas = d.getAll("area"); if (!areas.length) { f.querySelector(".error").hidden = false; return; } state.track = d.get("track"); state.areas = areas; save(); if (location.hash && location.hash !== "#/") location.hash = "#/"; else route(); }
+  if (f.id === "improve") { draft = f.querySelector("textarea").value.trim(); if (draft) { drawReview(); document.querySelector("#review").focus(); } }
   if (f.id === "type") { const v = f.querySelector("input").value.trim(); if (e.submitter?.name === "dunno") return answer(false, ""); if (v) answer(matches(v, session.t), v, true); }
   if (f.id === "write") { const v = f.querySelector("textarea").value.trim(); if (e.submitter?.name !== "skip" && !v) return; session.draft = e.submitter?.name === "skip" ? "" : v; session.i++; step(); }
 });
