@@ -1,0 +1,301 @@
+// Term|vague prompt it replaces|common mistake. For words from the short more-*.js lines.
+export default `
+System prompt|Make the bot behave well.|It guides the model, but it is no lock. Do not put passwords or secrets in it.
+Role prompting|Review my taxes.|A role sets the point of view, not the knowledge. It does not make the facts right.
+Zero-shot prompt|Sort these emails.|If the results have the wrong shape, add examples instead of longer instructions.
+Chain of thought|Think harder.|Models with built-in thinking do this alone. There, a clear goal helps more than "step by step".
+Prompt chaining|Write the whole article at once.|An error in step one travels through all the others. Check the early steps.
+Prompt template|Write it like last time.|Fixed parts grow old. Read the template again when the results get worse.
+Delimiter|Here is the email, do what is needed.|Tags make data easier to tell apart, but they do not stop a hostile text by themselves.
+Token|Make it cheaper.|Tokens are not words. Czech text usually needs more of them than English.
+Knowledge cutoff|What is the newest version?|The model may not know that its knowledge is old. Ask it to search.
+Counterexample|Is my rule good?|Ask for one that can really happen, not for a trick with impossible numbers.
+Negative example|Do not write boring headlines.|Show the good version beside it. A bad example alone can be copied.
+Iteration|Try again, I do not like it.|Change one thing at a time, or you will not know what helped.
+Open question|Is anything unclear?|Without a suggested default, every question stops the work.
+Assumption|Just start, you know what I mean.|Only the ones that would change the plan matter. A list of twenty hides them.
+Devil's advocate|What do you think of my plan?|It argues against you on purpose. That is not its real verdict, so ask for that separately.
+First principles|Think outside the box.|It is slow. For common problems, a proven solution is usually better.
+Confidence level|Are you sure?|The model can be confidently wrong. Ask what the confidence rests on.
+Distillation|Make it shorter.|Exceptions and numbers get lost first. Say which must stay.
+Tie-breaker|Make it short but complete.|Two wishes against each other need a winner, or the AI picks one silently.
+Slash command|Do the usual thing.|Good for what you start yourself. For something that must happen always, use a hook.
+Auto memory|Remember everything.|Old notes mislead. Check them from time to time and delete the wrong ones.
+Sandbox|Be careful with this script.|Check what is closed: files, network, or both.
+Human in the loop|Send the refunds, but be careful.|If you must approve everything, you stop reading. Ask only for steps you cannot take back.
+Parallel agents|Do it all faster.|Two agents in one file overwrite each other. Split by files, not by ideas.
+Agent loop|Keep trying until it works.|Without a limit it can go round and round, and even weaken the test to pass.
+Tool use|Connect the AI to our system.|Too many similar tools confuse the model. Say when to use each.
+Checkpoint|Be careful, do not break it.|Undo in the tool may not cover shell commands. Git covers only committed files.
+Commit|Save the changes.|Look at the list of files first, so that no secret gets in.
+Branch|Try it, but keep the old one.|The longer it lives alone, the harder the merge.
+Pull request|Send me the code.|Nobody reads 2,000 lines well. Keep it small.
+Merge conflict|Fix the Git error.|Taking "mine" everywhere silently deletes the work of others.
+Gitignore|Do not upload junk.|It does not remove files that are already in Git. A leaked key must be replaced.
+Dry run|Clean up the folder.|Check that the tool really has a test mode, before you trust it.
+Effort level|Do it properly.|More thinking does not replace missing information.
+Stop condition|Work on it until it is done.|"Done" without a check means that the AI decides for itself.
+Vibe coding|Build me an app.|Fine for toys. With accounts, payments or other people's data, somebody must read the code.
+Slop|Make it sound less like AI.|Name the exact patterns to remove. "Less AI" is vague too.
+Overengineering|Make it professional and flexible.|"Flexible" and "for the future" are the words that invite it.
+Plugin|Add more features to Claude.|It runs with your permissions. Look at who made it.
+RAG|Let the bot know our documents.|When search finds the wrong page, the answer is wrong too. Test the search alone first.
+Embedding|Find similar tickets.|Similar is not the same: "with refund" and "without refund" lie close together.
+Vector database|We need a database for AI.|For a few thousand texts, your present database is often enough.
+Chunking|Split the documents.|A piece without its heading loses its meaning.
+Evals|Check if the bot is good.|Use real questions, including those that failed. Easy ones always pass.
+Streaming|Make the answer faster.|The total time stays the same. It only feels faster.
+Guardrails|Make the bot safe.|Test both sides: too strict a bot refuses normal questions.
+Fallback|It must always work.|Try it on purpose. A backup nobody has tested often fails too.
+Inference|How much will the AI cost?|Count output separately: it is usually more expensive than input.
+Citation|Add sources.|Open a few. A link can exist and still not support the sentence.
+Conversation memory|Let it remember the customer.|What is stored about people is personal data. Let them see and delete it.
+Escalation|Send hard questions to a person.|Pass on the whole story, or the customer must tell it again.
+Data leakage|Is the bot secure?|Limit the data before it reaches the model. An instruction "do not tell" is not enough.
+Classification|Sort the messages.|Without a group "other", odd cases land in a wrong one.
+Entity extraction|Get the info from these emails.|Say what to do when a value is missing, or the model may invent it.
+Anticipation|Make the attack feel stronger.|On jumping or dodging it feels like delay. Use it for heavy moves.
+Follow-through|Make the character less stiff.|Let it move after control has returned, so that it does not slow the player.
+Recoil|Make the gun feel powerful.|Say if the aim really moves or only the picture does.
+Muzzle flash|Make shooting look better.|A long or bright one hides the target. Two or three frames are enough.
+Hit flash|Show that the enemy was hit.|Fast repeated flashes can be dangerous for people with photosensitive epilepsy.
+Hit reaction|Enemies should feel the hits.|If every bullet interrupts, the enemy can never act.
+Ragdoll|Make death more realistic.|Bodies can shake or fly off. Limit the force and freeze them later.
+Acceleration curve|Movement feels bad.|Too long a start feels like ice, none at all feels like a cursor.
+Air control|Jumping feels wrong.|Full control removes the risk of a jump, none makes it unfair.
+Dash|Add a quick move.|Decide if it passes through enemies and bullets. That changes the whole fight.
+Double jump|Let the player jump higher.|Check your old levels: walls may no longer stop anybody.
+Wall slide|Let the player use walls.|Do not start it when the player only brushes the wall while going up.
+Aim assist|Aiming with a controller is too hard.|If the player notices it, it is too strong.
+Dead zone (stick)|The character moves alone.|If you do not rescale the rest, slow walking becomes impossible.
+Cooldown|Do not let them spam the shield.|Show when it is ready, or players press blindly.
+Attack windup|The boss is unfair.|Reaction takes about a quarter of a second, so shorter warnings must be learned by heart.
+Combo|Add cooler attacks.|If the time window is too short, only experts see the last hit.
+Slow motion|Make it epic.|Say whether music and menus slow down too. Used often, it loses its effect.
+Look-ahead camera|Show more of the way.|Quick turns make it swing. Let it wait a moment before moving over.
+Input lag|The game feels slow.|The TV may add much of it. Test in game mode too.
+Game mechanic|Add something fun.|One used in five ways beats five used once.
+Meta progression|Give players a reason to return.|If upgrades make the game beatable only later, the first runs feel pointless.
+Roguelike|Make it replayable.|Random rooms alone are not variety. The choices must differ too.
+Permadeath|Make it more tense.|Losing ten hours to an unclear death makes people quit.
+Procedural generation|Make endless levels.|A thousand random caves can feel like one. Test that each can be finished.
+Loot table|Chests should give good stuff.|1% does not mean once in 100: about a third of players still have nothing after 100 tries.
+Skill tree|Add upgrades.|Nodes such as "+2% damage" are not decisions.
+Build variety|Balance the items.|If one item is in all winning sets, the rest is decoration.
+Power curve|Balance the levels.|Compare player and enemy together. One line alone says nothing.
+Snowballing|The game is decided too early.|Remove all of it, and good play stops being rewarded.
+Rubber banding|Keep the race exciting.|When players notice, their own driving stops mattering to them.
+Fail state|Make it possible to lose.|The way back should be short, or people quit instead of trying again.
+Win condition|Add an ending.|Players must know it at the start, not discover it at the end.
+Player agency|Make choices matter.|A choice whose result nobody sees feels like no choice.
+Meaningful choice|Add more upgrades.|If one option is always better, it is a test and not a choice.
+Flow state|Make it addictive.|It needs clear goals and quick feedback, not only the right difficulty.
+Pacing|The level is boring.|Tension without breaks gets as dull as calm.
+Environmental storytelling|Tell the story better.|Never put facts needed for progress only in the scenery.
+Backtracking|The level feels long.|Going back is fine when something on the way has changed.
+Metroidvania|Make a big connected map.|Players forget old doors. Mark them on the map.
+Idle game|Make a game that plays itself.|There must still be decisions, or nobody returns after two days.
+Playtest|Ask friends if they like it.|Watch what they do. Friends will say that it is great.
+Normal map|Make the rock more detailed.|The outline stays flat, so it does not work on edges seen from the side.
+PBR material|Make it look like real copper.|Do not paint shadows into the colour. Light comes from the engine.
+Roughness|Make it less shiny.|One value for the whole surface looks like plastic. Vary it.
+Light baking|Make the lights faster.|Baked light does not react to moving objects or to day and night.
+Fog|Hide the end of the map.|If it starts too near, the scene goes grey and flat.
+Vignette|Make it more cinematic.|Strong corners hide enemies and text.
+Motion blur|Make it feel fast.|It makes some people sick. Always add a switch.
+Anti-aliasing|The edges look ugly.|Some methods blur the picture or leave ghosts behind moving things.
+Cel shading|Make it look like a cartoon.|Flat light alone is not enough. Textures and outlines must fit too.
+Pixel art|Make a retro mushroom.|AI tools often draw uneven pixels. Reduce to the real grid and check.
+Color palette|Use nice colours.|Check that enemies and background differ in brightness too, not only in colour.
+Sprite sheet|Put the pictures together.|Without gaps, a line of the next frame can shine through.
+Tileset|Draw a forest map.|Test edges and corners first. That is where seams appear.
+Particle system|Add some fire.|Big transparent particles over each other slow the game more than many tiny ones.
+Decal|Add damage to walls.|Without a limit they pile up and slow the game.
+Focal point|Players do not see the door.|Two of them compete. One per view.
+Readability|The fight is a mess.|Test on a small screen and in black and white.
+Dropdown|Let the user choose a country.|For two to five options, show them all at once.
+Combobox|Make the long list easier.|Say if people may enter something that is not on the list.
+Tooltip|Explain the icons.|On phones there is no mouse to hover with. Important text must be visible.
+Popover|Show more info on click.|Think of closing: Esc, a click outside, and where the focus returns.
+Side panel|Show the detail without leaving.|For long work, a full page with its own address is better.
+Bottom sheet|Show the options on mobile.|Swiping down must not throw away a filled form.
+Tabs|Put more on the page.|Do not hide in them what people need to compare.
+Breadcrumbs|Help people find the way.|They show the place in the site, not the path the visitor took.
+Badge|Show that there is something new.|If everything has one, nobody looks any more.
+Carousel|Show all our offers on top.|Few people go past the first picture. Put the important thing there.
+Hero section|Make the top look great.|A big photo with "Welcome" says nothing. Say what the visitor gets.
+Card|Make the list nicer.|For comparing many items by numbers, a table is better.
+Navigation bar|Make the menu clearer.|Use the words of customers, not names of your departments.
+Hamburger menu|Make the menu fit on mobile.|What is hidden is used less. Keep the main actions visible.
+Stepper|The form is too long.|First remove fields. Splitting a bad form does not make it better.
+Progress bar|Show that it is loading.|One that stands at 99% for a minute destroys trust.
+Spinner|Add loading.|For very short waits it only flickers. Show it after a moment.
+Toggle switch|Add a setting.|It must work at once. If there is a Save button, use a checkbox.
+Radio button|Let them pick the delivery.|One option only. For several at once, use checkboxes.
+Placeholder text|Explain what to write in the field.|It disappears once you type, so it cannot replace the label.
+Confirmation dialog|Prevent mistakes.|If it comes often, people click yes without reading. Undo is better.
+Command palette|Make it faster for power users.|It is an addition. New users will not find it.
+Infinite scroll|Show more posts.|The footer cannot be reached, and Back often loses the place.
+Data table|Show the invoices nicely.|Say what happens on a phone: fewer columns, or sideways scrolling.
+Bulk action|Let me edit more things.|Say if "select all" means this page or all 4,000 rows.
+Drag and drop|Make it easy to reorder.|It needs another way too, for keyboard and for shaky hands.
+Focus state|Remove the ugly blue frame.|That frame is what keyboard users see. Restyle it, never delete it.
+Disabled state|Block the button.|A grey button that does not say why leaves people stuck.
+Hover state|Make it feel alive.|Nothing may be available only on hover, because phones have none.
+Touch target|The buttons are hard to hit.|The area can be larger than the icon you see.
+Alignment|Make it tidier.|Sometimes the numbers are right, but the eye sees it off. Round shapes need a small shift.
+Proximity|It is hard to know what belongs together.|Equal gaps everywhere group nothing.
+Serif|Use an elegant font.|Very thin strokes disappear at small sizes on screens.
+Sans-serif|Use a modern font.|Check I, l, 1 and Czech accents before you choose.
+Monospace|Make it look technical.|Long text in it is tiring to read.
+Font pairing|Choose nice fonts.|Two that are almost the same look like a mistake.
+Font weight|Make it stand out.|If half of the page is bold, nothing is.
+Letter spacing|Make the title elegant.|Never stretch normal text in small letters.
+Line length|The article is hard to read.|Set it in characters, not in pixels, so it grows with the font.
+Hue|Change the colour a little.|Equal lightness numbers do not look equally light: yellow looks brighter than blue.
+Saturation|The colours are too much.|Lower it on large areas and keep it on small ones.
+Complementary colors|Use colours that fit together.|In equal amounts they fight. Let one lead.
+Neutral palette|Use some greys.|A slight tint of your main colour makes greys belong to the page.
+Gradient|Make the background less boring.|A purple to blue one is the first sign of an AI-made page.
+Dark mode|Make it black.|Do not only invert. Shadows vanish and strong colours glare.
+Border radius|Make it softer.|The inner corner must be smaller than the outer one, or it looks wrong.
+Skeuomorphism|Make it look real.|Details that look usable but do nothing mislead people.
+Glassmorphism|Make it look like Apple.|Text over a changing background can become unreadable.
+Brutalism|Make it different.|Raw looks are fine, but links and forms must still work normally.
+Minimalism|Make it clean.|Do not remove labels people need. Fewer things, not less help.
+Editorial layout|Make it look like a magazine.|It needs good photos and real text. With filler it falls apart.
+Bento grid|Show our features nicely.|Tiles without real content are the usual AI look. Fill each with something true.
+Above the fold|Put everything on top.|Screens differ, so say the size. And people do scroll.
+Iconography|Add some icons.|Few are understood without a label.
+Visual weight|The page looks lopsided.|Colour and darkness weigh too, not only size.
+Mood board|Give me some inspiration.|Write what to take from each picture, or everyone sees something else.
+Style guide|Keep it consistent.|Rules without examples are read differently by everyone.
+Props|Make the button reusable.|Ten switches on one button mean it should be two buttons.
+Side effect|It runs too many times.|Every timer or subscription you start must also be ended.
+Re-render|The page is slow when I type.|Measure first. Most of them are harmless.
+Controlled input|The field behaves strangely.|Formatting while the person types can make the cursor jump.
+Client-side routing|Switch pages without loading.|Browsers no longer handle focus and scroll for you. You must do it.
+Single-page application|Make it modern, like an app.|For mostly text, plain pages are faster and simpler.
+Static site generation|Make the blog fast.|Content is as old as the last build.
+Flexbox|Put them next to each other.|By default an item does not get narrower than its longest word. That is a usual cause of overflow.
+CSS grid|Make a nice gallery.|The order on screen can differ from the order for the keyboard.
+Media query|Fix it on mobile.|Set the limit where your layout breaks, not by phone models.
+Specificity|My style does not work.|Each !important makes the next fix harder.
+Z-index|Put the menu on top.|A higher number does not help when the parent itself lies lower.
+Overflow|The text goes out of the box.|Hiding it can cut off the important part, and shadows and menus too.
+Event bubbling|Clicking does two things.|Stopping the event can break others who wait for it, such as closing a menu.
+Asynchronous code|Make it load faster.|Say what happens when one of several requests fails.
+Local storage|Remember the user's settings.|Any script on the page can read it, so no passwords or tokens.
+Progressive web app|Make the website an app.|iPhone supports less than Android. Check your features first.
+Bundle|The site loads slowly.|One large library is often the whole problem.
+ARIA label|Make it accessible.|A real button with visible text needs none. A wrong label is worse than nothing.
+Alt text|Add descriptions to the photos.|Do not start with "Picture of". For decoration leave it empty.
+Internationalization|Translate the site.|Czech has more plural forms than English, and texts get longer.
+TypeScript type|Describe the order in code.|The type "any" switches the check off quietly.
+Native app|Make an app for it.|You take on store reviews, updates and two systems for years.
+Cross-platform|Make it for iPhone and Android.|Test on real phones of both kinds. They differ in back button, fonts and permissions.
+Push notification|Remind the users.|One useless message, and people switch off all of them.
+Permission prompt|Ask for location.|On iPhone you usually get one chance. Explain first, then ask.
+Safe area|The button is hidden at the bottom.|Backgrounds should reach the edge, only controls must stay inside.
+Tab bar (mobile)|Add a menu to the app.|It is for places, not for actions such as "Delete".
+Swipe gesture|Make it quick to archive.|Nobody can see it. The same action must exist elsewhere.
+Pull to refresh|Let them reload.|Do not make it the only way to get new data.
+App lifecycle|The app loses my text.|The system may close it without warning. Save before that, not on exit.
+Splash screen|Add an intro with our logo.|An artificial delay only makes people wait.
+Cold start|The app opens slowly.|Measure on an old phone, not on yours.
+In-app purchase|Add payments.|The stores have rules on digital goods and take a share. Read them before you build.
+App store listing|Describe the app.|Most people read only the first lines and see the first two pictures.
+App store optimization|Get more downloads.|Repeating keywords in the text for Apple brings nothing. The title counts the most.
+Beta testing|Let some people try it.|Give them tasks and a date, or you hear nothing.
+Crash report|The app crashes, fix it.|Send the whole text. The last line alone rarely shows the cause.
+Battery drain|The app eats the battery.|Test for an hour with the screen off. That is where it hides.
+Biometric login|Let them sign in with a face.|There must always be another way in.
+Staged rollout|Release it carefully.|Stopping does not take the version back from those who already have it.
+REST API|Make an API for bookings.|Do not return 200 with an error inside.
+GraphQL|Make a modern API.|One innocent query can load half of the database. Set limits.
+WebSocket|Make the chat live.|Connections drop all the time. Plan the return, not only the start.
+Polling|Keep the data fresh.|A thousand open tabs asking every second is an attack on yourself.
+Status code|Return an error.|401 means "I do not know you", 403 means "I know you, but no".
+Middleware|Add logging everywhere.|Order matters: what stands after sign-in does not see refused visitors.
+CORS|Turn off that browser error.|It protects users in browsers. It does not protect your API from other programs.
+Session|Keep them signed in.|End all of them when the password changes.
+Microservice|Split the system so it scales.|One team with five services has five times the operations work.
+Cron job|Run it every night.|Clocks change twice a year. And find out when it did not run.
+Timeout|It hangs sometimes.|After it, you do not know if the other side did the work. Repeating may do it twice.
+Concurrency|Make the downloads faster.|More at once can be slower, or get you blocked.
+Health check|Tell me when it is down.|If it tests the database, a short database failure can restart all your servers.
+ORM|Save it to the database.|Look at the queries it creates. A loop can send hundreds.
+Service layer|Clean up the structure.|If it only passes calls on, it is an empty floor.
+Separation of concerns|Make the code nicer.|Too many tiny files are as hard to read as one big one.
+Backward compatibility|Do not break anything.|Adding a field is usually safe. Renaming one is not.
+File upload|Let users add pictures.|Do not trust the file name or its ending. Check the content and the size.
+SQL query|Give me the unpaid invoices.|Run it first as a reading query, before you change or delete.
+Join|Put the two tables together.|The usual join silently drops rows without a partner.
+Aggregation|Give me the numbers per month.|Months with no orders disappear unless you ask for them.
+View|Save this query.|It hides how slow the query behind it is.
+Unique constraint|No duplicate emails.|A check in code is not enough: two requests can pass it at once.
+Null|Leave it empty.|Comparing it with "=" never works. SQL has "IS NULL" for that.
+Data type|Store the price.|Do not store money as a floating-point number. Rounding errors add up.
+Enum|Limit the status.|Removing or renaming a value later is hard in some databases.
+Many-to-many relationship|Students have courses.|It needs a third table. A list of ids in one column will hurt later.
+Relational database|Which database is best?|It is the safe default. You need a reason to choose something else.
+Document database|Use something flexible.|The structure does not disappear. It moves into your code.
+Key-value store|Store the carts somewhere fast.|You can find things only by key, not by "all carts over 1,000".
+Full-text search|Add search.|Try typos and Czech endings. A plain setup often finds neither.
+Backup and restore|Make sure we do not lose data.|A backup you have never restored is only a hope.
+Seed data|Put in some test data.|Never copy real customers. And make sure it cannot run on the live system.
+Audit log|Track the changes.|If the administrator can edit it, it proves nothing.
+Data retention|Delete old data sometimes.|Do not forget backups and exports.
+Integration test|Test the order.|If everything around is faked, it is no longer this kind of test.
+Smoke test|Check that it works.|It finds only big failures. Passing does not mean correct.
+Mock|Test it without the internet.|A fake shows what you believe about the service, not how it behaves.
+Test coverage|Write more tests.|90% can be reached by tests that check nothing.
+Test-driven development|Write it with tests.|See the test fail first. One that never failed proves nothing.
+Load test|Will it survive Black Friday?|Never run it on the live system or on someone else's without agreement.
+Benchmark|Which one is faster?|One run is chance. Repeat, and use your own data.
+Bottleneck|Speed up the import.|Speeding up any other step changes almost nothing.
+Memory leak|It gets slow after a while.|High use alone is no leak. Growth that never returns is.
+Stack trace|It throws an error.|Paste all of it. The useful line is often in the middle.
+Breakpoint (debugger)|Why is the total 0?|Stopping changes timing, so timing bugs can hide.
+Log level|There is too much in the logs.|If everything is an error, nobody reacts to a real one.
+Linter|Keep the code clean.|It judges style and simple mistakes, not whether the program does the right thing.
+Static analysis|Check the code for bugs.|Many findings are false alarms. Sort them before fixing.
+Code smell|Is this code good?|It is a hint, not an error. Fix it where you work anyway.
+Dead code|Clean up the project.|Something may be called by name from settings or from outside. Search for that too.
+Duplication|Simplify the code.|Two pieces that look the same by chance should stay apart.
+Semantic versioning|Release a new version.|A small number is a promise, not a guarantee. Read the changes anyway.
+Changelog|Write what is new.|A list of commits is not one. Write what changes for the user.
+Postmortem|Who broke it?|Looking for the guilty person teaches people to hide mistakes.
+Two-factor authentication|Make sign-in safer.|Codes by SMS are the weakest kind. And plan for a lost phone.
+Passkey|Get rid of passwords.|Recovery is the weak point. An easy reset by email undoes the gain.
+Single sign-on|One login for everything.|If that one account falls, everything behind it falls too.
+OAuth|Connect to their calendar.|Ask for the smallest access. And never ask for their password.
+Role-based access control|Some people should see less.|A new role for each exception ends in a mess.
+Encryption at rest|Encrypt the database.|It helps against a stolen disk, not against someone with a working login.
+Encryption in transit|Make the connection secure.|Do not forget the path between your own servers.
+Brute-force attack|Stop hackers from guessing.|Locking accounts lets an attacker lock out your real users.
+Phishing|Warn people about bad emails.|Punishing those who clicked means that next time nobody reports it.
+Social engineering|Train the staff.|Give them a rule, such as calling back on a known number, not just "be careful".
+Attack surface|Are we safe?|Old test servers and forgotten accounts count too.
+Penetration test|Try to hack us.|You need written permission, also from the hosting provider if its rules ask for it.
+Vulnerability|Is this library dangerous?|A high score does not mean you are affected. Check if you use that part.
+Personal data|What do we know about users?|An IP address or a customer number can count as well.
+Data anonymization|Remove the names.|Postcode, birth date and gender together often still point to one person.
+Honeypot|Stop the spam.|Browsers may fill the hidden field in for real people. Turn autofill off there.
+Incident response|What if we get hacked?|Keep the plan somewhere you can read when the system is down.
+Container|Make it run everywhere.|What is saved inside is lost when it is replaced. Keep data outside.
+Docker image|The build is too big.|A secret copied in one step stays in it, even if a later step deletes it.
+Docker Compose|Make it easy to start.|"Started" does not mean "ready". The database needs a check.
+Serverless function|Run it without a server.|The first call after a pause is slower, and long jobs get cut off.
+Virtual machine|Get me a server.|Updates and security are now your job.
+Platform as a service|Host my app somewhere easy.|Cheap at the start. Check the price at ten times the size.
+Object storage|Save the files in the cloud.|Public folders are a classic leak. Check it from a private window.
+CDN|Make the images load faster.|After a change, old files can stay for days. Change the name with the content.
+Load balancer|Spread the traffic.|If the copies remember users in their own memory, people get signed out.
+Autoscaling|Handle more visitors.|Without an upper limit, an attack scales your bill.
+Horizontal scaling|Add more servers.|The database usually becomes the next limit.
+Vertical scaling|Get a stronger server.|It often needs a restart, and there is a largest size.
+DNS record|Connect my domain.|Old values stay remembered for a while. Lower that time before you move.
+Reverse proxy|Run two sites on one server.|Without the right header, all visitors seem to come from one address.
+SSL certificate|Make the site show as secure.|It proves the address and encrypts the way. A fraud site can have one too.
+`;

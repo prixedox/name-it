@@ -8,6 +8,7 @@ Static site, no build step, no dependencies, no tracking. Progress stays in the 
 
 - `data/*.js`: vocabulary by area. Files named `more-*` use short `Term|level|situation|definition|prompt|aliases` lines, `data/playbooks.js`: build guides
 - `data/pairs.js`: words that are easy to confuse, with one case for each
+- `data/tips.js`: `Term|vague prompt|common mistake` for words from the `more-*` files
 - `data/remember/*.js`: `Term|example|why the name or a picture to remember it by`, one line for every word
 - `core.js`: scheduling, answer matching, prompt checks, plain-language search
 - `demos.js`: interactive canvas demos, `app.js`: views and routing

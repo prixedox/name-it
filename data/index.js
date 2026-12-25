@@ -8,6 +8,7 @@ import moreGames from "./more-games.js";
 import moreWeb from "./more-web.js";
 import moreEngineering from "./more-engineering.js";
 import moreWork from "./more-work.js";
+import tips from "./tips.js";
 import rememberAi from "./remember/ai.js";
 import rememberGames from "./remember/games.js";
 import rememberWeb from "./remember/web.js";
@@ -46,6 +47,7 @@ export const AREAS = [
   { id: "teaching", group: "Other jobs", name: "Teaching and learning", rows: [] },
 ];
 
+const TIPS = new Map(tips.trim().split("\n").map((l) => { const [term, vague, trap] = l.split("|"); return [term, { vague, trap }]; }));
 /** Memory aids by term: [everyday or well-known example, why it has this name or a picture to remember it by]. */
 const REMEMBER = new Map([rememberAi, rememberGames, rememberWeb, rememberEngineering, rememberWork].join("\n").split("\n").filter(Boolean).map((l) => { const [term, eg, why] = l.split("|"); return [term, { eg, why }]; }));
 
@@ -54,10 +56,10 @@ export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/
 const make = (area, term, level, plain, def, vague, precise, trap, extra = {}) => ({
   id: `${area}/${slug(term)}`, area, term, level, plain, def, vague, precise, trap, demo: extra.demo, aka: extra.aka ?? [], rel: extra.rel ?? [], ...REMEMBER.get(term),
 });
-/** Dictionary row "Term|level|situation|definition|prompt|aliases|related". Related words are searchable but not accepted as answers. It has no vague prompt and no trap. */
+/** Dictionary row "Term|level|situation|definition|prompt|aliases|related". Related words are searchable but not accepted as answers. The vague prompt and the common mistake come from tips.js. */
 const parse = (area, line) => {
   const [term, level, plain, def, precise, aka = "", rel = ""] = line.split("|");
-  return make(area, term, Number(level), plain, def, "", precise, "", { aka: aka.split(",").filter(Boolean), rel: rel.split(",").filter(Boolean) });
+  return make(area, term, Number(level), plain, def, TIPS.get(term)?.vague ?? "", precise, TIPS.get(term)?.trap ?? "", { aka: aka.split(",").filter(Boolean), rel: rel.split(",").filter(Boolean) });
 };
 
 export const TERMS = AREAS.flatMap((a) => [

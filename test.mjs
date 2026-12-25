@@ -4,6 +4,7 @@ import { AREAS, TERMS, byId } from "./data/index.js";
 import { PLAYBOOKS } from "./data/playbooks.js";
 import { VAGUE } from "./data/vague.js";
 import { PAIRS } from "./data/pairs.js";
+import tips from "./data/tips.js";
 import { DEMOS } from "./demos.js";
 import { cues, cueFor, hint, NEW_PER_DAY, grade, stepsFor, buildSession, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
@@ -22,6 +23,15 @@ test("content is complete and consistent", () => {
   assert.equal(new Set(TERMS.map((t) => t.term)).size, TERMS.length, "the same word in two areas");
   const used = new Set(TERMS.map((t) => t.demo));
   for (const d of Object.keys(DEMOS)) assert.ok(used.has(d), `unused demo ${d}`);
+});
+test("every tip belongs to one word of the short lists", () => {
+  const seen = new Set();
+  for (const l of tips.trim().split("\n")) {
+    const [term, vague, trap, ...rest] = l.split("|"), t = TERMS.find((x) => x.term === term);
+    assert.ok(t && vague && trap && !rest.length && !seen.has(term), l); seen.add(term);
+    assert.deepEqual([t.vague, t.trap], [vague, trap], `${term} already has its own tip`);
+    assert.ok(!mentions(vague, t), `${term}: the vague prompt already names it`);
+  }
 });
 test("playbooks link to real words", () => {
   for (const p of PLAYBOOKS) for (const s of p.steps) { assert.equal(s.length, 5); for (const id of s[4]) assert.ok(byId.has(id), `${p.id}: ${id}`); }
