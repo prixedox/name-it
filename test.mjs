@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
+import { apply, current } from "./version.mjs";
 import { AREAS, TERMS, byId } from "./data/index.js";
 import { PLAYBOOKS } from "./data/playbooks.js";
 import { VAGUE } from "./data/vague.js";
@@ -32,6 +34,10 @@ test("every tip belongs to one word of the short lists", () => {
     assert.deepEqual([t.vague, t.trap], [vague, trap], `${term} already has its own tip`);
     assert.ok(!mentions(vague, t), `${term}: the vague prompt already names it`);
   }
+});
+test("offline copy lists the current files", () => {
+  const sw = readFileSync(new URL("sw.js", import.meta.url), "utf8");
+  assert.ok(apply(sw, current()) === sw, "run: node version.mjs");
 });
 test("playbooks link to real words", () => {
   for (const p of PLAYBOOKS) for (const s of p.steps) { assert.equal(s.length, 5); for (const id of s[4]) assert.ok(byId.has(id), `${p.id}: ${id}`); }

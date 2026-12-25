@@ -197,6 +197,7 @@ function build(id) {
 function settings() {
   setup(); app.querySelector("h1").outerHTML = `<h1 tabindex="-1">Settings</h1>`; app.querySelector(".lead").remove();
   app.insertAdjacentHTML("beforeend", `<h2>Your progress</h2><p>It is stored only in this browser. Save a file to move it to another device.</p><p class="row"><button class="btn quiet" data-act="export">Save to file</button><label class="btn quiet">Load from file<input class="sr" type="file" id="import" accept="application/json"></label><button class="btn quiet danger" data-act="reset">Delete progress</button></p><p id="msg" role="status"></p>
+  <h2>Use it as an app</h2>${standalone() ? "<p>It is installed. It also works without internet.</p>" : `${installer ? `<p><button class="btn quiet" data-act="install">Install Name It</button></p>` : ""}<p>${installer ? "Or open" : "Open"} this page on your phone, then choose “Add to Home screen” in the browser menu (Android) or in the Share menu (iPhone). After the first visit it also works without internet.</p><p class="note">On iPhone the installed app keeps its own progress. Save yours to a file first, then load it there.</p>`}
   <h2>Why it works this way</h2><ul class="why"><li><strong>You type each word correctly once per practice, on several days.</strong> This is <a href="https://journals.sagepub.com/doi/full/10.1177/09637214221100484">successive relearning</a>. Recall spread over days also beats recall in one block (<a href="https://link.springer.com/10.1007/s10648-020-09572-8">29 studies</a>).</li>
   <li><strong>The question changes.</strong> You get a situation, a prompt with a gap, an example, or the meaning. <a href="https://www.researchgate.net/publication/321988375_Retrieving_and_applying_knowledge_to_different_examples_promotes_transfer_of_learning">Different examples</a> help you use an idea in new places.</li>
   <li><strong>Every word has a concrete example.</strong> Students who got <a href="https://www.researchgate.net/publication/271922117_The_Power_of_Examples_Illustrative_Examples_Enhance_Conceptual_Learning_of_Declarative_Concepts">examples with definitions</a> understood new terms better than students who reread the definitions. Ready examples also <a href="https://eric.ed.gov/?id=EJ1170236">worked better than ones they made up</a>.</li>
@@ -205,6 +206,8 @@ function settings() {
   <li><strong>New words come from different areas,</strong> because <a href="https://www.sciencedirect.com/science/article/pii/S0346251X26001727">words with similar meanings</a> are slower to learn together.</li>
   <li><strong>Two tracks.</strong> Beginners need examples first, experienced people <a href="https://www.doi.org/10.1007/S10648-007-9054-3">need less help</a>.</li></ul>`);
 }
+let installer = null;
+const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const missing = () => show(`<h1 tabindex="-1">This page does not exist</h1><p><a href="#/">Back to today</a></p>`);
 
 const decode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
@@ -237,6 +240,7 @@ document.addEventListener("click", async (e) => {
   else if (b.dataset.act === "accept") { session.ok = true; record(true); step(); }
   else if (b.dataset.say) { const u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = "en-US"; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }
   else if (b.dataset.pick) { const id = b.dataset.pick, on = state.picked.includes(id); state.picked = on ? state.picked.filter((x) => x !== id) : [...state.picked, id]; save(); b.textContent = on ? "Add to next practice" : "Remove from next practice"; }
+  else if (b.dataset.act === "install") { const i = installer; installer = null; await i.prompt(); await i.userChoice; if (location.hash === "#/settings") settings(); }
   else if (b.dataset.act === "next") advance();
   else if (b.dataset.act === "quit") { session = null; home(); }
   else if (b.dataset.act === "export") { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(state)], { type: "application/json" })); a.download = "name-it-progress.json"; a.click(); URL.revokeObjectURL(a.href); }
@@ -263,3 +267,13 @@ document.addEventListener("toggle", (e) => {
 }, true);
 addEventListener("hashchange", route);
 route();
+
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installer = e; if (location.hash === "#/settings") settings(); });
+if (standalone()) navigator.storage?.persist?.();
+// Offline copy. Off on the developer's own computer, where it would hide fresh edits (add ?sw to test it).
+if ("serviceWorker" in navigator && (!["localhost", "127.0.0.1"].includes(location.hostname) || location.search === "?sw")) {
+  const update = !!navigator.serviceWorker.controller;
+  // A new version is ready: show it now, unless the learner is in the middle of something.
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (update && !session && !duel && !draft && !["#/improve", "#/settings"].includes(location.hash)) location.reload(); });
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => { /* the app works without it */ });
+}

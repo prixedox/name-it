@@ -13,6 +13,6 @@ Static site, no build step, no dependencies, no tracking. Progress stays in the 
 - `core.js`: scheduling, answer matching, prompt checks, plain-language search
 - `demos.js`: interactive canvas demos, `app.js`: views and routing
 
-Add a word: add a row in `data/`, then run the tests. They reject a word without a memory aid, and a situation or example that gives the word away.
+Add a word: add a row in `data/`, then run `node version.mjs` (updates the offline copy) and the tests. They reject a word without a memory aid, and a situation or example that gives the word away.
 
 Fonts: Bricolage Grotesque and Instrument Sans, SIL Open Font License 1.1.

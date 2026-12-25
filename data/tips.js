@@ -150,13 +150,13 @@ Sans-serif|Use a modern font.|Check I, l, 1 and Czech accents before you choose.
 Monospace|Make it look technical.|Long text in it is tiring to read.
 Font pairing|Choose nice fonts.|Two that are almost the same look like a mistake.
 Font weight|Make it stand out.|If half of the page is bold, nothing is.
-Letter spacing|Make the title elegant.|Never stretch normal text in small letters.
+Letter spacing|Make the title elegant.|Do not stretch normal lowercase text much. Very small text can take a little extra space.
 Line length|The article is hard to read.|Set it in characters, not in pixels, so it grows with the font.
 Hue|Change the colour a little.|Equal lightness numbers do not look equally light: yellow looks brighter than blue.
 Saturation|The colours are too much.|Lower it on large areas and keep it on small ones.
 Complementary colors|Use colours that fit together.|In equal amounts they fight. Let one lead.
 Neutral palette|Use some greys.|A slight tint of your main colour makes greys belong to the page.
-Gradient|Make the background less boring.|A purple to blue one is the first sign of an AI-made page.
+Gradient|Make the background less boring.|A purple to blue one is now a cliché of AI-made pages. Choose colours from your own brand.
 Dark mode|Make it black.|Do not only invert. Shadows vanish and strong colours glare.
 Border radius|Make it softer.|The inner corner must be smaller than the outer one, or it looks wrong.
 Skeuomorphism|Make it look real.|Details that look usable but do nothing mislead people.
@@ -200,7 +200,7 @@ Safe area|The button is hidden at the bottom.|Backgrounds should reach the edge,
 Tab bar (mobile)|Add a menu to the app.|It is for places, not for actions such as "Delete".
 Swipe gesture|Make it quick to archive.|Nobody can see it. The same action must exist elsewhere.
 Pull to refresh|Let them reload.|Do not make it the only way to get new data.
-App lifecycle|The app loses my text.|The system may close it without warning. Save before that, not on exit.
+App lifecycle|The app loses my text.|The system may close it without warning. Save while the person types and when the app goes to the background.
 Splash screen|Add an intro with our logo.|An artificial delay only makes people wait.
 Cold start|The app opens slowly.|Measure on an old phone, not on yours.
 In-app purchase|Add payments.|The stores have rules on digital goods and take a share. Read them before you build.
@@ -217,13 +217,13 @@ WebSocket|Make the chat live.|Connections drop all the time. Plan the return, no
 Polling|Keep the data fresh.|A thousand open tabs asking every second is an attack on yourself.
 Status code|Return an error.|401 means "I do not know you", 403 means "I know you, but no".
 Middleware|Add logging everywhere.|Order matters: what stands after sign-in does not see refused visitors.
-CORS|Turn off that browser error.|It protects users in browsers. It does not protect your API from other programs.
+CORS|Turn off that browser error.|The browser blocks other sites from reading answers by default, and CORS makes exceptions. It does not protect your API from other programs.
 Session|Keep them signed in.|End all of them when the password changes.
 Microservice|Split the system so it scales.|One team with five services has five times the operations work.
 Cron job|Run it every night.|Clocks change twice a year. And find out when it did not run.
 Timeout|It hangs sometimes.|After it, you do not know if the other side did the work. Repeating may do it twice.
 Concurrency|Make the downloads faster.|More at once can be slower, or get you blocked.
-Health check|Tell me when it is down.|If it tests the database, a short database failure can restart all your servers.
+Health check|Tell me when it is down.|Do not let the database check trigger restarts. A short database failure could then restart all your servers.
 ORM|Save it to the database.|Look at the queries it creates. A loop can send hundreds.
 Service layer|Clean up the structure.|If it only passes calls on, it is an empty floor.
 Separation of concerns|Make the code nicer.|Too many tiny files are as hard to read as one big one.
@@ -266,7 +266,7 @@ Duplication|Simplify the code.|Two pieces that look the same by chance should st
 Semantic versioning|Release a new version.|A small number is a promise, not a guarantee. Read the changes anyway.
 Changelog|Write what is new.|A list of commits is not one. Write what changes for the user.
 Postmortem|Who broke it?|Looking for the guilty person teaches people to hide mistakes.
-Two-factor authentication|Make sign-in safer.|Codes by SMS are the weakest kind. And plan for a lost phone.
+Two-factor authentication|Make sign-in safer.|Codes by SMS are weaker than an app or a security key, but better than no second step. Plan for a lost phone.
 Passkey|Get rid of passwords.|Recovery is the weak point. An easy reset by email undoes the gain.
 Single sign-on|One login for everything.|If that one account falls, everything behind it falls too.
 OAuth|Connect to their calendar.|Ask for the smallest access. And never ask for their password.
@@ -278,10 +278,10 @@ Phishing|Warn people about bad emails.|Punishing those who clicked means that ne
 Social engineering|Train the staff.|Give them a rule, such as calling back on a known number, not just "be careful".
 Attack surface|Are we safe?|Old test servers and forgotten accounts count too.
 Penetration test|Try to hack us.|You need written permission, also from the hosting provider if its rules ask for it.
-Vulnerability|Is this library dangerous?|A high score does not mean you are affected. Check if you use that part.
+Vulnerability|Is this library dangerous?|A high score does not always mean you are affected. If a fixed version exists, update anyway.
 Personal data|What do we know about users?|An IP address or a customer number can count as well.
 Data anonymization|Remove the names.|Postcode, birth date and gender together often still point to one person.
-Honeypot|Stop the spam.|Browsers may fill the hidden field in for real people. Turn autofill off there.
+Honeypot|Stop the spam.|Browsers and password managers may fill the hidden field for real people. Give it an unusual name, and test it with autofill on.
 Incident response|What if we get hacked?|Keep the plan somewhere you can read when the system is down.
 Container|Make it run everywhere.|What is saved inside is lost when it is replaced. Keep data outside.
 Docker image|The build is too big.|A secret copied in one step stays in it, even if a later step deletes it.
@@ -296,6 +296,6 @@ Autoscaling|Handle more visitors.|Without an upper limit, an attack scales your 
 Horizontal scaling|Add more servers.|The database usually becomes the next limit.
 Vertical scaling|Get a stronger server.|It often needs a restart, and there is a largest size.
 DNS record|Connect my domain.|Old values stay remembered for a while. Lower that time before you move.
-Reverse proxy|Run two sites on one server.|Without the right header, all visitors seem to come from one address.
+Reverse proxy|Run two sites on one server.|Without the right header, all visitors seem to come from one address. Trust that header only when your own proxy sets it, because visitors can fake it.
 SSL certificate|Make the site show as secure.|It proves the address and encrypts the way. A fraud site can have one too.
 `;
