@@ -5,6 +5,7 @@ import { apply, current } from "./version.mjs";
 import { AREAS, TERMS, byId } from "./data/index.js";
 import { PLAYBOOKS } from "./data/playbooks.js";
 import { VAGUE } from "./data/vague.js";
+import second from "./data/second.js";
 import { PAIRS } from "./data/pairs.js";
 import tips from "./data/tips.js";
 import { DEMOS, kit } from "./demos.js";
@@ -63,6 +64,10 @@ test("the last seven days are summed up from the log", () => {
   add("d", true, 2, 3, NOW + 1000);
   assert.deepEqual([lookBack(log, NOW).right, lookBack(log, NOW).asked, lookBack(log, NOW).slipping], [4, 6, ["b"]]);
   assert.equal(lookBack(log, at(-30)).asked, 0);
+});
+test("every advanced word has a second example", () => {
+  for (const t of TERMS) assert.equal(!!t.eg2, t.level === 3, t.id);
+  assert.equal(second.trim().split("\n").length, TERMS.filter((t) => t.eg2).length);
 });
 test("playbooks link to real words", () => {
   for (const p of PLAYBOOKS) for (const s of p.steps) { assert.equal(s.length, 5); for (const id of s[4]) assert.ok(byId.has(id), `${p.id}: ${id}`); }
