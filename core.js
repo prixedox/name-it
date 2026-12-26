@@ -2,8 +2,10 @@
 export const DAY = 86400000;
 // Growing gaps keep the daily workload small; research finds them no better than equal gaps for memory.
 export const INTERVALS = [0, 1, 3, 7, 16, 35, 90];
-export const NEW_PER_DAY = 5;
-const DUE_PER_SESSION = 12;
+/** Daily time in minutes that the learner can choose. */
+export const MINUTES = [5, 10, 20];
+/** Most new words a day, for a daily time. More would come back as repeats that do not fit. */
+export const newPerDay = (minutes) => Math.round(minutes / 2);
 
 export const startOfDay = (ms) => { const d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); };
 const addDays = (ms, n) => { const d = new Date(startOfDay(ms)); d.setDate(d.getDate() + n); return d.getTime(); };
@@ -25,6 +27,15 @@ export function grade(card, ok, track, now, hinted = false) {
 export function stepsFor(card, track) {
   if (!card) return track === "engineer" ? ["type", "write", "reveal"] : ["choose", "reveal"];
   return card.box % 2 === 0 ? ["type", "write", "reveal"] : ["type", "reveal"];
+}
+
+const wordCount = (...texts) => texts.join(" ").split(/\s+/).length;
+/** Estimated seconds for one word: reading at 180 words a minute, 12 s to recall and type, 6 s to choose, 60 s to write a prompt, 3 s for each screen. One review in five is missed and comes back in the same session, as every new word does for beginners. */
+export function secondsFor(term, card, track) {
+  const read = (...texts) => wordCount(...texts) / 3, brief = read(term.def, term.eg, term.eg2 ?? "", term.why);
+  const type = read(term.plain) + 15, reveal = 3 + brief + (card ? 0 : read(term.vague ?? "", term.precise, term.trap ?? ""));
+  const step = { type, reveal, choose: read(term.plain) + 9, write: 63 };
+  return Math.round(stepsFor(card, track).reduce((s, k) => s + step[k], 0) + (!card && track !== "engineer" ? 1 : 0.2) * (type + 3 + brief));
 }
 
 const BLANK = "_____";
@@ -69,22 +80,31 @@ export function isDue(card, now) { return !!card && card.due <= now; }
 
 export const newToday = (state, now) => (state.day?.start === startOfDay(now) ? state.day.count : 0);
 
-/** `extra` asks for more new words after today's share is used up. */
+/** Counts one answered word towards today's new words and today's time. */
+export function countToday(state, term, card, now) {
+  const today = state.day?.start === startOfDay(now) ? state.day : { count: 0, spent: 0 };
+  return { start: startOfDay(now), count: today.count + (card ? 0 : 1), spent: (today.spent ?? 0) + secondsFor(term, card, state.track) };
+}
+
+/** Fills the daily time: words the learner picked, then repeats, then new words if every repeat fits. `extra` asks for one more round after today's time is used up. */
 export function buildSession(terms, state, now, extra = false) {
-  const share = extra ? NEW_PER_DAY : Math.max(0, NEW_PER_DAY - newToday(state, now));
+  const minutes = state.minutes ?? 10, most = newPerDay(minutes), share = extra ? most : Math.max(0, most - newToday(state, now));
+  let left = minutes * 60 - (extra || state.day?.start !== startOfDay(now) ? 0 : state.day.spent ?? 0);
+  const fits = (t) => { const s = secondsFor(t, state.cards[t.id], state.track); if (s > left) return false; left -= s; return true; };
   const inAreas = terms.filter((t) => state.areas.includes(t.area));
-  const due = terms.filter((t) => isDue(state.cards[t.id], now))
-    .sort((a, b) => state.cards[a.id].due - state.cards[b.id].due).slice(0, DUE_PER_SESSION);
   // Take one word from each chosen area in turn, easiest first (engineers start at level 2).
   const rank = (t) => (state.track === "engineer" ? [0, 3, 1, 2][t.level] : t.level);
   const queues = state.areas.map((a) => inAreas.filter((t) => t.area === a && !state.cards[t.id]).sort((x, y) => rank(x) - rank(y)));
   const learned = state.areas.map((a) => inAreas.filter((t) => t.area === a && state.cards[t.id]).length);
   // Words the learner picked come first, whatever their area.
-  const fresh = (state.picked ?? []).map((id) => terms.find((t) => t.id === id)).filter((t) => t && !state.cards[t.id]).slice(0, share);
+  const fresh = (state.picked ?? []).map((id) => terms.find((t) => t.id === id)).filter((t) => t && !state.cards[t.id]).slice(0, share).filter(fits);
+  const waiting = terms.filter((t) => isDue(state.cards[t.id], now)).sort((a, b) => state.cards[a.id].due - state.cards[b.id].due);
+  const stop = waiting.findIndex((t) => !fits(t)), due = stop < 0 ? waiting : waiting.slice(0, stop);
   queues.forEach((q, i) => { queues[i] = q.filter((t) => !fresh.includes(t)); });
-  while (fresh.length < share && queues.some((q) => q.length)) {
+  while (stop < 0 && fresh.length < share && queues.some((q) => q.length)) {
     let best = -1;
     queues.forEach((q, i) => { if (q.length && (best < 0 || learned[i] < learned[best])) best = i; });
+    if (!fits(queues[best][0])) break;
     fresh.push(queues[best].shift());
     learned[best]++;
   }

@@ -2,22 +2,22 @@ import { AREAS, TERMS, byId, slug } from "./data/index.js";
 import { PLAYBOOKS } from "./data/playbooks.js";
 import { VAGUE } from "./data/vague.js";
 import { PAIRS, pairsOf } from "./data/pairs.js";
-import { logAnswer, lookBack, buildSession, checkPrompt, cueFor, grade, hardWords, hint, isDue, matches, newToday, review, search, startOfDay, stepsFor } from "./core.js";
+import { MINUTES, countToday, logAnswer, lookBack, buildSession, checkPrompt, cueFor, grade, hardWords, hint, isDue, matches, review, search, secondsFor, stepsFor } from "./core.js";
 import { mount } from "./demos.js";
 
 const KEY = "name-it.v1", app = document.querySelector("#app");
-const blank = () => ({ track: null, areas: [], cards: {}, picked: [], day: null, mine: {}, notes: {}, mixed: [], log: [] });
+const blank = () => ({ track: null, minutes: 10, areas: [], cards: {}, picked: [], day: null, mine: {}, notes: {}, mixed: [], log: [] });
 /** Pairs the learner mixed up are saved by their two words, so that new pairs in the list do not shift them. */
 const pairKey = (p) => `${p.a.id}+${p.b.id}`;
 const valid = (s) => s && typeof s === "object" && [null, "beginner", "engineer"].includes(s.track) && Array.isArray(s.areas) && s.cards && typeof s.cards === "object";
 function clean(s) {
   const cards = Object.fromEntries(Object.entries(s.cards).filter(([id, c]) => byId.has(id) && Number.isInteger(c?.box) && c.box >= 1 && c.box <= 6 && Number.isFinite(c.due)).map(([id, c]) => [id, { box: c.box, due: c.due, ...(Number.isInteger(c.n) && c.n >= 0 && { n: c.n }), ...(Number.isInteger(c.miss) && c.miss > 0 && { miss: c.miss }) }]));
   const texts = (o) => Object.fromEntries(Object.entries(o ?? {}).filter(([id, text]) => byId.has(id) && typeof text === "string"));
-  return { track: s.track, areas: s.areas.filter((a) => AREAS.some((x) => x.id === a)), cards,
+  return { track: s.track, minutes: MINUTES.includes(s.minutes) ? s.minutes : 10, areas: s.areas.filter((a) => AREAS.some((x) => x.id === a)), cards,
     picked: Array.isArray(s.picked) ? s.picked.filter((id) => byId.has(id)) : [],
     mine: texts(s.mine), notes: texts(s.notes), mixed: Array.isArray(s.mixed) ? s.mixed.filter((k) => PAIRS.some((p) => pairKey(p) === k)) : [],
     log: Array.isArray(s.log) ? s.log.filter((e) => Number.isFinite(e?.d) && byId.has(e.id) && Number.isInteger(e.from) && Number.isInteger(e.to)) : [],
-    day: Number.isFinite(s.day?.start) && Number.isInteger(s.day?.count) ? { start: s.day.start, count: s.day.count } : null };
+    day: Number.isFinite(s.day?.start) && Number.isInteger(s.day?.count) ? { start: s.day.start, count: s.day.count, spent: Number.isFinite(s.day.spent) ? s.day.spent : 0 } : null };
 }
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); return valid(s) ? clean(s) : blank(); } catch { return blank(); } }
 let state = load(), session = null, stops = [], guideTrack = null;
@@ -58,10 +58,12 @@ const weekView = (hard) => {
 function home() {
   if (!state.track || !state.areas.length) return setup();
   const now = Date.now(), due = TERMS.filter((t) => isDue(state.cards[t.id], now)).length, seen = Object.keys(state.cards).length, plan = buildSession(TERMS, state, now), hard = hardWords(state.cards), more = plan.length ? 0 : buildSession(TERMS, state, now, true).length;
+  const back = plan.filter((id) => state.cards[id]).length, wait = due - back, minutes = Math.max(1, Math.round(plan.reduce((s, id) => s + secondsFor(byId.get(id), state.cards[id], state.track), 0) / 60));
   const mixed = state.mixed.slice(-3).reverse().map((k) => PAIRS.find((p) => pairKey(p) === k));
   const next = Object.values(state.cards).map((c) => c.due).filter((d) => d > now).sort((a, b) => a - b)[0];
-  show(`<h1 tabindex="-1">${plan.length ? "Today’s practice" : "Nothing left for today"}</h1>
-  ${plan.length ? `<p class="lead">${due ? `${Math.min(due, 12)} to repeat, ` : ""}${plan.length - Math.min(due, 12)} new. About ${Math.max(2, Math.round(plan.length * 0.9))} minutes.</p><p><button class="btn" data-act="start">Start practice</button></p>`
+  show(`<h1 tabindex="-1">${plan.length ? "Today’s practice" : wait ? "Done for today" : "Nothing left for today"}</h1>
+  ${plan.length ? `<p class="lead">${[back && `${back} to repeat`, plan.length - back && `${plan.length - back} new`].filter(Boolean).join(", ")}. About ${minutes} ${minutes === 1 ? "minute" : "minutes"}.</p>${wait ? `<p>${wait} more ${wait === 1 ? "word waits" : "words wait"} for the next days. New words start again when the repeats fit into your ${state.minutes} minutes a day. <a href="#/settings">Change the time</a></p>` : ""}<p><button class="btn" data-act="start">Start practice</button></p>`
+    : wait ? `<p class="lead">${wait} more ${wait === 1 ? "word waits" : "words wait"} to be repeated. The oldest come first tomorrow.</p><p><button class="btn quiet" data-act="more">Practise ${more} more now</button></p>`
     : `<p class="lead">${next ? `The next words come back on ${new Date(next).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}.` : ""} ${more ? "A short practice every day works better than a long one once a week." : `You have started every word in your areas. <a href="#/settings">Add an area</a>.`}</p>${more ? `<p><button class="btn quiet" data-act="more">Learn ${more} more now</button></p>` : ""}`}
   ${hard.length ? `<h2>Words you keep missing</h2><p class="wordlist">${hard.slice(0, 10).map((id) => wordLink(byId.get(id))).join(" ")}</p><p><button class="btn quiet" data-act="hard">Practise ${hard.length === 1 ? "it" : "them"} now</button></p><p class="note">Extra practice does not change when a word comes back. A word leaves this list when you know it.</p>` : ""}
   ${weekView(hard)}
@@ -81,6 +83,7 @@ function setup() {
   <form id="setup"><fieldset><legend>How much have you built before?</legend>
   <label class="pick"><input type="radio" name="track" value="beginner" ${state.track !== "engineer" ? "checked" : ""}><span><strong>I am new to this</strong>You guess from four words, see an example, then type the word from memory.</span></label>
   <label class="pick"><input type="radio" name="track" value="engineer" ${state.track === "engineer" ? "checked" : ""}><span><strong>I build software already</strong>You answer from memory and write the prompt first. Words you know get skipped quickly.</span></label></fieldset>
+  <fieldset><legend>How much time do you have a day?</legend>${MINUTES.map((m) => `<label class="chip"><input type="radio" name="minutes" value="${m}" ${state.minutes === m ? "checked" : ""}><span>${m} minutes</span></label>`).join("")}<p class="note">Repeats come first. New words fill the rest, so you never collect more than you can repeat.</p></fieldset>
   <fieldset><legend>What do you want to build?</legend>${groups.map((g) => `<div class="group"><h3>${g}</h3>${AREAS.filter((a) => a.group === g).map((a) => `<label class="chip"><input type="checkbox" name="area" value="${a.id}" ${(state.areas.length ? state.areas : ["prompting"]).includes(a.id) ? "checked" : ""}><span>${esc(a.name)}</span></label>`).join("")}</div>`).join("")}</fieldset>
   <p class="error" role="alert" hidden>Choose at least one area.</p><button class="btn">Save and continue</button></form>`);
 }
@@ -127,7 +130,7 @@ function record(ok) {
   const s = session, id = s.t.id, now = Date.now();
   if (s.retry) return;
   if (s.drill) { if (ok) s.right++; return; }
-  if (!state.cards[id]) { state.day = { start: startOfDay(now), count: newToday(state, now) + 1 }; state.picked = state.picked.filter((x) => x !== id); }
+  state.day = countToday(state, s.t, s.prev, now); state.picked = state.picked.filter((x) => x !== id);
   state.cards[id] = grade(s.prev, ok, state.track, now, s.hinted); state.log = logAnswer(state.log, id, ok, s.prev, state.cards[id], now); if (ok) s.right++; save();
 }
 function answer(ok, text, typed = false) {
@@ -289,7 +292,7 @@ document.addEventListener("click", async (e) => {
 });
 document.addEventListener("submit", (e) => {
   e.preventDefault(); const f = e.target;
-  if (f.id === "setup") { const d = new FormData(f), areas = d.getAll("area"); if (!areas.length) { f.querySelector(".error").hidden = false; return; } state.track = d.get("track"); state.areas = areas; save(); if (location.hash && location.hash !== "#/") location.hash = "#/"; else route(); }
+  if (f.id === "setup") { const d = new FormData(f), areas = d.getAll("area"); if (!areas.length) { f.querySelector(".error").hidden = false; return; } state.track = d.get("track"); state.minutes = Number(d.get("minutes")); state.areas = areas; save(); if (location.hash && location.hash !== "#/") location.hash = "#/"; else route(); }
   if (f.id === "note") { const v = f.querySelector("textarea").value.trim(), id = f.dataset.id; if (v) state.notes[id] = v; else delete state.notes[id]; save(); document.querySelector(".remember").outerHTML = remember(byId.get(id)); f.querySelector("#noted").textContent = v ? "Saved." : "Removed."; return; }
   if (f.id === "improve") { draft = f.querySelector("textarea").value.trim(); if (draft) { drawReview(); document.querySelector("#review").focus(); } }
   if (f.id === "type") { const v = f.querySelector("input").value.trim(); if (e.submitter?.name === "dunno") return answer(false, ""); if (v) answer(matches(v, session.t), v, true); }

@@ -9,7 +9,7 @@ import second from "./data/second.js";
 import { PAIRS } from "./data/pairs.js";
 import tips from "./data/tips.js";
 import { DEMOS, kit } from "./demos.js";
-import { logAnswer, lookBack, cues, cueFor, hardWords, hint, NEW_PER_DAY, grade, stepsFor, buildSession, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
+import { logAnswer, lookBack, cues, cueFor, hardWords, hint, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
 
@@ -111,10 +111,27 @@ test("every word has several different questions that do not give it away", () =
 test("new words have a daily share, picked words come first", () => {
   const st = { track: "beginner", areas: ["ui"], cards: {}, picked: ["finance/vat"], day: null };
   assert.ok(buildSession(TERMS, st, NOW).includes("finance/vat"));
-  st.day = { start: startOfDay(NOW), count: NEW_PER_DAY };
+  st.day = { start: startOfDay(NOW), count: newPerDay(10) };
   assert.equal(buildSession(TERMS, st, NOW).length, 0);
-  assert.equal(buildSession(TERMS, st, NOW, true).length, NEW_PER_DAY);
-  assert.equal(buildSession(TERMS, st, NOW + DAY).length, NEW_PER_DAY);
+  assert.equal(buildSession(TERMS, st, NOW, true).length, newPerDay(10));
+  assert.equal(buildSession(TERMS, st, NOW + DAY).length, newPerDay(10));
+});
+test("practice fits the daily time, repeats come before new words, nothing piles up", () => {
+  const time = (ids, st) => ids.reduce((s, id) => s + secondsFor(byId.get(id), st.cards[id], st.track), 0);
+  for (const track of ["beginner", "engineer"]) for (const minutes of MINUTES) {
+    const st = { track, minutes, areas: AREAS.map((a) => a.id), cards: {}, picked: [], day: null };
+    let worst = 0;
+    for (let d = 0; d < 120; d++) {
+      const now = NOW + d * DAY, ids = buildSession(TERMS, st, now), due = TERMS.filter((t) => st.cards[t.id]?.due <= now);
+      assert.ok(time(ids, st) <= minutes * 60, `${track} ${minutes}: day ${d} is too long`);
+      if (due.some((t) => !ids.includes(t.id))) assert.ok(ids.every((id) => st.cards[id]), "no new words while repeats wait");
+      worst = Math.max(worst, ...due.map((t) => (now - st.cards[t.id].due) / DAY));
+      ids.forEach((id, i) => { const card = st.cards[id]; st.day = countToday(st, byId.get(id), card, now); st.cards[id] = grade(card, (i + d) % 5 !== 0, track, now); });
+      assert.deepEqual(buildSession(TERMS, st, now), [], `${track} ${minutes}: day ${d} is finished after one practice`);
+    }
+    assert.ok(worst <= 4, `${track} ${minutes}: a word came ${worst} days late`);
+    assert.ok(Object.keys(st.cards).length > minutes * 3, `${track} ${minutes}: only ${Object.keys(st.cards).length} words started`);
+  }
 });
 test("session mixes areas and puts due words in", () => {
   const cards = { "feel/hitstop": { box: 1, due: NOW - DAY }, "feel/juice": { box: 2, due: NOW + DAY } };
