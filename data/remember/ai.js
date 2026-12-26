@@ -5,7 +5,7 @@ Constraint|"Cook dinner for four, under 200 Kč, without an oven."|From Latin "t
 Context|"It is cold" means one thing about soup and another about Siberia.|Latin "woven together": the threads around a sentence that give it meaning.
 Few-shot examples|You show a new baker three finished rolls and say "now make twenty like these".|A shot is one try or sample. A few shots means a few samples.
 Output format|"Give me the recipe as a shopping list, not as a story."|Format is the shape something is poured into, like a cake tin.
-Reference|You bring the hairdresser a photo: "this fringe, but not this colour".|You refer the other person to something that already exists.
+Reference|You bring the hairdresser a photo: "this fringe, but not this colour".|To refer is to point to something. You point at a cake in the window: "Like that one, but smaller."
 Success check|After changing a bulb, you flip the switch before putting the ladder away.|The question is not "did you do it?" but "does the light come on?".
 Scope|The painter was hired for the kitchen, so the hall stays untouched.|Like the view through a rifle scope: only what is in the circle.
 Decomposition|Moving house becomes: pack books, book a van, move the bed, clean.|De-compose: take apart what was composed, as Lego back into bricks.
@@ -29,7 +29,7 @@ Counterexample|"All birds fly." "And the penguin?"|An example that runs counter 
 Negative example|A cooking teacher shows a burnt pancake: "this is what too much heat does".|Like a photo negative: it shows the shape by showing the opposite.
 Iteration|A potter smooths the cup a little on each turn of the wheel.|Latin "iterum" means again.
 Open question|The wedding plan is ready, except that nobody has decided between band and DJ.|Open like a door that nobody has closed yet.
-Assumption|You bring wine to a host who, it turns out, does not drink.|You "take on" something as true without checking.
+Assumption|You bring wine to a host who, it turns out, does not drink.|You assume the milk is in the fridge, and you find out at breakfast.
 Devil's advocate|Before buying the house, a friend is asked to list everything wrong with it.|The Church had an official who argued against making someone a saint.
 Steelman|Before criticising the plan, you explain it so well that its author says "exactly".|The opposite of a straw man, which is weak and easy to knock over.
 First principles|Instead of copying other batteries, you ask what the raw materials cost.|Principle comes from "beginning": you start from the ground floor.
@@ -58,7 +58,7 @@ Auto memory|A good waiter remembers that you do not eat onions, though you never
 Path-scoped rule|"Take off your shoes" is written on the door of the gym, not at the school entrance.|The scope is limited to one path of folders.
 Headless mode|A dishwasher runs at night while everybody sleeps.|A computer without a screen is called headless: no face to look at.
 Sandbox|Children build and destroy whatever they want, and the sand stays inside the frame.|Taken directly from the playground.
-Human in the loop|The autopilot flies, but the captain confirms the landing.|The work goes around in a loop, and a person stands at one point of it.
+Human in the loop|The autopilot flies, but the captain confirms the landing.|A factory belt that stops at one person's desk until they press the green button.
 Orchestrator|A wedding planner sends tasks to the cook, florist and band, and joins the results.|Like a conductor: plays no instrument, but leads the orchestra.
 Parallel agents|Three friends each clean one room at the same time.|Parallel lines run side by side and never touch.
 Agent loop|Taste the soup, add salt, taste again, stop when it is right.|A circle of act, look, adjust, and around again.
@@ -66,7 +66,7 @@ Tool use|Asked for 17% of 4,382, somebody takes a calculator instead of guessing
 Checkpoint|A video game saves just before the boss, so you do not start from zero.|A point where you check in and can come back to.
 Commit|You sign and date a page of the lab notebook. From now on it counts.|To commit is to bind yourself: this version is official.
 Branch|A writer copies the chapter to try another ending, and the original stays.|Like a branch from a tree trunk, which can grow on its own.
-Pull request|"I have finished my part of the wiki page. Please look and take it over."|You request that the others pull your changes in.
+Pull request|"I have finished my part of the wiki page. Please look and take it over."|You stand at the door with your changes and ask: please pull them in.
 Merge conflict|Two people corrected the same sentence on two printouts, each differently.|Two lanes merge into one, and two cars want the same spot.
 Gitignore|A label on the box in the hall: "do not pack this".|Literally: things Git should ignore.
 Dry run|Firefighters practise with the hose, but without water.|The expression is linked to fire crews practising without water.
@@ -75,20 +75,20 @@ Stop condition|"Look for the keys for ten minutes, and then call the locksmith."
 Spec-driven development|The house follows the drawing. If you want a window, change the drawing first.|The specification sits in the driver's seat, and the code is the passenger.
 Vibe coding|You describe a game on Saturday evening, it runs, and you never open the files.|Named by Andrej Karpathy in 2025: you "give in to the vibes".
 Slop|An article with a perfect layout that says nothing in 800 words.|Slop is the wet leftover food given to pigs.
-Overengineering|A coffee machine with an app, an account and updates, just for hot water.|Too much engineer for the size of the problem.
+Overengineering|A coffee machine with an app, an account and updates, just for hot water.|A crane to hang one picture on the wall.
 Plugin|You add an ad blocker to the browser.|You plug it in, like a lamp in a socket.
-Aspect ratio|A cinema screen is wide, and a phone video is tall.|Aspect is how something looks, ratio is width against height.
+Aspect ratio|A cinema screen is wide, and a phone video is tall.|Aspect is the look of a thing. Old televisions were nearly square, cinemas are wide: that is their ratio.
 Depth of field|In a portrait, the eyes are sharp and the trees behind are mush.|Imagine a field of grass: how deep into it is the grass sharp?
 Focal length|From the same spot, one lens shows the whole stadium and another only the goalkeeper.|The distance in the lens to the point where light meets, the focus.
 Rule of thirds|The horizon sits a third from the top, and the boat a third from the left.|Cut the picture like a cake into three parts each way.
 Key light|In an interview, one strong lamp from the left shapes the face.|Key as in most important, like a key witness.
 Golden hour|Wedding photographers pull the couple outside shortly before sunset.|The light really is golden, and it lasts about an hour.
 Negative space|The FedEx logo hides an arrow in the gap between E and x.|The subject is positive, and everything that is not it is negative.
-Camera angle|Seen from the floor, even a cat looks like a monster.|The angle between the lens and the subject.
-Shot size|A film shows the whole street, then the man, then only his trembling hand.|How large the person is in the shot.
-Style reference|All children's books of one series look drawn by the same hand.|You refer the model to a style, not to a subject.
-Camera movement|The view slowly glides down the hotel corridor behind a child on a tricycle.|The camera travels, not only the actors.
-Inpainting|A restorer repaints only the damaged corner of an old picture.|Painting in, inside the existing picture.
+Camera angle|Seen from the floor, even a cat looks like a monster.|A child looks up at adults, a bird looks down. Same subject, another angle.
+Shot size|A film shows the whole street, then the man, then only his trembling hand.|Stand near a person and you see only the face. Step back, and the shot takes in the shoes.
+Style reference|All children's books of one series look drawn by the same hand.|You show the tailor a jacket: cut mine like this one, but for me.
+Camera movement|The view slowly glides down the hotel corridor behind a child on a tricycle.|Imagine you are the camera: you walk, turn your head, nod or go around.
+Inpainting|A restorer repaints only the damaged corner of an old picture.|Painting in: you fill a hole in the wall and paint only that spot, not the whole room.
 Bokeh|Christmas lights behind a face become big soft circles.|From Japanese "boke", blur.
 Backlighting|A singer stands before a bright spotlight, and you see only a glowing outline.|The light is at the back.
 Softbox lighting|Online shop photos show a mug with hardly any shadow.|A lamp in a box of white cloth, which makes the light soft.
@@ -112,7 +112,7 @@ Outpainting|A portrait cropped at the chest gets new shoulders and a room around
 Upscaling|A small photo from an old phone is prepared for a poster.|You scale it up.
 Seed|In Minecraft, two players type the same number and get the same world.|From one seed the same plant grows every time.
 Negative prompt|"A beach without people, without text, without a frame", written in a separate field.|A shopping list of what not to buy.
-Character sheet|An animation studio pins up drawings of the hero from front, side and back.|One sheet of paper that all artists look at.
+Character sheet|An animation studio pins up drawings of the hero from front, side and back.|Like police photos, front and side, so that everyone recognises the same face.
 Storyboard|Before filming, the scenes hang on the wall as a comic.|The story pinned to a board, a method known from the Disney studio.
 Establishing shot|The film shows New York from above, and only then an office.|It establishes where we are.
 Jump cut|A YouTuber's head skips a little to the side in mid-speech.|The picture jumps, because a piece of time is missing.
@@ -124,7 +124,7 @@ Vector database|You hum a melody, and the app finds similar songs, not the same 
 Chunking|A cookbook is cut by recipes, not by every tenth line.|A chunk is a thick piece, as of bread or cheese.
 Reranking|A recruiter picks fifty CVs quickly, then reads them properly and orders the best five.|Rank again: the first order was only rough.
 Hybrid search|A librarian looks both by exact title and by "something like Harry Potter".|A hybrid car has two engines. This has two ways of finding.
-Evals|The same forty exam questions are given to each new version of the bot.|Short for evaluations.
+Evals|The same forty exam questions are given to each new version of the bot.|Short for evaluations. A school test for the AI: the same questions after each change.
 Golden dataset|A teacher's key with checked right answers.|Like a gold standard: the thing everything else is measured by.
 LLM as judge|One pupil marks the tests of another by the teacher's key.|The model sits in the judge's chair instead of the player's.
 Fine-tuning|A trained pianist spends a month only on jazz.|Like a radio: the station is found, now you turn the knob a little.
@@ -136,7 +136,7 @@ Model routing|The reception sends a cold to the nurse and a broken leg to surger
 Inference|Training is years at school. This is answering one question at work.|To infer: to draw a conclusion from what you learned.
 Latency budget|Of two seconds, the search may use 0.3 and the writing 1.5.|You spend milliseconds as money, until the wallet is empty.
 Citation|After the claim there is a small number leading to page 14.|Latin "citare", to call: you call a witness.
-Conversation memory|On your second visit, the assistant already knows that you are vegetarian.|What stays after the talk has ended.
+Conversation memory|On your second visit, the assistant already knows that you are vegetarian.|A good waiter remembers what you ordered last time.
 Escalation|"I will connect you with my manager."|From escalator: the case rides one floor up.
 Red teaming|A bank hires people who try to trick its own bot.|In military games, the red team played the enemy.
 Data leakage|The bot tells one patient what another one is being treated for.|Like a pipe: something drips where it should not.

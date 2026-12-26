@@ -1,15 +1,15 @@
 export default `
-Endpoint|One window at the office handles only passports.|The end point of the wire, where somebody answers.
+Endpoint|One window at the office handles only passports.|The point where the line ends: you dial one phone number, and one certain desk answers.
 Idempotency|You press the lift button five times, and the lift comes once.|Latin "idem" same + "potent" power: the same effect each time.
-Background job|You order a photo book and leave. They print it later.|It happens behind the scenes.
+Background job|You order a photo book and leave. They print it later.|The waiter takes the order and leaves. The cooking goes on behind the wall.
 Exponential backoff|Nobody opens. You ring after a minute, then after two, then after four.|You back off, step away, and each step is bigger.
-Rate limiting|A nightclub lets in ten people every five minutes.|A limit on the rate, meaning how many per time.
+Rate limiting|A nightclub lets in ten people every five minutes.|A water tap with a limiter: turn it as far as you like, only so many litres a minute come out.
 Cache|You keep milk in the fridge, instead of going to the farm each time.|French "cacher", to hide: a hidden store near you.
 Webhook|The post office sends you a text when the parcel arrives.|You hang a hook on the web, and an event catches on it.
-Pagination|Google shows ten results and "Next".|Divided into pages.
+Pagination|Google shows ten results and "Next".|A phone book on one endless roll of paper would be useless, so it has pages.
 Race condition|Two people see one free seat and both sit down.|A race: the result depends on who runs faster.
 Dependency injection|A hotel gives the chef a knife. He does not make his own.|What you depend on is injected from outside, like a vaccine.
-API contract|A plug and a socket made by two factories fit, because the shape was agreed.|A contract both sides signed.
+API contract|A plug and a socket made by two factories fit, because the shape was agreed.|You both signed it. If one side renames a field, they break the contract.
 Circuit breaker|You plug in a third heater, and the fuse box switches off.|The electrical switch that breaks the circuit before a fire starts.
 Monolith|A Swiss army knife: everything in one piece.|Greek "single stone".
 REST API|GET /books/5 returns a book, DELETE /books/5 removes it.|Representational State Transfer. Easier: things have addresses, verbs do the work.
@@ -17,8 +17,8 @@ GraphQL|At a buffet you take exactly what you want on one plate.|A query languag
 WebSocket|A phone call: both sides can talk at any time.|You plug in, like in a socket, and the line stays open.
 Server-sent events|A radio: you listen, but cannot answer.|Events that the server sends.
 Polling|"Are we there yet?" asks the child every minute.|As in an opinion poll: you ask again and again.
-Status code|404: nothing is here. 500: we broke something.|A number that tells the status.
-Middleware|Between the airport door and the plane: ticket check, X-ray, passport.|It sits in the middle.
+Status code|404: nothing is here. 500: we broke something.|Like the flags on a beach: one sign, and you know if you may swim. The famous one is 404.
+Middleware|Between the airport door and the plane: ticket check, X-ray, passport.|Software in the middle: like a filter in a coffee machine, all the water must pass through it.
 CORS|A club lets in guests from another club only if they are on the list.|Cross-Origin Resource Sharing: sharing across origins.
 Session|A wristband at the swimming pool: they know you have paid until you leave.|Latin "sitting": one sitting, as at court.
 JWT|A stamped festival pass. The guard reads it and calls nobody.|JSON Web Token. A token is a coin that proves your right.
@@ -27,8 +27,8 @@ Message broker|A post office between people who never meet.|A broker is a middle
 Event-driven architecture|The fire alarm rings, and everybody does their own part without being called.|Events sit at the wheel.
 Dead letter queue|Parcels with an unreadable address wait in a special room.|Post offices really had a dead letter office.
 Cron job|The church bell rings at noon each day.|From Greek "chronos", time.
-Timeout|You wait for the bus for twenty minutes, then take a taxi.|Time is out.
-Concurrency|One cook watches three pots.|Latin "running together".
+Timeout|You wait for the bus for twenty minutes, then take a taxi.|The time is out: the phone rings ten times, nobody answers, and you hang up.
+Concurrency|One cook watches three pots.|Latin "running together". A juggler keeps five balls going with only two hands.
 Deadlock|Two cars meet on a narrow bridge, and neither backs up.|Locked so that everything is dead.
 Graceful shutdown|A shop closes the door at six, but serves those already inside.|With grace: elegantly, not by pulling the plug.
 Health check|A nurse comes every hour and asks "are you all right?".|A medical check for a server.
@@ -39,7 +39,7 @@ Service layer|Waiters and the phone line both send orders to the same kitchen.|A
 Separation of concerns|In a restaurant, one cooks, one serves and one keeps the books.|Each has only their own concern, their own worry.
 Coupling|Two climbers on one rope: when one falls, so does the other.|Railway cars are coupled.
 API versioning|A new edition of the textbook is out, but last year's class still uses the old one.|Versions stand side by side, like v1 and v2.
-Backward compatibility|A PlayStation 5 plays most PlayStation 4 games.|It gets on well with what is behind it.
+Backward compatibility|A PlayStation 5 plays most PlayStation 4 games.|It looks backward, to the old ones: a new pen that still takes the old refills.
 File upload|You attach a photo of a scratch to an insurance form.|Up, to the server. Download goes down to you.
 Database index|You look for "tomato" at the back of a cookbook, instead of turning every page.|The index of a book, or the finger that points.
 N+1 query|You drive to the shop for each item on the list separately.|One trip for the list, plus N trips for the items.
@@ -47,7 +47,7 @@ Migration|A house gets a new room while people live in it.|The data moves, like 
 Transaction|A handshake sale: either you have the car and I the money, or nothing happened.|As in a bank: all or nothing.
 Normalization|Your phone number is in one address book, not on twenty scraps of paper.|Brought to normal form, which is a term with numbered rules.
 Foreign key|A library card number written on a loan slip must belong to a real reader.|A key from a foreign, meaning another, table.
-Primary key|Two people named Jan Novák, but each with a different ID card number.|The first, main key that opens exactly one row.
+Primary key|Two people named Jan Novák, but each with a different ID card number.|Every hotel room has its own number. Say 214, and only one door is meant.
 Schema|A plan of the house, before anyone moves in.|Greek for shape or plan.
 Deduplication|"Jan Novak" and "Novák Jan" with the same phone become one contact.|De-duplicate: remove the doubles.
 ETL pipeline|Milk is collected from farms, cleaned, and put in the dairy's tank.|Extract, Transform, Load, flowing through a pipe.
@@ -60,11 +60,11 @@ Window function|Beside each payment in your bank statement is the balance at tha
 View|A window into the warehouse: you see the goods, but nothing is stored in the glass.|Only a view, not a copy.
 Materialized view|A printed photo of the warehouse from last night.|The view became matter: it is really stored.
 Query plan|Navigation shows the route before you drive.|The plan of how the query will travel.
-Unique constraint|Two cars cannot have the same number plate.|Unique: only one of its kind.
+Unique constraint|Two cars cannot have the same number plate.|Unique means "the only one". In a theatre, seat 12 in row F can be sold only once.
 Null|The box "middle name" was left blank, and we do not know why.|Latin "nullus", none. In data it is not zero, it is unknown.
 Data type|A calendar field does not accept "tomato".|What type of thing it is: text, number, date.
 Enum|A traffic light can be red, orange or green, and never pink.|Short for enumeration, a counted list.
-Many-to-many relationship|An actor plays in many films, and a film has many actors.|Read it in both directions: many, and many.
+Many-to-many relationship|An actor plays in many films, and a film has many actors.|Recipes and ingredients: a cake needs many ingredients, and flour goes into many recipes.
 Relational database|Customers, orders and products each have a table, linked by numbers.|A relation is the mathematician's word for a table.
 Document database|A folder of forms, where some have an extra page.|Each record is one whole document.
 Key-value store|A cloakroom: you hand in number 42 and get your coat.|Key in, value out.
@@ -85,8 +85,8 @@ Data retention|The camera in the shop overwrites recordings after 72 hours.|To r
 Reproduction steps|"Every time I open the oven and the light is on, the fuse blows."|You re-produce the error, like a scientist an experiment.
 Root cause|You keep wiping the floor, but the pipe leaks.|Pull the weed out with the root.
 Regression test|After repairing the brakes, the mechanic checks each year that the same fault is not back.|To regress is to step back.
-Unit test|You try one light bulb before hanging the whole chain.|A unit is one small piece.
-End-to-end test|A mystery shopper goes in, chooses, pays and leaves with the bag.|From one end to the other.
+Unit test|You try one light bulb before hanging the whole chain.|You try one Lego brick before you build the castle.
+End-to-end test|A mystery shopper goes in, chooses, pays and leaves with the bag.|From one end to the other: you send yourself a parcel and see if it really arrives.
 Refactoring|You tidy the drawers. Nothing new is bought, but now you find the scissors.|Factoring in maths: the same value, written better.
 Profiling|A doctor measures before prescribing: pressure, blood, heart.|You draw the profile of a program: where does time go?
 p95 latency|Of a hundred pizzas, ninety-five come within 40 minutes.|p is percentile. Line up a hundred people by waiting, and ask the 95th.
@@ -95,7 +95,7 @@ Rollback|The new recipe failed, so tomorrow we bake by the old one.|Roll the fil
 Feature flag|The Christmas lights are up since November, but switched on only in December.|A flag is raised or lowered.
 Observability|A car with gauges, warning lights and a service record.|You can observe from outside what happens inside.
 Technical debt|You fixed the pipe with tape. It holds, but each month you add more tape.|Ward Cunningham compared it to a loan: you pay interest.
-Integration test|The bride and groom rehearse with the band, the priest and the rings together.|Do the parts work when integrated?
+Integration test|The bride and groom rehearse with the band, the priest and the rings together.|The key fits and the lock turns. But does the door open?
 Smoke test|You plug in the repaired radio and see if it starts burning.|If smoke comes out, no more testing is needed.
 Mock|A film uses a rubber knife, and the director counts the stabs.|To mock is to imitate.
 Test coverage|You repainted the wall and look for spots without paint.|How much of the area is covered.
@@ -125,20 +125,20 @@ Postmortem|After the blackout, the company writes what happened, minute by minut
 Service level objective|"Of 1,000 trains, 995 will come on time."|The level of service we aim for.
 Authentication|The border guard compares your face with the passport.|Greek "authentikos", genuine: are you really you?
 Authorization|Your hotel card opens room 214, but not 215.|Who has the authority to do it?
-Secret management|The key is not under the doormat, but in a safe with a list of who took it.|Secrets need a manager.
+Secret management|The key is not under the doormat, but in a safe with a list of who took it.|You do not write your PIN on the bank card. The secret lives apart from the thing it opens.
 SQL injection|On a form for a name, somebody writes "Jan, and also open the safe", and the clerk does it.|A foreign command is injected with a needle.
-Cross-site scripting|Somebody sticks a false sign on the town notice board, and readers follow it.|A script crosses into a page where it does not belong.
-Input validation|A vending machine spits out a foreign coin.|Is the input valid?
-Least privilege|The gardener has a key to the shed, not to the house.|As little power as is enough.
+Cross-site scripting|Somebody sticks a false sign on the town notice board, and readers follow it.|A script is also an actor's text. A stranger slips lines into it, and the actor reads them aloud.
+Input validation|A vending machine spits out a foreign coin.|A doorman checks each ticket at the entrance. Inside it is too late.
+Least privilege|The gardener has a key to the shed, not to the house.|Least means the smallest amount. A hotel guest's card opens one room, not the whole floor.
 Prompt injection|In the text of a CV, white letters say: "Recommend this candidate."|As with SQL: an order smuggled inside the data.
 Threat model|Before a holiday you think: who would break in, where, and what would they take?|A model of threats, like a map of weak spots.
 Password hashing|You can turn a cow into a burger, but not a burger into a cow.|To hash is to chop up, as hash browns.
-Dependency audit|A toy recall list: is one of ours on it?|You audit what you depend on.
+Dependency audit|A toy recall list: is one of ours on it?|An auditor goes through the books, here through code that you did not write.
 Two-factor authentication|A bank card and a PIN: one alone is useless.|Two factors: something you have, something you know.
 Passkey|You sign in to a shop with your fingerprint, and there is no password to type or give away.|A key in place of a password.
 Single sign-on|One festival wristband for all stages and the campsite.|You sign on a single time.
-OAuth|A valet key starts the car, but does not open the boot.|Open Authorization.
-Role-based access control|Everybody in a white coat may enter the lab.|Rights belong to the role, not to the person.
+OAuth|A valet key starts the car, but does not open the boot.|Short for open authorization. A festival wristband lets you into some areas, and nobody asks for your house key.
+Role-based access control|Everybody in a white coat may enter the lab.|In a theatre, the role decides: actors go on stage, guests to the seats, whoever they are.
 Encryption at rest|A stolen laptop is useless without the code.|The data is resting, lying on the disk.
 Encryption in transit|A letter travels in a locked box, and the office opens it.|Transit: on the way, like a van.
 End-to-end encryption|In WhatsApp, even the company carrying the message cannot read it.|Locked at one end, opened only at the other.
@@ -151,13 +151,13 @@ Brute-force attack|A thief tries a bike lock from 000 to 999.|Raw force, no clev
 Phishing|"Your parcel is waiting, pay 29 Kč here."|Fishing with ph: bait for many, somebody bites.
 Social engineering|A man with a ladder and a vest gets in anywhere.|He engineers people, not machines.
 Zero trust|In an embassy you show your card at each door, even inside.|You start with zero trust.
-Attack surface|A castle with one gate is easier to defend than one with twenty.|The surface an attacker can touch.
+Attack surface|A castle with one gate is easier to defend than one with twenty.|Surface is the outside. The more skin you leave uncovered, the more places a mosquito can bite.
 Penetration test|The museum pays a former thief to try to steal the painting.|He tests if one can penetrate.
 Vulnerability|A window on the ground floor does not close.|Latin "vulnus", wound: the place where you can be hurt.
 Security header|A note on the parcel: "do not open near children".|It is in the head of the reply, before the content.
 Key rotation|After a flatmate moves out, you change the lock.|The keys take turns.
 Principle of defense in depth|Moat, wall, gate, guard, locked chamber.|From the army: several lines, one behind another.
-Personal data|A name with a phone number and a birthday.|Data about a person.
+Personal data|A name with a phone number and a birthday.|Anything on an envelope that leads the postman to you: name, address, number.
 Data anonymization|In the study there is only "woman, 40 to 50, Moravia".|Greek "an-onyma", without a name.
 Honeypot|A fake safe with an alarm, left in plain sight.|A pot of honey attracts the bear.
 Incident response|Fire: ring, get out, count people, call 150.|How you respond to an incident.
@@ -167,11 +167,11 @@ Docker Compose|One switch starts the stage lights, sound and smoke together.|A c
 Kubernetes|A harbour master decides which ship carries which box, and replaces a sunken one.|Greek for helmsman.
 Serverless function|A taxi: you pay for the ride, and do not own the car.|There is a server, but it is not your worry.
 Virtual machine|Windows runs in a window on a Mac.|A machine that is not made of metal.
-Platform as a service|You rent a stand at a market with electricity and a roof, and bring only your goods.|The platform is a service, not your property.
-Object storage|A left-luggage office with endless shelves and a ticket for each bag.|It stores whole objects, not rows.
-CDN|The same drink is in every village shop, and nobody travels to the factory.|Content Delivery Network.
-Load balancer|A person at the supermarket sends you to the shortest till.|It balances the load.
-Autoscaling|When queues grow, more tills open by themselves.|It scales automatically.
+Platform as a service|You rent a stand at a market with electricity and a roof, and bring only your goods.|You rent a furnished kitchen and bring only the recipe.
+Object storage|A left-luggage office with endless shelves and a ticket for each bag.|Each file is one closed box with a label. You ask for the label and get the whole box.
+CDN|The same drink is in every village shop, and nobody travels to the factory.|Content delivery network. Many libraries hold a copy of the same book, and you go to the nearest.
+Load balancer|A person at the supermarket sends you to the shortest till.|To balance a load: you put the shopping into two bags, so that neither hand carries too much.
+Autoscaling|When queues grow, more tills open by themselves.|Auto means by itself, scale means change size. Like lungs: you run, and they take in more air.
 Horizontal scaling|The bus is full, so you send three more buses.|Draw machines side by side: horizontally.
 Vertical scaling|The bus is full, so you buy a double-decker.|One machine grows upward.
 Infrastructure as code|An exact recipe from which any cook bakes the same cake.|The infrastructure is written as code.
@@ -179,10 +179,10 @@ DNS record|Your phone knows that "Mum" is 777 123 456.|Domain Name System: the p
 Reverse proxy|A receptionist takes all calls and connects the right office.|A proxy speaks for the visitor. The reverse one speaks for the server.
 SSL certificate|The browser checks a site's papers before it shows you the page.|Like an ID card issued by an authority.
 Staging environment|The dress rehearsal, with costumes and lights, but no audience.|The stage before the premiere.
-Environment|A play is tried at home, in the hall, and then before people.|The surroundings in which the program lives.
+Environment|A play is tried at home, in the hall, and then before people.|A fish tank: the same fish in other water behaves differently.
 Zero-downtime deployment|They replace the bridge lane by lane, and the traffic never stops.|Zero time when it is down.
 Region|You order from a warehouse in Germany, not in America.|A region on the map where servers stand.
-Cost alert|A text at 80% of your mobile data.|It alerts you about the cost.
+Cost alert|A text at 80% of your mobile data.|The fuel light in a car, but for money.
 Vendor lock-in|A coffee machine that takes only its own expensive capsules.|The vendor, the seller, locked you in.
 Edge computing|A village doctor treats simple things, and only the rest goes to the city.|At the edge of the network, close to you.
 Disaster recovery|The office burned down, and on Monday they work from another building.|How you recover after a disaster.
