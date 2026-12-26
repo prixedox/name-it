@@ -5,7 +5,7 @@ Constraint|"Cook dinner for four, under 200 Kč, without an oven."|From Latin "t
 Context|"It is cold" means one thing about soup and another about Siberia.|Latin "woven together": the threads around a sentence that give it meaning.
 Few-shot examples|You show a new baker three finished rolls and say "now make twenty like these".|A shot is one try or sample. A few shots means a few samples.
 Output format|"Give me the recipe as a shopping list, not as a story."|Format is the shape something is poured into, like a cake tin.
-Reference|You show the hairdresser a photo from a magazine: "like this, but shorter".|To refer is to point to something. You point at a cake in the window: "Like that one, but smaller."
+Reference|You show the hairdresser a photo from a magazine: "like this, but shorter".|Latin "referre", to carry back: whenever you are unsure, you go back to the sample and compare.
 Success check|After changing a bulb, you flip the switch before putting the ladder away.|The question is not "did you do it?" but "does the light come on?".
 Scope|The painter was hired for the kitchen, so the hall stays untouched.|Like the view through a rifle scope: only what is in the circle.
 Decomposition|Moving house becomes: pack books, book a van, move the bed, clean.|De-compose: take apart what was composed, as Lego back into bricks.
@@ -15,7 +15,7 @@ Interview prompt|You tell the architect: "First ask me twenty questions, one at 
 Grounding|A journalist writes only what is in the recorded interview, with the minute noted.|Like an electrical ground: the claim is connected to something solid.
 Hallucination|A tourist guide who does not know the statue invents a king and a date.|The model "sees" something that is not there, with full confidence.
 Rubric|Figure skating judges give separate points for jumps, spins and presentation.|From Latin for red: headings and rules in old books were written in red ink.
-System prompt|A shop assistant gets the house rules before the first customer walks in.|It sets up the whole system, not one message. Like a briefing before the shift.
+System prompt|A shop assistant gets the house rules before the first customer walks in.|Like the rules of a board game: read before the first move, and valid for every turn after it.
 Role prompting|"Read this contract as a suspicious lawyer would."|You hand the model a role, like a theatre director hands out a script.
 Zero-shot prompt|"Translate this menu", with nothing else shown.|Here a "shot" is one example. A new cook gets an order without ever seeing a finished plate.
 Chain of thought|A pupil writes down each line of the calculation, not only the result.|Each thought is a link, and the next one hangs on it.
@@ -29,7 +29,7 @@ Counterexample|"All birds fly." "And the penguin?"|Counter means against: one sm
 Negative example|A cooking teacher shows a burnt pancake: "this is what too much heat does".|Like a no-smoking sign: it shows the unwanted thing clearly, with a red line through it.
 Iteration|A potter smooths the cup a little on each turn of the wheel.|Latin "iterum" means again.
 Open question|The wedding plan is ready, except that nobody has decided between band and DJ.|Open like a door that nobody has closed yet.
-Assumption|You bring wine to a host, because surely everybody drinks wine.|You assume the milk is in the fridge, and you find out at breakfast.
+Assumption|You bring wine to a host, because surely everybody drinks wine.|Latin "sumere", to take: you take it as true that there is milk at home, and nobody has looked.
 Devil's advocate|Before buying the house, a friend is asked to list everything wrong with it.|The Church had an official who argued against making someone a saint.
 Steelman|Before criticising the plan, you explain it so well that its author says "exactly".|The opposite of a straw man, which is weak and easy to knock over.
 First principles|Instead of copying other batteries, you ask what the raw materials cost.|Principle comes from "beginning": you start from the ground floor.
@@ -41,7 +41,7 @@ Step-back question|Before choosing a tile colour, you ask what a bathroom should
 Tie-breaker|Equal on points? The team with more goals goes through.|Two friends want different films, so they toss a coin.
 Agent|You tell a travel office "get me to Rome by Friday", and they search, book and fix problems.|Latin "agere", to act. It acts for you, it does not only talk.
 CLAUDE.md|A note on the fridge for every new babysitter: allergies, bedtime, wifi.|A plain text (.md) file with the reader's name on it.
-Skill|A recipe card in a box: each card teaches one dish, and the cook takes it out only when somebody orders it.|You teach it once, and the AI "can" it from then on.
+Skill|A recipe card in a box: each card teaches one dish, and the cook takes it out only when somebody orders it.|A skill is learned once and used only when needed, like swimming: you forget it until you meet water.
 Hook|A car that beeps each time you open the door with the lights on.|You hang your own action on a hook that sticks out of the process.
 Subagent|You send an assistant to the archive, and they return with one page, not ten boxes.|Sub means under: an agent working under another one.
 Plan mode|The builder shows you the drawing before touching the wall.|Like a car in park: the engine runs, but nothing moves yet.
@@ -63,7 +63,7 @@ Orchestrator|A wedding planner sends tasks to the cook, florist and band, and jo
 Parallel agents|Three friends each clean one room at the same time.|Parallel lines run side by side and never touch.
 Agent loop|Taste the soup, add salt, taste again, stop when it is right.|Parking: reverse a little, look in the mirror, turn the wheel, and again, until the car is in.
 Tool use|Asked for 17% of 4,382, somebody takes a calculator instead of guessing.|The brain stays the same, but now it has hands.
-Checkpoint|A video game saves just before the boss, so you do not start from zero.|A point where you check in and can come back to.
+Checkpoint|A video game saves just before the boss, so you do not start from zero.|On a mountain climb, a camp halfway up: if a storm comes, you return there, not to the valley.
 Commit|You sign and date a page of the lab notebook. From now on it counts.|To commit is to bind yourself: this version is official.
 Branch|A writer copies the chapter to try another ending, and the original stays.|Like a branch from a tree trunk, which can grow on its own.
 Pull request|"My version of the wiki page is ready. Please look at my changes before they go into the real one."|You stand at the door with your changes and ask: please pull them in.
@@ -131,12 +131,12 @@ Fine-tuning|A trained pianist spends a month only on jazz.|Like a radio: the sta
 Prompt caching|A teacher does not read the whole textbook again before every question.|A cache is a hidden store. The start of the prompt is kept there.
 Streaming|The words appear while the AI is still thinking of the rest.|Water flows in a stream, not in one bucket.
 Guardrails|The bank's bot says "I cannot advise on that", instead of recommending shares.|The rails beside a mountain road: you may drive, but not fall off.
-Fallback|The lift is broken, so there are the stairs.|Something to fall back on.
+Fallback|The lift is broken, so there are the stairs.|When the front line of an army breaks, the soldiers fall back to a second line prepared behind them.
 Model routing|The reception sends a cold to the nurse and a broken leg to surgery.|A router sends each packet down the right road.
 Inference|Training is years at school. This is answering one question at work.|To infer: to draw a conclusion from what you learned.
 Latency budget|Of two seconds, the search may use 0.3 and the writing 1.5.|You spend milliseconds as money, until the wallet is empty.
 Citation|After the claim there is a small number leading to page 14.|Latin "citare", to call: you call a witness.
-Conversation memory|On your second visit, the assistant already knows that you are vegetarian.|A good waiter remembers what you ordered last time.
+Conversation memory|On your second visit, the assistant already knows that you are vegetarian.|An old friend never asks about your birthday again: you told them once, years ago.
 Escalation|"I will connect you with my manager."|From escalator: the case rides one floor up.
 Red teaming|A bank hires people who try to trick its own bot.|In military games, the red team played the enemy.
 Data leakage|The bot tells one patient what another one is being treated for.|Like a pipe: something drips where it should not.

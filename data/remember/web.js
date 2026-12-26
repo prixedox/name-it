@@ -35,7 +35,7 @@ Radio button|Card, cash or transfer: choose one.|On old car radios, pressing one
 Placeholder text|"Search flights, hotels..." in pale letters.|A coat on a cinema seat holds the place until the real person comes.
 Confirmation dialog|"Really empty the bin? This cannot be undone."|The hairdresser lifts the scissors to your long hair and asks: "Really all of it?"
 Command palette|In VS Code, Ctrl+Shift+P opens a box where you type what you want.|A painter's palette: all colours at hand in one place.
-Infinite scroll|On Instagram you never reach the end.|Scroll forever, like an endless parchment.
+Infinite scroll|On Instagram you never reach the end.|Old books were scrolls, long rolls of paper. Imagine one that you unroll and never reach the end.
 Data table|A bank statement you can sort by amount.|Like a card player's table: you sort your cards, pick some out and turn over the next ones.
 Bulk action|You tick 40 emails and delete them with one click.|In bulk: in large amounts, as goods without packing.
 Drag and drop|You pull a photo from the desktop into an email.|A cat drags a mouse across the garden and drops it on your doormat.
@@ -45,10 +45,10 @@ Hover state|A link gets underlined when the mouse rests on it.|A helicopter hove
 Touch target|The tiny x of an advert that you never hit.|A target for your finger, and a big one is easier to hit.
 White space|The Google home page is almost empty.|Space without ink. It need not be white.
 Contrast ratio|Black on white is 21 to 1, pale grey on white under 2 to 1.|A ratio compares two numbers: how bright against how dark.
-Line height|A school exercise book with wide lines is easier to read than a dictionary.|The height one line gets for itself.
+Line height|A school exercise book with wide lines is easier to read than a dictionary.|Shelves in a bookcase: the height from one shelf to the next decides if things look squeezed or airy.
 Type scale|Headings 40, 28 and 20, text 16, notes 14.|Like a musical scale: fixed steps, no notes between.
 Grid|A newspaper page where every article starts on the same columns.|Like squared paper under the page.
-Elevation|A dragged card gets a larger shadow, as if lifted.|How many metres above the ground?
+Elevation|A dragged card gets a larger shadow, as if lifted.|An elevator lifts people above the ground. Elevation lifts a card above the page.
 Staggered animation|Dancers start one after another, and a wave runs through the row.|Staggered starts: runners do not all leave at once.
 Spring animation|A pulled list jumps back past its place and settles.|After a speed bump, a car bounces on its springs and then settles. No clock decides when.
 Micro-interaction|The thumb jumps up slightly when you like a post.|Micro, tiny: one click, one small answer.
@@ -79,7 +79,7 @@ Brutalism|A website like a printed form: black lines, no decoration.|French "bé
 Minimalism|One chair in a white room.|A hiker lays out all their things and packs only what they cannot walk without.
 Editorial layout|A fashion report with a huge title and a wide photo.|Editors make magazines, and it looks like one.
 Bento grid|Apple's summary slides with tiles of different sizes.|A Japanese lunch box with compartments.
-Above the fold|On a newsstand you see only the upper half of the paper.|Newspapers lie folded, and the top half sells them.
+Above the fold|On a newsstand you see only the upper half of the paper.|Fold a letter in half: what you can read without opening it is above the fold.
 Iconography|All pictograms at the Olympics are drawn in one style.|Greek: "eikon" picture + "graphein" to write.
 Baseline alignment|In "20 °C" the big number and small letter stand on the same line.|The base line on which letters stand, as in an exercise book.
 Visual weight|A small black dot balances a large pale square.|Imagine the page on a scale: which side drops?
@@ -104,7 +104,7 @@ Re-render|One letter changed, and the whole poster is painted again.|Re- means a
 Prop drilling|A note is passed through six pupils who do not care about it.|You drill through floor after floor to get the cable down.
 Controlled input|A parent holds the bicycle: the child cannot turn without them.|A puppet lifts its arm only when the hand above pulls the string.
 Client-side routing|In Gmail you go from inbox to a message without a white flash.|The scenery changes on the stage, and the audience stays in the same seats.
-Single-page application|Google Maps never loads "another page".|A stage where the scenery changes, but you stay in one theatre.
+Single-page application|Google Maps never loads "another page".|A magic book with a single page: you never turn it, the text on it just changes.
 Static site generation|A bakery bakes in the night and sells ready bread all day.|A statue is carved once and stands the same for everyone. Nobody carves a new one when you arrive.
 Flexbox|Passengers on one bench move closer or further as people sit down.|A rubber band around a row of books: the row stretches and shrinks with the space.
 CSS grid|A chessboard: every piece has a row and a column.|Manhattan on a map: avenues run one way, streets the other, and every block has its place.
@@ -120,22 +120,22 @@ Service worker|A doorman takes your parcels, even when you are not at home.|A ho
 Progressive web app|You add a web page to the phone's home screen, and it opens without a browser bar.|It progresses: the better the device, the more it can do.
 Bundle|Sticks tied into one packet.|You tie all the laundry into one sheet and carry it down once, not sock by sock.
 Tree shaking|You use one tool, so the other ninety stay at home.|Shake the tree, and the dead leaves fall off.
-Largest Contentful Paint|The clock stops when the big photo of the article is finally there.|Paint: the browser paints. It measures the largest thing with content.
+Largest Contentful Paint|The clock stops when the big photo of the article is finally there.|A painter works on a wall. You note the time when the largest picture is painted.
 ARIA label|A blind user hears "Close window" where others see only x.|Accessible Rich Internet Applications: a label for ears.
 Alt text|"A child blows out six candles", read aloud instead of a photo.|The alternative to the picture.
 Error boundary|One fuse blows in the kitchen, and the rest of the flat has light.|A ship with watertight walls inside: one room floods, and the ship sails on.
 Internationalization|A form is built so that any language, currency and date format can be put in later, without touching the code.|i18n: between i and n there are 18 letters.
 Web component|A video player tag that works on any page.|A standard light bulb: it fits any lamp, whoever made the lamp.
-TypeScript type|A label on a jar says "sugar, 1 kg", so nobody pours in milk by mistake.|What type of thing may go in here?
+TypeScript type|A label on a jar says "sugar, 1 kg", so nobody pours in milk by mistake.|A toy box with holes: the star block goes only through the star hole. Each hole takes one type.
 Native app|The iPhone camera, made only for the iPhone.|A native speaks the local language without an accent.
 Cross-platform|One game sold for iPhone and Android from one project.|One suitcase that you can take on the train, the plane and the bus.
 Push notification|"Your parcel arrives today" lights up the locked phone.|The server pushes it to you. You did not pull.
 Permission prompt|"Allow this app to use the microphone?"|To prompt is to push someone to speak. The phone asks, and waits for your yes or no.
-Safe area|Text on a printed card stays 5 mm from the edge.|Inside it, nothing gets cut off.
+Safe area|Text on a printed card stays 5 mm from the edge.|On a railway platform you stand behind the yellow line. In that area you are safe from the train.
 Tab bar (mobile)|Instagram has home, search and profile at the bottom.|A bar of tabs under your thumb.
 Swipe gesture|You flick a photo left on Tinder.|Like wiping a table with a finger.
 Pull to refresh|You drag the inbox down, let go, and it checks for mail.|You pull the handle of a slot machine, let go, and new pictures roll in.
-Offline-first|You take notes on a plane, and they are in the cloud after landing.|First think of the case without a network.
+Offline-first|You take notes on a plane, and they are in the cloud after landing.|A cottage with its own well: you drink from it first, and the town water pipe is only a bonus.
 Background sync|You close the app in a tunnel, and the photos send themselves at home.|You drop a letter in the postbox and go home. It leaves when the van comes.
 Conflict resolution|Two people renamed the same contact on two phones.|A judge resolves the conflict: who is right?
 App lifecycle|You take a call, and the game pauses by itself.|Birth, sleep, waking, death of an app.

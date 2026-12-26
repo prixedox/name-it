@@ -6,7 +6,7 @@ Hook (writing)|"My grandfather was buried twice."|A fishing hook: once it is in,
 Executive summary|The minister reads half a page, and the other ninety are for the office.|The boss reads it in the lift: one page, one decision.
 Active voice|"The dog bit the postman", not "the postman was bitten".|The doer is active: "Tom broke the window." In "The window was broken", Tom can hide.
 Copy editing|"Its" becomes "it's", and "e-mail" is written the same way on every page.|In publishing, copy means the text.
-Search intent|Somebody who types "tap drips" wants a repair, not the history of taps.|A person types "drill". Do they want to buy one, or stop the neighbour? Intent is the why.
+Search intent|Somebody who types "tap drips" wants a repair, not the history of taps.|Intent is what you intend to do. Somebody types "pizza": to order one now, or to bake one?
 A/B test|Half the visitors see a green button, half an orange one.|Two lemonade recipes, A and B, poured to guests at random: which glasses come back empty?
 Objection handling|"Too expensive?" "It pays for itself in four months, here is the sum."|From court: "Objection!" And you answer.
 Headline|"Man bites dog", in big letters at the top of the front page.|The line at the head of the page.
@@ -43,7 +43,7 @@ Median|Five people by height: it is the third one.|Latin for middle, like a road
 Correlation|The taller the person, the bigger the shoes, usually.|Co-relation: they go together, but nobody says why.
 Cohort analysis|All who started school in 2015 are followed until they finish.|A cohort was a unit of the Roman army, marching together.
 Baseline|You weigh yourself before the diet begins.|The base line on a court, from which you start.
-Conversion rate|Of 200 people in the shop, 14 bought something.|A hundred people look in the shop window. How many turn from lookers into buyers?
+Conversion rate|Of 200 people in the shop, 14 bought something.|To convert is to change into something else: of a hundred caterpillars, how many become butterflies?
 Funnel|1,000 saw it, 200 clicked, 40 filled in the form, 9 paid.|Wide at the top, narrow at the bottom.
 Sample size|"Nine out of ten dentists" sounds good until you ask how many dentists they talked to.|How large the sample is, the spoon you taste the soup with.
 Sensitivity analysis|A ten percent higher rent sinks the cafe, while dearer milk hardly matters.|You touch each tooth in turn: at which one does the patient jump? That one is sensitive.
@@ -60,11 +60,11 @@ Distribution|You ask not only how tall people are on average, but how the height
 Confidence interval|A poll says 24%, give or take 3.|You throw a wide net, not a spear: the fish is probably somewhere inside.
 Statistical significance|You throw heads ten times in a row and begin to suspect the coin.|One wet footprint may be chance. A whole row of them to the window means somebody was here.
 Regression analysis|Each extra square metre adds about 80,000 to the price of the flat.|Galton saw children of very tall parents "regress" toward the average.
-Forecast|From the last three summers, the ice cream seller works out how much to order for July.|Fore means before: the baker looks at past Saturdays and decides how much to bake for the next one.
+Forecast|From the last three summers, the ice cream seller works out how much to order for July.|Fore means before: a weather forecast tells you about the rain before the first drop falls.
 Segmentation|Morning coffee people, lunch people, weekend families.|Cut into segments, like an orange.
 Sampling bias|A survey about the internet, made on the internet.|Bias is a slant: the sample leans to one side.
 Confounding variable|Coffee drinkers get more lung cancer, because more of them smoke.|Latin "to pour together": two causes get mixed up.
-Missing data|The thermometer was broken from the 3rd to the 9th of May.|The gaps in the table are information too.
+Missing data|The thermometer was broken from the 3rd to the 9th of May.|A jigsaw puzzle with three pieces lost: you see the holes, and can only guess what was there.
 Data cleaning|"Praha", "PRAHA " and "Prague" become one city.|Like washing vegetables before cooking.
 Data dictionary|A sheet explains that "D7" means days since the last purchase.|The legend of a map: without it, who knows what the small blue triangle means?
 Dashboard|Speed, fuel and temperature at one glance.|First a board that kept mud, dashed up by horses, off the carriage driver. Later it held a car's dials.
@@ -74,15 +74,15 @@ Scatter plot|Each person is one dot: height to the right, weight up.|Dots scatte
 Heatmap|A map of a football pitch glows red where the player ran most.|A thermal camera shows a house in winter: windows glow where the heat escapes, walls stay dark.
 Causal inference|The new law came, and there were fewer accidents. Was it thanks to the law, or would it have happened anyway?|The cock crows, and the sun rises. Would it rise without the cock?
 Grain|Is one line a whole receipt, or one roll on it?|How fine is it ground: flour or gravel?
-MVP|Before opening a restaurant, you sell one dish from a stall and see if people come back.|Minimum Viable Product: the smallest thing able to live.
+MVP|Before opening a restaurant, you sell one dish from a stall and see if people come back.|Viable means able to live: a seedling with two leaves is tiny, but it is already alive.
 User story|"As a parent I want to see the lunch menu, so that I do not cook the same."|A tiny story whose hero is the user.
-Specification|A joiner gets a drawing with measures, wood and type of hinges.|A tailor's sheet with the measurements: specific numbers, not "make it nice".
+Specification|A joiner gets a drawing with measures, wood and type of hinges.|Specific is the opposite of vague: not "a cake", but "chocolate, 24 cm, no nuts, 12 candles".
 Non-goal|"This trip is not about museums."|A goal that you crossed out on purpose, so that nobody runs towards it.
 Prioritization|In an ambulance, the bleeding one goes first, the bruised one waits.|Prior means earlier. The house is on fire: first the children, then the documents, the television last.
 Freemium|Spotify is free with adverts, and paid without them.|Free + premium.
-Churn|A gym gains 50 members in January and loses 40 by March.|To churn is to stir hard, as in making butter: nothing stays in place, and customers splash out.
+Churn|A gym gains 50 members in January and loses 40 by March.|To churn is to stir hard, as in making butter. While you stir, some customers fly out of the bowl.
 Pre-mortem|"It is a year from now, and the wedding was a disaster. Why?"|Pre means before: the doctor looks for the cause of death while the patient can still be saved.
-Standard operating procedure|In every branch of the burger chain, the same page on the wall says how to make the burger, step by step.|The burger is the same in Prague and in Tokyo, because both kitchens follow one sheet.
+Standard operating procedure|In every branch of the burger chain, the same page on the wall says how to make the burger, step by step.|Surgeons count their tools before and after every operation, always in the same way, whoever is on duty.
 Stakeholder|A new playground: parents, neighbours, the town hall and the builder.|Everybody who holds a stake, a share, in the thing.
 Roadmap|This spring the app, in summer payments, next year abroad.|A map for a car trip: which towns come first, not each turn of the wheel.
 Backlog|A pile of unironed clothes.|A big log at the back of the fire, waiting to burn.
@@ -142,7 +142,7 @@ Lead|A woman at the fair left her card and asked about prices.|A lead is a trail
 Lead qualification|"Do you own the house, or rent it?" asks the solar panel salesman first.|Before the race come the qualifying rounds: not everyone gets to the start.
 Sales pipeline|Eight in talks, three with an offer, one signing on Friday.|Deals flow through a pipe, and some drip out.
 Cold email|"We have not met, but I noticed that your shop has no English menu."|Cold: the relationship has not been warmed up.
-Elevator pitch|You meet an investor between the ground floor and the eighth.|You must finish before the lift stops.
+Elevator pitch|You meet an investor between the ground floor and the eighth.|Elevator is American for lift. To pitch is to throw, as in baseball: one quick throw of your idea.
 Discovery call|"Tell me how you do it today", and then twenty minutes of silence.|A doctor asks where it hurts before writing the prescription.
 Follow-up|"I found the photo of the kitchen we talked about."|You planted a seed. Now you come back to water it.
 Upsell|"For ten more you get a large one."|Sell up: you came for a normal room, and the hotel offers one with a sea view, two floors up.
@@ -167,7 +167,7 @@ Profit margin|From a 50 Kč coffee, 8 Kč is left after everything.|The margin i
 Markup|Bought for 40, price tag 100.|The seller chalks the cost on a board, then marks a higher number above it: up from the cost.
 Break-even point|After the 61st cup, the cafe finally starts earning.|You come out even: no win, no loss.
 Fixed costs|The gym pays the same rent in empty July as in full January.|Fixed means it does not move. A yearly train pass costs the same for two trips or two hundred.
-Variable costs|Each additional pizza needs another box and more cheese.|Flour: the more bread you bake, the more you buy.
+Variable costs|Each additional pizza needs another box and more cheese.|Variable means it varies, it changes: like a taxi meter, it climbs with every kilometre.
 Budget|Food 8,000, rent 15,000, fun 2,000.|Old French "bougette", a small leather bag.
 Variance analysis|Petrol cost 4,000 more: half due to price, half due to extra trips.|The soup is not like grandma's, so you find out why: more salt, less time on the stove.
 Balance sheet|House 5 million, mortgage 3 million, own 2 million.|Two sides of a scale must balance.
@@ -210,7 +210,7 @@ GDPR|Thanks to this European law, you can write to a shop: "Send me everything y
 Legal basis|The shop may keep your address because it must deliver the parcel, and it may send you the newsletter because you said yes. It needs one such reason each time.|A base is what a statue stands on. Take it away, and the statue falls.
 Informed consent|Before surgery, the doctor explains the risks, and you sign.|You say yes to the cake after the waiter has told you about the nuts.
 Intellectual property|A recipe, a logo, a song and an invention can all belong to somebody, though you cannot hold any of them in your hand.|A fence around an idea. You cannot touch it, but it has an owner.
-Compliance|The bakery keeps temperature records for the hygiene inspector.|To comply is to obey. The inspector comes with a list, and you can tick each line.
+Compliance|The bakery keeps temperature records for the hygiene inspector.|To comply is to obey: at the pool you shower first, wear a cap and do not run.
 Company culture|Does everybody leave at five, or only when the boss does?|Like the culture of a country: nobody wrote it down.
 Learning objective|"After the lesson the pupil can tell the time on a clock with hands."|The flag on top of the hill. You see it before you start to walk.
 Lesson plan|5 minutes riddle, 15 reading, 20 group work, 5 summary.|A recipe for 45 minutes: what comes when, and what you need on the table.

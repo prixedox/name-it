@@ -4,7 +4,7 @@ Screen shake|A giant steps, and the whole picture trembles.|As if somebody bumpe
 Coyote time|In Celeste you can still jump a moment after running off the platform.|Wile E. Coyote runs past the cliff and falls only when he looks down.
 Input buffering|You press the next move slightly early in a fighting game, and it still comes out.|A buffer is a waiting room: the press sits there until its turn.
 Easing|A lift slows down gently before your floor.|The movement eases in and out, it takes it easy.
-Squash and stretch|A rubber ball gets flat on the ground and long in flight.|One of Disney's twelve principles of animation. The name says it all.
+Squash and stretch|A rubber ball gets flat on the ground and long in flight.|Press a water balloon and it goes wide. Pull it and it goes long. The water inside stays the same.
 Knockback|In Smash Bros., the more damage you have, the further you fly.|A knock on the chest, and you land two steps back.
 Juice|In Peggle, the last peg brings slow motion, fireworks and Ode to Joy.|A ripe fruit: a small squeeze, and juice runs everywhere.
 Animation cancelling|You throw the grenade and dodge before the arm finishes its swing.|You start to wave at a stranger, notice your mistake, and scratch your head instead.
@@ -36,17 +36,17 @@ Camera punch|On a critical strike, the view jumps a little closer to the enemy a
 Look-ahead camera|When Sonic runs fast to the right in Sonic CD, he is drawn more to the left, so you see what is coming.|On a night walk, you point the torch at the path in front of you, not at your shoes.
 Rumble pattern|The pad beats in your palms like a heart: two short pulses, a pause, two short pulses.|A rumble is a distant thunder, and its rhythm is a pattern.
 Input lag|You press the button, and the character jumps a moment later.|To lag is to stay behind.
-Core loop|Monster Hunter: hunt, collect parts, make better armour, hunt something bigger.|The core of an apple, going around in a loop.
+Core loop|Monster Hunter: hunt, collect parts, make better armour, hunt something bigger.|The core is the middle of an apple. Take away this circle of actions, and nothing holds the game.
 Telegraphing|A boss in Dark Souls raises the axe high above his head before he strikes.|He sends you a telegram: "attack coming, stop".
-Difficulty curve|Portal teaches one trick per room, and only then mixes them.|Draw difficulty against time, and look at the shape.
+Difficulty curve|Portal teaches one trick per room, and only then mixes them.|A ski school starts on a gentle slope, then a steeper one. Drawn on paper, the hills make a curve.
 Sink and faucet|Quests pour gold in, and repairs and auction fees drain it.|A bathroom: the faucet fills, the sink drains. Watch the water level.
 Progression|First a wooden sword, then an iron one, then a horse, then your own castle.|Latin "to step forward".
-Risk and reward|Stay one more floor in the dungeon with full pockets, or leave now?|Two sides of one coin: more danger, more gold.
+Risk and reward|Stay one more floor in the dungeon with full pockets, or leave now?|The sweetest cherries hang on the thinnest branches: climb further out, or stay safe with the sour ones.
 Vertical slice|One finished mission is shown to the publisher, though the other twenty do not exist.|Cut a cake from top to bottom: each layer is in one piece.
 Greyboxing|A level from plain blocks, where a tower is a tall cube.|Boxes, still grey, because nobody has painted them.
 Emergent gameplay|In Zelda: Breath of the Wild, people build flying machines nobody planned.|It emerges, comes to the surface, like an island from the sea.
 Onboarding|The first screen of Super Mario Bros. teaches you to jump without a word.|You help new passengers on board the ship.
-Prestige|In Cookie Clicker you give up all cookies for heavenly chips.|You give up wealth for honour. The Call of Duty series made the word common.
+Prestige|In Cookie Clicker you give up all cookies for heavenly chips.|You give up wealth for honour: sell the whole bakery, keep one gold star on the door, and start again.
 Dominant strategy|Everyone in the tournament plays the same character.|Term from game theory: it dominates, it beats all others whatever happens.
 Game bible|All the writers of a long series share one thick file: who is whose sister, how magic works, which words nobody says.|The holy book of the project: when in doubt, look inside.
 Game mechanic|In Tetris you rotate falling shapes.|A machine's working part: turn it, and something happens.
@@ -79,7 +79,7 @@ Global illumination|A white room with a red carpet has slightly pink walls.|Hold
 Ambient occlusion|The corner between wall and ceiling is slightly darker than the middle.|Occlude is to block: the surrounding (ambient) light cannot get in.
 Rim light|In a concert photo, a thin bright line runs around the singer's hair.|The rim is the edge, as of a glass.
 Bloom|Headlights in fog have a big shining cloud around them.|The light opens like a flower.
-Field of view|A horse sees almost all the way around itself, and you see only about half of the circle.|A horse with blinkers sees a narrow field, without them a wide one.
+Field of view|A horse sees almost all the way around itself, and you see only about half of the circle.|Look through a paper tube: a tiny circle. Take it away, and the whole field is in view.
 Camera dead zone|Mario takes two steps left, and the picture does not move at all.|A dog on a long lead sniffs around. Its owner moves only when the lead goes tight.
 Parallax|From a train, the fence rushes by and the hills hardly move.|Greek "change of position": near things shift more when you move.
 Silhouette|You recognise Pikachu or Batman from a black shadow alone.|Named after Étienne de Silhouette, a French minister when cut-paper portraits were popular.
@@ -95,7 +95,7 @@ Roughness|A new car is a mirror, and a brick is not.|Wind touches a calm lake, a
 Albedo|Fresh snow is nearly white and coal nearly black, whatever the light.|Latin for whiteness. Astronomers use it for how bright a planet is.
 Light baking|Sunlight on the floor is painted into the picture, and it stays when you move the lamp.|Baked like bread: ready ahead, and you cannot change it afterwards.
 Shadow acne|A smooth floor is suddenly covered with zebra stripes.|Ugly spots on the skin of the object.
-Fog|In Silent Hill you see a few metres, and the rest is grey.|It also hid what the old console could not draw.
+Fog|In Silent Hill you see a few metres, and the rest is grey.|On a misty morning, the nearest tree is dark, the next one pale, and the third one gone.
 Vignette|Old photos are darker towards the corners.|French "little vine": a decoration around the edges of a page.
 Chromatic aberration|Around a white window frame there is a thin red and blue edge.|Chroma is colour, aberration is going off the path: colours wander apart.
 Motion blur|You photograph a passing train, and the carriages are smeared into one long stripe.|Wave your hand fast before your eyes: five fingers become one pale fan.
@@ -104,13 +104,13 @@ Anti-aliasing|The sloping roof line is smooth, not a staircase.|Aliasing is the 
 Cel shading|Zelda: The Wind Waker looks like a cartoon, though it is 3D.|From celluloid, the clear sheets on which cartoons were painted.
 Pixel art|Stardew Valley characters are made of visible little squares.|Pixel = picture element. Art placed one by one.
 Dithering|Return of the Obra Dinn makes greys from only black and white dots.|To dither is to hesitate: the dots cannot decide between two colours.
-Color palette|A painter puts eight paints on the board and mixes nothing else.|The board a painter holds.
+Color palette|A painter puts eight paints on the board and mixes nothing else.|A football club uses the same two or three colours on everything: shirts, scarves, flags, even the bus.
 Billboard|In old Doom, a medkit on the floor looks the same from whichever side you walk up to it.|Like an advertising board: flat, and turned to the viewer.
 Sprite sheet|Twelve poses of a running dog in one picture file.|A sprite is a small fairy floating over the background, and a sheet holds many.
 Tileset|Bathroom floor: a few kinds of squares, and any pattern you want.|Rubber stamps with a tree, a house and a road: with ten of them, a child prints a whole town.
 Z-fighting|A carpet and the floor flicker through each other as you walk.|Two surfaces fight for the same depth, the z axis.
 Occlusion culling|A stage crew does not light the scenery behind the closed curtain.|To cull is to remove from the herd: what is hidden goes out.
-Particle system|Snow, sparks and smoke in one fire scene.|A system that controls thousands of tiny parts.
+Particle system|Snow, sparks and smoke in one fire scene.|A particle is a little part. In a fountain you do not steer each drop, you only turn the tap.
 Decal|A bullet leaves a hole on the wall, as if glued on.|From the French word for transfer stickers, like on model planes.
 Focal point|In a grey street, one door glows yellow.|Latin "focus" means fireplace: the spot where everyone looked.
 Readability|Even from the other end of the map, in a second, you know who is running at you and what they can do.|A road sign at 130 km/h: you have half a second to read it.
@@ -135,7 +135,7 @@ Spatial audio|With headphones, you turn your head toward the footsteps.|With clo
 Low-pass filter|Music from the neighbour's flat: you hear only the bass.|A low bridge over the road: low cars pass, and tall trucks stay behind.
 Voice direction|"Say it as if you had just found out, but do not want to show it."|A film director does not change the words. She tells the actor: "Slower, and more afraid."
 Stem|For karaoke, you mute only the voice and keep the rest.|Like flower stems, which together make the bouquet.
-Audio bus|One slider turns down all effects, and the music stays.|Many passengers ride in one vehicle to the same stop.
+Audio bus|One slider turns down all effects, and the music stays.|Bus is short for "omnibus", Latin for "for all": many sounds ride together to one volume knob.
 Topology|Around the mouth, the lines of the mesh run in circles, so it can smile.|Greek "topos", place: how places are connected.
 Retopology|You stretch a neat net over a rough clay head.|Greek "topos" means place: the shape stays, but its points and edges get new places.
 Polygon count|A coin in the game has 16 sides, a car 50,000 faces.|Poly-gon is Greek for "many angles". A ball of twenty faces is a dice, a ball of thousands is smooth.
@@ -146,7 +146,7 @@ Skinning|You pull a glove over a hand of bones, and it bends with the fingers.|A
 Keyframe|A senior animator draws the start of the jump, the top and the landing. What is each of these drawings called?|Key means most important. You pin a string at a few points, and it fills the way between them.
 Inverse kinematics|You take a puppet by the hand, and the elbow follows by itself.|Inverse: from the hand back to the shoulder, not from the shoulder out.
 Blend tree|The faster you push the stick, the more the walk becomes a run.|Movements are blended like paints, along branches.
-Animation state machine|A turnstile: locked, coin, open, person, locked.|A machine that is always in exactly one state.
+Animation state machine|A turnstile: locked, coin, open, person, locked.|A traffic light: always in one state, and green may go to orange, but never straight to red.
 Root motion|The step in the animation really moves the hero one metre.|The root bone, from which all others grow, does the moving.
 Idle animation|If you wait, Sonic taps his foot and looks at you.|A palace guard stands on duty and does nothing, yet you see them breathe and blink.
 Walk cycle|Eight drawings, and the figure strolls forever.|A cycle, because the last step leads into the first.
