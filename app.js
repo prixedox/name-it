@@ -3,6 +3,7 @@ import { PLAYBOOKS } from "./data/playbooks.js";
 import { VAGUE } from "./data/vague.js";
 import { PAIRS, pairsOf } from "./data/pairs.js";
 import { near } from "./data/near.js";
+import { SETS } from "./data/groups.js";
 import { MINUTES, countToday, logAnswer, lookBack, buildSession, checkPrompt, cueFor, grade, hardWords, hint, isDue, matches, picture, review, search, secondsFor, stepsFor } from "./core.js";
 import { mount } from "./demos.js";
 
@@ -70,7 +71,7 @@ function home() {
   ${weekView(hard)}
   <h2>Your areas</h2><ul class="areas">${state.areas.map((id) => { const all = TERMS.filter((t) => t.area === id), k = all.filter((t) => known(t.id)).length, s = all.filter((t) => state.cards[t.id]).length; return `<li><a href="#/words/${id}"><span>${esc(area(id).name)}</span><span class="count">${s} of ${all.length} started, ${k} known</span><span class="bar" aria-hidden="true"><i style="width:${(s / all.length) * 100}%"></i><b style="width:${(k / all.length) * 100}%"></b></span></a></li>`; }).join("")}</ul>
   <h2>More to do</h2><ul class="guides">
-    <li><a href="#/pairs"><strong>Tell them apart</strong><span>${mixed.length ? `You mixed up ${mixed.map((p) => `${esc(p.a.term)} and ${esc(p.b.term)}`).join(", ")}. The next round includes ${state.mixed.length === 1 ? "this pair" : "the pairs you mixed up"}.` : "Hitstop or slow motion? Ten short cases, two similar words each."}</span></a></li>
+    <li><a href="#/pairs"><strong>Tell them apart</strong><span>${mixed.length ? `You mixed up ${mixed.map((p) => `${esc(p.a.term)} and ${esc(p.b.term)}`).join(", ")}. The next round includes ${state.mixed.length === 1 ? "this pair" : "the pairs you mixed up"}.` : "Hitstop or slow motion? Ten short cases, two to four similar words each."}</span></a></li>
     <li><a href="#/words/all/0d"><strong>Browse the demos</strong><span>Move a slider and see what a word changes. ${DEMO_WORDS.length} words have one.</span></a></li>
     <li><a href="#/improve"><strong>Improve a prompt</strong><span>Paste what you want to send and find the vague words.</span></a></li>
     <li><a href="#/build"><strong>Follow a build guide</strong><span>The order of steps, with a prompt for each.</span></a></li></ul>
@@ -217,22 +218,23 @@ function aiRequest() {
 }
 let duel = null;
 const shuffled = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
-/** Two similar words, one case: which is it? Pairs from the learner's areas come first, a missed case returns at the end. */
+/** Two to four similar words, one case: which is it? Half pairs, half groups. The learner's areas come first, a missed case returns at the end. */
 function pairs() {
-  const mine = (p) => state.areas.includes(p.a.area) || state.areas.includes(p.b.area);
-  const rank = (p) => (state.mixed.includes(pairKey(p)) ? 2 : mine(p) ? 1 : 0);
-  const list = shuffled(PAIRS).sort((x, y) => rank(y) - rank(x)).slice(0, 10);
-  duel = { queue: shuffled(list).map((p) => ({ p, i: Math.random() < 0.5 ? 0 : 1 })), total: list.length, right: 0, picked: null };
+  const mine = (words) => words.some((t) => state.areas.includes(t.area));
+  const rank = (p) => (state.mixed.includes(pairKey(p)) ? 2 : mine([p.a, p.b]) ? 1 : 0);
+  const groups = shuffled(SETS).sort((x, y) => mine(y.words) - mine(x.words)).slice(0, 10 - Math.min(10, Math.max(5, state.mixed.length)));
+  const list = shuffled(PAIRS).sort((x, y) => rank(y) - rank(x)).slice(0, 10 - groups.length).map((p) => ({ p, words: [p.a, p.b], cases: p.cases, notes: [p.a.def, p.b.def] }));
+  duel = { queue: shuffled([...list, ...groups]).map((x) => ({ ...x, i: Math.floor(Math.random() * x.words.length) })), total: 10, right: 0, picked: null };
   drawPair();
 }
 function drawPair() {
   const d = duel, q = d.queue[0];
   if (!q) return show(`<h1 tabindex="-1">Round finished</h1><p class="lead">${d.right} of ${d.total} right on the first try.</p><p class="row"><button class="btn" data-act="pairs">Another round</button><a class="btn quiet" href="#/">Back to today</a></p>`);
-  const { p, i } = q, options = [p.a, p.b], ok = d.picked === i;
+  const { p, i, words, cases, notes } = q, ok = d.picked === i;
   show(`<div class="progress"><span>${d.total - d.queue.length + 1} of ${d.total}</span><progress max="${d.total}" value="${d.total - d.queue.length}"></progress><a href="#/">End round</a></div>
-  ${d.picked === null ? "" : `<p class="verdict ${ok ? "good" : "bad"}" role="status">${ok ? "Correct" : "No"}. This is ${esc(options[i].term)}.</p>`}<h1 tabindex="-1" class="ask">${esc(p.cases[i])}</h1>
-  ${d.picked === null ? `<p>Which one is it?</p><div class="opts">${options.map((t, n) => `<button class="opt" data-duel="${n}">${esc(t.term)}</button>`).join("")}</div>`
-    : `<p><strong>${esc(p.a.term)} or ${esc(p.b.term)}?</strong> ${esc(p.diff)}</p><dl class="versus">${options.map((t, n) => `<dt>${esc(t.term)}</dt><dd>${esc(t.def)}<br><small>${n === i ? "This case" : `Case: ${esc(p.cases[n])}`}</small></dd>`).join("")}</dl><p class="next"><button class="btn" data-act="pair-next">Continue</button></p>`}`);
+  ${d.picked === null ? "" : `<p class="verdict ${ok ? "good" : "bad"}" role="status">${ok ? "Correct. " : ""}${ok ? "" : `Not ${esc(words[d.picked].term)}. `}This is ${esc(words[i].term)}.</p>`}<h1 tabindex="-1" class="ask">${esc(cases[i])}</h1>
+  ${d.picked === null ? `<p>Which one is it?</p><div class="opts">${words.map((t, n) => `<button class="opt" data-duel="${n}">${esc(t.term)}</button>`).join("")}</div>`
+    : `${p ? `<p><strong>${esc(p.a.term)} or ${esc(p.b.term)}?</strong> ${esc(p.diff)}</p>` : ""}<dl class="versus">${[i, ...words.keys()].filter((n, k) => !k || n !== i).map((n) => `<dt>${esc(words[n].term)}</dt><dd>${esc(notes[n])}<br><small>${n === i ? "This case" : `Case: ${esc(cases[n])}`}</small></dd>`).join("")}</dl><p class="next"><button class="btn" data-act="pair-next">Continue</button></p>`}`);
 }
 function build(id) {
   const p = PLAYBOOKS.find((x) => x.id === id);
@@ -278,7 +280,7 @@ document.addEventListener("click", async (e) => {
   else if ("demos" in b.dataset) { dict.demo = !dict.demo; drawDictionary(); document.querySelector("#filters [data-demos]").focus({ preventScroll: true }); }
   else if (b.dataset.letter) { const h = document.getElementById(`letter-${b.dataset.letter}`); h.scrollIntoView(); h.focus({ preventScroll: true }); }
   else if (b.dataset.track) { guideTrack = b.dataset.track; route(); }
-  else if (b.dataset.duel) { const d = duel, q = d.queue[0]; d.picked = Number(b.dataset.duel); if (d.picked === q.i && !q.missed) { d.right++; unmix(q.p); } if (d.picked !== q.i) { q.missed = q.again = true; mix(q.p); } save(); drawPair(); }
+  else if (b.dataset.duel) { const d = duel, q = d.queue[0]; d.picked = Number(b.dataset.duel); const pair = q.p ?? pairsOf(q.words[q.i]).find((p) => [p.a, p.b].includes(q.words[d.picked]) && d.picked !== q.i); if (d.picked === q.i && !q.missed) { d.right++; if (q.p) unmix(q.p); } if (d.picked !== q.i) { q.missed = q.again = true; if (pair) mix(pair); } save(); drawPair(); }
   else if (b.dataset.act === "pair-next") { const q = duel.queue.shift(); if (q.again) { q.again = false; duel.queue.push(q); } duel.picked = null; drawPair(); }
   else if (b.dataset.act === "pairs") pairs();
   else if (b.dataset.act === "start") startSession();

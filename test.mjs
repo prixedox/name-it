@@ -8,6 +8,7 @@ import { VAGUE } from "./data/vague.js";
 import second from "./data/second.js";
 import { pairsOf, PAIRS } from "./data/pairs.js";
 import { near, NEAR } from "./data/near.js";
+import { SETS } from "./data/groups.js";
 import tips from "./data/tips.js";
 import also from "./data/also.js";
 import { DEMOS, kit } from "./demos.js";
@@ -192,6 +193,14 @@ test("a neighbouring word outside the dictionary gets an explanation and is not 
   const t = byId.get("analysis/distribution");
   assert.match(near(t, "a Histogram"), /is the chart/);
   assert.equal(near(t, "banana"), "");
+});
+test("groups have three or four words, each with a line and a case that names none of them", () => {
+  const all = SETS.flatMap((g) => g.cases); assert.equal(new Set(all).size, all.length);
+  for (const { words, notes, cases } of SETS) {
+    assert.ok(words.length >= 3 && words.length <= 4 && new Set(words).size === words.length, cases[0]);
+    words.forEach((t, i) => assert.ok(t && notes[i] && cases[i], `${notes[i]} ${cases[i]}`));
+    for (const c of cases) for (const t of words) assert.ok(!mentions(c, t), `${t.term}: ${c}`);
+  }
 });
 test("prompt review", () => {
   for (const [p, q, ids] of VAGUE) { assert.doesNotThrow(() => new RegExp(p)); assert.ok(q.endsWith("?") || q.endsWith(".")); for (const id of ids) assert.ok(byId.has(id), id); }
