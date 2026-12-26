@@ -19,7 +19,7 @@ Timeout|1|The other server does not respond, and you wait forever.|The longest t
 Concurrency|2|Downloading 50 files one by one is slow. You want several in progress at once.|Several things in progress at once.|Limit concurrency to 5 parallel downloads, and keep the results in the original order.|concurrent
 Deadlock|3|Two processes wait for each other, and neither can go on.|Two tasks blocking each other forever.|Find the deadlock between these two updates, and make both lock the rows in the same order.|
 Graceful shutdown|3|During a new release, running requests get cut off.|Finishing the current work before stopping.|Add graceful shutdown: stop taking requests, finish running ones within 20 s, then exit.|
-Health check|2|The system should find out by itself that the app is not working.|An address that says if a service is alive.|Add a health check that tests the database within 1 s, and a separate one for "is running".|healthcheck|liveness probe
+Health check|2|The system should find out by itself that the app is not working.|An address that says if a service is alive.|Add a health check that the load balancer can call every 10 s: is the app alive, and does the database answer within 1 s?|healthcheck|liveness probe
 Stateless service|3|Any of the five servers can handle any request.|A service that keeps no data between requests.|Make it a stateless service: move uploads and sessions out, so that we can run 3 copies.|stateless
 ORM|2|You work with database rows as objects in code.|A library that maps tables to objects.|Use the ORM for simple reads and writes, and plain SQL for this report. Log the created queries.|object-relational mapper
 DTO|3|What you send out should not be the same object as in the database.|An object made only for transferring data.|Create a DTO for the customer answer, so that internal fields never leave the server.|data transfer object
@@ -28,7 +28,7 @@ Separation of concerns|2|One file reads the form, calculates tax, and sends mail
 Coupling|3|Changing one part always breaks three others.|How strongly parts depend on each other.|Lower the coupling between orders and stock: list what they know about each other, and cut to 2 calls.|tight coupling|loose coupling
 API versioning|3|The new format breaks old apps, so you run /v1 and /v2 side by side.|Running old and new API formats side by side.|Plan API versioning for the renamed field: both for 6 months, usage logging, and an end date.|versioned api
 Backward compatibility|2|The new server must still understand the old mobile app.|New versions still working with old ones.|Check this change for backward compatibility with app version 2.3, and list what would break.|backwards compatible,backward compatible
-File upload|1|People should send a picture of the receipt.|Sending a file from a device to the server.|Build a file upload directly to storage: 10 MB max, images only, progress, and cleanup of unfinished ones.|upload
+File upload|1|People should send a picture of the receipt.|Sending a file from a device to the server.|Build a file upload for profile photos: 10 MB max, images only, a progress bar, and cleanup of unfinished ones.|upload
 `,
 data: `
 SQL query|1|You ask the database for all unpaid invoices.|A question to a database written in SQL.|Write a SQL query for unpaid invoices older than 30 days, by customer, largest first. Explain each line.|sql,sql select
@@ -48,9 +48,9 @@ Document database|2|Each record is one flexible object, and they may differ.|A d
 Key-value store|2|You only need to save something under a name and quickly read it.|Storage of values by a key.|Use a key-value store for shopping carts: key by session, expires after 7 days.|key value store,key-value database|redis
 Full-text search|2|People search for words inside long articles.|Searching for words in long text.|Add full-text search in Postgres for articles: Czech accents ignored, title worth more than body.|full text search
 Replication|3|You want a live copy of the database on another server.|Keeping copies of a database in sync.|Set up replication for read-only reports, and explain what happens when the copy is behind.|database replication|read replica
-Sharding|3|One server no longer holds all the data, so it is split by customer.|Splitting data across servers.|Do we need sharding at 200 GB? List cheaper steps first, and the point where it would pay off.|shard
+Sharding|3|One server no longer holds all the data, so it is split by customer.|Splitting data across servers.|Do we need sharding (splitting the data across several servers) at 200 GB? List cheaper steps first.|shard
 Partitioning|3|The table with ten years of logs should be split by month.|Dividing one table into smaller parts.|Add partitioning by month to the events table, and delete old months by dropping a part.|table partitioning
-Connection pool|3|Opening a new database connection each time takes long.|A set of open connections for reuse.|Set the connection pool for 4 app copies and a database limit of 100. Show the calculation.|connection pooling
+Connection pool|3|Opening a new database connection each time takes long.|A set of open connections for reuse.|Choose the size of the connection pool: 4 app copies share a database that allows 100 connections. Show the calculation.|connection pooling
 Optimistic locking|3|Two people edited the same record, and the second overwrote the first.|Detecting that a record changed before saving.|Add optimistic locking with a version column. On conflict, show both versions to the user.|optimistic concurrency
 Isolation level|3|You must choose how much a running transaction may see of changes that others make meanwhile.|How much parallel transactions see of each other.|Which isolation level does this stock transfer need? Explain with an example of what could go wrong.|transaction isolation
 Backup and restore|1|If the server burns down, you need the data from yesterday.|Copies of data and getting them back.|Set up backup and restore: daily, kept 30 days, elsewhere. Test the return of one table and time it.|backup,backups
@@ -69,7 +69,7 @@ Test coverage|2|You want to know which lines no check ever runs.|How much code i
 Flaky test|3|The same check passes once and fails the next time.|A test with random results.|Find why this flaky test fails 1 in 10 runs. Look at time, order and shared data. Do not add a retry.|flaky tests
 Test-driven development|2|You first write the check, and only then the code.|Writing the test before the code.|Use test-driven development: one failing test, the smallest code, then tidy up. Show each step.|tdd
 Snapshot test|3|You save the output, and the check warns when it changes.|Comparing output with a saved version.|Use a snapshot test for the invoice PDF text only, not for whole pages.|snapshot testing
-Visual regression test|3|You want to know that the button moved by five pixels.|Comparing screenshots before and after.|Add a visual regression test for 5 key screens in light and dark mode, with dates frozen.|visual regression,screenshot test
+Visual regression test|3|You want to know that the button moved by five pixels.|Comparing screenshots before and after.|Add a visual regression test that compares pictures of 5 key screens before and after each change, with dates frozen.|visual regression,screenshot test
 Load test|2|What happens when a thousand people come at the same time?|Testing under many simulated users.|Run a load test: rise to 200 users in 5 minutes, hold 10, and report where errors begin.|load testing|stress test
 Benchmark|2|You want to fairly measure which version is quicker.|A repeatable measurement of performance.|Write a benchmark of both parsers on the same 3 files, 20 runs, median and spread.|benchmarking
 Bottleneck|1|One slow step holds up everything else.|The part that limits the whole.|Find the bottleneck of the import. Give time per step, and fix only the slowest one.|
@@ -122,7 +122,7 @@ Incident response|2|You found out that somebody got in. What now?|The steps afte
 `,
 cloud: `
 Container|1|The app should run the same on your laptop and on the server.|A package with an app and all it needs.|Put this app in a container: small base image, no root user, and only production packages.|containers|docker container,docker
-Docker image|2|You need a template from which the running copies start.|A template for starting containers.|Reduce the Docker image from 1.2 GB: build in stages, and order the steps for reuse.|container image
+Docker image|2|You need a template from which the running copies start.|A template for starting containers.|Make the Docker image smaller, it is 1.2 GB: build in stages, and order the steps so that cached layers are reused.|container image
 Docker Compose|2|One command should start the app, database and cache together.|Starting several containers from one file.|Write a Docker Compose file with app, Postgres and Redis, saved data, and waiting for the database.|compose file
 Kubernetes|3|Hundreds of containers must be started, watched and replaced automatically.|A system that runs containers across many machines.|Do we need Kubernetes for 3 services? Compare it with a simpler hosting, and give one answer.|k8s
 Serverless function|2|A small piece of code runs only when called, and you manage no server.|Code run on demand without managing servers.|Make a serverless function that shrinks uploaded photos. Mind the time and memory limits.|cloud function,function as a service,faas|serverless,lambda

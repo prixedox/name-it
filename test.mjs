@@ -8,6 +8,7 @@ import { VAGUE } from "./data/vague.js";
 import second from "./data/second.js";
 import { pairsOf, PAIRS } from "./data/pairs.js";
 import tips from "./data/tips.js";
+import also from "./data/also.js";
 import { DEMOS, kit } from "./demos.js";
 import FIRST from "./data/first.js";
 import { logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
@@ -152,6 +153,13 @@ test("the first hint is a picture that does not give the word away", () => {
   assert.equal(picture(byId.get("people/gdpr")), "");
   assert.equal(picture(byId.get("feel/hitstop"), "Street Fighter hitstop"), "Street Fighter _____");
   assert.equal(picture(byId.get("feel/hitstop"), "Hitstop"), picture(byId.get("feel/hitstop")), "a note that is only the word does not help");
+});
+test("other right answers count, but never for two words of one area", () => {
+  const list = also.trim().split("\n");
+  assert.equal(TERMS.filter((t) => t.also.length).length, list.length, "every line of also.js names a word");
+  for (const t of TERMS) for (const a of t.also) for (const o of TERMS) if (o !== t && o.area === t.area) assert.ok(!matches(a, o), `${a}: ${t.id} or ${o.id}`);
+  for (const [answer, id] of [["the Socratic method", "teaching/socratic-questioning"], ["a haptic feedback", "feel/haptics"], ["A/B test", "writing/a-b-test"]]) assert.ok(matches(answer, byId.get(id)), answer);
+  assert.ok(!matches("the", byId.get("feel/hitstop")));
 });
 test("session mixes areas and puts due words in", () => {
   const cards = { "feel/hitstop": { box: 1, due: NOW - DAY }, "feel/juice": { box: 2, due: NOW + DAY } };

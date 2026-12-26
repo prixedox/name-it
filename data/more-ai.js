@@ -28,7 +28,7 @@ Tie-breaker|2|Two rules in your request fight, and the AI must know which one wi
 `,
 agents: `
 Slash command|1|You type / and a short name to start an action yourself, instead of describing it.|A typed shortcut that runs a prepared action.|Create a slash command /standup that lists my commits since yesterday in 3 lines.|slash commands
-Auto memory|2|The AI keeps its own notes between sessions, without you writing them.|Notes that Claude Code saves by itself for later sessions.|Show me what is in your auto memory for this project, and delete what is no longer true.|
+Auto memory|2|The AI keeps its own notes between sessions, without you writing them.|Notes that Claude Code saves by itself for later sessions.|Show me what you have saved on your own in auto memory for this project, and delete what is no longer true.|
 Path-scoped rule|3|One instruction should apply only when files in a certain folder are touched.|An instruction loaded only for matching files.|Move the API conventions into a path-scoped rule for src/api/, so other work does not load them.|path scoped rules,scoped rule
 Headless mode|3|You want to run the AI from a script, with nobody at the keyboard.|Running the agent without an interactive screen.|Run Claude in headless mode in a nightly script: check for broken links and write the result to links.md.|claude -p,non-interactive mode
 Sandbox|2|The AI may try anything, but only inside a closed space where it can do no harm.|An isolated environment with limited access.|Run this unknown script in a sandbox without network access, and report which files it changes.|sandboxing
@@ -36,7 +36,7 @@ Human in the loop|2|The AI prepares the action, but a person must confirm it.|A 
 Orchestrator|3|One AI hands out the work to several others and joins the results.|An agent that plans, delegates and combines the work of others.|Act as orchestrator: split the audit into 4 independent parts, delegate each, then merge and remove duplicates.|orchestration
 Parallel agents|2|Three separate tasks could be done at the same time.|Several agents working at once on independent tasks.|Use parallel agents for these 3 unrelated bugs, each in its own worktree. Do not share files between them.|parallel agent
 Agent loop|2|You want a name for the repeated cycle of an agent: act, look at the result, adjust, act again.|The cycle of acting, checking and adjusting.|Run this agent loop: change, test, read the error, fix. Stop after 5 rounds or when the tests pass.|agentic loop
-Tool use|2|The model can call a calculator or a search instead of guessing.|The model calling outside functions to get work done.|Design the tool use for this assistant: 4 tools, with a name, when to use it, and inputs for each.|tool calling,function calling
+Tool use|2|The model can call a calculator or a search instead of guessing.|The model calling outside functions to get work done.|Add tool use to this assistant, so that it can search orders and send emails itself: 4 functions, with a name and inputs for each.|tool calling,function calling
 Checkpoint|1|You want to return to the state before the last risky change.|A saved state you can go back to.|Before you touch the payment code, make a Git commit as a checkpoint, because rewinding does not undo changes made by shell commands.|restore point|rewind
 Commit|1|You want to save this version of the project with a note.|A saved snapshot of changes in Git with a message.|Make one commit per logical change, with a message that says why, not only what.|commits
 Branch|1|You want to try something without touching the main version.|A separate line of work in Git.|Create a branch for the new header, so the main version stays usable while we try it.|git branch|feature branch
@@ -54,7 +54,7 @@ Plugin|2|You want to install a ready bundle of commands and tools from someone e
 `,
 image: `
 Bokeh|2|The lights in the background turn into soft round spots.|The look of out-of-focus light spots.|Evening portrait with large round bokeh from street lamps, face sharp, cool background.|
-Backlighting|1|The sun is behind the person, so their edges shine.|Light coming from behind the subject.|Dancer with strong backlighting through dust, body almost dark, bright edges on the hair.|backlit
+Backlighting|1|The sun is behind the person, so their edges shine.|Light coming from behind the subject.|Dancer in front of a bright window, strong backlighting through dust, body almost dark, face not visible.|backlit
 Softbox lighting|2|You want even, gentle studio light without hard shadows.|Large diffused studio light with soft shadows.|Product photo of a white mug, softbox lighting from the left, light grey background.|softbox|soft light
 Chiaroscuro|3|Most of the picture is black, with one strongly lit face as in old paintings.|Strong contrast between light and dark areas.|Portrait of a clockmaker in chiaroscuro, one candle as the only light, deep brown shadows.|
 Blue hour|1|You want the cool calm light after the sun has set.|The short time of blue light before sunrise or after sunset.|Harbour town at blue hour, warm windows, wet pavement, no people.|
@@ -69,7 +69,7 @@ Line art|1|You want only outlines, with no filled colour.|A drawing made only of
 Monochrome|1|The whole poster uses only light and dark shades of blue.|Using shades of a single colour.|Monochrome poster of a whale in shades of deep blue, large empty sky.|
 Film grain|2|You want fine texture as in old photographs, not a perfectly clean picture.|Fine texture that imitates analog film.|Street photo with light film grain, faded blacks, 1970s colours, no digital sharpness.|grain
 Double exposure|2|A forest is visible inside the outline of a face.|Two images blended into one.|Double exposure of a woman's profile and a pine forest, white background, only two tones.|
-Composition|1|You want to decide where things sit within the picture.|The arrangement of elements in the frame.|Composition: small boat bottom left, huge cliff on the right, horizon in the upper third.|
+Composition|1|You want to decide where things sit within the picture.|The arrangement of elements in the frame.|Change the composition of this photo: small boat bottom left, huge cliff on the right, horizon in the upper third.|
 Leading lines|2|The road guides your eye to the house.|Lines that guide the eye to the subject.|Use rails as leading lines from the bottom corners to a small station in the distance.|leading line
 Color grading|2|The whole film should have the same cold greenish mood.|Adjusting the colours of finished footage for a mood.|Color grading: teal shadows, warm skin, lifted blacks. Keep it the same across all 6 shots.|colour grading,color grade
 Outpainting|2|The photo is too narrow and you want to add more scene around it.|Extending an image beyond its edges.|Use outpainting to extend this photo to 16:9. Continue the wall and floor, and leave the person unchanged.|extend image,uncrop
@@ -99,7 +99,7 @@ Streaming|1|The answer should appear word by word, not after twenty seconds.|Sen
 Guardrails|2|The bot must not talk about medicine or promise discounts.|Limits and checks around the input and output of AI.|Add guardrails: block discount promises, detect personal data, and hand over to a person on legal questions.|guardrail
 Fallback|2|When the first model does not respond, another one should take over.|A backup used when the main option fails.|Add a fallback: after 10 s or an error use the smaller model, and tell the user the answer may be simpler.|fallbacks
 Model routing|3|Easy questions go to the cheap model, hard ones to the expensive one.|Choosing a model by the type of request.|Design model routing: greetings and order status to the small model, complaints to the large one. Log each choice.|router
-Inference|2|You want to talk about running the model, not about training it.|Running a trained model to get an output.|Estimate the monthly inference cost for 10,000 chats of 2,000 tokens each, and name the 2 biggest savings.|
+Inference|2|You want to talk about running the model, not about training it.|Running a trained model to get an output.|Estimate what inference will cost each month (running the model, not training it): 10,000 chats of 2,000 tokens each. Name the 2 biggest savings.|
 Latency budget|3|The whole answer must arrive within two seconds, and each part gets a share.|The time limit divided between the steps.|Set a latency budget of 2 s: search 300 ms, reranking 200 ms, first word within 1.5 s. Measure each.|
 Citation|1|The answer should show which document it comes from.|A link from a claim to its source.|Add a citation after each claim, linking to the exact page, and drop claims without one.|citations,source link
 Conversation memory|2|The bot should remember on Tuesday what you told it on Monday.|Stored facts from earlier conversations.|Add conversation memory: store only stated preferences, show them to the user, and let them delete each one.|chat memory

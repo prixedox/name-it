@@ -11,6 +11,7 @@ import moreWork from "./more-work.js";
 import { MORE as DEMOS } from "../demos-more.js";
 import second from "./second.js";
 import first from "./first.js";
+import also from "./also.js";
 import tips from "./tips.js";
 import rememberAi from "./remember/ai.js";
 import rememberGames from "./remember/games.js";
@@ -59,9 +60,10 @@ export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/
 const DEMO = new Map(Object.entries(DEMOS).map(([id, d]) => [d.of, id]));
 /** Demos that fit two words equally well, so they cannot be a question. */
 const UNCLEAR = new Set(["context", "p95", "particles", "space", "proximity", "grid", "queue", "embedding"]);
+const ALSO = new Map(also.trim().split("\n").map((l) => { const [term, list] = l.split("|"); return [term, list.split(",")]; }));
 const SECOND = new Map(second.trim().split("\n").map((l) => l.split("|")));
 const make = (area, term, level, plain, def, vague, precise, trap, extra = {}, demo = extra.demo ?? DEMO.get(term)) => ({
-  id: `${area}/${slug(term)}`, area, term, level, plain, def, vague, precise, trap, demo, quiz: !!demo && !UNCLEAR.has(demo), aka: extra.aka ?? [], rel: extra.rel ?? [], ...REMEMBER.get(term), eg2: SECOND.get(term),
+  id: `${area}/${slug(term)}`, area, term, level, plain, def, vague, precise, trap, demo, quiz: !!demo && !UNCLEAR.has(demo), aka: extra.aka ?? [], also: ALSO.get(term) ?? [], rel: extra.rel ?? [], ...REMEMBER.get(term), eg2: SECOND.get(term),
   /** Place among the words to learn first in this area, or -1. */
   first: first[area].indexOf(term),
 });

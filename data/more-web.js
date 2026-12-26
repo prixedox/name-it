@@ -35,14 +35,14 @@ look: `
 Alignment|1|The heading, text and button each start at a different distance from the left edge.|Placing elements along common lines.|Fix the alignment: one left edge for heading, text and button, numbers to the right.|align
 Proximity|2|The caption is closer to the wrong picture.|Things that belong together stand close.|Use proximity: caption 8 px under its picture, 32 px before the next one.|law of proximity|grouping
 Serif|1|Letters with small feet, as in books.|A typeface with small strokes at letter ends.|Use a serif for long articles and a plain font for controls. Suggest 2 free pairs.|serif font
-Sans-serif|1|Clean letters without small feet.|A typeface without end strokes.|Pick a sans-serif with clear I, l and 1, for a table full of codes.|sans serif,sans
+Sans-serif|1|Clean letters without small feet.|A typeface without end strokes.|Pick a sans-serif for the interface, no small strokes at the ends of letters, with clear I, l and 1.|sans serif,sans
 Monospace|1|All letters have the same width, as in code.|A typeface with equal letter widths.|Use monospace for order codes only, not for whole paragraphs.|monospaced,mono font
-Font pairing|2|You need one typeface for headings and another for text that fit together.|Choosing typefaces that work together.|Suggest 3 font pairings for a law office: calm, with Czech accents, free licence.|font pair
+Font pairing|2|You need one typeface for headings and another for text that fit together.|Choosing typefaces that work together.|Suggest 3 font pairings for a law office: one typeface for headings and one for text, calm, with Czech accents.|font pair
 Font weight|1|You want the text thicker, but not larger.|How thick the letters are.|Use font weight 600 for labels and 400 for values, instead of two sizes.|weight
 Letter spacing|2|Text in capitals looks squeezed.|The gap between letters in a text.|Add 0.04em letter spacing to small capitals, and -0.02em to headings above 40 px.|tracking
 Kerning|3|In the word AVA, the gaps look uneven.|Adjusting the space between two letters.|Fix the kerning in the logo between A and V by eye, and export it as outlines.|
 Line length|2|A line runs across the whole wide screen, and you get lost.|The number of characters in a line.|Limit line length to 60-70 characters in articles, whatever the screen width.|measure,line width
-Widow|3|One lonely word remains on the last line.|A single word left on the last line. In print, also a last line alone at the top of a page.|Remove the widow in headings with balanced wrapping, not with manual breaks.|widows|orphan,widows and orphans
+Widow|3|One lonely word remains on the last line.|A single word left on the last line. In print, also a last line alone at the top of a page.|Remove the widow in headings, the single word alone on the last line, with balanced wrapping and not with manual breaks.|widows|orphan,widows and orphans
 Hue|1|You want the same darkness, but blue instead of green.|The position of a colour on the colour wheel.|Shift the hue from green to blue, and keep saturation and lightness the same.|
 Saturation|1|The colours scream, and you want them calmer.|How strong or grey a colour is.|Lower the saturation of large areas to 20%, and keep the button strong.|
 Complementary colors|2|Orange stands out most on blue.|Colours opposite on the wheel.|Use complementary colors: deep blue base, and orange only for the main button.|complementary colours
@@ -75,7 +75,7 @@ Single-page application|1|The whole site is one page that changes its content.|A
 Static site generation|2|Pages are prepared once in advance and then only served.|Building HTML ahead of time.|Use static site generation for the 200 articles, rebuilt when content changes.|ssg,static site
 Flexbox|1|You need items in a row with equal gaps, vertically centred.|CSS layout along one line.|Use flexbox for the toolbar: title left, buttons right, wrapping on small screens.|flex
 CSS grid|1|You need rows and columns at the same time.|CSS layout in two directions.|Use CSS grid for the gallery: as many 220 px columns as fit, with equal gaps.|css grid layout
-Media query|1|Below a certain width the style should change.|CSS rules that depend on the device.|Add a media query at 640 px that puts the filters under the title.|media queries
+Media query|1|Below a certain width the style should change.|CSS rules that depend on the device.|Add a media query to the CSS that puts the filters under the title on screens up to 640 px.|media queries
 Container query|3|A card should adapt to the column it is in, not to the screen.|CSS rules that depend on the parent size.|Use a container query so the card is horizontal above 400 px of its own space.|container queries
 Specificity|2|Your style does not apply, because another rule is stronger.|Which CSS rule wins.|Fix the specificity problem on .btn without !important. Show which rule wins, and why.|css specificity
 Z-index|1|The menu opens behind the picture.|The stacking order of elements.|The menu is behind the video. Find which stacking context traps the z-index, and fix the order there, not with 9999.|stacking order|stacking context
@@ -118,7 +118,7 @@ Crash report|1|The app closes by itself, and you need to know where.|Data about 
 Battery drain|2|People complain that the phone is empty by noon.|Using too much energy.|Find the cause of the battery drain: location, timers, network. Measure one hour in the background.|power consumption
 Biometric login|2|You sign in with a finger or a face.|Sign-in by fingerprint or face.|Add biometric login as an option after the first sign-in, with the PIN as a backup.|biometrics,biometric authentication|face id,fingerprint login
 Adaptive icon|3|The app picture is cut badly on some Android phones.|An Android icon in layers that fits different shapes.|Prepare an adaptive icon: 108x108 dp layers, logo inside the central 66x66 dp, solid background, one-colour variant.||app icon
-Universal link|3|A link from an email should open directly in the installed app.|A web address that opens the installed app. Android calls it an app link.|Set up a universal link for /order/*, with the website as fallback when the app is missing.|app link,app links,universal links
+Universal link|3|A link from an email should open directly in the installed app.|A web address that opens the installed app. Android calls it an app link.|Set up a universal link for /order/*: the same web address opens our app, or the website when the app is missing.|app link,app links,universal links
 Staged rollout|2|The update goes first to one percent of users.|Releasing an update gradually.|Use a staged rollout on Google Play: 1%, 10%, 50%, 100%, a day each. Stop if crashes rise above 0.5%.|phased release,gradual rollout
 `,
 };

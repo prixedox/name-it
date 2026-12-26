@@ -137,11 +137,11 @@ function distance(a, b) {
   return prev[b.length];
 }
 
-/** Accept the term or an alias, plural s, and small typos in longer words. */
+/** Accept the term, an alias or another right answer, with or without an article, plural s, and small typos in longer words. */
 export function matches(input, term) {
-  const a = norm(input);
+  const a = norm(input.trim().replace(/^(?:an?|the)\s+/i, ""));
   if (!a) return false;
-  return [term.term, ...term.aka].map(norm).some((b) =>
+  return [term.term, ...term.aka, ...term.also].map(norm).some((b) =>
     a === b || a === b + "s" || a + "s" === b || (b.length >= 6 && distance(a, b) <= (b.length >= 11 ? 2 : 1)));
 }
 
