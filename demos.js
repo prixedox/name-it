@@ -1,5 +1,6 @@
 // Small canvas demos on a 320 x 180 stage. draw(k, t, p): kit, ms inside the loop, slider values.
 // Text inside a demo must not name the term, because demos are also shown as questions.
+import { MORE } from "./demos-more.js";
 export const W = 320, H = 180;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -22,6 +23,7 @@ export function kit(g, c) {
 const lines = (k, x, y, widths, fill = k.c.line, gap = 11) => widths.forEach((w, i) => k.rect(x, y + i * gap, w, 5, fill, 2));
 
 export const DEMOS = {
+  ...MORE,
   hitstop: { dur: 1700, task: "Compare 0 ms with 120 ms. Where does it turn from heavy to broken?", p: [["ms", "Freeze", 0, 300, 10, 90, "ms"]], draw(k, t, p) {
     const hit = 600, tt = t < hit ? t : t < hit + p.ms ? hit : t - p.ms, a = clamp((tt - 420) / 180), fly = out((tt - hit) / 450) * 70;
     k.floor(); k.rect(100, 95, 26, 45, k.c.blue, 5);

@@ -5,7 +5,7 @@ const root = new URL(".", import.meta.url);
 const read = (f) => readFileSync(new URL(f, root));
 export function current() {
   const inside = (dir) => readdirSync(new URL(`${dir}/`, root), { recursive: true }).map((f) => `${dir}/${f}`).filter((f) => /\.\w+$/.test(f));
-  const files = ["index.html", "style.css", "app.js", "core.js", "demos.js", "manifest.webmanifest", ...["data", "fonts", "icons"].flatMap(inside)].sort();
+  const files = ["index.html", "style.css", "app.js", "core.js", "demos.js", "demos-more.js", "manifest.webmanifest", ...["data", "fonts", "icons"].flatMap(inside)].sort();
   const hash = createHash("sha256"); for (const f of files) hash.update(f).update(read(f));
   return { version: hash.digest("hex").slice(0, 12), files };
 }

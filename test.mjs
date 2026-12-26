@@ -7,7 +7,7 @@ import { PLAYBOOKS } from "./data/playbooks.js";
 import { VAGUE } from "./data/vague.js";
 import { PAIRS } from "./data/pairs.js";
 import tips from "./data/tips.js";
-import { DEMOS } from "./demos.js";
+import { DEMOS, kit } from "./demos.js";
 import { cues, cueFor, hardWords, hint, NEW_PER_DAY, grade, stepsFor, buildSession, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
@@ -38,6 +38,16 @@ test("every tip belongs to one word of the short lists", () => {
 test("offline copy lists the current files", () => {
   const sw = readFileSync(new URL("sw.js", import.meta.url), "utf8");
   assert.ok(apply(sw, current()) === sw, "run: node version.mjs");
+});
+test("demos draw at every setting and never show the word they ask for", () => {
+  for (const t of TERMS.filter((x) => x.demo)) {
+    const d = DEMOS[t.demo], said = [];
+    const g = new Proxy({}, { get: (_, k) => (k === "fillText" ? (s, x, y) => { said.push(s); assert.ok(Number.isFinite(x + y), t.id); } : k === "measureText" ? (s) => ({ width: s.length * 7 }) : k === "createRadialGradient" || k === "createLinearGradient" ? () => ({ addColorStop() {} }) : (...a) => assert.ok(a.flat().every((n) => typeof n !== "number" || Number.isFinite(n)), `${t.id}: ${String(k)} ${a}`)), set: () => true });
+    const k = kit(g, { ink: "#000", mute: "#000", line: "#000", soft: "#000", card: "#000", blue: "#000", red: "#000" });
+    for (const pickValue of [(x) => x[5], (x) => x[2], (x) => x[3]]) for (let i = 0; i < (d.dur ? 12 : 1); i++) d.draw(k, (d.dur * i) / 12, Object.fromEntries(d.p.map((x) => [x[0], pickValue(x)])));
+    // One letter chunks are pictures of letters, not words.
+    for (const s of said.filter((x) => x.length > 1)) assert.ok(!mentions(s, t), `${t.id}: demo says "${s}"`);
+  }
 });
 test("playbooks link to real words", () => {
   for (const p of PLAYBOOKS) for (const s of p.steps) { assert.equal(s.length, 5); for (const id of s[4]) assert.ok(byId.has(id), `${p.id}: ${id}`); }

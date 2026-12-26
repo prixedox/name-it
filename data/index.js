@@ -8,6 +8,7 @@ import moreGames from "./more-games.js";
 import moreWeb from "./more-web.js";
 import moreEngineering from "./more-engineering.js";
 import moreWork from "./more-work.js";
+import { MORE as DEMOS } from "../demos-more.js";
 import tips from "./tips.js";
 import rememberAi from "./remember/ai.js";
 import rememberGames from "./remember/games.js";
@@ -53,8 +54,9 @@ const REMEMBER = new Map([rememberAi, rememberGames, rememberWeb, rememberEngine
 
 export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+const DEMO = new Map(Object.entries(DEMOS).map(([id, d]) => [d.of, id]));
 const make = (area, term, level, plain, def, vague, precise, trap, extra = {}) => ({
-  id: `${area}/${slug(term)}`, area, term, level, plain, def, vague, precise, trap, demo: extra.demo, aka: extra.aka ?? [], rel: extra.rel ?? [], ...REMEMBER.get(term),
+  id: `${area}/${slug(term)}`, area, term, level, plain, def, vague, precise, trap, demo: extra.demo ?? DEMO.get(term), aka: extra.aka ?? [], rel: extra.rel ?? [], ...REMEMBER.get(term),
 });
 /** Dictionary row "Term|level|situation|definition|prompt|aliases|related". Related words are searchable but not accepted as answers. The vague prompt and the common mistake come from tips.js. */
 const parse = (area, line) => {
