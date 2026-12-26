@@ -56,7 +56,7 @@ export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/
 
 const DEMO = new Map(Object.entries(DEMOS).map(([id, d]) => [d.of, id]));
 /** Demos that fit two words equally well, so they cannot be a question. */
-const UNCLEAR = new Set(["context", "p95", "particles", "space", "proximity", "grid", "queue"]);
+const UNCLEAR = new Set(["context", "p95", "particles", "space", "proximity", "grid", "queue", "embedding"]);
 const make = (area, term, level, plain, def, vague, precise, trap, extra = {}, demo = extra.demo ?? DEMO.get(term)) => ({
   id: `${area}/${slug(term)}`, area, term, level, plain, def, vague, precise, trap, demo, quiz: !!demo && !UNCLEAR.has(demo), aka: extra.aka ?? [], rel: extra.rel ?? [], ...REMEMBER.get(term),
 });
