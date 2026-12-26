@@ -6,14 +6,16 @@ import { buildSession, checkPrompt, cueFor, grade, hardWords, hint, isDue, match
 import { mount } from "./demos.js";
 
 const KEY = "name-it.v1", app = document.querySelector("#app");
-const blank = () => ({ track: null, areas: [], cards: {}, picked: [], day: null, mine: {}, notes: {} });
+const blank = () => ({ track: null, areas: [], cards: {}, picked: [], day: null, mine: {}, notes: {}, mixed: [] });
+/** Pairs the learner mixed up are saved by their two words, so that new pairs in the list do not shift them. */
+const pairKey = (p) => `${p.a.id}+${p.b.id}`;
 const valid = (s) => s && typeof s === "object" && [null, "beginner", "engineer"].includes(s.track) && Array.isArray(s.areas) && s.cards && typeof s.cards === "object";
 function clean(s) {
   const cards = Object.fromEntries(Object.entries(s.cards).filter(([id, c]) => byId.has(id) && Number.isInteger(c?.box) && c.box >= 1 && c.box <= 6 && Number.isFinite(c.due)).map(([id, c]) => [id, { box: c.box, due: c.due, ...(Number.isInteger(c.n) && c.n >= 0 && { n: c.n }), ...(Number.isInteger(c.miss) && c.miss > 0 && { miss: c.miss }) }]));
   const texts = (o) => Object.fromEntries(Object.entries(o ?? {}).filter(([id, text]) => byId.has(id) && typeof text === "string"));
   return { track: s.track, areas: s.areas.filter((a) => AREAS.some((x) => x.id === a)), cards,
     picked: Array.isArray(s.picked) ? s.picked.filter((id) => byId.has(id)) : [],
-    mine: texts(s.mine), notes: texts(s.notes),
+    mine: texts(s.mine), notes: texts(s.notes), mixed: Array.isArray(s.mixed) ? s.mixed.filter((k) => PAIRS.some((p) => pairKey(p) === k)) : [],
     day: Number.isFinite(s.day?.start) && Number.isInteger(s.day?.count) ? { start: s.day.start, count: s.day.count } : null };
 }
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); return valid(s) ? clean(s) : blank(); } catch { return blank(); } }
@@ -39,7 +41,9 @@ const remember = (t) => `<dl class="remember"><dt>Example</dt><dd>${esc(t.eg)}</
 const noteForm = (t) => `<form id="note" data-id="${t.id}"><label for="n">Your own way to remember it</label><textarea id="n" rows="2" placeholder="A person, a place or a project where you saw this">${esc(state.notes[t.id] ?? "")}</textarea><button class="btn quiet">Save</button> <span id="noted" role="status"></span></form>`;
 /** `link` is off during practice, where leaving the page would end the session. */
 const mine = (t) => (state.mine[t.id] ? `<h2>Your last prompt</h2><p class="mine">${esc(state.mine[t.id])}</p>` : "");
-const twins = (t, link = true) => { const l = pairsOf(t); return l.length ? `<h2>Easy to confuse</h2><ul class="twins">${l.map((p) => `<li><span>${[p.a, p.b].map((x) => (x === t || !link ? `<strong>${esc(x.term)}</strong>` : wordLink(x))).join(" or ")}</span> <span>${esc(p.diff)}</span></li>`).join("")}</ul>` : ""; };
+const unmix = (p) => { state.mixed = state.mixed.filter((k) => k !== pairKey(p)); };
+const mix = (p) => { unmix(p); state.mixed.push(pairKey(p)); };
+const twins = (t, link = true, shown = null) => { const l = pairsOf(t).filter((p) => p !== shown); return l.length ? `<h2>Easy to confuse</h2><ul class="twins">${l.map((p) => `<li><span>${[p.a, p.b].map((x) => (x === t || !link ? `<strong>${esc(x.term)}</strong>` : wordLink(x))).join(" or ")}</span> <span>${esc(p.diff)}</span></li>`).join("")}</ul>` : ""; };
 const speech = "speechSynthesis" in window;
 const listen = (t, wrap = true) => { const b = speech ? `<button class="link" type="button" data-say="${esc(t.term.replace(/ \(.*\)/, ""))}">Listen</button>` : ""; return wrap && b ? `<p>${b}</p>` : b; };
 const pick = (t) => (state.cards[t.id] ? "" : `<button class="link" type="button" data-pick="${t.id}">${state.picked.includes(t.id) ? "Remove from next practice" : "Add to next practice"}</button>`);
@@ -48,13 +52,14 @@ const wordLink = (t) => `<a class="word" href="#/word/${t.id}">${esc(t.term)}</a
 function home() {
   if (!state.track || !state.areas.length) return setup();
   const now = Date.now(), due = TERMS.filter((t) => isDue(state.cards[t.id], now)).length, seen = Object.keys(state.cards).length, plan = buildSession(TERMS, state, now), hard = hardWords(state.cards), more = plan.length ? 0 : buildSession(TERMS, state, now, true).length;
+  const mixed = state.mixed.slice(-3).reverse().map((k) => PAIRS.find((p) => pairKey(p) === k));
   const next = Object.values(state.cards).map((c) => c.due).filter((d) => d > now).sort((a, b) => a - b)[0];
   show(`<h1 tabindex="-1">${plan.length ? "Today’s practice" : "Nothing left for today"}</h1>
   ${plan.length ? `<p class="lead">${due ? `${Math.min(due, 12)} to repeat, ` : ""}${plan.length - Math.min(due, 12)} new. About ${Math.max(2, Math.round(plan.length * 0.9))} minutes.</p><p><button class="btn" data-act="start">Start practice</button></p>`
     : `<p class="lead">${next ? `The next words come back on ${new Date(next).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}.` : ""} ${more ? "A short practice every day works better than a long one once a week." : `You have started every word in your areas. <a href="#/settings">Add an area</a>.`}</p>${more ? `<p><button class="btn quiet" data-act="more">Learn ${more} more now</button></p>` : ""}`}
   ${hard.length ? `<h2>Words you keep missing</h2><p class="wordlist">${hard.slice(0, 10).map((id) => wordLink(byId.get(id))).join(" ")}</p><p><button class="btn quiet" data-act="hard">Practise ${hard.length === 1 ? "it" : "them"} now</button></p><p class="note">Extra practice does not change when a word comes back. A word leaves this list when you know it.</p>` : ""}
   <h2>Your areas</h2><ul class="areas">${state.areas.map((id) => { const all = TERMS.filter((t) => t.area === id), k = all.filter((t) => known(t.id)).length, s = all.filter((t) => state.cards[t.id]).length; return `<li><a href="#/words/${id}"><span>${esc(area(id).name)}</span><span class="count">${s} of ${all.length} started, ${k} known</span><span class="bar" aria-hidden="true"><i style="width:${(s / all.length) * 100}%"></i><b style="width:${(k / all.length) * 100}%"></b></span></a></li>`; }).join("")}</ul>
-  <h2>Easy to confuse</h2><p>Hitstop or slow motion? Ten short cases, two similar words each.</p><p><a class="btn quiet" href="#/pairs">Tell them apart</a></p>
+  <h2>Easy to confuse</h2><p>${mixed.length ? `You mixed up ${mixed.map((p) => `${wordLink(p.a)} and ${wordLink(p.b)}`).join(", ")}. The next round includes ${state.mixed.length === 1 ? "this pair" : "the pairs you mixed up"}.` : "Hitstop or slow motion? Ten short cases, two similar words each."}</p><p><a class="btn quiet" href="#/pairs">Tell them apart</a></p>
   <h2>See what a word changes</h2><p>${DEMO_WORDS.length} words have a live demo. Move a slider and watch. Many of them also come up as questions in practice.</p><p><a class="btn quiet" href="#/words/all/0d">Browse the demos</a></p>
   <h2>Building something now?</h2><p>Describe what you see and <a href="#/words">find the word</a>, <a href="#/improve">improve a prompt</a> you want to send, or follow a <a href="#/build">build guide</a>.</p>
   ${seen ? "" : `<p class="note">A word counts as known after you recall it several times over about two weeks.</p>`}`);
@@ -94,17 +99,19 @@ function step() {
   } else reveal();
 }
 const ask = () => { const { cue, t } = session; return cue.kind === "gap" ? `<h1 tabindex="-1" class="ask">Complete the prompt</h1><p class="precise">${esc(cue.text).replace(/_____/g, `<span class="gap"><span class="sr">missing word</span></span>`)}</p>` : cue.kind === "example" ? `<h1 tabindex="-1" class="ask">What is this an example of?</h1><p class="lead eg">${esc(cue.text)}</p>` : cue.kind === "demo" ? `<h1 tabindex="-1" class="ask">Move the slider and watch</h1>${demo(t, true, t.plain)}` : `<h1 tabindex="-1" class="ask">${esc(cue.text)}</h1>${cue.kind === "situation" && !t.quiz ? demo(t, false) : ""}`; };
+/** The pair behind a wrong answer: the learner gave the similar word. */
+const mixUp = () => { const { ok, answer, t } = session; return ok === false && answer ? pairsOf(t).find((p) => matches(answer, p.a === t ? p.b : p.a)) ?? null : null; };
 function verdict() {
   const { ok, answer, t, typed } = session; if (ok === null) return "";
   if (ok) return `<p class="verdict good" role="status">Correct${session.hinted ? ", with a hint" : ""}.</p>`;
-  const other = answer && TERMS.find((x) => x.id !== t.id && matches(answer, x));
-  return `<p class="verdict bad" role="status">${answer ? `Not “${esc(answer)}”. ` : ""}The word is ${esc(t.term)}.</p>${other ? `<dl class="versus"><dt>${esc(other.term)}</dt><dd>${esc(other.def)}</dd><dt>${esc(t.term)}</dt><dd>${esc(t.def)}</dd></dl>` : ""}${typed && answer ? `<p><button class="link" type="button" data-act="accept">My answer means the same, count it</button></p>` : ""}`;
+  const pair = mixUp(), other = pair ? (pair.a === t ? pair.b : pair.a) : answer && TERMS.find((x) => x.id !== t.id && matches(answer, x));
+  return `<p class="verdict bad" role="status">${answer ? `Not “${esc(answer)}”. ` : ""}The word is ${esc(t.term)}.</p>${pair ? `<p><strong>${esc(pair.a.term)} or ${esc(pair.b.term)}?</strong> ${esc(pair.diff)}</p>` : ""}${other ? `<dl class="versus"><dt>${esc(other.term)}</dt><dd>${esc(other.def)}</dd><dt>${esc(t.term)}</dt><dd>${esc(t.def)}</dd></dl>` : ""}${typed && answer ? `<p><button class="link" type="button" data-act="accept">My answer means the same, count it</button></p>` : ""}`;
 }
 function reveal() {
   const { t, draft } = session;
   show(`${head()}${verdict()}<p class="where">${esc(areaName(t))}</p><h1 tabindex="-1">${esc(t.term)}</h1>${listen(t)}<p class="lead">${esc(t.def)}</p>${session.cue.kind !== "situation" || session.retry ? `<p>${esc(t.plain)}</p>` : ""}${remember(t)}${demo(t, true)}
   ${draft ? `<h2>Your prompt</h2><p class="mine">${esc(draft)}</p><ul class="checks">${checkPrompt(draft, t).map((c) => `<li class="${c.ok ? "yes" : "no"}">${c.ok ? "Yes" : "Missing"}: ${esc(c.label)}</li>`).join("")}</ul><p>Now judge it yourself: could someone else tell when it is done? Did you say how much, where, and what must not change?</p>${feedback("Copy for feedback from the AI")}` : ""}
-  <h2>In a prompt</h2>${correction(t)}${trap(t)}${twins(t, false)}${state.cards[t.id]?.miss >= 2 ? `<h2>Still hard?</h2><p>You have missed this word ${state.cards[t.id].miss} times. Link it to something you know.</p>${noteForm(t)}` : ""}<p><button class="btn" data-act="next">Continue</button></p>`);
+  <h2>In a prompt</h2>${correction(t)}${trap(t)}${twins(t, false, mixUp())}${state.cards[t.id]?.miss >= 2 ? `<h2>Still hard?</h2><p>You have missed this word ${state.cards[t.id].miss} times. Link it to something you know.</p>${noteForm(t)}` : ""}<p><button class="btn" data-act="next">Continue</button></p>`);
 }
 function record(ok) {
   const s = session, id = s.t.id, now = Date.now();
@@ -115,6 +122,8 @@ function record(ok) {
 }
 function answer(ok, text, typed = false) {
   const s = session; s.ok = ok; s.answer = text; s.typed = typed;
+  // A guess at a word never seen before is no mix-up.
+  const pair = typed && (s.prev || s.retry) ? mixUp() : null; if (pair) { mix(pair); save(); }
   record(ok);
   s.i++; step();
 }
@@ -191,7 +200,8 @@ const shuffled = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b
 /** Two similar words, one case: which is it? Pairs from the learner's areas come first, a missed case returns at the end. */
 function pairs() {
   const mine = (p) => state.areas.includes(p.a.area) || state.areas.includes(p.b.area);
-  const list = shuffled(PAIRS).sort((x, y) => mine(y) - mine(x)).slice(0, 10);
+  const rank = (p) => (state.mixed.includes(pairKey(p)) ? 2 : mine(p) ? 1 : 0);
+  const list = shuffled(PAIRS).sort((x, y) => rank(y) - rank(x)).slice(0, 10);
   duel = { queue: shuffled(list).map((p) => ({ p, i: Math.random() < 0.5 ? 0 : 1 })), total: list.length, right: 0, picked: null };
   drawPair();
 }
@@ -248,7 +258,7 @@ document.addEventListener("click", async (e) => {
   else if ("demos" in b.dataset) { dict.demo = !dict.demo; drawDictionary(); document.querySelector("#filters [data-demos]").focus({ preventScroll: true }); }
   else if (b.dataset.letter) { const h = document.getElementById(`letter-${b.dataset.letter}`); h.scrollIntoView(); h.focus({ preventScroll: true }); }
   else if (b.dataset.track) { guideTrack = b.dataset.track; route(); }
-  else if (b.dataset.duel) { const d = duel, q = d.queue[0]; d.picked = Number(b.dataset.duel); if (d.picked === q.i && !q.missed) d.right++; if (d.picked !== q.i) q.missed = q.again = true; drawPair(); }
+  else if (b.dataset.duel) { const d = duel, q = d.queue[0]; d.picked = Number(b.dataset.duel); if (d.picked === q.i && !q.missed) { d.right++; unmix(q.p); } if (d.picked !== q.i) { q.missed = q.again = true; mix(q.p); } save(); drawPair(); }
   else if (b.dataset.act === "pair-next") { const q = duel.queue.shift(); if (q.again) { q.again = false; duel.queue.push(q); } duel.picked = null; drawPair(); }
   else if (b.dataset.act === "pairs") pairs();
   else if (b.dataset.act === "start") startSession();
@@ -258,7 +268,7 @@ document.addEventListener("click", async (e) => {
   else if (b.dataset.act === "grade") await copyFor(gradeRequest(session ? [[session.t.id, session.draft]] : toGrade), "Copied. Paste it into Claude or another AI.");
   else if (b.dataset.act === "learn") { const ids = ticked(), add = ids.filter((id) => !state.cards[id] && !state.picked.includes(id)); state.picked.push(...add); save(); document.querySelector("#done").textContent = !ids.length ? "Tick at least one word first." : add.length ? `${add.length} added to your next practice.` : "You are already learning these."; }
   else if (b.dataset.act === "hint") { session.hinted = true; document.querySelector("#hint").textContent = `Starts like this: ${hint(session.t)}`; document.querySelector("#a").focus(); }
-  else if (b.dataset.act === "accept") { session.ok = true; record(true); step(); }
+  else if (b.dataset.act === "accept") { const pair = mixUp(); if (pair) { unmix(pair); save(); } session.ok = true; record(true); step(); }
   else if (b.dataset.say) { const u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = "en-US"; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }
   else if (b.dataset.pick) { const id = b.dataset.pick, on = state.picked.includes(id); state.picked = on ? state.picked.filter((x) => x !== id) : [...state.picked, id]; save(); b.textContent = on ? "Add to next practice" : "Remove from next practice"; }
   else if (b.dataset.act === "install") { const i = installer; installer = null; await i.prompt(); await i.userChoice; if (location.hash === "#/settings") settings(); }
@@ -288,6 +298,8 @@ document.addEventListener("toggle", (e) => {
   if (t && d.open && !box.innerHTML) box.innerHTML = `<p>${esc(t.plain)}</p>${remember(t)}${correction(t)}${t.trap ? `<p><strong>Watch out:</strong> ${esc(t.trap)}</p>` : ""}${names(t)}<p class="row"><a class="link" href="#/word/${t.id}">${t.demo ? "Try the live demo" : "Open its page"}</a> ${pick(t)}</p>`;
 }, true);
 addEventListener("hashchange", route);
+// Practice does not change the address, so a link to the current address would do nothing.
+document.addEventListener("click", (e) => { const a = e.target.closest("a[href^='#/']"); if (a && a.getAttribute("href") === location.hash && !e.ctrlKey && !e.metaKey && !e.shiftKey) route(); });
 route();
 
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installer = e; if (location.hash === "#/settings") settings(); });
