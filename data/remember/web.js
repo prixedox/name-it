@@ -8,7 +8,7 @@ Modal|"Save changes before closing?" and nothing else can be clicked.|It puts th
 Accordion|A page of common questions where answers fold out.|Like the instrument: folds open and close.
 Sticky header|On a long article, the logo and search stay on top.|It sticks to the edge like a note.
 Responsive layout|The same news page has three columns on a laptop and one on a phone.|It responds to the screen, like water to the glass.
-Progressive disclosure|Google's search page has one field, and filters come after the results.|A magician does not show all the cards at once. He discloses one after another.
+Progressive disclosure|The washing machine shows three buttons, and the rest hide under a little door marked "More".|A magician does not show all the cards at once. He discloses one after another.
 Affordance|A door with a handle says pull, and one with a flat plate says push.|From psychologist Gibson: what the thing affords, offers, you.
 Inline validation|"This username is taken" appears right beside the field.|A teacher who stops you at the wrong line, not after the whole page.
 Design tokens|Change one value called "brand", and all buttons turn green.|A token stands for something, like a coat-check tag for a coat.
@@ -61,7 +61,7 @@ Serif|Times New Roman has little feet, Arial has none.|Probably from Dutch "schr
 Sans-serif|Arial, Helvetica and road signs.|French "sans" means without.
 Monospace|In a typewritten letter, i takes as much room as m.|Mono, one: one width for all.
 Font pairing|A decorated title above plain text, as on a wine label.|A pair, like wine and cheese.
-Font weight|One word in the sentence is printed in bold.|Heavy letters carry more ink.
+Font weight|The same letters come in light, regular, semibold and black.|Heavy letters carry more ink.
 Letter spacing|L U X U R Y on a perfume box.|Chairs in a hall: move every one a little apart, and the whole row looks airier.
 Kerning|On a badly made sign, "CLICK" looks like a rude word, because L and I stand too close.|From French "carne", the corner of the metal letter that stuck out.
 Line length|Newspaper columns are narrow, so the eye finds the next line.|How long the eye must travel before turning back.
@@ -114,7 +114,7 @@ Specificity|"Mr Novák from the third floor" beats "everybody in the house".|A s
 Z-index|Papers on a desk: the menu lies under the photo.|X goes right, y goes down, z comes towards you.
 Overflow|A German word is longer than its button.|A bath with too much water.
 Event bubbling|You ring at one flat, and the whole house hears it.|A bubble rises from the bottom to the surface.
-Asynchronous code|You put the washing on and cook meanwhile.|Greek "not at the same time": you do not stand and wait.
+Asynchronous code|You put the washing on and cook meanwhile. When it beeps, you go back to it.|Greek "not at the same time": you do not stand and wait.
 Local storage|A shop's page remembers your language next month, without an account.|A drawer in your own room. It is quick to reach, but nobody else can open it from their house.
 Service worker|A doorman takes your parcels, even when you are not at home.|A housekeeper who filled the pantry in time: the shops are closed, but dinner is served.
 Progressive web app|You add a web page to the phone's home screen, and it opens without a browser bar.|It progresses: the better the device, the more it can do.
@@ -124,9 +124,9 @@ Largest Contentful Paint|The clock stops when the big photo of the article is fi
 ARIA label|A blind user hears "Close window" where others see only x.|Accessible Rich Internet Applications: a label for ears.
 Alt text|"A child blows out six candles", read aloud instead of a photo.|The alternative to the picture.
 Error boundary|One fuse blows in the kitchen, and the rest of the flat has light.|A ship with watertight walls inside: one room floods, and the ship sails on.
-Internationalization|A form must handle both 1.5.2026 and 5/1/2026.|i18n: between i and n there are 18 letters.
+Internationalization|A form is built so that any language, currency and date format can be put in later, without touching the code.|i18n: between i and n there are 18 letters.
 Web component|A video player tag that works on any page.|A standard light bulb: it fits any lamp, whoever made the lamp.
-TypeScript type|A child's shape box: the star does not fit the round hole.|What type of thing may go in here?
+TypeScript type|A label on a jar says "sugar, 1 kg", so nobody pours in milk by mistake.|What type of thing may go in here?
 Native app|The iPhone camera, made only for the iPhone.|A native speaks the local language without an accent.
 Cross-platform|One game sold for iPhone and Android from one project.|One suitcase that you can take on the train, the plane and the bus.
 Push notification|"Your parcel arrives today" lights up the locked phone.|The server pushes it to you. You did not pull.

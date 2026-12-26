@@ -5,13 +5,13 @@ Constraint|"Cook dinner for four, under 200 Kč, without an oven."|From Latin "t
 Context|"It is cold" means one thing about soup and another about Siberia.|Latin "woven together": the threads around a sentence that give it meaning.
 Few-shot examples|You show a new baker three finished rolls and say "now make twenty like these".|A shot is one try or sample. A few shots means a few samples.
 Output format|"Give me the recipe as a shopping list, not as a story."|Format is the shape something is poured into, like a cake tin.
-Reference|You bring the hairdresser a photo: "this fringe, but not this colour".|To refer is to point to something. You point at a cake in the window: "Like that one, but smaller."
+Reference|You bring the hairdresser a photo: "like this, but shorter".|To refer is to point to something. You point at a cake in the window: "Like that one, but smaller."
 Success check|After changing a bulb, you flip the switch before putting the ladder away.|The question is not "did you do it?" but "does the light come on?".
 Scope|The painter was hired for the kitchen, so the hall stays untouched.|Like the view through a rifle scope: only what is in the circle.
 Decomposition|Moving house becomes: pack books, book a van, move the bed, clean.|De-compose: take apart what was composed, as Lego back into bricks.
 Edge case|A form for birth dates meets somebody born on 29 February.|Picture a table: things at the edge fall off first.
 Trade-off|A small flat in the centre, or a big one an hour away.|You trade one thing off against another, as on a market.
-Interview prompt|An architect asks twenty questions before drawing a single line of your house.|The roles turn: the AI holds the microphone and you answer.
+Interview prompt|You tell the architect: "First ask me twenty questions, one at a time, and only then draw my house."|The roles turn: the AI holds the microphone and you answer.
 Grounding|A journalist writes only what is in the recorded interview, with the minute noted.|Like an electrical ground: the claim is connected to something solid.
 Hallucination|A tourist guide who does not know the statue invents a king and a date.|The model "sees" something that is not there, with full confidence.
 Rubric|Figure skating judges give separate points for jumps, spins and presentation.|From Latin for red: headings and rules in old books were written in red ink.
@@ -29,7 +29,7 @@ Counterexample|"All birds fly." "And the penguin?"|Counter means against: one sm
 Negative example|A cooking teacher shows a burnt pancake: "this is what too much heat does".|Like a no-smoking sign: it shows the unwanted thing clearly, with a red line through it.
 Iteration|A potter smooths the cup a little on each turn of the wheel.|Latin "iterum" means again.
 Open question|The wedding plan is ready, except that nobody has decided between band and DJ.|Open like a door that nobody has closed yet.
-Assumption|You bring wine to a host who, it turns out, does not drink.|You assume the milk is in the fridge, and you find out at breakfast.
+Assumption|You bring wine to a host, because surely everybody drinks wine.|You assume the milk is in the fridge, and you find out at breakfast.
 Devil's advocate|Before buying the house, a friend is asked to list everything wrong with it.|The Church had an official who argued against making someone a saint.
 Steelman|Before criticising the plan, you explain it so well that its author says "exactly".|The opposite of a straw man, which is weak and easy to knock over.
 First principles|Instead of copying other batteries, you ask what the raw materials cost.|Principle comes from "beginning": you start from the ground floor.
@@ -41,7 +41,7 @@ Step-back question|Before choosing a tile colour, you ask what a bathroom should
 Tie-breaker|Equal on points? The team with more goals goes through.|Two friends want different films, so they toss a coin.
 Agent|You tell a travel office "get me to Rome by Friday", and they search, book and fix problems.|Latin "agere", to act. It acts for you, it does not only talk.
 CLAUDE.md|A note on the fridge for every new babysitter: allergies, bedtime, wifi.|A plain text (.md) file with the reader's name on it.
-Skill|A recipe card in a box: you see only its title until you need it.|You teach it once, and the AI "can" it from then on.
+Skill|A recipe card in a box: each card teaches one dish, and the cook takes it out only when somebody orders it.|You teach it once, and the AI "can" it from then on.
 Hook|A car that beeps each time you open the door with the lights on.|You hang your own action on a hook that sticks out of the process.
 Subagent|You send an assistant to the archive, and they return with one page, not ten boxes.|Sub means under: an agent working under another one.
 Plan mode|The builder shows you the drawing before touching the wall.|Like a car in park: the engine runs, but nothing moves yet.
@@ -56,7 +56,7 @@ Diff|Two versions of a contract lie side by side, with changed words in red and 
 Slash command|In a chat, typing /giphy cat sends a cat picture.|Named after the / key you press first.
 Auto memory|A good waiter remembers that you do not eat onions, though you never asked them to write it down.|Your phone keyboard learns your nickname after you have typed it a few times.
 Path-scoped rule|"Take off your shoes" is written on the door of the gym, not at the school entrance.|The speed limit of a village starts at its first house and ends at its last one.
-Headless mode|A dishwasher runs at night while everybody sleeps.|A computer without a screen is called headless: no face to look at.
+Headless mode|A washing machine with no buttons or display: another machine starts it and collects the result.|A computer without a screen is called headless: no face to look at.
 Sandbox|Children build and destroy whatever they want, and the sand stays inside the frame.|The closed practice yard of a driving school: a learner can knock over cones, but never hit a real car.
 Human in the loop|The autopilot flies, but the captain confirms the landing.|A factory belt that stops at one person's desk until they press the green button.
 Orchestrator|A wedding planner sends tasks to the cook, florist and band, and joins the results.|Like a conductor: plays no instrument, but leads the orchestra.
@@ -66,7 +66,7 @@ Tool use|Asked for 17% of 4,382, somebody takes a calculator instead of guessing
 Checkpoint|A video game saves just before the boss, so you do not start from zero.|A point where you check in and can come back to.
 Commit|You sign and date a page of the lab notebook. From now on it counts.|To commit is to bind yourself: this version is official.
 Branch|A writer copies the chapter to try another ending, and the original stays.|Like a branch from a tree trunk, which can grow on its own.
-Pull request|"I have finished my part of the wiki page. Please look and take it over."|You stand at the door with your changes and ask: please pull them in.
+Pull request|"My version of the wiki page is ready. Please look at my changes before they go into the real one."|You stand at the door with your changes and ask: please pull them in.
 Merge conflict|Two people corrected the same sentence on two printouts, each differently.|Two lanes merge into one, and two cars want the same spot.
 Gitignore|A label on the box in the hall: "do not pack this".|A doorman has a list of names. These people never get in, however often they come.
 Dry run|Firefighters practise with the hose, but without water.|The day before the wedding, the couple walk through the ceremony without guests or rings.
@@ -84,14 +84,14 @@ Rule of thirds|The horizon sits a third from the top, and the boat a third from 
 Key light|In an interview, one strong lamp from the left shapes the face.|Key as in most important, like a key witness.
 Golden hour|Wedding photographers pull the couple outside shortly before sunset.|The light really is golden, and it lasts about an hour.
 Negative space|The FedEx logo hides an arrow in the gap between E and x.|The subject is positive, and everything that is not it is negative.
-Camera angle|Seen from the floor, even a cat looks like a monster.|A child looks up at adults, a bird looks down. Same subject, another angle.
+Camera angle|Photograph a cat from the floor and it is a monster, from the ceiling and it is a toy.|A child looks up at adults, a bird looks down. Same subject, another angle.
 Shot size|A film shows the whole street, then the man, then only his trembling hand.|Stand near a person and you see only the face. Step back, and the shot takes in the shoes.
-Style reference|All children's books of one series look drawn by the same hand.|You show the tailor a jacket: cut mine like this one, but for me.
-Camera movement|The view slowly glides down the hotel corridor behind a child on a tricycle.|Imagine you are the camera: you walk, turn your head, nod or go around.
+Style reference|You give the AI one page of an old children's book: "draw my dog so that it looks like it comes from here".|You show the tailor a jacket: cut mine like this one, but for me.
+Camera movement|In one shot the view glides down a corridor, in another it turns on the spot, in a third it rises above the roof.|Imagine you are the camera: you walk, turn your head, nod or go around.
 Inpainting|A restorer repaints only the damaged corner of an old picture.|Painting in: you fill a hole in the wall and paint only that spot, not the whole room.
 Bokeh|Christmas lights behind a face become big soft circles.|From Japanese "boke", blur.
 Backlighting|A singer stands before a bright spotlight, and you see only a glowing outline.|Somebody opens the door at night with the hall lit behind them: you see a shape, not a face.
-Softbox lighting|Online shop photos show a mug with hardly any shadow.|Harsh sun comes through a thin white curtain, and the sharp shadows in the room melt away.
+Softbox lighting|A product photographer puts a big lamp in a white fabric box next to the mug, and the shadows almost disappear.|Harsh sun comes through a thin white curtain, and the sharp shadows in the room melt away.
 Chiaroscuro|Caravaggio's figures step out of a nearly black room.|Italian: "chiaro" is light, "oscuro" is dark.
 Blue hour|The city lamps are already on, but the sky is not black yet.|The sun has just gone, and the white tablecloth in the garden looks blue.
 Overcast light|On a grey November day, nobody has a shadow.|The sky is cast over with clouds, like a giant lampshade.
@@ -100,12 +100,12 @@ Macro shot|The eye of a fly fills the whole poster.|Greek "makros", large: the s
 Bird's-eye view|A drone photo of a beach with tiny umbrellas.|A pigeon flying over the square sees hats, but no faces.
 Dutch angle|In a thriller the room leans to one side as the killer enters.|Probably not from Holland: the usual explanation is a mix-up with "Deutsch", German, because German films used it.
 Isometric view|SimCity 2000 and Monument Valley show buildings from a corner, and far ones are drawn as large as near ones.|Greek "equal measure": lengths do not shrink with distance.
-Flat illustration|Airport signs with a simple plane in one colour.|Flat as paper: no light, no shadow.
+Flat illustration|A picture of an office for a website: people in plain colours, with no shadows, texture or depth.|Flat as paper: no light, no shadow.
 Line art|A colouring book before the child starts.|A cat bent from one piece of wire: you recognise it, though it has no fur and no shading.
-Monochrome|A photo printed only in shades of brown.|Greek: "monos" is one, "chroma" is colour.
+Monochrome|A room where the walls, sofa and carpet are all green, only lighter and darker.|Greek: "monos" is one, "chroma" is colour.
 Film grain|An old family photo looks as if sprinkled with fine sand.|Real grains of silver in the film made it.
 Double exposure|A poster shows a city growing inside a man's head.|The same film was exposed to light twice.
-Composition|In the Last Supper all lines lead to the figure in the centre.|To compose is to put together, in music as in pictures.
+Composition|Where will you put the tree, the house and the person in the frame, so that the photo holds together?|To compose is to put together, in music as in pictures.
 Leading lines|A long pier pulls your eye to the lighthouse at its end.|Painted footprints on a hospital floor take you to the X-ray room without a word.
 Color grading|The Matrix is green, and Mad Max: Fury Road is orange and blue.|Put on yellow sunglasses, then blue ones: the same street feels like summer, then like winter.
 Outpainting|A portrait cropped at the chest gets new shoulders and a room around it.|A child's drawing reaches the edge of the paper, so they tape on another sheet and continue.
@@ -120,7 +120,7 @@ Match cut|In 2001: A Space Odyssey, a thrown bone becomes a spaceship.|The two s
 B-roll|While the baker talks, we see hands in flour.|From film editing with an A roll and a second, B roll.
 RAG|A student at an open-book exam first finds the page and then answers.|Retrieval, Augmented, Generation: find, add, write.
 Embedding|On a map of words, "dog" lies next to "puppy" and far from "invoice".|The meaning is embedded, set into a space like a stone in a ring.
-Vector database|You hum a melody, and the app finds similar songs, not the same title.|A vector is an arrow of numbers. It finds arrows pointing the same way.
+Vector database|A library where books stand by meaning, so next to a sad love story you find other sad love stories.|A vector is an arrow of numbers. It finds arrows pointing the same way.
 Chunking|A cookbook is cut by recipes, not by every tenth line.|A chunk is a thick piece, as of bread or cheese.
 Reranking|A recruiter picks fifty CVs quickly, then reads them properly and orders the best five.|You glance at fifty flats online, then visit the best three, and your favourite changes.
 Hybrid search|A librarian looks both by exact title and by "something like Harry Potter".|A hybrid car has two engines. This has two ways of finding.

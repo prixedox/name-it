@@ -4,16 +4,16 @@ Grounding|The bot answers from the staff handbook and shows the page number unde
 Rubric|The AI must grade 200 essays, so you tell it what earns 1, 3 or 5 points for argument, structure and language.
 Temperature|For pulling dates out of invoices you keep it low. For ten different party themes you turn it up.
 Steelman|A lawyer first writes the best speech for the other side, and only then her own.
-Second-order effect|The shop gives a discount each Friday, and soon nobody buys on Thursday.
+Second-order effect|The shop gives a discount each Friday. Sales on Friday grow, and after a month nobody buys on Thursday.
 Structured output|The app needs name, price and currency as JSON, so that code can read the reply without guessing.
 Step-back question|Before fixing one slow page, you ask what usually makes pages slow.
 Hook|Each time Claude saves a file, the formatter runs, and nobody has to remember it.
 Compaction|After three hours in one session, the long chat is replaced by a page of decisions and open tasks.
 Git worktree|A bug fix waits in one folder, while a big redesign goes on in the folder next to it.
-Independent review|A new chat gets only the finished code and the task, not the long talk in which it was made.
+Independent review|A new chat gets only the finished code and the task, and must look for mistakes as if a stranger had made it.
 Path-scoped rule|The advice about database scripts appears only when Claude opens something in the "migrations" folder.
 Headless mode|Every night a script asks Claude to check the logs, and in the morning a report lies in the inbox.
-Orchestrator|One AI splits the research into five questions, sends out five helpers and writes one report from their answers.
+Orchestrator|One AI splits the research into five questions, sends out five helpers and writes the report. What is that one AI called?
 Spec-driven development|You change the sentence "a guest may order without an account" in the document, and the code is changed to match.
 Focal length|You photograph a flat for sale. At 16 mm the whole room fits in, at 50 mm only the sofa.
 Chiaroscuro|In a film noir, only half of the detective's face comes out of the black.
@@ -95,9 +95,9 @@ Event-driven architecture|"Order paid" is announced once. The warehouse, the inv
 Dead letter queue|An order with a broken address failed five times, so it was put aside for a person to look at.
 Deadlock|Transfer one holds account A and wants B. Transfer two holds B and wants A.
 Graceful shutdown|During a release, the old server takes no new requests, but completes the 30 uploads in progress.
-Stateless service|Any of the ten servers can take your next click, because the login travels with the request.
+Stateless service|You can switch off any of the ten servers in the middle of the day, because none of them keeps anything about the customers.
 DTO|The database knows the password hash and the notes, but the app gets only the name and the photo.
-Coupling|You rename one column in the orders, and the invoices, reports and emails break.
+Coupling|You rename one column in the orders, and the invoices, reports and emails break, because they all hang on it.
 API versioning|Old phones still call /v1/orders, while the new app uses /v2/orders.
 ETL pipeline|Each night sales come from 40 shops, currencies are converted, and everything lands in one database.
 Eventual consistency|You like a video. You see 101, your friend still 100, and in a few seconds you agree.
@@ -139,7 +139,7 @@ Infrastructure as code|The test server is deleted by mistake, and one command bu
 Zero-downtime deployment|A new version goes out at noon on Monday, and no customer sees an error page.
 Edge computing|Your code runs in Sydney and checks the login of Australian visitors there, so the request never travels to Dublin.
 Disaster recovery|The whole data centre is flooded, and within four hours the shop runs from another country.
-Objection handling|A line under the price says: "Not sure? Return it within 30 days, and we pay the postage."
+Objection handling|Customers say "It is too expensive", so the page answers right there: "It costs less than one coffee a day."
 Parallel structure|A list of tasks: "Open the file. Check the date. Send the report." Each begins with a verb.
 Cohort analysis|Of those who signed up in January, 40% still use the app in June. Of those from March, only 15%.
 Sensitivity analysis|In the business plan you try 5% fewer customers, then 5% higher wages, and see which one turns profit into loss.
@@ -148,11 +148,11 @@ Statistical significance|Button B won by 3 clicks out of 200. That could easily 
 Regression analysis|From 500 past deliveries you learn how many minutes each kilometre and each floor adds.
 Sampling bias|You want to know how fit the city is, but you ask people only at the door of a gym.
 Confounding variable|Villages with more storks have more babies. They are simply bigger villages.
-Causal inference|You cannot order people to smoke, so you compare smokers and non-smokers of the same age, job and income to see what smoking itself does.
+Causal inference|You cannot order people to smoke, so you look for another way to show that smoking itself makes them ill, and not their age or job.
 Grain|Before building the table, the clinic agrees: one line is one visit, not one patient and not one day.
 Pre-mortem|Two weeks before the launch, the team writes down why it "went wrong": no test on old phones, nobody on support.
 Critical path|The app cannot launch before the store approves it, so a day lost there is a day lost for all.
-Unit economics|Each new subscriber costs 300 in adverts and brings 40 a month. After eight months you earn.
+Unit economics|Each customer pays 40 a month, costs 15 to serve and 300 in adverts to get. Is one customer worth it?
 RACI matrix|For the release: Jana builds, the product manager signs off, security is asked, support is told.
 Request for proposal|A hospital publishes 30 pages on the new patient system and wants prices by 1 March.
 BATNA|A second supplier has already offered 95, so you can leave the table at 100.
@@ -170,7 +170,7 @@ Few-shot examples|You paste three support tickets with the right category beside
 Success check|"You are done when npm test prints 0 failures", so Claude can see for itself.
 Decomposition|"Build a shop" becomes: product list, basket, payment, email. Each one can be opened and tried.
 Trade-off|The page can show fresh numbers or load in 100 ms, but not both.
-Interview prompt|"Before you write any code, find out from me what you need to know, one point at a time."
+Interview prompt|"Before you write any code, ask me about everything you need to know, one question at a time."
 System prompt|The shop's bot was told once: "You speak only about our products", and it applies to each customer.
 Zero-shot prompt|You only write "Sort these reviews into good and bad", and it already works.
 Chain of thought|The model first lists what each person paid, then adds it up, and only then says who owes whom.
@@ -208,7 +208,7 @@ Key light|You turn off all lamps in the studio but one, and see that this one ma
 Negative space|A tiny boat stands in the corner of a poster, and all the rest is calm sea, where the title fits.
 Shot size|For a portrait on a badge you ask for head and shoulders, for a fashion catalogue from head to toe.
 Style reference|You give the AI last year's poster, so that the new one looks like its sister.
-Camera movement|In a car advert, the picture circles once around the car.
+Camera movement|In your video prompt you add "slow circle around the car", because otherwise the picture stands still.
 Inpainting|You mark the tourist in your holiday photo, and the AI puts a piece of beach there.
 Bokeh|Behind the bride at night, the city lamps turn into soft glowing discs.
 Softbox lighting|In the studio, a big white cloth in front of the lamp makes the skin look smooth.
@@ -267,8 +267,8 @@ Glassmorphism|A weather card lets the photo of the sky shine through, but milky.
 Brutalism|A gallery's site has huge default type, blue links and no attempt to please.
 Editorial layout|The article opens with a giant quote across two columns, and pictures break out of the text.
 Bento grid|The product page is a tray of boxes: one big, two small, one tall, each with one feature.
-Iconography|In your app one symbol is filled, another thin and a third has a shadow, so they seem to come from three companies.
-Visual weight|You wanted people to see "Buy", but all eyes go to the huge red banner next to it.
+Iconography|All the small pictures in the app's menu have the same line, the same corners and the same size, as if one hand drew them.
+Visual weight|You wanted people to see "Buy", but the huge red banner next to it is heavier for the eye.
 Style guide|A new copywriter opens one page and finds: we say "you", we write 5 km, and we never shout.
 Debounce|The search does not ask the server after each letter, but only when you stop typing.
 Optimistic update|You tap the heart, and it turns red at once, although the server has not replied yet.
@@ -276,7 +276,7 @@ Layout shift|You are reading, the picture above finishes loading, and your sente
 Code splitting|The build turns one JavaScript file of 2 MB into twelve smaller ones, and each page downloads only the ones it uses.
 Deep link|The email about your order opens the app right on that order, and not on its home page.
 Side effect|A function called getUser also writes to the log and sends an email.
-Re-render|You type into the search field, and all 500 rows of the table are drawn anew at every letter.
+Re-render|You type one letter into the search field, and React draws all 500 rows of the table anew.
 Controlled input|In React, the phone field removes spaces as you type, because each letter goes through your code first.
 Client-side routing|You click "About us", the address changes and the text too, but the music in the corner plays on.
 Static site generation|The company blog is turned into ready files at each release, and the server only hands them out.
@@ -289,7 +289,7 @@ Internationalization|German words are twice as long, so the button must grow, an
 TypeScript type|You write down once that a user has a name (text) and an age (number), and the editor then underlines user.nmae in red.
 Permission prompt|You open the map for the first time, and the phone wants to know if it may use your location.
 Safe area|On the new iPhone, your title starts just below the camera cut-out, and the buttons end above the line at the bottom.
-App lifecycle|You switch to messages for an hour, and the system quietly closes your app to free memory.
+App lifecycle|Your app is opened, sent to the background, woken up and finally closed by the system, and at each step it can save its work.
 Cold start|After you restart the phone, the bank app needs four seconds, and the next time half a second.
 In-app purchase|You unlock the full version of the scanner, and Apple takes its share.
 App store optimization|You give the app a clearer icon, new screenshots and a Polish description, and more people in Poland find it and install it.
@@ -315,7 +315,7 @@ Separation of concerns|The function that draws the invoice does not calculate th
 Backward compatibility|You add a field to the reply, and three-year-old phones do not even notice.
 Database index|Finding a customer by email took 3 seconds, and after one CREATE statement it takes 3 ms.
 N+1 query|The page shows 50 articles, and the log shows 51 SELECTs, because each author was fetched separately.
-Transaction|The money left one account, the server crashed, and the database put it back.
+Transaction|Take the money from one account and add it to the other: either both happen, or neither. What is such a group of steps called?
 Normalization|The customer moves, and you change the address in one row, not in all of their 200 orders.
 Deduplication|The import brought the same 300 invoices twice, and the script leaves each only once.
 Soft delete|The row gets a deleted_at date, the app stops showing it, and support can still bring it back.
@@ -399,7 +399,7 @@ Sink and faucet|Players in your online game get too rich, so you add a boat that
 Vertical slice|Ten minutes of the game are ready as if in the shop: music, menus, voices. The rest is only on paper.
 Greyboxing|You run through a museum made of plain cubes to learn if the guards can see you too early.
 Prestige|In a clicker game, you burn down your whole empire, and the next one grows twice as fast.
-Game bible|Before the AI writes the tenth quest, it reads your file: no guns, dry humour, the king is always called Otto.
+Game bible|Before the AI writes the tenth quest, it reads the one file about your game: the world, the rules, the tone, what must never appear.
 Meta progression|You lost the run, but unlocked a new character for the next one.
 Loot table|Out of a hundred barrels, seventy are empty, twenty-five hold a potion and five a ring. All this is written in one sheet.
 Build variety|In Diablo, two players of the same class compare their heroes, and they share not one skill.
@@ -467,7 +467,7 @@ Press release|You send newspapers one page: who, what, when, a quote from the di
 Microcopy|Instead of "Error 422" the form says "This email has no @. Did you forget it?"
 Ghostwriting|The director's column in the magazine is by a colleague from marketing, and nobody mentions it.
 Readability score|The tool says that your instructions need a university education, so you shorten the sentences.
-Correlation|The more adverts we ran, the more we sold. Maybe one caused the other, maybe it was just December.
+Correlation|In the months when we ran more adverts, we also sold more. The two numbers move together, but that does not prove anything yet.
 Baseline|Before you change the website, you note that 2% of visitors buy. Only then can you say if it helped.
 Funnel|Most people drop out between the basket and the payment, so that is where you look first.
 Sample size|The new page won, but only 14 people had seen it.
@@ -477,7 +477,7 @@ Seasonality|A fitness app gets most sign-ups in January, and every year they dro
 Moving average|Sales jump up and down by the day, so in the chart each point stands for the last seven days.
 Standard deviation|Two machines both fill 500 ml on average, but one is wrong by 1 ml and the other by 20.
 Percentile|Your page loads faster than 80 of 100 pages on the web.
-Distribution|You draw how long calls last, and there are two humps: many short ones, many long ones, hardly any in the middle.
+Distribution|Before you trust the average length of a call, you draw how many calls took one minute, two minutes, three minutes and so on.
 Segmentation|The shop sends one email to those who buy monthly and another to those who came only once.
 Data dictionary|A new analyst finds out from one page that "amt_net" is without VAT and "st=3" means cancelled.
 Scatter plot|Each flat is a point: metres to the right, price up. One lies far above all the others.
@@ -536,8 +536,8 @@ Employee turnover|The call centre has 100 people and hires 60 new ones each year
 Liability|A customer slips on the wet floor of your shop and breaks an arm, and you have to pay.
 Termination clause|In the lease you look for how and when you may get out of it.
 Informed consent|Before the study, people read what will happen with their answers, may ask, and may say no.
-Intellectual property|You drew the logo as an employee. Does it belong to you or to the company?
-Compliance|Before launching in the EU, somebody goes through each legal requirement and ticks what the app fulfils.
+Intellectual property|The contract says who owns the code, the name and the drawings once the project ends.
+Compliance|Before launching in the EU, a colleague makes sure that the app follows every law and rule that applies to it.
 Prior knowledge|The lesson on percentages goes quickly, because the class can already work with fractions.
 Scaffolding (learning)|The first essay has a ready outline, the second only the headings, and the third is an empty page.
 Retrieval practice|At the start of the lesson, pupils write on an empty paper all they know from last week.

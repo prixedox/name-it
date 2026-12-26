@@ -32,15 +32,15 @@ Attack windup|A knight lifts the greatsword for half a second before it falls.|A
 Recovery frames|You missed with the big hammer, and the opponent has time to punish you.|After a huge sneeze, you need a moment before you can speak or see again.
 Combo|Jab, jab, uppercut: the opponent has no time to answer.|Short for combination, like the one on a lock: the right numbers, in the right order, without a mistake.
 Slow motion|In Max Payne you dive sideways and see single bullets.|The motion is slow, but filming was fast: more pictures per second.
-Camera punch|On a critical strike, the picture jerks toward the enemy and back.|As if the camera itself threw a punch.
+Camera punch|On a critical strike, the view jumps a little closer to the enemy and slides back.|As if the camera itself threw a punch.
 Look-ahead camera|When Sonic runs fast to the right in Sonic CD, he is drawn more to the left, so you see what is coming.|On a night walk, you point the torch at the path in front of you, not at your shoes.
-Rumble pattern|A heartbeat in your palms: two short pulses, a pause, two short pulses.|A rumble is a distant thunder, and its rhythm is a pattern.
-Input lag|You shoot on the TV, and the bang comes a moment later.|To lag is to stay behind.
+Rumble pattern|The pad beats in your palms like a heart: two short pulses, a pause, two short pulses.|A rumble is a distant thunder, and its rhythm is a pattern.
+Input lag|You press the button, and the character jumps a moment later.|To lag is to stay behind.
 Core loop|Monster Hunter: hunt, collect parts, make better armour, hunt something bigger.|The core of an apple, going around in a loop.
 Telegraphing|A boss in Dark Souls raises the axe high above his head before he strikes.|He sends you a telegram: "attack coming, stop".
 Difficulty curve|Portal teaches one trick per room, and only then mixes them.|Draw difficulty against time, and look at the shape.
 Sink and faucet|Quests pour gold in, and repairs and auction fees drain it.|A bathroom: the faucet fills, the sink drains. Watch the water level.
-Progression|After ten hours you kill with one blow what almost killed you at the start.|Latin "to step forward".
+Progression|First a wooden sword, then an iron one, then a horse, then your own castle.|Latin "to step forward".
 Risk and reward|Stay one more floor in the dungeon with full pockets, or leave now?|Two sides of one coin: more danger, more gold.
 Vertical slice|One finished mission is shown to the publisher, though the other twenty do not exist.|Cut a cake from top to bottom: each layer is in one piece.
 Greyboxing|A level from plain blocks, where a tower is a tall cube.|Boxes, still grey, because nobody has painted them.
@@ -48,7 +48,7 @@ Emergent gameplay|In Zelda: Breath of the Wild, people build flying machines nob
 Onboarding|The first screen of Super Mario Bros. teaches you to jump without a word.|You help new passengers on board the ship.
 Prestige|In Cookie Clicker you give up all cookies for heavenly chips.|You give up wealth for honour. The Call of Duty series made the word common.
 Dominant strategy|Everyone in the tournament plays the same character.|Term from game theory: it dominates, it beats all others whatever happens.
-Game bible|The writers of a long series look up what the hero's sister is called.|The holy book of the project: when in doubt, look inside.
+Game bible|All the writers of a long series share one thick file: who is whose sister, how magic works, which words nobody says.|The holy book of the project: when in doubt, look inside.
 Game mechanic|In Tetris you rotate falling shapes.|A machine's working part: turn it, and something happens.
 Meta progression|In Hades you die, but keep the darkness and unlock talents.|Greek "meta", beyond: progress beyond one run.
 Roguelike|In The Binding of Isaac, each run has different rooms, and death ends it.|Like the 1980 game Rogue.
@@ -57,7 +57,7 @@ Procedural generation|No Man's Sky has more planets than anyone could draw by ha
 Loot table|The dragon gives gold always, a sword sometimes and a crown almost never.|Loot is what robbers take. Its chances stand in a table.
 Pity timer|After many packs without a legendary card, Hearthstone gives you one.|After nine lost games at the fair, the stall owner sighs and gives the child a teddy bear anyway.
 Skill tree|In Path of Exile you travel point by point across a huge web of passives.|It has a trunk and branches, and you climb outward.
-Build variety|One player wins with traps, another with a bow, a third with summoned bears.|The same box of Lego can become a ship, a castle or a crane.
+Build variety|One player wins with traps, another with a bow, a third with summoned bears, and all three ways are equally good.|The same box of Lego can become a ship, a castle or a crane.
 Power curve|At level 5 you do 20 damage, and at level 50 you do 9,000.|Pencil marks on a door frame show how much the child grew each year.
 Power creep|Cards from the first set look laughable next to this year's.|To creep is to move slowly and unnoticed.
 Snowballing|In Monopoly, whoever has hotels gets richer and richer.|A snowball rolling downhill gathers more snow and grows.
@@ -67,7 +67,7 @@ Win condition|Checkmate.|The tape at the end of a race: whoever breaks it first 
 Player agency|In Baldur's Gate 3 you can befriend, rob or push off a cliff nearly anyone.|From agent: the one who acts, not the one who only watches.
 Meaningful choice|Save the scientist or the medicine? You cannot do both.|Red or blue pill in The Matrix: one shows you the truth, the other sends you back to sleep.
 Flow state|You look up from the game, and it is three in the morning.|Psychologist Csikszentmihalyi's word: people said it felt like being carried by water.
-Pacing|After the storm of zombies, there is a quiet room with a typewriter.|A pace is a step: how fast does the game walk?
+Pacing|After the storm of zombies come five quiet minutes, and then the next storm.|A pace is a step: how fast does the game walk?
 Environmental storytelling|An abandoned kitchen: two plates on the table, one still full, and a packed suitcase by the door.|Muddy paw prints, a broken vase and a dog under the sofa: nobody has to tell you what happened.
 Diegetic UI|In Dead Space, health glows on the spine of the suit.|Greek "diegesis", narration: it exists inside the story, so the hero sees it too.
 Soft lock|You saved with no ammo behind a door that needs a grenade.|The game is locked, but softly: it still runs. A hard lock freezes it.
@@ -98,7 +98,7 @@ Shadow acne|A smooth floor is suddenly covered with zebra stripes.|Ugly spots on
 Fog|In Silent Hill you see a few metres, and the rest is grey.|It also hid what the old console could not draw.
 Vignette|Old photos are darker towards the corners.|French "little vine": a decoration around the edges of a page.
 Chromatic aberration|Around a white window frame there is a thin red and blue edge.|Chroma is colour, aberration is going off the path: colours wander apart.
-Motion blur|A photo of a night road shows red stripes instead of cars.|Wave your hand fast before your eyes: five fingers become one pale fan.
+Motion blur|You photograph a passing train, and the carriages are smeared into one long stripe.|Wave your hand fast before your eyes: five fingers become one pale fan.
 Tone mapping|A photo from a cave shows both the dark rock and the bright exit.|A map fits high mountains onto a flat sheet of paper. This fits the blazing sun onto a screen.
 Anti-aliasing|The sloping roof line is smooth, not a staircase.|Aliasing is the false jagged pattern, and this is against it.
 Cel shading|Zelda: The Wind Waker looks like a cartoon, though it is 3D.|From celluloid, the clear sheets on which cartoons were painted.
@@ -113,7 +113,7 @@ Occlusion culling|A stage crew does not light the scenery behind the closed curt
 Particle system|Snow, sparks and smoke in one fire scene.|A system that controls thousands of tiny parts.
 Decal|A bullet leaves a hole on the wall, as if glued on.|From the French word for transfer stickers, like on model planes.
 Focal point|In a grey street, one door glows yellow.|Latin "focus" means fireplace: the spot where everyone looked.
-Readability|In Team Fortress 2 you know a Heavy from a Scout at first sight.|A road sign at 130 km/h: you have half a second to read it.
+Readability|In Team Fortress 2 you recognise at first sight who is running at you, even across the whole map.|A road sign at 130 km/h: you have half a second to read it.
 Foley|Coconut shells make the sound of horses.|Jack Foley of Universal made such sounds live to the film.
 Ambience|Cafe: cups, distant talk, a coffee machine.|Latin "going around": the sound that surrounds you.
 Adaptive music|In a stealth game, drums join in once a guard sees you.|The music adapts, like a chameleon.
@@ -129,7 +129,7 @@ Leitmotif|Two low notes, and everybody knows that the shark is coming.|German "l
 Instrumentation|The same tune on a flute is a shepherd, and on trumpets a king.|You hear the word instrument in it. A cook chooses spices, a composer chooses instruments.
 Major and minor|Happy Birthday sounds bright, a funeral march dark.|Latin "larger" and "smaller": the third note is higher or lower.
 Chord progression|Hundreds of pop songs use the same four harmonies in a row.|The chords progress, they walk from one to the next.
-Verse and chorus|In the shower you know only the part that comes back three times.|Verse is "turning" to a new line, and in the chorus everybody sings.
+Verse and chorus|One part of the song has new words each time, the other comes back three times and everybody sings along.|Verse is "turning" to a new line, and in the chorus everybody sings.
 Pitch variation|Coins in a row each sound a bit different, so it does not annoy.|Nobody says "hello" twice at exactly the same pitch. Only a machine does.
 Spatial audio|With headphones, you turn your head toward the footsteps.|With closed eyes you still know from which side the car is coming.
 Low-pass filter|Music from the neighbour's flat: you hear only the bass.|A low bridge over the road: low cars pass, and tall trucks stay behind.
@@ -143,7 +143,7 @@ Low poly|A fox that looks folded from paper.|Low number of polygons: a ball cut 
 UV unwrapping|You peel an orange and press the peel flat on the table.|X, Y and Z were taken, so the flat picture got U and V.
 Rigging|A puppet gets strings and a cross to hold.|As on a ship: ropes by which sails are controlled.
 Skinning|You pull a glove over a hand of bones, and it bends with the fingers.|A tent on its poles: move one pole, and the cloth nearest to it moves most.
-Keyframe|A senior animator draws the first and last pose, juniors draw the rest.|Key means most important. You pin a string at a few points, and it fills the way between them.
+Keyframe|A senior animator draws the start of the jump, the top and the landing. What is each of these drawings called?|Key means most important. You pin a string at a few points, and it fills the way between them.
 Inverse kinematics|You take a puppet by the hand, and the elbow follows by itself.|Inverse: from the hand back to the shoulder, not from the shoulder out.
 Blend tree|The faster you push the stick, the more the walk becomes a run.|Movements are blended like paints, along branches.
 Animation state machine|A turnstile: locked, coin, open, person, locked.|A machine that is always in exactly one state.
@@ -162,7 +162,7 @@ Premise|What if dinosaurs were brought back to life for a park?|Latin "put befor
 Inciting incident|Harry gets a letter from a school of magic.|To incite is to set in motion.
 Stakes|If she loses the case, she loses her daughter.|In gambling, the stake is what lies on the table.
 Character arc|Scrooge starts as a miser and ends by giving presents.|He travels along a curve, and does not end where he began.
-Foreshadowing|In the first scene, the captain laughs that the ship cannot sink.|A shadow that falls before the thing arrives.
+Foreshadowing|In the first scene the camera rests on a loose step. An hour later, somebody falls there.|A shadow that falls before the thing arrives.
 Red herring|The nervous butler with a knife was only cutting cheese.|A smelly smoked fish, said to lead hounds away from the trail.
 Show, don't tell|Not "she was poor", but "she cut the mould off the bread".|You are a camera, not a commentator.
 Subtext|"Fine. Go." And the door slams.|Sub, under: the text under the text.
@@ -178,6 +178,6 @@ Pacing (story)|A chase in short sentences, and mourning in long ones.|A pace is 
 Conflict|He wants to sell the house, she was born in it.|Latin "to strike together".
 Three-act structure|Boy meets girl, loses her, wins her back.|From theatre: curtain down after each act.
 Chekhov's gun|In the first act somebody shows a poison ring. We wait to see who drinks.|Chekhov wrote that a rifle on the wall must go off.
-Quest hook|An old woman says: "The wolf that took my son wears his scarf."|A fishing hook with bait for the player.
+Quest hook|An old woman grabs your sleeve: "The wolf took my son. Will you help me?"|A fishing hook with bait for the player.
 Voice (character)|Yoda needs only one sentence, and you know who is speaking.|You would know them on the phone.
 `;
