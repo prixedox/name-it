@@ -133,6 +133,9 @@ summary small { text-align: right; }
 .steps h2::before { content: counter(s) ". "; color: var(--mute); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 600px) {
+  .tags, .letters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 10px -20px 0; padding: 4px 20px; position: relative; }
+  .tags.sub { margin-top: 0; }
+  .tags > *, .letters > * { flex: none; }
   main { padding-top: 24px; }
   nav { width: calc(100% + 16px); justify-content: space-between; }
   nav a { padding: 10px 6px; }
