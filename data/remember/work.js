@@ -29,7 +29,7 @@ Subject line|Of fifty emails in the inbox you open the one that says "Your order
 Landing page|You click an ad for a course, and arrive on a page only about it.|You land there, like a plane.
 Lead magnet|"Download 20 lunchbox recipes for free, just leave your email."|A lead is a possible customer. A free balloon pulls families to the stall like a magnet pulls pins.
 Meta description|Two grey lines under a blue link in Google.|The text on the back of a book: not the story, but a reason to open it.
-Keyword|You want people to find your page when they type "wedding photographer Brno".|The key that opens your page.
+Keyword|"wedding photographer Brno" is what people type, so these words belong in the title of your page.|The key that opens your page.
 Backlink|A food blogger writes about your bakery and puts your address there.|People around the town point to your door: "Go there, they are good."
 Content calendar|On the wall: Monday recipe, Wednesday tip, Friday photo from the kitchen.|An advent calendar: behind each date, something is already prepared.
 Repurposing|Sunday's roast is Monday's sandwich and Tuesday's soup.|An old ladder becomes a bookshelf: the same wood, a new purpose.
@@ -56,7 +56,7 @@ Moving average|Your weight jumps daily, but the weekly mean falls slowly.|A trai
 Year over year|The toy shop compares this December with last December, not with November.|You compare this May's garden with last May's, not with January's, when everything was bare.
 Standard deviation|One bus is always 2 minutes late, another between 0 and 20.|The standard, usual, distance from the average.
 Percentile|A baby is heavier than 90 of 100 babies of the same age.|Per cent: a line of a hundred people, and your place in it.
-Distribution|You line up all the men in town by height and see how many there are of each: few short, many in the middle, few tall.|You tip a bag of rice on the table: where is the heap, and where only a few grains?
+Distribution|You ask not only how tall people are on average, but how the heights are spread: how many short, how many tall.|You tip a bag of rice on the table: where is the heap, and where only a few grains?
 Confidence interval|A poll says 24%, give or take 3.|You throw a wide net, not a spear: the fish is probably somewhere inside.
 Statistical significance|You throw heads ten times in a row and begin to suspect the coin.|One wet footprint may be chance. A whole row of them to the window means somebody was here.
 Regression analysis|Each extra square metre adds about 80,000 to the price of the flat.|Galton saw children of very tall parents "regress" toward the average.
@@ -72,7 +72,7 @@ Bar chart|Eight countries by beer consumption, Czechia the longest.|Pencils stan
 Line chart|The temperature of a patient over a week.|A snail's trail on the wall: you see when it climbed and when it slid down.
 Scatter plot|Each person is one dot: height to the right, weight up.|Dots scattered like seeds.
 Heatmap|A map of a football pitch glows red where the player ran most.|A thermal camera shows a house in winter: windows glow where the heat escapes, walls stay dark.
-Causal inference|Did the new law reduce accidents, or would they have fallen anyway? You compare with a region that did not get it.|The cock crows, and the sun rises. Would it rise without the cock?
+Causal inference|The new law came, and there were fewer accidents. Was it thanks to the law, or would it have happened anyway?|The cock crows, and the sun rises. Would it rise without the cock?
 Grain|Is one line a whole receipt, or one roll on it?|How fine is it ground: flour or gravel?
 MVP|Before opening a restaurant, you sell one dish from a stall and see if people come back.|Minimum Viable Product: the smallest thing able to live.
 User story|"As a parent I want to see the lunch menu, so that I do not cook the same."|A tiny story whose hero is the user.

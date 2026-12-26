@@ -7,6 +7,7 @@ import { PLAYBOOKS } from "./data/playbooks.js";
 import { VAGUE } from "./data/vague.js";
 import second from "./data/second.js";
 import { pairsOf, PAIRS } from "./data/pairs.js";
+import { near, NEAR } from "./data/near.js";
 import tips from "./data/tips.js";
 import also from "./data/also.js";
 import { DEMOS, kit } from "./demos.js";
@@ -182,6 +183,15 @@ test("confusable pairs have a case for each word that does not name it", () => {
     assert.ok(p.a && p.b && p.a !== p.b && p.diff && p.cases.length === 2, `${p.a?.term} / ${p.b?.term}: ${p.diff}`);
     for (const c of p.cases) for (const t of [p.a, p.b]) assert.ok(c && !mentions(c, t), `${t.term}: ${c}`);
   }
+});
+test("a neighbouring word outside the dictionary gets an explanation and is not accepted", () => {
+  for (const { t, words, note } of NEAR) {
+    assert.ok(t && note, words.join());
+    for (const w of words) { assert.ok(!matches(w, t), `${w} is accepted for ${t.term}`); assert.ok(!TERMS.some((x) => matches(w, x)), `${w} is in the dictionary`); }
+  }
+  const t = byId.get("analysis/distribution");
+  assert.match(near(t, "a Histogram"), /is the chart/);
+  assert.equal(near(t, "banana"), "");
 });
 test("prompt review", () => {
   for (const [p, q, ids] of VAGUE) { assert.doesNotThrow(() => new RegExp(p)); assert.ok(q.endsWith("?") || q.endsWith(".")); for (const id of ids) assert.ok(byId.has(id), id); }

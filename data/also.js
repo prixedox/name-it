@@ -100,7 +100,7 @@ Camera punch|camera zoom punch
 Slow motion|bullet time
 Bundle|bundling
 Re-render|unnecessary re-render
-Bird's-eye view|aerial shot
+Bird's-eye view|aerial shot,top-down shot
 Isometric view|isometric projection
 Overcast light|diffused light,soft light
 Editorial layout|editorial design
@@ -129,4 +129,6 @@ Document database|schemaless database
 Formative assessment|exit ticket
 Popover|hover card
 Sink and faucet|money sink
+Hallucination|confabulation
+Stepper|progress indicator
 `;

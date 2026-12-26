@@ -7,7 +7,7 @@ const LISTS = {
   aiapps: "RAG|Streaming|Evals|Guardrails|Chunking|Citation|Embedding|Fallback|Classification|Conversation memory|Escalation|Entity extraction",
   feel: "Hitstop|Screen shake|Hitbox|Easing|Juice|Anticipation|Knockback|Input buffering|Squash and stretch|Coyote time|Cooldown|Acceleration curve|Invincibility frames|Input lag|Recoil|Hit reaction",
   design: "Core loop|Telegraphing|Vertical slice|Progression|Meaningful choice|Difficulty curve|Game mechanic|Fail state|Player agency|Risk and reward|Greyboxing|Meta progression|Onboarding|Sink and faucet|Playtest|Procedural generation",
-  visuals: "Art direction|Silhouette|Readability|Rim light|Color palette|Value contrast|Field of view|Parallax|Shader|Focal point|Particle system|Ambient occlusion|Bloom|Level of detail|Sprite sheet|PBR material",
+  visuals: "Art direction|Silhouette|Rim light|Readability|Color palette|Value contrast|Field of view|Parallax|Shader|Focal point|Particle system|Ambient occlusion|Bloom|Level of detail|Sprite sheet|PBR material",
   sound: "Sound cue|Ambience|Pitch variation|Seamless loop|Adaptive music|Tempo|Ducking|Reverb|Instrumentation|Foley|Major and minor|Loudness normalization|Spatial audio|Voice direction",
   threed: "Polygon count|Keyframe|Topology|Low poly|Rigging|Pivot point|UV unwrapping|Walk cycle|Modular kit|Bevel|Animation state machine|Tweening",
   story: "Stakes|Premise|Show, don't tell|Foreshadowing|Character arc|Inciting incident|Conflict|Pacing (story)|Point of view|Exposition|Voice (character)|World-building|Plot hole|Branching dialogue",

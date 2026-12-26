@@ -115,8 +115,8 @@ Linter|A grammar checker underlines a word in red.|It picks lint, bits of fluff,
 Static analysis|An engineer studies the drawing of a bridge and finds a weak beam.|Static: the program stands still.
 Code smell|Something in the fridge smells. Maybe it is still good, but look.|The nose warns before the eye sees.
 Dead code|A light switch that is connected to nothing.|Nobody will ever wake it.
-Duplication|The same phone number is written on three papers at home, and when it changes, you always forget one.|Latin "to double".
-Bisecting|The film was fine at the start and is broken at the end. You check the middle, then the middle of the bad half, until you find the first bad minute.|Bi, two + sect, cut: cut in two halves.
+Duplication|The same phone number is written on three papers at home. When it changes, you always forget one.|Latin "to double".
+Bisecting|The film is fine at the start and broken at the end. You check the middle, then the middle of the bad half, until you find the first bad minute.|Bi, two + sect, cut: cut in two halves.
 Blue-green deployment|Two identical stages: a band plays on one, while the other is prepared.|Two colours only to tell the twins apart.
 Canary release|One table gets the new soup first, and the cook watches their faces.|Miners took a canary down: the bird felt the gas first.
 Semantic versioning|From 2.4 to 3.0: careful, something old will stop working.|First number: you moved house. Second: you added a room. Third: you repaired a dripping tap.
@@ -162,7 +162,7 @@ Data anonymization|In the study there is only "woman, 40 to 50, Moravia".|Greek 
 Honeypot|A fake safe with an alarm, left in plain sight.|A pot of honey attracts the bear.
 Incident response|Fire: ring, get out, count people, call 150.|Somebody faints in the tram: one calls for help, one holds their head, one makes room.
 Container|A box from Shanghai goes on a ship, train or truck without repacking.|A shipping container, but for software.
-Docker image|A frozen ready meal: the same box, heated in any kitchen, gives the same dinner.|An image is a still picture, and a container is it brought to life.
+Docker image|A frozen ready meal: you cook it once, pack it, and any kitchen can heat it and get the same dinner.|An image is a still picture, and a container is it brought to life.
 Docker Compose|One switch starts the stage lights, sound and smoke together.|A composer writes for the whole orchestra.
 Kubernetes|A harbour master decides which ship carries which box, and replaces a sunken one.|Greek for helmsman.
 Serverless function|A taxi: it comes when you call, you pay for the ride, and the garage is not your worry.|There is a server, but it is not your worry.

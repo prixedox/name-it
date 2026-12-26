@@ -5,7 +5,7 @@ Constraint|"Cook dinner for four, under 200 Kč, without an oven."|From Latin "t
 Context|"It is cold" means one thing about soup and another about Siberia.|Latin "woven together": the threads around a sentence that give it meaning.
 Few-shot examples|You show a new baker three finished rolls and say "now make twenty like these".|A shot is one try or sample. A few shots means a few samples.
 Output format|"Give me the recipe as a shopping list, not as a story."|Format is the shape something is poured into, like a cake tin.
-Reference|You bring the hairdresser a photo: "like this, but shorter".|To refer is to point to something. You point at a cake in the window: "Like that one, but smaller."
+Reference|You show the hairdresser a photo from a magazine: "like this, but shorter".|To refer is to point to something. You point at a cake in the window: "Like that one, but smaller."
 Success check|After changing a bulb, you flip the switch before putting the ladder away.|The question is not "did you do it?" but "does the light come on?".
 Scope|The painter was hired for the kitchen, so the hall stays untouched.|Like the view through a rifle scope: only what is in the circle.
 Decomposition|Moving house becomes: pack books, book a van, move the bed, clean.|De-compose: take apart what was composed, as Lego back into bricks.

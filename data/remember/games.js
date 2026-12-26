@@ -113,7 +113,7 @@ Occlusion culling|A stage crew does not light the scenery behind the closed curt
 Particle system|Snow, sparks and smoke in one fire scene.|A system that controls thousands of tiny parts.
 Decal|A bullet leaves a hole on the wall, as if glued on.|From the French word for transfer stickers, like on model planes.
 Focal point|In a grey street, one door glows yellow.|Latin "focus" means fireplace: the spot where everyone looked.
-Readability|In Team Fortress 2 you recognise at first sight who is running at you, even across the whole map.|A road sign at 130 km/h: you have half a second to read it.
+Readability|Even from the other end of the map, in a second, you know who is running at you and what they can do.|A road sign at 130 km/h: you have half a second to read it.
 Foley|Coconut shells make the sound of horses.|Jack Foley of Universal made such sounds live to the film.
 Ambience|Cafe: cups, distant talk, a coffee machine.|Latin "going around": the sound that surrounds you.
 Adaptive music|In a stealth game, drums join in once a guard sees you.|The music adapts, like a chameleon.
@@ -129,7 +129,7 @@ Leitmotif|Two low notes, and everybody knows that the shark is coming.|German "l
 Instrumentation|The same tune on a flute is a shepherd, and on trumpets a king.|You hear the word instrument in it. A cook chooses spices, a composer chooses instruments.
 Major and minor|Happy Birthday sounds bright, a funeral march dark.|Latin "larger" and "smaller": the third note is higher or lower.
 Chord progression|Hundreds of pop songs use the same four harmonies in a row.|The chords progress, they walk from one to the next.
-Verse and chorus|One part of the song has new words each time, the other comes back three times and everybody sings along.|Verse is "turning" to a new line, and in the chorus everybody sings.
+Verse and chorus|New words, then the part everybody sings, new words again, then the part everybody sings. What are these two parts called?|Verse is "turning" to a new line, and in the chorus everybody sings.
 Pitch variation|Coins in a row each sound a bit different, so it does not annoy.|Nobody says "hello" twice at exactly the same pitch. Only a machine does.
 Spatial audio|With headphones, you turn your head toward the footsteps.|With closed eyes you still know from which side the car is coming.
 Low-pass filter|Music from the neighbour's flat: you hear only the bass.|A low bridge over the road: low cars pass, and tall trucks stay behind.

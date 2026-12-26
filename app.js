@@ -2,6 +2,7 @@ import { AREAS, TERMS, byId, slug } from "./data/index.js";
 import { PLAYBOOKS } from "./data/playbooks.js";
 import { VAGUE } from "./data/vague.js";
 import { PAIRS, pairsOf } from "./data/pairs.js";
+import { near } from "./data/near.js";
 import { MINUTES, countToday, logAnswer, lookBack, buildSession, checkPrompt, cueFor, grade, hardWords, hint, isDue, matches, picture, review, search, secondsFor, stepsFor } from "./core.js";
 import { mount } from "./demos.js";
 
@@ -118,7 +119,8 @@ function verdict() {
   const { ok, answer, t, typed } = session; if (ok === null) return "";
   if (ok) return `<p class="verdict good" role="status">Correct${session.hinted ? ", with a hint" : ""}.</p>`;
   const pair = mixUp(), other = pair ? (pair.a === t ? pair.b : pair.a) : answer && TERMS.find((x) => x.id !== t.id && matches(answer, x));
-  return `<p class="verdict bad" role="status">${answer ? `Not “${esc(answer)}”. ` : ""}The word is ${esc(t.term)}.</p>${pair ? `<p><strong>${esc(pair.a.term)} or ${esc(pair.b.term)}?</strong> ${esc(pair.diff)}</p>` : ""}${other ? `<dl class="versus"><dt>${esc(other.term)}</dt><dd>${esc(other.def)}</dd><dt>${esc(t.term)}</dt><dd>${esc(t.def)}</dd></dl>` : ""}${typed && answer ? `<p><button class="link" type="button" data-act="accept">My answer means the same, count it</button></p>` : ""}`;
+  const note = answer && !other ? near(t, answer) : "";
+  return `<p class="verdict bad" role="status">${answer ? `Not “${esc(answer)}”. ` : ""}The word is ${esc(t.term)}.</p>${pair ? `<p><strong>${esc(pair.a.term)} or ${esc(pair.b.term)}?</strong> ${esc(pair.diff)}</p>` : ""}${note ? `<p><strong>Close, but not the same.</strong> ${esc(note)}</p>` : ""}${other ? `<dl class="versus"><dt>${esc(other.term)}</dt><dd>${esc(other.def)}</dd><dt>${esc(t.term)}</dt><dd>${esc(t.def)}</dd></dl>` : ""}${typed && answer ? `<p><button class="link" type="button" data-act="accept">My answer means the same, count it</button></p>` : ""}`;
 }
 function reveal() {
   // Recalled words need less help. A new or missed word shows everything, and so does a comparison with the learner's own prompt.
