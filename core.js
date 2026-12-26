@@ -92,8 +92,8 @@ export function buildSession(terms, state, now, extra = false) {
   let left = minutes * 60 - (extra || state.day?.start !== startOfDay(now) ? 0 : state.day.spent ?? 0);
   const fits = (t) => { const s = secondsFor(t, state.cards[t.id], state.track); if (s > left) return false; left -= s; return true; };
   const inAreas = terms.filter((t) => state.areas.includes(t.area));
-  // Take one word from each chosen area in turn, easiest first (engineers start at level 2).
-  const rank = (t) => (state.track === "engineer" ? [0, 3, 1, 2][t.level] : t.level);
+  // Take one word from each chosen area in turn, the most useful first, then by level. Engineers start at level 2 and get basic words last.
+  const rank = (t) => (state.track === "engineer" ? [0, 300, 100, 200][t.level] + (t.first < 0 ? 99 : t.first) : t.first < 0 ? t.level * 100 : t.first);
   const queues = state.areas.map((a) => inAreas.filter((t) => t.area === a && !state.cards[t.id]).sort((x, y) => rank(x) - rank(y)));
   const learned = state.areas.map((a) => inAreas.filter((t) => t.area === a && state.cards[t.id]).length);
   // Words the learner picked come first, whatever their area.

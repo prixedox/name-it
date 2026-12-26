@@ -6,9 +6,10 @@ import { AREAS, TERMS, byId } from "./data/index.js";
 import { PLAYBOOKS } from "./data/playbooks.js";
 import { VAGUE } from "./data/vague.js";
 import second from "./data/second.js";
-import { PAIRS } from "./data/pairs.js";
+import { pairsOf, PAIRS } from "./data/pairs.js";
 import tips from "./data/tips.js";
 import { DEMOS, kit } from "./demos.js";
+import FIRST from "./data/first.js";
 import { logAnswer, lookBack, cues, cueFor, hardWords, hint, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
@@ -131,6 +132,17 @@ test("practice fits the daily time, repeats come before new words, nothing piles
     }
     assert.ok(worst <= 4, `${track} ${minutes}: a word came ${worst} days late`);
     assert.ok(Object.keys(st.cards).length > minutes * 3, `${track} ${minutes}: only ${Object.keys(st.cards).length} words started`);
+  }
+});
+test("the most useful words of an area come first", () => {
+  for (const a of AREAS) {
+    const list = TERMS.filter((t) => t.area === a.id && t.first >= 0).sort((x, y) => x.first - y.first);
+    assert.equal(list.length, FIRST[a.id].length, `${a.id}: a word to learn first is missing or listed twice`);
+    assert.ok(list.length >= 12 && list.every((t) => t.level < 3) && list.filter((t) => t.level === 2).length >= 5, a.id);
+    for (let i = 1; i < list.length; i++) assert.ok(!pairsOf(list[i]).some((p) => p.a === list[i - 1] || p.b === list[i - 1]), `${list[i].id} follows a similar word`);
+    const st = { track: "beginner", minutes: 10, areas: [a.id], cards: {}, picked: [], day: null };
+    assert.deepEqual(buildSession(TERMS, st, NOW).slice(0, 4), list.slice(0, 4).map((t) => t.id));
+    assert.equal(buildSession(TERMS, { ...st, track: "engineer" }, NOW)[0], list.find((t) => t.level === 2).id);
   }
 });
 test("session mixes areas and puts due words in", () => {

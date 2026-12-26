@@ -10,6 +10,7 @@ import moreEngineering from "./more-engineering.js";
 import moreWork from "./more-work.js";
 import { MORE as DEMOS } from "../demos-more.js";
 import second from "./second.js";
+import first from "./first.js";
 import tips from "./tips.js";
 import rememberAi from "./remember/ai.js";
 import rememberGames from "./remember/games.js";
@@ -61,6 +62,8 @@ const UNCLEAR = new Set(["context", "p95", "particles", "space", "proximity", "g
 const SECOND = new Map(second.trim().split("\n").map((l) => l.split("|")));
 const make = (area, term, level, plain, def, vague, precise, trap, extra = {}, demo = extra.demo ?? DEMO.get(term)) => ({
   id: `${area}/${slug(term)}`, area, term, level, plain, def, vague, precise, trap, demo, quiz: !!demo && !UNCLEAR.has(demo), aka: extra.aka ?? [], rel: extra.rel ?? [], ...REMEMBER.get(term), eg2: SECOND.get(term),
+  /** Place among the words to learn first in this area, or -1. */
+  first: first[area].indexOf(term),
 });
 /** Dictionary row "Term|level|situation|definition|prompt|aliases|related". Related words are searchable but not accepted as answers. The vague prompt and the common mistake come from tips.js. */
 const parse = (area, line) => {
