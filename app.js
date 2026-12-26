@@ -55,6 +55,7 @@ function home() {
   ${hard.length ? `<h2>Words you keep missing</h2><p class="wordlist">${hard.slice(0, 10).map((id) => wordLink(byId.get(id))).join(" ")}</p><p><button class="btn quiet" data-act="hard">Practise ${hard.length === 1 ? "it" : "them"} now</button></p><p class="note">Extra practice does not change when a word comes back. A word leaves this list when you know it.</p>` : ""}
   <h2>Your areas</h2><ul class="areas">${state.areas.map((id) => { const all = TERMS.filter((t) => t.area === id), k = all.filter((t) => known(t.id)).length, s = all.filter((t) => state.cards[t.id]).length; return `<li><a href="#/words/${id}"><span>${esc(area(id).name)}</span><span class="count">${s} of ${all.length} started, ${k} known</span><span class="bar" aria-hidden="true"><i style="width:${(s / all.length) * 100}%"></i><b style="width:${(k / all.length) * 100}%"></b></span></a></li>`; }).join("")}</ul>
   <h2>Easy to confuse</h2><p>Hitstop or slow motion? Ten short cases, two similar words each.</p><p><a class="btn quiet" href="#/pairs">Tell them apart</a></p>
+  <h2>See what a word changes</h2><p>${DEMO_WORDS.length} words have a live demo. Move a slider and watch.</p><p><a class="btn quiet" href="#/words/all/0d">Browse the demos</a></p>
   <h2>Building something now?</h2><p>Describe what you see and <a href="#/words">find the word</a>, <a href="#/improve">improve a prompt</a> you want to send, or follow a <a href="#/build">build guide</a>.</p>
   ${seen ? "" : `<p class="note">A word counts as known after you recall it several times over about two weeks.</p>`}`);
 }
@@ -130,32 +131,34 @@ function finish() {
 }
 
 const GROUPS = [...new Set(AREAS.map((a) => a.group))].map((name) => ({ id: slug(name), name, areas: AREAS.filter((a) => a.group === name) }));
-let dict = { filter: "all", level: 0, q: "" };
+let dict = { filter: "all", level: 0, demo: false, q: "" };
+const DEMO_WORDS = TERMS.filter((t) => t.demo);
+const nextDemo = (t) => (t.demo ? `<p>Next demo: ${wordLink(DEMO_WORDS[(DEMO_WORDS.indexOf(t) + 1) % DEMO_WORDS.length])}, or <a href="#/words/all/0d">see all ${DEMO_WORDS.length}</a></p>` : "");
 const groupOf = (f) => GROUPS.find((g) => g.id === f || g.areas.some((a) => a.id === f));
 const inFilter = (f) => { const g = GROUPS.find((x) => x.id === f); return f === "all" ? TERMS : TERMS.filter((t) => (g ? g.areas.some((a) => a.id === t.area) : t.area === f)); };
 const chip = (id, name) => `<button type="button" class="tag" data-filter="${id}" aria-pressed="${dict.filter === id || (GROUPS.some((g) => g.id === id) && groupOf(dict.filter)?.id === id)}">${esc(name)} <small>${inFilter(id).length}</small></button>`;
 
-/** Address: #/words/<filter>/<level>/<query>. Every part is optional. */
+/** Address: #/words/<filter>/<level>/<query>. Every part is optional. A "d" after the level means only words with a demo. */
 function dictionary(arg) {
   const [filter = "", level = "0", ...q] = arg.split("/");
-  dict = { filter: groupOf(filter) ? filter : "all", level: [1, 2, 3].includes(+level) ? +level : 0, q: q.join("/") };
+  dict = { filter: groupOf(filter) ? filter : "all", level: [1, 2, 3].includes(parseInt(level)) ? parseInt(level) : 0, demo: level.endsWith("d"), q: q.join("/") };
   show(`<h1 tabindex="-1">Dictionary</h1><p class="lead">${TERMS.length} words in ${AREAS.length} areas. Type a word, or describe what you mean.</p>
   <label for="q">Search</label><input id="q" type="search" value="${esc(dict.q)}" placeholder="the page jumps when the picture loads" autocomplete="off"><div id="filters"></div><div id="results"></div>`);
   drawDictionary();
 }
 function drawDictionary() {
-  const g = groupOf(dict.filter), q = dict.q.trim(), base = inFilter(dict.filter).filter((t) => !dict.level || t.level === dict.level);
-  document.querySelector("#filters").innerHTML = `<div class="tags" role="group" aria-label="Field">${chip("all", "All")}${GROUPS.map((x) => chip(x.id, x.name)).join("")}</div>${g ? `<div class="tags sub" role="group" aria-label="Area in ${esc(g.name)}">${g.areas.map((a) => chip(a.id, a.name)).join("")}</div>` : ""}<div class="tags sub" role="group" aria-label="Level">${["All levels", ...LEVEL.slice(1)].map((n, i) => `<button type="button" class="tag" data-level="${i}" aria-pressed="${dict.level === i}">${n}</button>`).join("")}</div>`;
+  const g = groupOf(dict.filter), q = dict.q.trim(), base = inFilter(dict.filter).filter((t) => (!dict.level || t.level === dict.level) && (!dict.demo || t.demo));
+  document.querySelector("#filters").innerHTML = `<div class="tags" role="group" aria-label="Field">${chip("all", "All")}${GROUPS.map((x) => chip(x.id, x.name)).join("")}</div>${g ? `<div class="tags sub" role="group" aria-label="Area in ${esc(g.name)}">${g.areas.map((a) => chip(a.id, a.name)).join("")}</div>` : ""}<div class="tags sub" role="group" aria-label="Level">${["All levels", ...LEVEL.slice(1)].map((n, i) => `<button type="button" class="tag" data-level="${i}" aria-pressed="${dict.level === i}">${n}</button>`).join("")}</div><div class="tags sub"><button type="button" class="tag" data-demos aria-pressed="${dict.demo}">Only with a demo <small>${inFilter(dict.filter).filter((t) => t.demo && (!dict.level || t.level === dict.level)).length}</small></button></div>`;
   const list = q ? search(q, base) : [...base].sort((a, b) => a.term.localeCompare(b.term, "en", { sensitivity: "base" }));
-  const row = (t) => `<details data-id="${t.id}"><summary><span class="word">${esc(t.term)}</span><span>${esc(t.def)}</span><small>${esc(areaName(t))}${known(t.id) ? ", known" : state.cards[t.id] ? ", started" : ""}</small></summary><div class="entry"></div></details>`;
+  const row = (t) => `<details data-id="${t.id}"><summary><span class="word">${esc(t.term)}</span><span>${esc(t.def)}</span><small>${esc(areaName(t))}${known(t.id) ? ", known" : state.cards[t.id] ? ", started" : ""}${t.demo ? ", demo" : ""}</small></summary><div class="entry"></div></details>`;
   const letter = (t) => (/^[a-z]/i.test(t.term) ? t.term[0].toUpperCase() : "#"), letters = [...new Set(list.map(letter))];
-  const none = `<p>No match here.${dict.filter !== "all" || dict.level ? ` <button type="button" class="link" data-filter="all" data-clear>Search the whole dictionary</button>` : ` Ask the AI: “What is the professional term for this: ${esc(q)}? Give me 3 candidates and how they differ.”`}</p>`;
+  const none = `<p>No match here.${dict.filter !== "all" || dict.level || dict.demo ? ` <button type="button" class="link" data-filter="all" data-clear>Search the whole dictionary</button>` : ` Ask the AI: “What is the professional term for this: ${esc(q)}? Give me 3 candidates and how they differ.”`}</p>`;
   document.querySelector("#results").innerHTML = `<p class="note" role="status">${list.length} ${list.length === 1 ? "word" : "words"}${q && list.length === 40 ? ", best matches" : ""}</p>${!list.length ? none : q ? list.map(row).join("") : `<div class="letters" role="group" aria-label="Jump to letter">${letters.map((l) => `<button type="button" data-letter="${l}">${l}</button>`).join("")}</div>${letters.map((l) => `<section><h2 id="letter-${l}" tabindex="-1">${l}</h2>${list.filter((t) => letter(t) === l).map(row).join("")}</section>`).join("")}`}`;
-  history.replaceState(null, "", `#/words/${dict.filter}/${dict.level}${q ? `/${encodeURIComponent(q)}` : ""}`);
+  history.replaceState(null, "", `#/words/${dict.filter}/${dict.level}${dict.demo ? "d" : ""}${q ? `/${encodeURIComponent(q)}` : ""}`);
 }
 function wordView(id) {
   const t = byId.get(id); if (!t) return missing();
-  show(`<p class="where"><a href="#/words/${t.area}">${esc(areaName(t))}</a>, ${LEVEL[t.level].toLowerCase()}</p><h1 tabindex="-1">${esc(t.term)}</h1><p class="row">${listen(t, false)} ${pick(t)}</p><p class="lead">${esc(t.def)}</p><p>${esc(t.plain)}</p>${remember(t)}${demo(t, true)}<h2>In a prompt</h2>${correction(t)}${mine(t)}${trap(t)}${twins(t)}${names(t)}${noteForm(t)}`);
+  show(`<p class="where"><a href="#/words/${t.area}">${esc(areaName(t))}</a>, ${LEVEL[t.level].toLowerCase()}</p><h1 tabindex="-1">${esc(t.term)}</h1><p class="row">${listen(t, false)} ${pick(t)}</p><p class="lead">${esc(t.def)}</p><p>${esc(t.plain)}</p>${remember(t)}${demo(t, true)}${nextDemo(t)}<h2>In a prompt</h2>${correction(t)}${mine(t)}${trap(t)}${twins(t)}${names(t)}${noteForm(t)}`);
 }
 let draft = "", toGrade = [];
 const feedback = (label) => `<p><button class="btn quiet" type="button" data-act="grade">${label}</button></p><div id="done" role="status"></div>`;
@@ -239,9 +242,10 @@ document.addEventListener("click", async (e) => {
   else if (b.dataset.choose) { const ok = b.dataset.choose === session.t.id; answer(ok, ok ? "" : byId.get(b.dataset.choose).term); }
   else if (b.dataset.filter || b.dataset.level) {
     if (b.dataset.filter) dict.filter = b.dataset.filter; else dict.level = Number(b.dataset.level);
-    if ("clear" in b.dataset) dict.level = 0;
+    if ("clear" in b.dataset) { dict.level = 0; dict.demo = false; }
     const sel = b.dataset.filter ? `[data-filter="${dict.filter}"]` : `[data-level="${dict.level}"]`; drawDictionary(); document.querySelector(`#filters ${sel}`)?.focus({ preventScroll: true });
   }
+  else if ("demos" in b.dataset) { dict.demo = !dict.demo; drawDictionary(); document.querySelector("#filters [data-demos]").focus({ preventScroll: true }); }
   else if (b.dataset.letter) { const h = document.getElementById(`letter-${b.dataset.letter}`); h.scrollIntoView(); h.focus({ preventScroll: true }); }
   else if (b.dataset.track) { guideTrack = b.dataset.track; route(); }
   else if (b.dataset.duel) { const d = duel, q = d.queue[0]; d.picked = Number(b.dataset.duel); if (d.picked === q.i && !q.missed) d.right++; if (d.picked !== q.i) q.missed = q.again = true; drawPair(); }
