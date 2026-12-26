@@ -65,10 +65,10 @@ test("the last seven days are summed up from the log", () => {
   assert.deepEqual([lookBack(log, NOW).right, lookBack(log, NOW).asked, lookBack(log, NOW).slipping], [4, 6, ["b"]]);
   assert.equal(lookBack(log, at(-30)).asked, 0);
 });
-test("advanced words and most intermediate words have a second example", () => {
-  const later = AREAS.filter((a) => ["Games", "Other jobs"].includes(a.group)).map((a) => a.id);
-  for (const t of TERMS) assert.equal(!!t.eg2, t.level === 3 || (t.level === 2 && !later.includes(t.area)), t.id);
-  for (const t of TERMS) assert.notEqual(t.eg, t.eg2, t.id);
+test("intermediate and advanced words have a second example", () => {
+  for (const t of TERMS) assert.equal(!!t.eg2, t.level >= 2, t.id);
+  const all = TERMS.flatMap((t) => [t.eg, t.eg2]).filter(Boolean);
+  assert.equal(new Set(all).size, all.length, "no example belongs to two words");
   assert.equal(second.trim().split("\n").length, TERMS.filter((t) => t.eg2).length);
 });
 test("playbooks link to real words", () => {

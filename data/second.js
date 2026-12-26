@@ -1,4 +1,4 @@
-// Term|second example, from a different setting than the first one. Every advanced word has one, and so has every intermediate word outside games and other jobs.
+// Term|second example, from a different setting than the first one. Every intermediate and advanced word has one.
 export default `
 Grounding|The bot answers from the staff handbook and shows the page number under each sentence.
 Rubric|The AI must grade 200 essays, so you tell it what earns 1, 3 or 5 points for argument, structure and language.
@@ -139,7 +139,7 @@ Infrastructure as code|The test server is deleted by mistake, and one command bu
 Zero-downtime deployment|A new version goes out at noon on Monday, and no customer sees an error page.
 Edge computing|Your code runs in Sydney and checks the login of Australian visitors there, so the request never travels to Dublin.
 Disaster recovery|The whole data centre is flooded, and within four hours the shop runs from another country.
-Objection handling|Under the price stands: "Not sure? Return it within 30 days, and we pay the postage."
+Objection handling|A line under the price says: "Not sure? Return it within 30 days, and we pay the postage."
 Parallel structure|A list of tasks: "Open the file. Check the date. Send the report." Each begins with a verb.
 Cohort analysis|Of those who signed up in January, 40% still use the app in June. Of those from March, only 15%.
 Sensitivity analysis|In the business plan you try 5% fewer customers, then 5% higher wages, and see which one turns profit into loss.
@@ -147,7 +147,7 @@ Confidence interval|The new button probably raises orders by something between 1
 Statistical significance|Button B won by 3 clicks out of 200. That could easily be luck, so you do not celebrate.
 Regression analysis|From 500 past deliveries you learn how many minutes each kilometre and each floor adds.
 Sampling bias|You want to know how fit the city is, but you ask people only at the door of a gym.
-Confounding variable|Children with bigger feet read better. They are also older.
+Confounding variable|Villages with more storks have more babies. They are simply bigger villages.
 Causal inference|You cannot order people to smoke, so you compare smokers and non-smokers of the same age, job and income to see what smoking itself does.
 Grain|Before building the table, the clinic agrees: one line is one visit, not one patient and not one day.
 Pre-mortem|Two weeks before the launch, the team writes down why it "went wrong": no test on old phones, nobody on support.
@@ -238,7 +238,7 @@ Data leakage|Somebody pastes the salary table into a public chatbot.
 Entity extraction|From 500 scanned contracts the AI fills in a table: company, amount, end date.
 Progressive disclosure|The print window shows only "Copies", and behind "More settings" there are thirty other things.
 Affordance|A flat grey word does not look as if you could press it, but one with a frame and a shadow does.
-Segmented control|Above the chart stand Day, Week, Month in one joined strip, and only Week is dark.
+Segmented control|Day, Week and Month are joined in one strip above the chart, and only Week is dark.
 Combobox|In the field for airports you type "Lon", and you choose from the five that remain.
 Popover|You click a meeting in the calendar, and a small box with its time and place opens right beside it, with an arrow pointing to it.
 Side panel|The basket opens at the right edge of the shop, while the products stay visible on the left.
@@ -379,4 +379,173 @@ Vertical scaling|You switch the database off for five minutes, and it comes back
 Reverse proxy|Nginx takes https for all three of your apps and passes each request to the right port.
 Region|You move the database from Virginia to Frankfurt, and for Czech customers it is suddenly fast.
 Vendor lock-in|You would like to leave the cloud, but half of the app uses services that nobody else offers.
+Input buffering|You press jump a moment before the hero lands, and he jumps the instant he touches the ground.
+Squash and stretch|A cartoon frog gets flat before the leap and long as a sausage in the air.
+Juice|You collect a coin, and it pops, sparkles, rings and flies into the counter, which jumps a little.
+Variable jump height|In Hollow Knight, you let go of the button early to stay under the spikes.
+Invincibility frames|In Dark Souls, you roll straight through the sword and lose no health.
+Haptics|On the PlayStation 5, you feel in your hands whether the robot walks on sand or on metal.
+Anticipation|Before the cartoon coyote runs off, he leans back and lifts one leg.
+Follow-through|The knight stops after the swing, but his cape and belt still fly forward.
+Hit reaction|The zombie's shoulder jerks back where the bullet struck it.
+Acceleration curve|You press the pedal, and the truck in the game needs six seconds to 50, the sports car two.
+Air control|You jumped too far to the left, so you push the stick right and still land on the platform.
+Wall slide|The ninja falls between two buildings, presses against the bricks and goes down slowly, with dust under the hand.
+Dead zone (stick)|An old gamepad makes the camera turn by itself, until you tell the game to ignore the first ten percent.
+Attack windup|In a fighting game, the heavy punch needs 20 frames before it can hurt anyone, and the light punch only 4.
+Look-ahead camera|In a racing game seen from above, your car is near the bottom of the screen, and most of the picture is the road in front.
+Input lag|You switch the television to "game mode", and suddenly the hero obeys at once.
+Sink and faucet|Players in your online game get too rich, so you add a boat that costs a fortune to run.
+Vertical slice|Ten minutes of the game are ready as if in the shop: music, menus, voices. The rest is only on paper.
+Greyboxing|You run through a museum made of plain cubes to learn if the guards can see you too early.
+Prestige|In a clicker game, you burn down your whole empire, and the next one grows twice as fast.
+Game bible|Before the AI writes the tenth quest, it reads your file: no guns, dry humour, the king is always called Otto.
+Meta progression|You lost the run, but unlocked a new character for the next one.
+Loot table|Out of a hundred barrels, seventy are empty, twenty-five hold a potion and five a ring. All this is written in one sheet.
+Build variety|In Diablo, two players of the same class compare their heroes, and they share not one skill.
+Power curve|A chart shows that the hero gets 10% stronger with each level, but between 20 and 25 the line is flat.
+Snowballing|In League of Legends, the first kill buys a better sword, and the sword gets the next kill.
+Rubber banding|In the racing game you drive perfectly, and still the rivals are always two metres behind you.
+Player agency|The mission says "get in". Through the roof, with a bribe or with a tank: it is up to you.
+Meaningful choice|You can have only one of two companions, and the other will be your enemy at the end.
+Flow state|The blocks in Tetris fall just fast enough, and you no longer hear that someone is calling you.
+Environmental storytelling|In BioShock you find a New Year's party: masks, spilled champagne and blood on the wall. Nobody explains it.
+Metroidvania|Ori and the Blind Forest belongs to this genre: one big connected map, where each new ability opens places you could not reach before.
+Global illumination|You open a red curtain in the game, and a pink glow spreads over the white ceiling.
+Ambient occlusion|Under the sofa and between the books on the shelf it gets softly darker, though no lamp casts a shadow there.
+Camera dead zone|You take a few steps to dodge, and the view does not swim, because it moves only near the edge.
+Value contrast|You squint at the screenshot, and the enemy melts into the wall, although one is red and the other green.
+Level of detail|Fly low over the city and you see window frames. Fly higher, and the houses are plain boxes.
+Shader|One short piece of code on the graphics card makes a flat blue plane rise in waves like the sea.
+Normal map|The wall looks as if it had deep joints, but from the side you see that it is completely flat.
+PBR material|You tell the engine "this is metal, a bit scratched", and the pot looks right in the kitchen and under the moon.
+Roughness|You raise one slider, and the wet floor becomes a dry one, without changing its colour.
+Light baking|For a phone game, the computer works all night on the shadows in the room, and the phone then only shows them.
+Anti-aliasing|The power lines in the game looked like broken dots, and after one setting they are thin clean lines.
+Decal|You put the same oil stain on three different garage floors in the game, without changing the texture of any floor.
+Readability|There are forty monsters on the screen, and you still know at once which one is about to explode.
+Foley|A person in the studio breaks celery in front of a microphone, and in the film a bone cracks.
+Adaptive music|In the game you explore to a quiet piano, a wolf attacks, and the same tune gets drums. The wolf dies, and they leave.
+Ducking|Each time the podcaster speaks, the song under the voice steps back by itself.
+Equalization|The recorded voice sounds muddy, so you take away a bit around 300 Hz.
+Loudness normalization|You bring all episodes of the podcast to -16 LUFS, so nobody has to reach for the volume between them.
+Instrumentation|For the desert level, you ask for oud and hand drums instead of violins.
+Chord progression|You ask the AI for C, G, A minor, F, repeated through the whole song.
+Pitch variation|The machine gun in the game sounded like a sewing machine, until each shot was a hair higher or lower.
+Spatial audio|You hear an enemy above and behind you to the left, and turn around in time.
+Voice direction|You write next to the sentence for the AI speaker: "tired, almost whispering, a long pause before the name".
+Stem|The composer sends five files: drums, bass, strings, choir and melody, and the game mixes them by itself.
+Topology|The model looks good when still, but when the knee bends, it folds like cardboard, because the squares run the wrong way.
+UV unwrapping|The label on your 3D bottle is stretched, so you cut the surface along a seam and lay it out again.
+Rigging|The dragon is modelled, and now it gets bones in the wings and handles for the animator to pull.
+Animation state machine|From "run" the hero may go to "jump", from "jump" to "fall", but never from "fall" straight to "sleep".
+Arc|You draw the path of the waving hand frame by frame, and it must look like part of a circle, not a zigzag.
+Boolean operation|In a 3D program you push a cylinder through a cube, subtract it, and have a hole.
+Modular kit|From twelve pieces of corridor, corner and door, one person builds a whole space station.
+Inciting incident|A hobbit has a quiet life, until a wizard and thirteen dwarves come to tea.
+Foreshadowing|In chapter one, grandma warns about thin ice on the lake. In chapter nine, somebody walks across it.
+Red herring|Everything in the detective story points to the gardener: mud, lies, a missing hour. He was only meeting his lover.
+Exposition|"As you know, brother, our father has ruled this land for thirty years."
+Branching dialogue|You answer the guard with a joke, a threat or silence, and each one leads to a different talk.
+Pacing (story)|After three fights in a row, you put in a scene in which they just cook together.
+Chekhov's gun|The editor cuts the sword over the fireplace from the play, because nobody ever uses it.
+Quest hook|In the tavern, a child puts his only coin on your table and asks you to find his dog.
+Voice (character)|The robot never says "I", and the pirate ends every sentence with a question.
+Value proposition|"Accounting for small cafes that takes ten minutes a week, not a whole Sunday."
+Copy editing|You ask the AI: "Fix commas and typos, unify how we write dates, and leave the ideas alone."
+Search intent|For "best running shoes" people expect a comparison, so your page with a single shoe does not rank.
+A/B test|Five thousand people get an email called "Your discount" and five thousand "A gift for you". The second one was opened more.
+Call-out quote|In the company's annual report, one line from the director's letter is repeated in big blue type beside the text.
+Transition|One paragraph ends with the problem, and the next begins: "Luckily, there is a cheaper way."
+Inverted pyramid|Your email to the boss begins with "We need 20,000 by Friday", and the details are at the bottom for those who want them.
+AIDA|The advert first shocks with a number, then tells a story, then shows the dream kitchen, and ends with a phone number.
+Lead magnet|The tax adviser gives you a checklist of deductions, and you give her your email.
+Meta description|You write 150 characters about the page, not for its visitors, but for those who see it in Google's results.
+Backlink|A university puts your guide on its list of sources, and Google starts to trust you more.
+Repurposing|From one recorded webinar you make an article, five short videos and a newsletter.
+Press release|You send newspapers one page: who, what, when, a quote from the director and a contact for questions.
+Microcopy|Instead of "Error 422" the form says "This email has no @. Did you forget it?"
+Ghostwriting|The director's column in the magazine is by a colleague from marketing, and nobody mentions it.
+Readability score|The tool says that your instructions need a university education, so you shorten the sentences.
+Correlation|The more adverts we ran, the more we sold. Maybe one caused the other, maybe it was just December.
+Baseline|Before you change the website, you note that 2% of visitors buy. Only then can you say if it helped.
+Funnel|Most people drop out between the basket and the payment, so that is where you look first.
+Sample size|The new page won, but only 14 people had seen it.
+Vanity metric|The app proudly shows two million downloads, but only 3,000 people open it each day.
+North star metric|Airbnb asks above all how many nights were booked.
+Seasonality|A fitness app gets most sign-ups in January, and every year they drop in March.
+Moving average|Sales jump up and down by the day, so in the chart each point stands for the last seven days.
+Standard deviation|Two machines both fill 500 ml on average, but one is wrong by 1 ml and the other by 20.
+Percentile|Your page loads faster than 80 of 100 pages on the web.
+Distribution|You draw how long calls last, and there are two humps: many short ones, many long ones, hardly any in the middle.
+Segmentation|The shop sends one email to those who buy monthly and another to those who came only once.
+Data dictionary|A new analyst finds out from one page that "amt_net" is without VAT and "st=3" means cancelled.
+Scatter plot|Each flat is a point: metres to the right, price up. One lies far above all the others.
+Heatmap|You see your week of visitors as a table of hours and days, and Sunday evening is the darkest.
+Non-goal|The assignment says: "We will not deal with the mobile app this time."
+Prioritization|There are 40 wishes and time for five, so you give each one points for benefit and for effort.
+Churn|You have 500 subscribers in May, and 25 of them cancel by June.
+Standard operating procedure|A new colleague handles a returned parcel correctly on the first day, because the nine steps hang on the wall.
+Stakeholder|Before you change the invoices, you ask accounting, the lawyer, support and the biggest customer.
+Dependency|The mobile app cannot start until the server team finishes the login.
+Product-market fit|You turned the app off for a day by mistake, and hundreds of people wrote in a panic.
+Hypothesis|"We believe that a shorter form will bring 10% more orders. We will know in two weeks."
+Jobs to be done|Nobody wants a drill. They want a shelf on the wall.
+Customer journey|On a long paper you draw what Mrs. Nováková sees and feels, from the first advert to the complaint.
+Usability test|Five people look for the "Return goods" button while you take notes, and four of them do not find it.
+Customer acquisition cost|You spent 60,000 on adverts in May and got 150 new subscribers, so 400 each.
+Lifetime value|A subscriber pays 200 a month and stays 18 months on average, which leaves you 2,900 after costs.
+Activation|In your invoicing app, those who send the first invoice within a week usually stay.
+Go-to-market plan|The app is ready. Now you write down who hears about it first, where, at what price and from whom.
+Decision log|In a year somebody asks "why do we use this database?", and you find the date, the options and the grounds.
+OKR|"Customers love our support", and under it three numbers that should show it by the end of March.
+Data validation|The cell for the month offers a list of twelve options and does not accept "Febuary".
+Named range|The formula says =Price*VAT_rate, so you do not need to look up what is in cell F2.
+Macro|Each Monday you delete three columns, sort and colour the sheet. You recorded it once, and now it is Ctrl+Shift+M.
+Data import|The bank gives you a CSV file, and you get its 800 rows into the spreadsheet, with dates as dates.
+Approval workflow|An invoice over 50,000 goes first to the head of the department and then to the director, and only then is paid.
+Knowledge base|Support no longer answers "how do I change my password" forty times a day, because there is an article on it.
+Eisenhower matrix|You draw a cross on paper, and the tax return lands at the top, and most emails in the bottom corner.
+Version control|No more "contract_final_FINAL2.docx": there is one file, and you can see who changed what and go back.
+Text recognition|The contract from 1998 was only a scanned picture. Now you can search it for a name.
+Lead qualification|Before the salesperson drives to them, she finds out if they have a budget and who decides.
+Discovery call|You do not show the product yet. You ask what bothers them, how often, and what it costs them.
+Price anchoring|On the page, the plan for 4,900 comes first, and then the one for 1,900 seems cheap.
+Win rate|Last year we got every fourth deal that we bid for, this year every third.
+Customer onboarding|In the first week, the client gets a training session, a contact person and a list of five things to set up.
+First response time|The chat promises: "We usually answer within three minutes."
+De-escalation|The customer is shouting. You speak more slowly, repeat what happened to him, and say what you will do now.
+Service recovery|The parcel got lost. The shop sends a new one the same day and returns the postage.
+Net promoter score|"From 0 to 10, how likely are you to tell a friend about us?"
+Markup|The shop buys shoes for 800 and adds 60%, so they cost 1,280.
+Balance sheet|On 31 December, the firm lists on one side its cars, stock and money, and on the other its loans and capital.
+Income statement|The bank wants to know if you earned anything last year: revenue, minus wages, rent and goods.
+Accounts receivable|You have finished six websites, and four clients have not paid yet: 180,000 is waiting out there.
+Accounts payable|There are invoices for paper, electricity and cleaning in the drawer, due by the 15th.
+Depreciation|The oven for 300,000 will serve ten years, so each year only 30,000 of it goes into costs.
+Reconciliation|The till says 14,250, the drawer holds 14,150, and you look for the missing hundred.
+Payback period|The new coffee machine saves 5,000 a month and cost 60,000. In a year it has earned its price.
+Liquidity|The company has a warehouse full of goods worth millions, but cannot find 200,000 for Friday's wages.
+Burn rate|The startup earns nothing yet, and wages and rent take 800,000 every month.
+Scenario planning|You prepare three budgets: the big client stays, leaves, or orders twice as much.
+Structured interview|Every candidate hears the same questions, and each answer gets 1 to 5 points by the same table, so that personal liking does not decide.
+Applicant tracking system|300 CVs came in for one job, and the recruiter moves them on the screen from "new" to "invited" to "rejected".
+Conflict mediation|HR sits down with the designer and the programmer, lets each finish, and looks for what both can accept.
+Exit interview|On his last Friday, a colleague tells HR openly that he is not leaving because of money.
+Employee turnover|The call centre has 100 people and hires 60 new ones each year, just to stay at 100.
+Liability|A customer slips on the wet floor of your shop and breaks an arm, and you have to pay.
+Termination clause|In the lease you look for how and when you may get out of it.
+Informed consent|Before the study, people read what will happen with their answers, may ask, and may say no.
+Intellectual property|You drew the logo as an employee. Does it belong to you or to the company?
+Compliance|Before launching in the EU, somebody goes through each legal requirement and ticks what the app fulfils.
+Prior knowledge|The lesson on percentages goes quickly, because the class can already work with fractions.
+Scaffolding (learning)|The first essay has a ready outline, the second only the headings, and the third is an empty page.
+Retrieval practice|At the start of the lesson, pupils write on an empty paper all they know from last week.
+Formative assessment|At the end of the lesson, everyone writes one thing they did not get, and tomorrow starts with it.
+Summative assessment|The course is over, and now you take the driving test with an examiner: passed or failed.
+Misconception|"The bigger the number under the line, the bigger the fraction."
+Differentiation|Fast pupils get a harder problem, slower ones a picture to help, and all work on the same topic.
+Socratic questioning|You ask the AI: "Do not tell me the solution. Lead me to it by asking."
+Bloom's taxonomy|The first question in the test wants a date, the last one wants pupils to judge and to propose their own solution.
+Project-based learning|For six weeks pupils plan a real garden for the school, and on the way they learn area, budget and biology.
 `;

@@ -34,7 +34,7 @@ Backlink|A food blogger writes about your bakery and puts your address there.|A 
 Content calendar|On the wall: Monday recipe, Wednesday tip, Friday photo from the kitchen.|A calendar, but for content.
 Repurposing|Sunday's roast is Monday's sandwich and Tuesday's soup.|You give it a new purpose.
 Press release|"The zoo announces the birth of a panda."|News released to the press.
-Microcopy|Under the button stands: "No card needed. Cancel any time."|Copy is text, micro is tiny.
+Microcopy|The text under the button says: "No card needed. Cancel any time."|Copy is text, micro is tiny.
 Ghostwriting|A footballer's autobiography was written by a journalist you have never heard of.|The author is a ghost: working, but not seen.
 Readability score|A children's book gets grade 3, a law grade 18.|A mark for how easily it reads.
 Pivot table|You drag "month" to the left and "city" to the top, and the sums appear.|You pivot, turn, the table to see another side.
