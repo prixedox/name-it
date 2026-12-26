@@ -91,7 +91,7 @@ progress::-moz-progress-bar { background: var(--blue); }
 .versus dt { font-weight: 600; }
 .versus dd { margin: 0; }
 .why li { margin-bottom: 12px; max-width: 62ch; }
-#hint { min-height: 1.55em; margin: 10px 0 0; letter-spacing: .06em; }
+#hint { min-height: 1.55em; margin: 10px 0 0; }
 .mine { padding: 14px 16px; background: var(--card); border: 1.5px solid var(--line); border-radius: 8px; overflow-wrap: anywhere; white-space: pre-wrap; }
 ul, ol { padding: 0; list-style: none; margin: 0 0 20px; }
 .areas a, .guides a { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
@@ -147,3 +147,5 @@ summary small { text-align: right; }
 .next { position: sticky; bottom: 0; max-width: none; margin: 24px 0 0; padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
 .more { margin: 6px 0; border-top: 1px solid var(--line); }
 .more summary { padding: 12px 0; color: var(--blue); cursor: pointer; }
+#hint span { display: block; margin-bottom: 8px; }
+#hint .letters-hint { letter-spacing: .08em; }

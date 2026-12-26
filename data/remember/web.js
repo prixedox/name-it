@@ -55,7 +55,7 @@ Micro-interaction|The thumb jumps up slightly when you like a post.|Micro, tiny:
 Reduced motion|With one phone setting, windows fade instead of flying.|The driver takes the bends slowly, because a child in the back gets sick.
 Accent colour|A black and white room with one yellow chair.|As in speech: the accent falls on one syllable.
 Information density|A stock trader's screen against a perfume advert.|A dense forest against a field with one tree: the same area, but much more in it.
-Alignment|Books on a shelf, all pushed to the front edge.|À ligne: brought to a line.
+Alignment|Books on a shelf, all pushed to the front edge.|Soldiers on parade: every toe stands on the same line.
 Proximity|On a menu, the price stands beside its dish, not in the middle.|Latin "nearest": near things feel related.
 Serif|Times New Roman has little feet, Arial has none.|Probably from Dutch "schreef", a stroke.
 Sans-serif|Arial, Helvetica and road signs.|French "sans" means without.

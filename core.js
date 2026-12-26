@@ -60,6 +60,16 @@ export function cueFor(term, card, again) {
 
 export const hint = (term) => term.term.replace(/ \([^)]*\)/, "").split(" ").map((w) => w[0] + "·".repeat(w.length - 1)).join(" ");
 
+const SMALL = new Set("a an the and or of to in on at for with as by is it one you not no".split(" "));
+/** First hint: the learner's own note, or the picture from "Remember it", with every word of the name taken out, also when it is split as in "fall back". Empty if too little is left to help. */
+export function picture(term, note = "") {
+  const parts = [...new Set([term.term, ...term.aka].join(" ").toLowerCase().split(/[^a-z0-9+.]+/))].filter((w) => w && !SMALL.has(w)).sort((a, b) => b.length - a.length);
+  const pattern = (w) => { const root = w.replace(/(ization|isation|ation|ing|ies|ed|es|s|e|y)$/, ""); return root.length >= 4 || (root.length === 3 && w.length >= 6) ? `(?:[a-z]+-)?${root.length >= 5 ? [...root].map(escapeRe).join("[ -]?") : escapeRe(root)}[a-z]*` : `${escapeRe(w)}(?:s|es|ing|ed)?(?![a-z0-9])`; };
+  const hide = (text) => parts.reduce((s, w) => s.replace(new RegExp(`(?<![a-z0-9])${pattern(w)}`, "gi"), BLANK), text);
+  const helps = (text, least) => { const words = text.split(/\s+/).filter((w) => /[a-z]/i.test(w)).length; return words >= least && words >= 2 * (text.split(BLANK).length - 1); };
+  return [[note, 1], [term.why, 4]].map(([text, least]) => [hide(text), least]).find(([text, least]) => helps(text, least))?.[0] ?? "";
+}
+
 /** Words missed at least twice and not known yet, worst first. */
 export const hardWords = (cards) => Object.keys(cards).filter((id) => cards[id].miss >= 2 && cards[id].box < 4).sort((a, b) => cards[b].miss - cards[a].miss);
 

@@ -10,7 +10,7 @@ import { pairsOf, PAIRS } from "./data/pairs.js";
 import tips from "./data/tips.js";
 import { DEMOS, kit } from "./demos.js";
 import FIRST from "./data/first.js";
-import { logAnswer, lookBack, cues, cueFor, hardWords, hint, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
+import { logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
 
@@ -144,6 +144,14 @@ test("the most useful words of an area come first", () => {
     assert.deepEqual(buildSession(TERMS, st, NOW).slice(0, 4), list.slice(0, 4).map((t) => t.id));
     assert.equal(buildSession(TERMS, { ...st, track: "engineer" }, NOW)[0], list.find((t) => t.level === 2).id);
   }
+});
+test("the first hint is a picture that does not give the word away", () => {
+  const with_ = TERMS.filter((t) => picture(t));
+  assert.ok(with_.length > TERMS.length * 0.9, `only ${with_.length} words have a picture`);
+  for (const t of with_) assert.ok(!mentions(picture(t), t), `${t.id}: ${picture(t)}`);
+  assert.equal(picture(byId.get("people/gdpr")), "");
+  assert.equal(picture(byId.get("feel/hitstop"), "Street Fighter hitstop"), "Street Fighter _____");
+  assert.equal(picture(byId.get("feel/hitstop"), "Hitstop"), picture(byId.get("feel/hitstop")), "a note that is only the word does not help");
 });
 test("session mixes areas and puts due words in", () => {
   const cards = { "feel/hitstop": { box: 1, due: NOW - DAY }, "feel/juice": { box: 2, due: NOW + DAY } };

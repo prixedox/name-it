@@ -2,7 +2,7 @@ import { AREAS, TERMS, byId, slug } from "./data/index.js";
 import { PLAYBOOKS } from "./data/playbooks.js";
 import { VAGUE } from "./data/vague.js";
 import { PAIRS, pairsOf } from "./data/pairs.js";
-import { MINUTES, countToday, logAnswer, lookBack, buildSession, checkPrompt, cueFor, grade, hardWords, hint, isDue, matches, review, search, secondsFor, stepsFor } from "./core.js";
+import { MINUTES, countToday, logAnswer, lookBack, buildSession, checkPrompt, cueFor, grade, hardWords, hint, isDue, matches, picture, review, search, secondsFor, stepsFor } from "./core.js";
 import { mount } from "./demos.js";
 
 const KEY = "name-it.v1", app = document.querySelector("#app");
@@ -110,7 +110,8 @@ function step() {
     show(`${head()}${verdict()}<h1 tabindex="-1" class="ask">Write a better prompt with <em>${esc(t.term)}</em></h1><p>${esc(t.def)}</p>${t.vague ? `<p class="vague big"><span class="sr">Vague prompt: </span><s>${esc(t.vague)}</s></p>` : `<p class="vague big">${esc(t.plain)}</p>`}<form id="write"><label for="w">Your version</label><textarea id="w" rows="4" autofocus></textarea><button class="btn">Compare</button> <button class="link" type="submit" name="skip">Skip writing</button></form>`);
   } else reveal();
 }
-const ask = () => { const { cue, t } = session; return cue.kind === "gap" ? `<h1 tabindex="-1" class="ask">Complete the prompt</h1><p class="precise">${esc(cue.text).replace(/_____/g, `<span class="gap"><span class="sr">missing word</span></span>`)}</p>` : cue.kind === "example" ? `<h1 tabindex="-1" class="ask">What is this an example of?</h1><p class="lead eg">${esc(cue.text)}</p>` : cue.kind === "demo" ? `<h1 tabindex="-1" class="ask">Move the slider and watch</h1>${demo(t, true, t.plain)}` : `<h1 tabindex="-1" class="ask">${esc(cue.text)}</h1>${cue.kind === "situation" && !t.quiz ? demo(t, false) : ""}`; };
+const gaps = (text) => esc(text).replace(/_____/g, `<span class="gap"><span class="sr">missing word</span></span>`);
+const ask = () => { const { cue, t } = session; return cue.kind === "gap" ? `<h1 tabindex="-1" class="ask">Complete the prompt</h1><p class="precise">${gaps(cue.text)}</p>` : cue.kind === "example" ? `<h1 tabindex="-1" class="ask">What is this an example of?</h1><p class="lead eg">${esc(cue.text)}</p>` : cue.kind === "demo" ? `<h1 tabindex="-1" class="ask">Move the slider and watch</h1>${demo(t, true, t.plain)}` : `<h1 tabindex="-1" class="ask">${esc(cue.text)}</h1>${cue.kind === "situation" && !t.quiz ? demo(t, false) : ""}`; };
 /** The pair behind a wrong answer: the learner gave the similar word. */
 const mixUp = () => { const { ok, answer, t } = session; return ok === false && answer ? pairsOf(t).find((p) => matches(answer, p.a === t ? p.b : p.a)) ?? null : null; };
 function verdict() {
@@ -284,7 +285,11 @@ document.addEventListener("click", async (e) => {
   else if (b.dataset.act === "ask-ai") await copyFor(aiRequest(), "Copied. Paste it into Claude or another AI.");
   else if (b.dataset.act === "grade") await copyFor(gradeRequest(session ? [[session.t.id, session.draft]] : toGrade), "Copied. Paste it into Claude or another AI.");
   else if (b.dataset.act === "learn") { const ids = ticked(), add = ids.filter((id) => !state.cards[id] && !state.picked.includes(id)); state.picked.push(...add); save(); document.querySelector("#done").textContent = !ids.length ? "Tick at least one word first." : add.length ? `${add.length} added to your next practice.` : "You are already learning these."; }
-  else if (b.dataset.act === "hint") { session.hinted = true; document.querySelector("#hint").textContent = `Starts like this: ${hint(session.t)}`; document.querySelector("#a").focus(); }
+  else if (b.dataset.act === "hint") { // First the picture, so that the learner still has to find the word. The letters come on the second tap.
+    const pic = session.hinted ? "" : picture(session.t, state.notes[session.t.id]);
+    document.querySelector("#hint").insertAdjacentHTML("beforeend", pic ? `<span>Think of this: ${gaps(pic)}</span>` : `<span class="letters-hint">Starts like this: ${esc(hint(session.t))}</span>`);
+    session.hinted = true; if (pic) b.textContent = "Show the first letters"; else b.hidden = true;
+    document.querySelector("#a").focus(); }
   else if (b.dataset.act === "accept") { const pair = mixUp(); if (pair) { unmix(pair); save(); } session.ok = true; record(true); step(); }
   else if (b.dataset.say) { const u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = "en-US"; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }
   else if (b.dataset.pick) { const id = b.dataset.pick, on = state.picked.includes(id); state.picked = on ? state.picked.filter((x) => x !== id) : [...state.picked, id]; save(); b.textContent = on ? "Add to next practice" : "Remove from next practice"; }

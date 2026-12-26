@@ -150,7 +150,7 @@ Animation state machine|A turnstile: locked, coin, open, person, locked.|A machi
 Root motion|The step in the animation really moves the hero one metre.|The root bone, from which all others grow, does the moving.
 Idle animation|If you wait, Sonic taps his foot and looks at you.|A palace guard stands on duty and does nothing, yet you see them breathe and blink.
 Walk cycle|Eight drawings, and the figure strolls forever.|A cycle, because the last step leads into the first.
-Tweening|You set the logo at left and right, and the program slides it.|From "in-between": filling in what is between.
+Tweening|You set the logo at left and right, and the program slides it.|From "in-between": an assistant drew everything that lies in the middle of two poses.
 Arc|A thrown ball never flies like a ruler.|Latin for bow: the line of a bent bow.
 Boolean operation|A cookie cutter removes a star from the dough.|After George Boole, the mathematician of AND, OR and NOT.
 Bevel|The edge of a phone or a mirror is slightly cut and shines.|A joiner's word for a slanted edge.
