@@ -141,3 +141,6 @@ summary small { text-align: right; }
   .slider { grid-template-columns: 1fr auto; gap: 0 12px; margin-bottom: 6px; }
   .slider input { grid-column: 1 / -1; grid-row: 2; }
 }
+.next { position: sticky; bottom: 0; max-width: none; margin: 24px 0 0; padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
+.more { margin: 6px 0; border-top: 1px solid var(--line); }
+.more summary { padding: 12px 0; color: var(--blue); cursor: pointer; }

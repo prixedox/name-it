@@ -53,7 +53,7 @@ const wordLink = (t) => `<a class="word" href="#/word/${t.id}">${esc(t.term)}</a
 const some = (ids) => `${ids.slice(0, 10).map((id) => wordLink(byId.get(id))).join(" ")}${ids.length > 10 ? ` and ${ids.length - 10} more` : ""}`;
 const weekView = (hard) => {
   const w = lookBack(state.log, Date.now()), slipping = w.slipping.filter((id) => !hard.includes(id)); if (!w.asked) return "";
-  return `<h2>Your last seven days</h2><p>You practised on ${w.days} ${w.days === 1 ? "day" : "days"}${w.started ? ` and started ${w.started} new ${w.started === 1 ? "word" : "words"}` : ""}. You recalled the word in ${w.right} of ${w.asked} ${w.asked === 1 ? "review" : "reviews"}.</p>${w.known.length ? `<h3>Now known</h3><p class="wordlist">${some(w.known)}</p>` : ""}${slipping.length ? `<h3>Slipping</h3><p class="wordlist">${some(slipping)}</p><p class="note">You missed these last time. They come back by themselves.</p>` : ""}`;
+  return `<h2>Your last seven days</h2><p>You practised on ${w.days} ${w.days === 1 ? "day" : "days"}${w.started ? ` and started ${w.started} new ${w.started === 1 ? "word" : "words"}` : ""}. You recalled the word in ${w.right} of ${w.asked} ${w.asked === 1 ? "review" : "reviews"}.</p>${w.known.length ? `<h3>Now known</h3><p class="wordlist">${some(w.known)}</p>` : ""}${slipping.length ? `<h3>Slipping</h3><p class="wordlist">${some(slipping)}</p><p class="note">${slipping.length === 1 ? "You missed this one last time. It comes back by itself." : "You missed these last time. They come back by themselves."}</p>` : ""}`;
 };
 function home() {
   if (!state.track || !state.areas.length) return setup();
@@ -66,9 +66,11 @@ function home() {
   ${hard.length ? `<h2>Words you keep missing</h2><p class="wordlist">${hard.slice(0, 10).map((id) => wordLink(byId.get(id))).join(" ")}</p><p><button class="btn quiet" data-act="hard">Practise ${hard.length === 1 ? "it" : "them"} now</button></p><p class="note">Extra practice does not change when a word comes back. A word leaves this list when you know it.</p>` : ""}
   ${weekView(hard)}
   <h2>Your areas</h2><ul class="areas">${state.areas.map((id) => { const all = TERMS.filter((t) => t.area === id), k = all.filter((t) => known(t.id)).length, s = all.filter((t) => state.cards[t.id]).length; return `<li><a href="#/words/${id}"><span>${esc(area(id).name)}</span><span class="count">${s} of ${all.length} started, ${k} known</span><span class="bar" aria-hidden="true"><i style="width:${(s / all.length) * 100}%"></i><b style="width:${(k / all.length) * 100}%"></b></span></a></li>`; }).join("")}</ul>
-  <h2>Easy to confuse</h2><p>${mixed.length ? `You mixed up ${mixed.map((p) => `${wordLink(p.a)} and ${wordLink(p.b)}`).join(", ")}. The next round includes ${state.mixed.length === 1 ? "this pair" : "the pairs you mixed up"}.` : "Hitstop or slow motion? Ten short cases, two similar words each."}</p><p><a class="btn quiet" href="#/pairs">Tell them apart</a></p>
-  <h2>See what a word changes</h2><p>${DEMO_WORDS.length} words have a live demo. Move a slider and watch. Many of them also come up as questions in practice.</p><p><a class="btn quiet" href="#/words/all/0d">Browse the demos</a></p>
-  <h2>Building something now?</h2><p>Describe what you see and <a href="#/words">find the word</a>, <a href="#/improve">improve a prompt</a> you want to send, or follow a <a href="#/build">build guide</a>.</p>
+  <h2>More to do</h2><ul class="guides">
+    <li><a href="#/pairs"><strong>Tell them apart</strong><span>${mixed.length ? `You mixed up ${mixed.map((p) => `${esc(p.a.term)} and ${esc(p.b.term)}`).join(", ")}. The next round includes ${state.mixed.length === 1 ? "this pair" : "the pairs you mixed up"}.` : "Hitstop or slow motion? Ten short cases, two similar words each."}</span></a></li>
+    <li><a href="#/words/all/0d"><strong>Browse the demos</strong><span>Move a slider and see what a word changes. ${DEMO_WORDS.length} words have one.</span></a></li>
+    <li><a href="#/improve"><strong>Improve a prompt</strong><span>Paste what you want to send and find the vague words.</span></a></li>
+    <li><a href="#/build"><strong>Follow a build guide</strong><span>The order of steps, with a prompt for each.</span></a></li></ul>
   ${seen ? "" : `<p class="note">A word counts as known after you recall it several times over about two weeks.</p>`}`);
 }
 
@@ -115,10 +117,11 @@ function verdict() {
   return `<p class="verdict bad" role="status">${answer ? `Not “${esc(answer)}”. ` : ""}The word is ${esc(t.term)}.</p>${pair ? `<p><strong>${esc(pair.a.term)} or ${esc(pair.b.term)}?</strong> ${esc(pair.diff)}</p>` : ""}${other ? `<dl class="versus"><dt>${esc(other.term)}</dt><dd>${esc(other.def)}</dd><dt>${esc(t.term)}</dt><dd>${esc(t.def)}</dd></dl>` : ""}${typed && answer ? `<p><button class="link" type="button" data-act="accept">My answer means the same, count it</button></p>` : ""}`;
 }
 function reveal() {
-  const { t, draft } = session;
-  show(`${head()}${verdict()}<p class="where">${esc(areaName(t))}</p><h1 tabindex="-1">${esc(t.term)}</h1>${listen(t)}<p class="lead">${esc(t.def)}</p>${session.cue.kind !== "situation" || session.retry ? `<p>${esc(t.plain)}</p>` : ""}${remember(t)}${demo(t, true)}
+  // Recalled words need less help. A new or missed word shows everything, and so does a comparison with the learner's own prompt.
+  const { t, draft } = session, short = session.ok && session.typed && (session.prev || session.retry), fold = (html) => (short ? `<details class="more"><summary>${t.demo ? "Demo, prompt" : "Prompt"} and common mistake</summary>${demo(t, true)}${html}</details>` : html);
+  show(`${head()}${verdict()}<p class="where">${esc(areaName(t))}</p><h1 tabindex="-1">${esc(t.term)}</h1>${listen(t)}<p class="lead">${esc(t.def)}</p>${session.cue.kind !== "situation" || session.retry ? `<p>${esc(t.plain)}</p>` : ""}${remember(t)}${short ? "" : demo(t, true)}
   ${draft ? `<h2>Your prompt</h2><p class="mine">${esc(draft)}</p><ul class="checks">${checkPrompt(draft, t).map((c) => `<li class="${c.ok ? "yes" : "no"}">${c.ok ? "Yes" : "Missing"}: ${esc(c.label)}</li>`).join("")}</ul><p>Now judge it yourself: could someone else tell when it is done? Did you say how much, where, and what must not change?</p>${feedback("Copy for feedback from the AI")}` : ""}
-  <h2>In a prompt</h2>${correction(t)}${trap(t)}${twins(t, false, mixUp())}${state.cards[t.id]?.miss >= 2 ? `<h2>Still hard?</h2><p>You have missed this word ${state.cards[t.id].miss} times. Link it to something you know.</p>${noteForm(t)}` : ""}<p><button class="btn" data-act="next">Continue</button></p>`);
+  ${draft ? `<h2>In a prompt</h2>${correction(t)}` : ""}${fold(`${draft ? "" : `<h2>In a prompt</h2>${correction(t)}`}${trap(t)}${twins(t, false, mixUp())}`)}${state.cards[t.id]?.miss >= 2 ? `<h2>Still hard?</h2><p>You have missed this word ${state.cards[t.id].miss} times. Link it to something you know.</p>${noteForm(t)}` : ""}<p class="next"><button class="btn" data-act="next">Continue</button></p>`);
 }
 function record(ok) {
   const s = session, id = s.t.id, now = Date.now();
@@ -219,7 +222,7 @@ function drawPair() {
   show(`<div class="progress"><span>${d.total - d.queue.length + 1} of ${d.total}</span><progress max="${d.total}" value="${d.total - d.queue.length}"></progress><a href="#/">End round</a></div>
   ${d.picked === null ? "" : `<p class="verdict ${ok ? "good" : "bad"}" role="status">${ok ? "Correct" : "No"}. This is ${esc(options[i].term)}.</p>`}<h1 tabindex="-1" class="ask">${esc(p.cases[i])}</h1>
   ${d.picked === null ? `<p>Which one is it?</p><div class="opts">${options.map((t, n) => `<button class="opt" data-duel="${n}">${esc(t.term)}</button>`).join("")}</div>`
-    : `<p><strong>${esc(p.a.term)} or ${esc(p.b.term)}?</strong> ${esc(p.diff)}</p><dl class="versus">${options.map((t, n) => `<dt>${esc(t.term)}</dt><dd>${esc(t.def)}<br><small>${n === i ? "This case" : `Case: ${esc(p.cases[n])}`}</small></dd>`).join("")}</dl><p><button class="btn" data-act="pair-next">Continue</button></p>`}`);
+    : `<p><strong>${esc(p.a.term)} or ${esc(p.b.term)}?</strong> ${esc(p.diff)}</p><dl class="versus">${options.map((t, n) => `<dt>${esc(t.term)}</dt><dd>${esc(t.def)}<br><small>${n === i ? "This case" : `Case: ${esc(p.cases[n])}`}</small></dd>`).join("")}</dl><p class="next"><button class="btn" data-act="pair-next">Continue</button></p>`}`);
 }
 function build(id) {
   const p = PLAYBOOKS.find((x) => x.id === id);
@@ -305,6 +308,8 @@ document.addEventListener("toggle", (e) => {
   if (t && d.open && !box.innerHTML) box.innerHTML = `<p>${esc(t.plain)}</p>${remember(t)}${correction(t)}${t.trap ? `<p><strong>Watch out:</strong> ${esc(t.trap)}</p>` : ""}${names(t)}<p class="row"><a class="link" href="#/word/${t.id}">${t.demo ? "Try the live demo" : "Open its page"}</a> ${pick(t)}</p>`;
 }, true);
 addEventListener("hashchange", route);
+// Enter moves on from an answer. A held key does not, so the Enter that sent the answer cannot skip it.
+addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.repeat && !e.target.closest("a, button, input, textarea, summary")) app.querySelector("[data-act=next], [data-act=pair-next]")?.click(); });
 // Practice does not change the address, so a link to the current address would do nothing.
 document.addEventListener("click", (e) => { const a = e.target.closest("a[href^='#/']"); if (a && a.getAttribute("href") === location.hash && !e.ctrlKey && !e.metaKey && !e.shiftKey) route(); });
 route();
