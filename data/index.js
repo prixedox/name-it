@@ -55,8 +55,10 @@ const REMEMBER = new Map([rememberAi, rememberGames, rememberWeb, rememberEngine
 export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const DEMO = new Map(Object.entries(DEMOS).map(([id, d]) => [d.of, id]));
-const make = (area, term, level, plain, def, vague, precise, trap, extra = {}) => ({
-  id: `${area}/${slug(term)}`, area, term, level, plain, def, vague, precise, trap, demo: extra.demo ?? DEMO.get(term), aka: extra.aka ?? [], rel: extra.rel ?? [], ...REMEMBER.get(term),
+/** Demos that fit two words equally well, so they cannot be a question. */
+const UNCLEAR = new Set(["context", "p95", "particles", "space", "proximity", "grid", "queue"]);
+const make = (area, term, level, plain, def, vague, precise, trap, extra = {}, demo = extra.demo ?? DEMO.get(term)) => ({
+  id: `${area}/${slug(term)}`, area, term, level, plain, def, vague, precise, trap, demo, quiz: !!demo && !UNCLEAR.has(demo), aka: extra.aka ?? [], rel: extra.rel ?? [], ...REMEMBER.get(term),
 });
 /** Dictionary row "Term|level|situation|definition|prompt|aliases|related". Related words are searchable but not accepted as answers. The vague prompt and the common mistake come from tips.js. */
 const parse = (area, line) => {

@@ -49,6 +49,11 @@ test("demos draw at every setting and never show the word they ask for", () => {
     for (const s of said.filter((x) => x.length > 1)) assert.ok(!mentions(s, t), `${t.id}: demo says "${s}"`);
   }
 });
+test("a demo used as a question fits one word and does not name it", () => {
+  const quiz = TERMS.filter((t) => t.quiz);
+  assert.equal(new Set(quiz.map((t) => t.demo)).size, quiz.length);
+  for (const t of quiz) { const d = DEMOS[t.demo]; for (const s of [d.task, ...d.p.map((x) => x[1])]) assert.ok(!mentions(s, t), `${t.id}: "${s}"`); assert.ok(cues(t).some((c) => c.kind === "demo"), t.id); }
+});
 test("playbooks link to real words", () => {
   for (const p of PLAYBOOKS) for (const s of p.steps) { assert.equal(s.length, 5); for (const id of s[4]) assert.ok(byId.has(id), `${p.id}: ${id}`); }
 });
