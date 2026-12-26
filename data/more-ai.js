@@ -15,7 +15,7 @@ Counterexample|2|You want one case that proves the rule wrong.|A case that break
 Negative example|2|You show the AI a sample of what you do not want.|A sample of a bad result, with the reason.|Write 5 headlines. Good: "Pay invoices in one click". Negative example: "Better solutions for you", because it names no benefit.|bad example
 Iteration|1|The first version is rarely right, so you improve it in small rounds.|Improving a result in repeated small steps.|Do one iteration at a time: change only the headline, show me the result, and wait for my feedback.|iterate,iterative refinement
 Open question|1|Some decisions are still not made, and you want a list of them to answer later.|Something still undecided that needs an answer.|List each open question at the end of the plan, with your suggested default for each.|open questions
-Assumption|1|The AI silently guessed something you never said.|Something taken as true without proof.|Before you start, list every assumption you are making, and mark the ones that would change the plan.|assumptions
+Assumption|1|The AI silently took something as true that you never said.|Something taken as true without proof.|Before you start, list every assumption you are making, and mark the ones that would change the plan.|assumptions
 Devil's advocate|1|You want somebody to argue against your idea on purpose.|Arguing the opposite side to test an idea.|Play devil's advocate against my plan to open a second shop. Give the 3 strongest arguments, not ten weak ones.|devils advocate
 Steelman|3|You want the strongest possible version of an opinion you disagree with.|Presenting an opposing view in its best form.|Steelman the case for staying with the old system, then say what would have to be true for it to win.|steel man,steelmanning
 First principles|2|You want to think from basic facts, not copy what others do.|Reasoning from basic truths instead of habit.|Work from first principles: what does a customer need to pay us at all? Then design the shortest checkout.|
@@ -24,7 +24,7 @@ Confidence level|2|You want to know which parts of the answer are shaky.|A state
 Structured output|3|A program will read the answer, so it must always have the same fields.|Output that follows a fixed machine-readable format.|Return structured output: JSON with name, date and amount. Use null when a value is missing, never guess.|structured outputs|json output,json mode
 Distillation|2|You have 40 pages and need only the five ideas that matter.|Reducing content to its essential points.|Do a distillation of these 40 pages into 5 ideas, each with one example and a page number.|distill,condense
 Step-back question|3|Before the details, you ask about the general rule behind them.|Asking first about the broader principle.|Ask yourself a step-back question first: what makes any onboarding work? Then apply the answer to my app.|step back prompting
-Tie-breaker|2|Two rules in your request fight, and the AI must know which one wins.|A rule that decides when others conflict.|Keep it short and complete. Tie-breaker: when both cannot fit, short wins, and you list what you left out.|priority rule
+Tie-breaker|2|Two rules in your request fight, so you add a line that says which one wins.|A rule that decides when others conflict.|Keep it short and complete. Tie-breaker: when both cannot fit, short wins, and you list what you left out.|priority rule
 `,
 agents: `
 Slash command|1|You type / and a short name to start an action yourself, instead of describing it.|A typed shortcut that runs a prepared action.|Create a slash command /standup that lists my commits since yesterday in 3 lines.|slash commands
@@ -54,7 +54,7 @@ Plugin|2|You want to install a ready bundle of commands and tools from someone e
 `,
 image: `
 Bokeh|2|The lights in the background turn into soft round spots.|The look of out-of-focus light spots.|Evening portrait with large round bokeh from street lamps, face sharp, cool background.|
-Backlighting|1|The sun is behind the person, so their edges shine.|Light coming from behind the subject.|Dancer in front of a bright window, strong backlighting through dust, body almost dark, face not visible.|backlit
+Backlighting|1|The main light is behind the person and faces the camera, so you see mostly a dark shape.|Light coming from behind the subject.|Dancer in front of a bright window, strong backlighting through dust, body almost dark, face not visible.|backlit
 Softbox lighting|2|You want even, gentle studio light without hard shadows.|Large diffused studio light with soft shadows.|Product photo of a white mug, softbox lighting from the left, light grey background.|softbox|soft light
 Chiaroscuro|3|Most of the picture is black, with one strongly lit face as in old paintings.|Strong contrast between light and dark areas.|Portrait of a clockmaker in chiaroscuro, one candle as the only light, deep brown shadows.|
 Blue hour|1|You want the cool calm light after the sun has set.|The short time of blue light before sunrise or after sunset.|Harbour town at blue hour, warm windows, wet pavement, no people.|
@@ -76,7 +76,7 @@ Outpainting|2|The photo is too narrow and you want to add more scene around it.|
 Upscaling|1|The picture is good but too small for print.|Increasing the resolution of an image.|Do upscaling to 4 times the size, keep the texture natural, and do not invent new details in the face.|upscale
 Seed|3|You want to get the same picture again and change only one thing.|A number that sets the starting randomness, so the same model, prompt and settings give the same or a very similar image.|Keep the same seed and change only the coat from red to green, so I can compare.|random seed
 Negative prompt|2|You list the things that must not appear in the picture.|A list of what the image should not contain.|Negative prompt: text, watermark, extra people. Main prompt: quiet mountain lake at dawn.|
-Character sheet|2|The same hero must look identical in twenty pictures.|One image showing a character from several sides.|Make a character sheet of the fox postman: front, side, back, 3 expressions, plain background.|model sheet|character reference,turnaround
+Character sheet|2|The same hero must look identical in twenty pictures, so you first make one picture that shows them from all sides.|One image showing a character from several sides.|Make a character sheet of the fox postman: front, side, back, 3 expressions, plain background.|model sheet|character reference,turnaround
 Storyboard|1|Before making the video, you want to see its scenes as small drawings.|A sequence of sketches that plans a video.|Make a storyboard with 8 frames for a 20-second ad. For each: picture, camera, sound, seconds.|
 Establishing shot|2|The scene begins with a view of the whole city, so we know where we are.|A wide opening view that shows the place.|Begin with a 3-second establishing shot of the snowy village, then cut to the kitchen.|
 Jump cut|2|The same speaker suddenly skips forward, with the pauses removed.|A cut that skips time within the same shot.|Edit the interview with jump cuts to remove pauses, and hide every third one with a detail shot.|jump cuts

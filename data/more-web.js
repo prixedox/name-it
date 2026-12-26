@@ -1,7 +1,7 @@
 export default {
 ui: `
 Dropdown|1|A click opens a list, and you pick one item.|A list that opens on click.|Use a native select as the dropdown for country, with the most used ones first.|dropdown menu,dropdown list|select menu,select
-Combobox|2|You type, and the long list narrows to what matches.|A text field combined with a filtered list.|Add a combobox for 400 cities: type to filter, arrows and Enter work, show "no match".|combo box|autocomplete,typeahead
+Combobox|2|You type into the field, and the list attached to it narrows to what matches.|A text field combined with a filtered list.|Add a combobox for 400 cities: type to filter, arrows and Enter work, show "no match".|combo box|autocomplete,typeahead
 Tooltip|1|Hovering an icon shows a small explanation.|A small hint on hover or focus.|Add a tooltip to icon buttons, also on keyboard focus. Nothing essential may be only there.|
 Popover|2|A click on the name opens a small card next to it.|A small floating panel tied to an element.|Show profile details in a popover beside the name. Close it with Esc or an outside click.|
 Side panel|2|Details should slide in from the right, while the list stays visible.|A panel that slides from the edge.|Open the order in a side panel, 480 px wide, keep the list scroll position, full screen on phones.|drawer,slide-over,sheet
@@ -18,7 +18,7 @@ Stepper|2|The order has four steps, and you see which one you are in.|A display 
 Progress bar|1|During the upload you want to see how much is left.|A bar that shows how much is done.|Show a progress bar for uploads over 1 s, with percent and Cancel. No fake movement.|
 Spinner|1|A small turning circle says that something is happening.|A turning loading sign.|Show a spinner inside the button after 300 ms, keep its width, and block a second click.|loading spinner
 Toggle switch|1|One setting is turned on or off immediately.|An on/off control with instant effect.|Use a toggle switch for notifications, saved at once. For forms with Save, use a checkbox.|switch
-Radio button|1|Only one of three options may be chosen, and all are visible.|One choice from a few visible options.|Use a radio button for each of the 3 delivery types, with price and date in the label.|radio buttons
+Radio button|1|Only one of three options may be chosen, and each has a small circle in front of it.|One choice from a few visible options.|Use a radio button for each of the 3 delivery types, with price and date in the label.|radio buttons
 Placeholder text|1|Grey words inside the empty field show what to type.|A hint inside an empty field.|Use placeholder text only for the format, for example 777 123 456. The label stays above the field.|placeholder
 Confirmation dialog|1|Before deleting, it asks if you really want that.|A question before a risky action.|Replace the confirmation dialog with Undo for archiving, and keep it only for permanent deletion.|confirm dialog
 Command palette|2|A keyboard shortcut opens a box where you type any action.|A searchable list of all commands.|Add a command palette on Ctrl+K: pages, actions, recent items, tolerant of typos.|command menu
@@ -67,7 +67,7 @@ frontend: `
 Props|1|The same button should have different text each time it is used.|Inputs passed into a component.|Give the button 3 props: label, variant and onClick. Do not add more until needed.|properties
 Side effect|2|After the page shows, it should also load data and change the title.|Something a function does outside its return value.|Move the side effect out of rendering, and clean up the timer when the component leaves.|side effects|useeffect
 Memoization|3|The same heavy calculation runs with each key press.|Remembering a result for the same inputs.|Add memoization to the filter of 10,000 rows. Measure before and after, and skip it elsewhere.|memoize|usememo
-Re-render|2|Typing in one field redraws the whole page.|Drawing a component again.|Find why typing causes a re-render of the whole table, and move the state closer to the field.|rerender,rerendering
+Re-render|2|Typing in one field makes React draw the whole page once more.|Drawing a component again.|Find why typing causes a re-render of the whole table, and move the state closer to the field.|rerender,rerendering
 Prop drilling|3|A value goes through six levels that do not use it.|Passing data through layers that do not need it.|Remove the prop drilling of the user through 5 layers, using composition first, and context only if needed.|
 Controlled input|2|The value of the field is held by the code, not by the browser.|A field whose value comes from state.|Make amount a controlled input that keeps the raw text while typing, and formats it on blur.|controlled component
 Client-side routing|2|The page changes without the white flash of a reload.|Changing pages without a full reload.|Add client-side routing: Back works, scroll position returns, and focus moves to the heading.|client side routing,spa routing
@@ -93,13 +93,13 @@ Alt text|1|A blind visitor should know what is in the picture.|A description of 
 Error boundary|3|One broken part takes down the whole page.|A wrapper that catches errors of the interface.|Wrap each dashboard panel in an error boundary with a Retry button, and log the error.|error boundaries
 Internationalization|2|The app should be in Czech, German and English.|Preparing an app for more languages.|Prepare internationalization: texts in files, plural forms for Czech, dates by locale, no joined sentences.|i18n|localization,l10n
 Web component|3|You want one element that works in any framework.|A custom element native to the browser.|Build the rating as a web component with no framework, and with attributes for value and max.|custom element,web components
-TypeScript type|2|You want the editor to warn you when a field is missing.|A description of the shape of data in code.|Write a TypeScript type for the order. Status is one of 4 values, not any string.|types|typescript
+TypeScript type|2|You describe which fields an object has, so that the editor warns you when one is missing.|A description of the shape of data in code.|Write a TypeScript type for the order. Status is one of 4 values, not any string.|types|typescript
 `,
 mobile: `
 Native app|1|An app made directly for one phone system.|An app built with the tools of the platform.|Do we need a native app, or is a website enough? Decide by camera, offline and notifications.|native
 Cross-platform|1|One code should run on both iPhone and Android.|One codebase for several systems.|Choose a cross-platform framework for a 2-person team that knows React. One recommendation and its main risk.|cross platform
 Push notification|1|A message appears on the phone even when the app is closed.|A message sent to a device by a server.|Design push notifications: max 2 per week, 3 types with separate switches, each opens the exact screen.|push notifications
-Permission prompt|2|The app asks for the location right after the first launch, and people refuse.|The system question about access.|Move the location permission prompt to when the user taps "Near me", and explain why first.|permission request,runtime permission
+Permission prompt|2|The phone itself asks: May the app use your location? What do you call this question?|The system question about access.|Move the location permission prompt to when the user taps "Near me", and explain why first.|permission request,runtime permission
 Safe area|2|The button is hidden under the phone's camera cutout or the bottom line.|The part of the screen not covered by system elements.|Respect the safe area on all screens, so the bottom button is above the home line.|safe area insets|notch
 Tab bar (mobile)|1|Four icons at the bottom lead to the main parts.|Main navigation at the bottom of an app.|Use a tab bar (mobile) with 4 items and labels. Each keeps its own history.|bottom navigation,bottom nav
 Swipe gesture|1|You move the row to the left to delete it.|An action by sliding a finger.|Add a swipe gesture to archive, with Undo, and the same action in the menu.|swipe
@@ -107,7 +107,7 @@ Pull to refresh|1|You drag the list down and it loads news.|Refreshing by draggi
 Offline-first|3|The app must be fully usable in a cellar without signal, with local data as the normal case.|Working from local data and syncing later.|Design offline-first for the warehouse app: local save, queue, and what happens when two people change one item.|offline first
 Background sync|3|The data should be sent when the connection returns, even with the app closed.|Sending data later without the app open.|Add background sync for photos: only on Wi-Fi by default, retry, show how many are waiting.|
 Conflict resolution|3|Two phones changed the same record while offline.|Deciding which change wins.|Define conflict resolution per field: notes merge, status takes the later change, amount asks the user.|sync conflict
-App lifecycle|2|A call comes in, and after returning the form is empty.|The states an app goes through from start to end.|Handle the app lifecycle: save the draft when leaving, restore it after the system closes the app.|lifecycle
+App lifecycle|2|A call comes in, the app goes to the background, comes back or is closed. You must handle each of these states.|The states an app goes through from start to end.|Handle the app lifecycle: save the draft when leaving, restore it after the system closes the app.|lifecycle
 Splash screen|1|A logo shows while the app starts.|The first screen during launch.|Use a splash screen with only the logo and background, no artificial delay.|launch screen
 Cold start|2|The first opening takes four seconds.|Launching an app that is not in memory.|Cut the cold start under 1.5 s: measure, then delay everything not needed for the first screen.|startup time
 In-app purchase|2|People should pay for the full version inside the app.|A payment through the app store.|Plan an in-app purchase for lifetime access: restore button, price from the store, what works for free.|iap,in app purchase
@@ -118,7 +118,7 @@ Crash report|1|The app closes by itself, and you need to know where.|Data about 
 Battery drain|2|People complain that the phone is empty by noon.|Using too much energy.|Find the cause of the battery drain: location, timers, network. Measure one hour in the background.|power consumption
 Biometric login|2|You sign in with a finger or a face.|Sign-in by fingerprint or face.|Add biometric login as an option after the first sign-in, with the PIN as a backup.|biometrics,biometric authentication|face id,fingerprint login
 Adaptive icon|3|The app picture is cut badly on some Android phones.|An Android icon in layers that fits different shapes.|Prepare an adaptive icon: 108x108 dp layers, logo inside the central 66x66 dp, solid background, one-colour variant.||app icon
-Universal link|3|A link from an email should open directly in the installed app.|A web address that opens the installed app. Android calls it an app link.|Set up a universal link for /order/*: the same web address opens our app, or the website when the app is missing.|app link,app links,universal links
+Universal link|3|An ordinary web address in an email should open the installed app, or the website if the app is missing.|A web address that opens the installed app. Android calls it an app link.|Set up a universal link for /order/*: the same web address opens our app, or the website when the app is missing.|app link,app links,universal links
 Staged rollout|2|The update goes first to one percent of users.|Releasing an update gradually.|Use a staged rollout on Google Play: 1%, 10%, 50%, 100%, a day each. Stop if crashes rise above 0.5%.|phased release,gradual rollout
 `,
 };
