@@ -2,11 +2,11 @@ import { AREAS, TERMS, byId, slug } from "./data/index.js";
 import { PLAYBOOKS } from "./data/playbooks.js";
 import { VAGUE } from "./data/vague.js";
 import { PAIRS, pairsOf } from "./data/pairs.js";
-import { buildSession, checkPrompt, cueFor, grade, hardWords, hint, isDue, matches, newToday, review, search, startOfDay, stepsFor } from "./core.js";
+import { logAnswer, lookBack, buildSession, checkPrompt, cueFor, grade, hardWords, hint, isDue, matches, newToday, review, search, startOfDay, stepsFor } from "./core.js";
 import { mount } from "./demos.js";
 
 const KEY = "name-it.v1", app = document.querySelector("#app");
-const blank = () => ({ track: null, areas: [], cards: {}, picked: [], day: null, mine: {}, notes: {}, mixed: [] });
+const blank = () => ({ track: null, areas: [], cards: {}, picked: [], day: null, mine: {}, notes: {}, mixed: [], log: [] });
 /** Pairs the learner mixed up are saved by their two words, so that new pairs in the list do not shift them. */
 const pairKey = (p) => `${p.a.id}+${p.b.id}`;
 const valid = (s) => s && typeof s === "object" && [null, "beginner", "engineer"].includes(s.track) && Array.isArray(s.areas) && s.cards && typeof s.cards === "object";
@@ -16,6 +16,7 @@ function clean(s) {
   return { track: s.track, areas: s.areas.filter((a) => AREAS.some((x) => x.id === a)), cards,
     picked: Array.isArray(s.picked) ? s.picked.filter((id) => byId.has(id)) : [],
     mine: texts(s.mine), notes: texts(s.notes), mixed: Array.isArray(s.mixed) ? s.mixed.filter((k) => PAIRS.some((p) => pairKey(p) === k)) : [],
+    log: Array.isArray(s.log) ? s.log.filter((e) => Number.isFinite(e?.d) && byId.has(e.id) && Number.isInteger(e.from) && Number.isInteger(e.to)) : [],
     day: Number.isFinite(s.day?.start) && Number.isInteger(s.day?.count) ? { start: s.day.start, count: s.day.count } : null };
 }
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); return valid(s) ? clean(s) : blank(); } catch { return blank(); } }
@@ -49,6 +50,11 @@ const listen = (t, wrap = true) => { const b = speech ? `<button class="link" ty
 const pick = (t) => (state.cards[t.id] ? "" : `<button class="link" type="button" data-pick="${t.id}">${state.picked.includes(t.id) ? "Remove from next practice" : "Add to next practice"}</button>`);
 const wordLink = (t) => `<a class="word" href="#/word/${t.id}">${esc(t.term)}</a>`;
 
+const some = (ids) => `${ids.slice(0, 10).map((id) => wordLink(byId.get(id))).join(" ")}${ids.length > 10 ? ` and ${ids.length - 10} more` : ""}`;
+const weekView = (hard) => {
+  const w = lookBack(state.log, Date.now()), slipping = w.slipping.filter((id) => !hard.includes(id)); if (!w.asked) return "";
+  return `<h2>Your last seven days</h2><p>You practised on ${w.days} ${w.days === 1 ? "day" : "days"}${w.started ? ` and started ${w.started} new ${w.started === 1 ? "word" : "words"}` : ""}. You recalled the word in ${w.right} of ${w.asked} ${w.asked === 1 ? "review" : "reviews"}.</p>${w.known.length ? `<h3>Now known</h3><p class="wordlist">${some(w.known)}</p>` : ""}${slipping.length ? `<h3>Slipping</h3><p class="wordlist">${some(slipping)}</p><p class="note">You missed these last time. They come back by themselves.</p>` : ""}`;
+};
 function home() {
   if (!state.track || !state.areas.length) return setup();
   const now = Date.now(), due = TERMS.filter((t) => isDue(state.cards[t.id], now)).length, seen = Object.keys(state.cards).length, plan = buildSession(TERMS, state, now), hard = hardWords(state.cards), more = plan.length ? 0 : buildSession(TERMS, state, now, true).length;
@@ -58,6 +64,7 @@ function home() {
   ${plan.length ? `<p class="lead">${due ? `${Math.min(due, 12)} to repeat, ` : ""}${plan.length - Math.min(due, 12)} new. About ${Math.max(2, Math.round(plan.length * 0.9))} minutes.</p><p><button class="btn" data-act="start">Start practice</button></p>`
     : `<p class="lead">${next ? `The next words come back on ${new Date(next).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}.` : ""} ${more ? "A short practice every day works better than a long one once a week." : `You have started every word in your areas. <a href="#/settings">Add an area</a>.`}</p>${more ? `<p><button class="btn quiet" data-act="more">Learn ${more} more now</button></p>` : ""}`}
   ${hard.length ? `<h2>Words you keep missing</h2><p class="wordlist">${hard.slice(0, 10).map((id) => wordLink(byId.get(id))).join(" ")}</p><p><button class="btn quiet" data-act="hard">Practise ${hard.length === 1 ? "it" : "them"} now</button></p><p class="note">Extra practice does not change when a word comes back. A word leaves this list when you know it.</p>` : ""}
+  ${weekView(hard)}
   <h2>Your areas</h2><ul class="areas">${state.areas.map((id) => { const all = TERMS.filter((t) => t.area === id), k = all.filter((t) => known(t.id)).length, s = all.filter((t) => state.cards[t.id]).length; return `<li><a href="#/words/${id}"><span>${esc(area(id).name)}</span><span class="count">${s} of ${all.length} started, ${k} known</span><span class="bar" aria-hidden="true"><i style="width:${(s / all.length) * 100}%"></i><b style="width:${(k / all.length) * 100}%"></b></span></a></li>`; }).join("")}</ul>
   <h2>Easy to confuse</h2><p>${mixed.length ? `You mixed up ${mixed.map((p) => `${wordLink(p.a)} and ${wordLink(p.b)}`).join(", ")}. The next round includes ${state.mixed.length === 1 ? "this pair" : "the pairs you mixed up"}.` : "Hitstop or slow motion? Ten short cases, two similar words each."}</p><p><a class="btn quiet" href="#/pairs">Tell them apart</a></p>
   <h2>See what a word changes</h2><p>${DEMO_WORDS.length} words have a live demo. Move a slider and watch. Many of them also come up as questions in practice.</p><p><a class="btn quiet" href="#/words/all/0d">Browse the demos</a></p>
@@ -118,7 +125,7 @@ function record(ok) {
   if (s.retry) return;
   if (s.drill) { if (ok) s.right++; return; }
   if (!state.cards[id]) { state.day = { start: startOfDay(now), count: newToday(state, now) + 1 }; state.picked = state.picked.filter((x) => x !== id); }
-  state.cards[id] = grade(s.prev, ok, state.track, now, s.hinted); if (ok) s.right++; save();
+  state.cards[id] = grade(s.prev, ok, state.track, now, s.hinted); state.log = logAnswer(state.log, id, ok, s.prev, state.cards[id], now); if (ok) s.right++; save();
 }
 function answer(ok, text, typed = false) {
   const s = session; s.ok = ok; s.answer = text; s.typed = typed;

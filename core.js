@@ -51,6 +51,19 @@ export const hint = (term) => term.term.replace(/ \([^)]*\)/, "").split(" ").map
 /** Words missed at least twice and not known yet, worst first. */
 export const hardWords = (cards) => Object.keys(cards).filter((id) => cards[id].miss >= 2 && cards[id].box < 4).sort((a, b) => cards[b].miss - cards[a].miss);
 
+/** Adds one answer to the log: d = day, id = word, ok, from = level before (0 for a new word), to = level after. A corrected answer replaces the one of the same day. Older than a week is dropped. */
+export function logAnswer(log, id, ok, before, after, now) {
+  const d = startOfDay(now);
+  return [...log.filter((e) => e.d >= addDays(now, -6) && !(e.d === d && e.id === id)), { d, id, ok, from: before?.box ?? 0, to: after.box }];
+}
+/** The last seven days. The latest answer decides if a word is slipping. */
+export function lookBack(log, now) {
+  const week = log.filter((e) => e.d >= addDays(now, -6) && e.d <= now).sort((a, b) => a.d - b.d), back = week.filter((e) => e.from), last = new Map(back.map((e) => [e.id, e]));
+  const reached = new Set(back.filter((e) => e.from < 4 && e.to >= 4).map((e) => e.id));
+  return { days: new Set(week.map((e) => e.d)).size, started: week.length - back.length, asked: back.length, right: back.filter((e) => e.ok).length,
+    known: [...last.values()].filter((e) => e.to >= 4 && reached.has(e.id)).map((e) => e.id), slipping: [...last.values()].filter((e) => !e.ok).map((e) => e.id) };
+}
+
 export function isDue(card, now) { return !!card && card.due <= now; }
 
 export const newToday = (state, now) => (state.day?.start === startOfDay(now) ? state.day.count : 0);

@@ -8,7 +8,7 @@ import { VAGUE } from "./data/vague.js";
 import { PAIRS } from "./data/pairs.js";
 import tips from "./data/tips.js";
 import { DEMOS, kit } from "./demos.js";
-import { cues, cueFor, hardWords, hint, NEW_PER_DAY, grade, stepsFor, buildSession, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
+import { logAnswer, lookBack, cues, cueFor, hardWords, hint, NEW_PER_DAY, grade, stepsFor, buildSession, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
 
@@ -53,6 +53,16 @@ test("a demo used as a question fits one word and does not name it", () => {
   const quiz = TERMS.filter((t) => t.quiz);
   assert.equal(new Set(quiz.map((t) => t.demo)).size, quiz.length);
   for (const t of quiz) { const d = DEMOS[t.demo]; for (const s of [d.task, ...d.p.map((x) => x[1])]) assert.ok(!mentions(s, t), `${t.id}: "${s}"`); assert.ok(cues(t).some((c) => c.kind === "demo"), t.id); }
+});
+test("the last seven days are summed up from the log", () => {
+  const card = (box) => ({ box }), at = (n) => NOW - n * DAY; let log = [];
+  const add = (id, ok, before, after, now) => { log = logAnswer(log, id, ok, before && card(before), card(after), now); };
+  add("old", true, 3, 4, at(9)); add("a", true, 3, 4, at(5)); add("b", true, 3, 4, at(4)); add("n", false, 0, 1, at(4)); add("b", false, 4, 2, at(2)); add("c", false, 2, 1, at(2)); add("c", true, 1, 2, at(1)); add("d", false, 2, 1, NOW);
+  assert.ok(!log.some((e) => e.id === "old"));
+  assert.deepEqual(lookBack(log, NOW), { days: 5, started: 1, asked: 6, right: 3, known: ["a"], slipping: ["b", "d"] });
+  add("d", true, 2, 3, NOW + 1000);
+  assert.deepEqual([lookBack(log, NOW).right, lookBack(log, NOW).asked, lookBack(log, NOW).slipping], [4, 6, ["b"]]);
+  assert.equal(lookBack(log, at(-30)).asked, 0);
 });
 test("playbooks link to real words", () => {
   for (const p of PLAYBOOKS) for (const s of p.steps) { assert.equal(s.length, 5); for (const id of s[4]) assert.ok(byId.has(id), `${p.id}: ${id}`); }
