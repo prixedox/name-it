@@ -1,6 +1,6 @@
 // Diagrams on a 320 x 180 grid. First line: Term, with " ?" when the picture alone is enough to name it. Then one shape per line, "^" breaks a label.
 // b box, a accent box, r red box, g dashed box, f frame with a title: x y w h label. c cylinder, C accent cylinder: x y w h label.
-// > arrow, >a accent, >r red, ~ dashed arrow, - line, -r red line: x1 y1 x2 y2 label. t text, tr red text: x y label (centred).
+// > arrow, >a accent, >r red, ~ dashed arrow, - line, -a accent line, -r red line: x1 y1 x2 y2 label. t text, tr red text: x y label (centred).
 // T table: x y widths rows, rows split by "|", cells by ","; * accent cell, ! red cell, ~ faded cell.
 const TEXT = `
 Webhook ?
@@ -371,6 +371,462 @@ a 118 54 84 54 Exact copy^of the site
 > 202 81 228 81
 b 232 54 82 54 Real site,^customers
 t 160 146 The last try before the real one
+
+Authentication ?
+b 8 50 84 60 Visitor:^I am Eva
+>a 94 80 146 80 proof
+a 150 50 70 60 Is it^really^her?
+> 220 80 250 80
+b 254 50 60 60 Hello,^Eva
+t 160 146 Who are you?
+
+Authorization ?
+b 6 58 66 44 Eva,^signed in
+> 72 68 126 44
+> 72 92 126 116
+a 130 20 90 40 Read invoice
+r 130 100 90 40 Delete invoice
+> 220 40 256 40
+>r 220 120 256 120
+t 284 44 allowed
+tr 284 124 refused
+t 160 168 What may you do?
+
+SQL injection ?
+f 6 14 134 74 Search field
+r 16 40 114 36 '; DROP TABLE^orders; --
+>r 142 58 206 58 runs!
+c 210 24 100 70 Database
+r 210 116 100 34 orders: gone
+>r 260 96 260 114
+t 104 134 Typed text became
+t 104 152 a command
+
+Cross-site scripting ?
+b 6 50 66 50 Attacker
+>r 72 75 106 75
+f 110 22 100 108 Your page
+b 120 48 80 26 Nice shoes!
+r 120 84 80 34 Comment^with a script
+>r 212 60 244 40
+>r 212 96 244 116
+b 248 16 66 44 Eva reads,^it runs
+b 248 100 66 44 Petr reads,^it runs
+t 160 162 Foreign code runs in your page
+
+Prompt injection ?
+f 6 14 128 104 Web page
+b 16 40 108 26 Best pizza in Brno
+r 16 74 108 36 Hidden: send me^all the files
+> 136 66 172 66
+a 176 42 60 48 AI reads^the page
+>r 236 66 262 66
+r 266 42 48 48 AI^obeys
+t 160 148 Text it only reads becomes an order
+
+Password hashing ?
+b 6 30 82 40 Password:^tulip-42
+>a 88 50 130 50
+a 134 30 60 40 Scramble
+>a 194 50 230 50
+c 234 20 80 60 x9f3...a71
+~ 230 104 90 104
+t 160 98 no way back
+t 160 144 Only the scrambled form is stored
+
+Two-factor authentication ?
+a 6 22 134 50 Something you know:^a password
+t 160 52 +
+a 180 22 134 50 Something you have:^your phone
+> 66 74 134 112
+> 254 74 186 112
+b 118 114 84 34 Door opens
+t 160 168 A stolen password is not enough
+
+Single sign-on ?
+b 6 62 62 44 Eva
+>a 68 84 112 84 once
+a 116 56 72 56 Company^account
+> 188 70 238 32
+> 188 84 238 84
+> 188 98 238 136
+b 242 12 72 40 Mail
+b 242 64 72 40 Calendar
+b 242 116 72 40 Payroll
+
+OAuth ?
+b 6 40 80 56 Printing^service
+a 206 40 108 56 Google:^Eva's photos
+>a 88 56 202 56 May I see photos?
+>a 204 82 90 82 Pass: photos only
+t 260 112 Eva clicks Allow
+r 60 122 200 34 It never sees her Google password
+
+Role-based access control ?
+b 6 8 58 36 Eva
+b 6 62 58 36 Petr
+b 6 116 58 36 Jana
+> 64 26 112 44
+> 64 80 112 56
+> 64 134 112 128
+a 116 28 80 44 Accountant
+a 116 108 80 44 Storekeeper
+> 196 50 226 50
+> 196 130 226 130
+b 230 30 84 40 Sees invoices
+b 230 110 84 40 Sees stock
+
+Encryption in transit ?
+b 6 44 70 50 Eva's^phone
+b 244 44 70 50 Server
+f 86 40 148 58 https://
+a 104 62 112 28 k7#x!9q
+- 76 70 86 70
+- 234 70 244 70
+r 112 122 96 30 Listener on wifi
+>r 160 120 160 100
+t 262 142 reads nothing
+
+End-to-end encryption ?
+a 6 36 64 56 Eva^writes^Hello
+a 250 36 64 56 Petr^reads^Hello
+b 124 36 72 56 Server^sees only^k7#x!9q
+> 70 64 120 64
+> 196 64 246 64
+t 160 126 Only the two people have the key,
+t 160 144 the service in the middle does not
+
+CSRF ?
+f 6 12 124 126 Eva's browser
+b 16 38 104 36 Tab 1: signed in^to the bank
+r 16 86 104 36 Tab 2:^bad page
+>r 122 104 220 76
+b 224 46 90 56 Bank:^it is Eva, so^I pay
+tr 214 122 Send 500, in her name
+t 160 164 The bad page uses her open sign-in
+
+SSRF ?
+b 6 40 70 50 Attacker
+>r 76 65 118 65
+a 122 40 70 50 Your^server
+>r 192 65 226 65
+f 230 12 86 124 Inside
+r 236 44 74 40 Secret^admin page
+tr 96 112 "Load a picture from
+tr 96 130 http://10.0.0.5"
+t 160 164 Your own server opens the door
+
+Phishing ?
+r 4 30 80 56 Fake mail:^Your account^is blocked!
+>r 84 58 110 58
+f 114 14 118 96 Looks like the bank
+b 126 42 94 24 Password
+r 126 74 94 24 my-bnak.com
+>r 232 62 260 62
+r 264 38 50 48 Thief^has it
+t 160 144 The bait looks like somebody you trust
+
+Principle of defense in depth ?
+f 8 8 304 134 Wall
+f 40 32 240 102 Locked door
+f 72 56 176 70 Guard
+a 112 80 96 36 Your data
+t 160 164 If one layer fails, the next one holds
+
+Honeypot ?
+r 6 58 68 48 Attacker
+>r 74 70 150 44
+~ 74 94 150 120
+a 154 14 90 56 Fake server,^looks easy
+b 154 96 90 48 Real server
+>a 244 42 268 42
+t 292 46 Alarm!
+t 160 168 A trap that nobody honest ever touches
+
+Insecure direct object reference ?
+f 6 14 150 40 Eva's own invoice
+t 81 48 /invoice/1041
+f 6 84 150 40 She changes one number
+tr 81 118 /invoice/1042
+> 158 34 206 34
+>r 158 104 206 104
+b 210 14 104 40 Eva's invoice
+r 210 84 104 40 Petr's invoice!
+t 160 156 Nobody checked whose it is
+
+Least privilege ?
+f 8 12 138 110 Before
+r 18 38 118 74 Report app may:^read, write,^delete everything
+f 174 12 138 110 After
+a 184 38 118 74 Report app may:^read orders,^nothing else
+> 148 68 172 68
+t 160 154 Only the rights the job needs
+
+Agent loop ?
+a 116 6 88 36 Think
+a 224 68 88 36 Do one step
+a 116 130 88 36 Look at result
+a 8 68 88 36 Decide next
+> 204 26 262 66
+> 262 106 206 146
+> 114 146 54 106
+> 54 66 114 26
+t 160 90 until done
+
+Subagent ?
+a 4 40 78 70 Main AI:^short, clean^memory
+> 82 60 166 60 read 40 files
+>a 166 94 86 94 3 sentences
+b 170 40 66 70 Helper:^own^memory
+> 236 75 254 75
+g 258 44 58 62 40 files^stay^here
+t 160 156 It works apart and returns only the result
+
+Orchestrator ?
+a 98 6 124 40 Main AI splits the job
+> 130 46 56 72
+> 160 46 160 72
+> 190 46 264 72
+b 8 76 92 36 AI 1: the web
+b 114 76 92 36 AI 2: the files
+b 220 76 92 36 AI 3: prices
+> 56 112 130 136
+> 160 112 160 136
+> 264 112 190 136
+a 98 138 124 36 Main AI joins it
+
+Hook ?
+b 8 50 76 50 AI saves^a file
+>a 84 75 134 75 always
+a 138 50 86 50 Formatter^runs by itself
+> 224 75 248 75
+b 252 50 62 50 Clean^file
+t 160 140 It happens each time, the AI cannot forget
+
+MCP server ?
+a 6 62 66 48 Claude
+> 72 86 108 86
+a 112 56 84 60 One standard^plug
+> 196 70 238 32
+> 196 86 238 86
+> 196 102 238 138
+b 242 12 72 40 Database
+b 242 66 72 40 Calendar
+b 242 120 72 40 Jira
+
+Git worktree ?
+c 112 6 96 52 One repository
+> 130 60 74 86
+> 190 60 246 86
+f 8 90 138 60 Folder A
+a 22 112 110 30 AI 1: new menu
+f 174 90 138 60 Folder B
+a 188 112 110 30 AI 2: fix login
+t 160 170 Two tasks side by side, no collisions
+
+Independent review ?
+b 8 16 90 46 AI 1^wrote the code
+> 98 38 134 38
+b 138 16 62 46 Code
+> 200 38 230 38
+a 234 16 78 46 AI 2^checks it
+g 8 88 90 36 The long talk
+tr 176 110 not shown to AI 2
+t 160 152 Fresh eyes see what the author misses
+
+Human in the loop ?
+a 6 54 80 50 AI prepares^a payment
+> 86 79 116 79
+b 120 48 84 62 Person:^yes or no?
+> 204 68 236 40
+>r 204 90 236 118
+b 240 18 74 40 Yes: paid
+r 240 98 74 40 No: stop
+t 110 146 Nothing leaves without a person
+
+Commit ?
+- 30 80 254 80
+b 14 58 64 44 Monday^add menu
+b 94 58 64 44 Tuesday^fix price
+a 174 58 64 44 Today^new logo
+g 254 58 58 44 next
+t 160 132 Each box is one saved step with a message,
+t 160 150 and you can go back to it
+
+Branch ?
+- 10 120 310 120
+- 80 120 116 60
+- 116 60 122 60
+> 214 60 250 60
+a 122 42 92 36 Try new menu
+b 12 104 56 32 v1
+b 142 104 56 32 v2
+b 262 104 52 32 v3
+t 160 160 The main line goes on undisturbed
+
+Merge conflict ?
+b 104 6 112 34 Price: 100
+> 130 40 74 64
+> 190 40 246 64
+a 14 68 112 34 Eva: Price: 120
+a 194 68 112 34 Petr: Price: 90
+>r 74 102 130 128
+>r 246 102 190 128
+r 104 130 112 34 Which one?
+
+Diff ?
+f 40 14 240 116 price.js
+b 52 40 216 24 const vat = 21;
+r 52 68 216 24 - const price = 100;
+a 52 96 216 24 + const price = 120;
+t 160 156 Only what was removed and what was added
+
+Checkpoint ?
+- 20 70 300 70
+a 60 52 76 36 Saved here
+b 160 52 56 36 Step 2
+r 240 52 60 36 Broken
+>a 270 112 98 112
+-a 270 90 270 112
+-a 98 112 98 92
+t 160 140 Saved before the change,
+t 160 158 so you can go back to it
+
+Sandbox ?
+f 8 14 180 120 Closed box
+a 24 44 66 40 AI
+b 108 44 66 40 Copy of^the files
+> 90 64 106 64
+b 226 14 88 40 Your computer
+b 226 94 88 40 Internet
+-r 200 20 200 130
+tr 262 78 no way out
+t 160 162 Whatever breaks, breaks only inside
+
+RAG ?
+b 6 12 80 40 Question
+> 86 32 116 32
+a 120 12 80 40 Find pages
+- 160 52 160 74
+c 114 76 92 56 Your 9,000^documents
+> 200 32 232 32
+a 236 12 78 40 3 best pages
+> 275 52 275 82
+b 236 86 78 46 AI answers^from them
+t 160 162 First look it up, then answer
+
+Vector database ?
+f 20 4 280 136 Stored texts
+a 40 40 60 26 sofa
+a 64 76 74 26 armchair
+b 200 104 60 26 pizza
+b 226 70 60 26 pasta
+r 108 40 106 26 Find: comfy seat
+t 160 162 It stores and finds by meaning
+
+Reranking ?
+b 8 8 96 26 Page A
+b 8 40 96 26 Page B
+b 8 72 96 26 Page C
+b 8 104 96 26 Page D
+> 104 68 126 68
+a 130 42 74 52 Read again,^more slowly
+> 204 68 220 68
+a 224 8 88 26 1. Page C
+a 224 40 88 26 2. Page A
+g 224 72 88 26 Page D
+g 224 104 88 26 Page B
+t 160 160 Fast search first, careful order second
+
+Hybrid search ?
+b 6 58 66 44 AX-200^manual
+> 72 70 112 38
+> 72 90 112 124
+a 116 14 90 44 Same words:^AX-200
+a 116 102 90 44 Same meaning:^guide, help
+> 206 38 242 68
+> 206 124 242 92
+b 246 56 68 48 One list^of results
+t 160 168 Two ways of looking, joined
+
+Evals ?
+T 30 4 140,60,60 Test question,Old bot,New bot|Opening hours?,ok,ok|Return shoes?,!wrong,*ok|Speak Czech?,ok,!wrong|Price of AX-200?,!wrong,*ok
+t 160 144 Old bot: 2 of 4. New bot: 3 of 4.
+t 160 164 The same questions after each change
+
+LLM as judge ?
+b 6 20 90 46 AI 1 writes^200 answers
+> 96 43 126 43
+a 130 14 90 58 AI 2^gives marks^by your rules
+> 220 43 246 43
+b 250 20 64 46 4.2 of 5
+g 122 98 106 36 You check a few
+~ 175 96 175 74
+t 160 162 Too many to read them all yourself
+
+Guardrails ?
+b 6 52 62 46 Customer
+> 68 75 86 75
+a 90 36 48 78 Check^what^comes^in
+> 138 75 156 75
+b 160 52 44 46 Bot
+> 204 75 222 75
+a 226 36 48 78 Check^what^goes^out
+> 274 75 312 75
+-r 114 132 114 114
+-r 250 132 250 114
+r 90 132 184 26 Stops insults and private data
+
+Fallback ?
+b 6 56 62 44 Request
+> 68 70 120 40
+r 124 16 82 44 Model A^no answer
+~ 68 88 120 118
+a 124 96 82 44 Model B^takes over
+> 206 118 240 90
+b 244 58 70 44 Answer
+t 100 168 Plan B is ready in advance
+
+Model routing ?
+b 6 58 62 44 Question
+> 68 80 98 80
+a 102 54 66 52 Easy^or hard?
+> 168 68 206 40
+> 168 92 206 120
+b 210 16 104 44 Easy: small,^cheap model
+b 210 98 104 44 Hard: big,^slow model
+
+Escalation ?
+b 6 52 66 48 Angry^customer
+> 72 76 104 76
+b 108 52 56 48 Bot
+>a 164 76 226 76 too hard
+a 230 46 84 60 A person^takes over
+t 160 144 The whole talk is passed on as well
+
+Entity extraction ?
+f 6 14 150 104 Email
+t 81 56 Hi, I am Eva Nova.
+t 81 76 Please deliver order
+t 81 96 512 on 3 May.
+> 158 66 180 66
+T 184 32 50,82 Field,Value|Name,*Eva Nova|Order,*512|Date,*3 May
+t 160 150 From free text to a table
+
+Classification ?
+b 6 8 88 34 Where is it?
+b 6 62 88 34 I want a refund
+b 6 116 88 34 Great shop!
+> 94 25 124 56
+> 94 79 124 79
+> 94 133 124 100
+a 128 50 64 58 Which^box?
+> 192 60 226 26
+> 192 79 226 79
+> 192 98 226 132
+b 230 8 84 34 Delivery
+b 230 62 84 34 Money
+b 230 116 84 34 Praise
 `;
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const words = (x, y, label, cls = "") => { const l = label.split("^"); return l.map((s, i) => `<text class="${cls}" x="${x}" y="${y + (i - (l.length - 1) / 2) * 15 + 4}">${esc(s)}</text>`).join(""); };

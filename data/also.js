@@ -132,4 +132,5 @@ Sink and faucet|money sink
 Hallucination|confabulation
 Stepper|progress indicator
 Golden hour|magic hour
+Escalation|human handoff,handoff to a human
 `;
