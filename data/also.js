@@ -12,7 +12,7 @@ Shot size|shot,shot type
 Softbox lighting|softbox light
 Flat illustration|flat vector illustration,flat style illustration
 Entity extraction|information extraction,structured extraction,structured data extraction,data extraction
-Conversation memory|long-term memory,user memory,memory
+Conversation memory|long-term memory,user memory,memory,persistent memory,ai memory
 Haptics|haptic feedback,vibration
 Attack windup|wind-up,windup,startup
 Rumble pattern|haptic pattern,vibration pattern,rumble
@@ -70,7 +70,7 @@ Postmortem|blameless postmortem
 Visual regression test|visual regression testing
 Cross-site scripting|stored cross-site scripting,stored xss
 Prompt injection|indirect prompt injection
-Dependency audit|dependency scanning,software composition analysis,dependency vulnerability scanning
+Dependency audit|dependency scanning,software composition analysis,dependency vulnerability scanning,dependency check
 Funnel|funnel analysis
 Year over year|year-over-year comparison
 Percentile|90th percentile
@@ -134,4 +134,5 @@ Stepper|progress indicator
 Golden hour|magic hour
 Escalation|human handoff,handoff to a human
 Dropdown|select,select menu
+Stateless service|stateless servers,stateless server
 `;

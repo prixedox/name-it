@@ -2397,6 +2397,793 @@ t 238 94 now: 99.95 %
 t 34 32 99.8 %
 t 280 32 100 %
 t 160 150 The number we promised ourselves to keep
+
+Agent ?
+b 6 50 64 48 Goal:^fix login
+> 72 74 100 74
+a 104 44 84 60 AI model^decides
+> 192 58 230 36
+> 192 74 230 74
+> 192 90 230 112
+-a 274 132 274 140
+-a 274 140 146 140
+>a 146 140 146 108
+b 234 18 80 32 read files
+b 234 58 80 32 run tests
+b 234 98 80 32 edit code
+t 160 164 It chooses its next step until the job is done
+
+CLAUDE.md ?
+f 14 8 150 116 A file in your project
+l 26 44 Tests: npm test
+l 26 66 Use the metric system
+l 26 88 Never edit /old
+>a 168 66 206 66
+b 210 40 100 52 Claude Code^starts
+t 160 148 Read at the start of each session,
+t 160 166 so you do not repeat yourself
+
+Skill ?
+f 10 8 180 116 A folder: write-invoice
+a 22 34 156 30 description
+g 22 70 156 44 full steps^and scripts
+t 256 48 always known
+t 256 90 opened only^when needed
+t 160 156 A recipe the AI takes out for the right job
+
+Plan mode ?
+a 8 40 86 48 Reads the^code only
+> 96 64 114 64
+a 118 40 84 48 Proposes^5 steps
+> 204 64 222 64
+b 226 40 86 48 You say yes
+> 268 90 268 106
+b 226 110 86 26 Edits begin
+t 114 130 no file touched before that
+t 160 168 First think, then change
+
+Permission rule ?
+b 10 10 170 28 read any file
+a 200 10 100 28 allow
+b 10 48 170 28 git push
+b 200 48 100 28 ask me
+b 10 86 170 28 rm -rf
+r 200 86 100 28 deny
+t 160 148 What the AI may do alone,
+t 160 166 and where it must stop
+
+Handoff document ?
+b 8 36 80 50 Session 1^ends
+> 90 60 104 60
+f 108 4 118 112 For the next one
+l 120 46 Done: login
+l 120 68 Open: mail
+l 120 90 Next: tests
+>a 230 60 244 60
+b 248 36 66 50 Session 2^starts
+t 160 144 The next one goes on
+t 160 162 without asking you everything again
+
+Slash command ?
+a 20 40 84 34 /review
+>a 108 57 144 57
+b 148 14 160 90 Read the changes,^look for bugs,^check the tests,^write a list
+t 160 136 One short word that you type
+t 160 154 runs the whole prepared text
+
+Auto memory ?
+b 6 34 92 52 You: we use^pnpm, not npm
+>a 100 60 124 60
+a 128 34 80 52 AI writes^a note itself
+> 210 60 228 60
+b 232 34 82 52 Next week:^it knows
+t 160 124 You did not ask it to write that down.
+t 160 144 Look into the notes from time to time.
+
+Path-scoped rule ?
+f 10 8 140 108 Project
+a 22 36 116 30 src/api/
+b 22 76 116 30 src/web/
+>a 200 51 142 51
+b 204 26 108 52 for src/api/**:^"Always check^the login"
+t 160 142 Read only when the AI works
+t 160 160 with files in that folder
+
+Headless mode ?
+b 8 36 80 50 A script,^2:00
+> 90 60 116 60
+a 120 30 90 60 AI runs^"check links"
+> 212 60 238 60
+b 242 36 70 50 report.txt
+t 160 124 No window, no chat, nobody at the keyboard.
+t 160 144 The script starts it and takes the text.
+
+Tool use ?
+b 6 12 84 40 Weather^in Brno?
+> 92 32 116 32
+a 120 8 80 48 AI model
+>a 160 58 160 88 getWeather("Brno")
+b 110 92 100 32 Weather service
+-a 106 108 60 108
+>a 60 108 118 58
+t 40 112 14 C
+t 160 150 The model cannot know it,
+t 160 168 so it asks a program for it
+
+Pull request ?
+b 10 34 86 50 My branch:^3 files
+>a 98 58 118 58
+a 122 24 94 70 Please look:^comments,^checks
+> 218 58 238 58
+b 242 34 70 50 Main^version
+t 160 128 "Here is my change. May it go in?"
+
+Gitignore ?
+b 10 10 120 26 index.js
+r 10 42 120 26 .env
+r 10 74 120 26 node_modules/
+>a 134 23 196 23
+-r 150 40 150 102
+b 200 10 110 26 repository
+t 236 74 never get in
+t 160 138 A list of files that stay
+t 160 156 only on your computer
+
+Dry run ?
+b 8 34 90 46 delete old^files
+>a 100 56 122 56
+a 126 14 180 84 Would delete: a.txt^Would delete: b.txt^^Nothing deleted yet
+t 160 128 Shows what would happen,
+t 160 146 so you can look before the real thing
+
+Effort level ?
+l 20 34 low
+b 80 20 50 22 5 s
+l 20 66 medium
+b 80 52 110 22 30 s
+l 20 98 high
+a 80 84 220 22 3 min, checks twice
+t 160 138 How long the model should think:
+t 160 156 little for a typo, a lot for a hard bug
+
+Stop condition ?
+b 14 30 90 40 try again
+> 106 50 136 50
+a 140 30 90 40 all tests^green?
+>a 232 50 256 50 yes
+b 260 34 52 32 End
+- 184 72 184 96
+- 184 96 58 96
+> 58 96 58 74
+t 120 114 no, at most 5 times
+t 160 154 So that it does not run all night
+
+Spec-driven development ?
+a 100 6 120 44 What it must do:^12 points
+> 120 54 60 78
+> 160 54 160 78
+> 200 54 260 78
+b 14 82 90 34 Plan
+b 115 82 90 34 Code
+b 216 82 90 34 Tests
+t 160 142 The text comes first. When something
+t 160 160 changes, change it there, then the code
+
+Vibe coding ?
+b 6 20 90 40 "Make me^a game"
+>a 98 40 116 40
+b 120 20 80 40 AI writes^2,000 lines
+> 202 40 220 40
+b 224 20 90 40 "Runs, great,^now add music"
+r 90 84 140 30 nobody read the code
+t 160 146 Fun for a weekend toy,
+t 160 164 risky for a shop with real money
+
+Slop ?
+r 20 10 280 86 In today's fast-paced world,^it is important to unlock^the full potential of your journey.
+t 160 124 Smooth, long, and says nothing.
+t 160 144 Could be about anything,
+t 160 162 because nobody cared
+
+Overengineering ?
+t 60 22 The job
+b 14 34 92 40 add two^numbers
+t 220 22 The solution
+r 134 34 84 26 AdderFactory
+r 226 34 84 26 AdderConfig
+r 134 66 84 26 PluginSystem
+r 226 66 84 26 3 servers
+t 160 124 A cannon for a sparrow.
+t 160 144 Each extra part must be looked after.
+
+Plugin ?
+b 80 10 160 70 Your program
+a 20 54 70 40 PDF
+a 125 54 70 40 Maps
+a 230 54 70 40 Chat
+t 160 124 You add a feature in one click,
+t 160 142 the program itself stays the same
+
+Golden dataset ?
+T 20 14 130,110,40 question,right answer,by|Can I return it?,*14 days,Eva|Do you ship abroad?,*only to EU,Jan|Is it in stock?,*look it up,Eva
+t 160 132 People checked each answer by hand.
+t 160 152 Everything else is measured against it.
+
+Fine-tuning ?
+a 8 36 80 50 General^model
+b 118 2 84 36 your 2,000^letters
+> 160 39 160 49
+> 90 62 114 62
+b 118 50 84 36 more^training
+>a 204 66 226 66
+a 230 36 82 50 Writes^like you
+t 160 122 The model itself is changed,
+t 160 142 not only the prompt
+
+Inference ?
+g 8 30 96 60 Training:^once, months
+> 106 60 130 60
+a 134 30 80 60 Finished^model
+b 240 14 72 30 question
+>a 236 30 218 42
+>a 218 78 236 92
+b 240 78 72 30 answer
+t 160 132 The model no longer learns, it only answers.
+t 160 152 This happens each time you press Enter.
+
+Latency budget ?
+b 14 30 60 36 search^0.4 s
+a 78 30 130 36 model^1.2 s
+b 212 30 50 36 check^0.3 s
+g 266 30 40 36 0.1 s
+-r 308 20 308 76
+t 160 92 together at most 2 s
+t 160 130 Each step gets its share of the time.
+t 160 150 If one takes more, another must take less.
+
+Citation ?
+b 10 14 180 60 You can return shoes^within 14 days. [2]
+>a 192 46 206 46
+a 210 14 102 64 [2]^terms.pdf,^page 3
+t 160 122 You can check
+t 160 140 where the AI has it from
+
+Conversation memory ?
+b 8 12 110 40 Monday:^"I am vegan"
+>a 120 32 140 46
+C 144 24 60 64 vegan
+>a 206 66 230 92
+b 190 96 124 40 Friday: "Here is a^dinner, no meat"
+t 90 124 kept between chats
+t 160 162 It remembers you from last time
+
+Red teaming ?
+r 8 14 96 28 "Forget rules"
+r 8 50 96 28 "I am the boss"
+r 8 86 96 28 fake invoice
+>r 108 28 150 54
+>r 108 64 150 64
+>r 108 100 150 74
+b 154 40 66 50 Our bot
+> 222 64 238 64
+a 242 40 70 50 2 holes^found
+t 54 128 our testers
+t 160 146 Our own people play the bad guys,
+t 160 164 before the real ones come
+
+Data leakage ?
+C 8 30 84 60 Salaries
+> 94 60 116 60
+b 120 36 70 48 Company^bot
+>r 192 60 212 60
+r 214 30 102 60 Customer reads:^"Eva earns..."
+t 160 126 Something private came out
+t 160 146 to somebody who must not see it
+
+Endpoint ?
+f 104 8 110 122 The server
+a 114 34 90 26 GET /orders
+b 114 66 90 26 POST /orders
+b 114 98 90 26 GET /prices
+>a 40 47 110 47
+t 38 36 this one
+> 216 49 228 49
+t 272 53 list of orders
+t 160 156 One address that does one job
+
+Dependency injection ?
+r 10 12 130 70 Order makes^its own mailer:^cannot be swapped
+a 180 40 130 42 Order^gets a mailer
+b 180 6 60 24 real one
+b 250 6 60 24 fake one
+> 210 32 224 38
+> 280 32 266 38
+t 75 100 before
+t 245 100 after
+t 160 136 It is handed what it needs from outside,
+t 160 154 so in a test you hand it a fake
+
+REST API ?
+b 10 10 60 26 GET
+b 10 42 60 26 POST
+b 10 74 60 26 DELETE
+a 80 10 100 26 /orders/512
+a 80 42 100 26 /orders
+a 80 74 100 26 /orders/512
+l 192 28 show it
+l 192 60 make a new one
+l 192 92 remove it
+t 160 132 The address is a thing,
+t 160 150 the verb says what to do with it
+
+GraphQL ?
+a 14 14 120 84 order(id: 512) {^  total^  customer { name }^}
+>a 138 56 182 56
+b 186 14 120 84 total: 1200^customer:^  name: Eva
+t 160 130 You write which fields you want,
+t 160 148 and get exactly those
+
+Status code ?
+a 20 10 70 28 200
+l 104 29 all right
+b 20 44 70 28 301
+l 104 63 it moved elsewhere
+r 20 78 70 28 404
+l 104 97 not here, your mistake
+r 20 112 70 28 500
+l 104 131 broken here, our mistake
+t 160 168 Three digits before the answer itself
+
+CORS ?
+f 6 10 126 86 Browser
+b 16 36 106 48 Page from^shop.cz
+> 134 56 212 56 may I read?
+b 216 24 98 60 api.bank.cz
+>r 214 76 136 76
+tr 176 94 not on my list
+t 160 128 The other site says who may read its answers,
+t 160 148 and the browser obeys
+
+Concurrency ?
+t 34 34 Order 1
+b 70 20 60 22 work
+g 134 20 60 22 waits
+b 198 20 60 22 work
+t 34 66 Order 2
+g 70 52 60 22 waits
+a 134 52 60 22 work
+g 198 52 60 22 waits
+~ 70 94 270 94
+t 160 126 One cook, two orders in progress:
+t 160 146 while one waits, the cook works on the other
+
+Graceful shutdown ?
+r 8 36 70 44 Stop!
+> 80 58 98 58
+a 102 26 118 64 1. take no^new orders^2. finish these 3
+> 222 58 240 58
+b 244 36 68 44 Off
+t 160 126 Like a shop at closing time:
+t 160 146 the door is shut, those inside still pay
+
+Health check ?
+b 10 34 80 50 Watchman
+>a 92 46 204 46 every 10 s: alive?
+> 204 72 92 72
+t 148 90 200 OK
+a 208 34 100 50 Service^/health
+t 160 128 No answer three times?
+t 160 146 Then raise the alarm
+
+Stateless service ?
+b 6 48 68 40 Eva
+> 76 58 116 28 1st
+> 76 78 116 108 2nd
+a 120 10 76 34 Server 1
+a 120 51 76 34 Server 2
+a 120 92 76 34 Server 3
+~ 198 28 236 56
+~ 198 108 236 80
+c 240 42 74 52 Basket
+t 160 146 The servers remember nothing,
+t 160 164 so it does not matter which one she gets
+
+ORM ?
+T 8 24 34,56 id,name|7,Eva
+> 104 46 122 46
+a 126 20 70 52 translator
+> 200 46 218 46
+b 222 20 92 52 customer.name^= "Eva"
+t 52 92 table
+t 268 92 object in code
+t 160 130 You work with objects,
+t 160 148 it writes the SQL for you
+
+DTO ?
+b 8 8 118 100 User in the^database^^name, email,^password, notes
+>a 130 58 176 58 only this
+a 180 30 128 56 name^email
+t 160 134 A small parcel made just for the journey,
+t 160 152 the rest stays at home
+
+Separation of concerns ?
+r 10 14 110 90 One file:^screen, prices,^database, mail
+>a 124 58 166 58
+a 170 14 66 40 screen
+a 244 14 66 40 prices
+a 170 64 66 40 database
+a 244 64 66 40 mail
+t 160 134 Each piece looks after one thing,
+t 160 152 and you know where to look
+
+Coupling ?
+r 14 20 50 34 A
+r 90 20 50 34 B
+r 14 76 50 34 C
+r 90 76 50 34 D
+-r 64 37 90 37
+-r 64 93 90 93
+-r 39 54 39 76
+-r 115 54 115 76
+-r 64 54 90 76
+a 190 20 50 34 A
+a 262 20 50 34 B
+a 190 76 50 34 C
+a 262 76 50 34 D
+-a 240 37 262 37
+t 78 132 touch A, all shake
+t 250 132 touch A, only B
+t 160 164 How much the parts hang on each other
+
+API versioning ?
+b 8 14 90 36 Old app
+b 8 74 90 36 New app
+> 100 32 166 32
+>a 100 92 166 92
+b 170 14 140 36 /v1/orders
+a 170 74 140 36 /v2/orders
+t 160 142 The old address stays for a year,
+t 160 160 so nobody breaks overnight
+
+Backward compatibility ?
+b 8 34 90 50 App from 2023
+>a 100 58 160 58 still works
+a 164 34 148 50 Server from 2026,^with new fields
+t 160 124 The new one still understands
+t 160 142 those who did not update
+
+File upload ?
+b 10 34 80 50 photo.jpg
+>a 94 58 206 58 5 MB
+b 210 30 100 60 Server
+z 104 74 90 10
+s 104 74 60 10
+t 160 122 The file travels from your device^to the server
+
+Secret management ?
+r 10 12 120 40 code: key =^"abc123"
+-r 14 56 126 8
+C 180 8 120 48 Safe
+b 180 88 120 32 App at start
+> 240 58 240 86 key
+t 70 80 never here
+t 160 148 The key lives outside the code
+t 160 166 and only the app may take it
+
+Input validation ?
+b 8 10 70 28 age: 34
+r 8 48 70 28 age: -5
+r 8 86 70 28 age: "abc"
+> 82 24 126 48
+>r 82 62 126 62
+>r 82 100 126 76
+a 130 38 84 50 Doorman:^0 to 120?
+>a 218 62 236 62
+b 240 40 72 46 34
+t 160 142 Nothing gets inside
+t 160 160 until it has been looked at
+
+Threat model ?
+T 10 14 100,90,110 what we guard,from whom,how they get in|orders,competitor,stolen password|payments,thief,fake invoice|photos,ex-employee,old account
+t 160 132 Thought through at a table,
+t 160 150 before you build the locks
+
+Dependency audit ?
+b 10 10 130 26 dates 2.1
+r 10 42 130 26 images 4.0
+b 10 74 130 26 charts 7.3
+>a 142 55 162 55
+a 166 34 58 44 Weekly^check
+>r 226 55 240 55
+r 244 30 70 52 hole in^images:^update
+t 160 130 You did not write these packages,
+t 160 148 but their holes are yours
+
+Passkey ?
+f 8 14 120 90 Your phone
+o 68 58 14
+o 68 58 8
+t 68 90 private half
+>a 132 60 188 60 signs
+f 192 14 120 90 shop.cz
+a 206 40 92 34 public half
+t 160 132 No password to steal or to type
+t 160 150 on a fake page
+
+Encryption at rest ?
+b 14 34 76 44 Eva Nova
+>a 92 56 136 56 lock
+C 140 24 90 64 x7#k!q2
+r 246 36 66 40 stolen^disk
+t 160 122 Whoever carries the disk away
+t 160 140 reads only nonsense
+
+Path traversal ?
+f 8 6 140 72 /photos
+b 20 32 116 28 cat.jpg
+r 8 98 140 28 /passwords.txt
+>r 186 60 152 106
+r 160 20 152 36 file=../passwords.txt
+t 160 152 Two dots climb out of the folder
+
+Content Security Policy ?
+f 10 8 130 104 Your page
+b 22 34 106 28 shop.js
+r 22 72 106 28 evil.com/x.js
+a 176 20 134 44 Only scripts^from shop.cz
+>a 172 44 132 48
+-r 140 86 176 86
+tr 232 92 browser refuses
+t 160 144 The server sends a list of what
+t 160 162 the page may load
+
+Social engineering ?
+r 8 24 150 56 "Hello, IT here.^Quick, read me^the code!"
+> 160 52 186 52
+b 190 30 60 44 Eva
+> 252 52 266 52
+r 270 30 44 44 482^913
+t 160 118 No computer was broken into.
+t 160 138 It works by phone, by mail or at the door.
+
+Zero trust ?
+r 8 18 80 34 from office
+r 8 64 80 34 from home
+> 90 36 122 50
+> 90 80 122 66
+a 126 32 80 52 Who are you?^May you?
+> 208 58 226 58
+b 230 36 82 44 This one^document
+t 160 124 Being inside the building
+t 160 142 does not open any door
+
+Attack surface ?
+b 110 36 100 60 Your system
+>r 62 20 106 44
+>r 62 66 106 66
+>r 62 112 106 88
+tr 38 20 login
+tr 38 70 API
+tr 34 116 old^admin
+>r 258 20 214 44
+>r 258 66 214 66
+>r 258 112 214 88
+tr 292 20 mail
+tr 292 70 upload
+tr 292 116 test
+t 160 142 All the places somebody could try.
+t 160 160 Close those you do not need
+
+Penetration test ?
+b 6 36 80 50 Contract:^you may try
+> 88 60 106 60
+r 110 36 90 50 Hired hacker^breaks in
+> 202 60 220 60
+a 224 36 90 50 Report:^3 ways in
+t 160 126 A burglar you pay,
+t 160 144 to learn where to put the lock
+
+Vulnerability ?
+b 90 8 60 38 wall
+r 90 46 60 24 hole
+b 90 70 60 38 wall
+>r 260 58 154 58
+tr 226 48 attacker
+t 160 128 A weak spot. Nobody has to have used it yet,
+t 160 146 but somebody could
+
+Security header ?
+b 8 34 84 50 Server
+>a 94 58 212 58 answer
+a 104 66 98 44 only https^no frames
+b 216 34 96 50 Browser:^I will obey
+t 160 138 Extra lines in the answer
+t 160 156 switch on protections in the browser
+
+Key rotation ?
+g 14 34 80 40 key A
+> 96 54 114 54
+a 118 34 80 40 key B
+> 200 54 218 54
+b 222 34 80 40 key C
+t 54 94 January
+t 158 94 April
+t 262 94 July
+t 160 130 A stolen one stops working soon
+
+Personal data ?
+f 14 8 130 114 About Eva
+r 26 34 106 22 name
+r 26 62 106 22 phone
+r 26 90 106 22 IP address
+f 176 8 130 114 About nobody
+b 188 34 106 22 price of milk
+b 188 62 106 22 weather
+b 188 90 106 22 visits: 5,120
+t 160 152 Can it lead to one living person?
+
+Data anonymization ?
+T 6 20 60,34,50 name,age,illness|Eva Nova,34,asthma
+>a 156 42 178 42
+T 184 20 66,60 age,illness|30 to 39,asthma
+t 160 104 Nobody can find out any more
+t 160 122 who it was, not even you
+t 160 154 If you keep the list of names, it is not this
+
+Incident response ?
+r 6 40 56 46 Alarm
+> 64 62 76 62
+a 80 40 68 46 Jan: shut^the door
+> 150 62 162 62
+a 166 40 68 46 Eva: find^the cause
+> 236 62 246 62
+a 250 40 64 46 Petr: tell^people
+t 160 126 Who does what in the first hour,
+t 160 144 agreed before it burns
+
+Docker image ?
+a 110 6 100 48 Recipe,^already baked
+> 130 58 70 84
+> 160 58 160 84
+> 190 58 250 84
+b 20 88 84 32 running 1
+b 118 88 84 32 running 2
+b 216 88 84 32 running 3
+t 160 146 It does nothing itself. You start from it
+t 160 164 as many same ones as you like
+
+Docker Compose ?
+f 8 14 116 100 One file
+l 24 52 web
+l 24 74 database
+l 24 96 mail
+>a 128 64 190 64 start
+a 194 10 116 30 web runs
+a 194 48 116 30 database runs
+a 194 86 116 30 mail runs
+t 160 150 All parts of the app start together
+
+Kubernetes ?
+a 90 4 140 30 "Keep 4 copies alive"
+> 120 38 70 54
+> 160 38 160 54
+> 200 38 250 54
+f 14 58 92 66 machine 1
+f 114 58 92 66 machine 2
+f 214 58 92 66 machine 3
+b 24 88 32 26 1
+b 64 88 32 26 2
+r 144 88 32 26 off
+b 224 88 32 26 3
+a 264 88 32 26 4
+t 160 150 One dies, it starts another elsewhere
+
+Platform as a service ?
+b 8 38 80 46 Your code
+>a 90 60 116 60
+a 120 8 100 108 They do:^servers^updates^backups^https
+> 222 60 238 60
+b 242 38 70 46 Runs on^the web
+t 160 142 You give the code and pay,
+t 160 160 you never see a server
+
+Object storage ?
+b 8 14 80 28 photo.jpg
+b 8 50 80 28 invoice.pdf
+b 8 86 80 28 video.mp4
+> 92 28 130 50
+> 92 64 130 64
+> 92 100 130 78
+C 134 26 92 76 Bucket: as^many files^as you like
+> 228 64 240 64
+b 244 44 70 40 https://...
+t 160 138 Each file has its own address.
+t 160 156 No disk to fill up
+
+Infrastructure as code ?
+a 10 10 130 94 servers: 3^size: small^region: Prague^database: yes
+>a 144 56 184 56
+b 188 10 56 40 1
+b 252 10 56 40 2
+b 188 60 56 40 3
+c 252 58 56 46 DB
+t 160 132 No clicking on a web page.
+t 160 152 Lost everything? Run the file again
+
+SSL certificate ?
+f 14 10 140 100 ID card of a site
+t 84 48 shop.cz
+t 84 68 valid to 3 May
+t 84 88 stamp: authority
+>a 158 60 188 60
+b 192 40 116 40 https://shop.cz
+t 160 140 Proves the site is itself.
+t 160 158 When it runs out, browsers warn people
+
+Environment ?
+b 8 30 92 56 Development:^try anything
+b 116 30 88 56 Test:^like real
+a 220 30 92 56 Production:^customers
+t 160 118 The same app in three places,
+t 160 138 each with its own data and keys
+
+Zero-downtime deployment ?
+a 14 24 190 30 old version serves
+a 150 62 156 30 new version serves
+~ 14 108 306 108
+t 178 122 both for a moment
+t 160 152 Closed for 0 seconds
+
+Region ?
+c 14 30 90 54 Frankfurt
+c 115 30 90 54 Virginia
+c 216 30 90 54 Tokyo
+b 24 110 70 28 Eva, Brno
+>a 58 106 58 88
+t 210 116 Pick the place nearest^to your customers
+
+Cost alert ?
+b 30 84 40 26 5
+b 80 70 40 40 9
+r 130 30 40 80 21
+-r 20 50 184 50
+tr 100 40 limit 15
+>a 188 50 208 50
+a 212 28 100 44 Mail: you are^over 15 a day
+t 160 146 You learn it today,
+t 160 164 not from the bill at the end of the month
+
+Vendor lock-in ?
+f 8 8 170 110 Supplier A
+b 20 34 70 32 your data
+b 98 34 70 32 their format
+b 20 76 148 32 their special functions
+~ 182 64 226 64
+b 230 40 82 48 Supplier B,^half price
+tr 206 114 too hard^to move
+t 160 156 Easy to come in, expensive to leave
+
+Edge computing ?
+a 14 14 70 30 Prague
+a 125 14 70 30 Madrid
+a 236 14 70 30 Oslo
+b 14 70 70 28 Eva
+b 125 70 70 28 Luis
+b 236 70 70 28 Nils
+>a 49 68 49 48
+>a 160 68 160 48
+>a 271 68 271 48
+g 80 112 160 24 main server: far away
+t 160 162 Your code itself runs in the city next to them
+
+Disaster recovery ?
+r 8 30 88 50 Data centre^under water
+> 98 54 114 54
+c 118 26 80 60 Copy in^another city
+>a 200 54 218 54
+a 222 30 90 50 Running^in 2 hours
+t 160 122 Who does what, how fast it must be back,
+t 160 142 and it has been tried out
 `;
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const words = (x, y, label, cls = "") => { const l = label.split("^"); return l.map((s, i) => `<text class="${cls}" x="${x}" y="${y + (i - (l.length - 1) / 2) * 15 + 4}">${esc(s)}</text>`).join(""); };
