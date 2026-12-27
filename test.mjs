@@ -9,6 +9,7 @@ import second from "./data/second.js";
 import { pairsOf, PAIRS } from "./data/pairs.js";
 import { near, NEAR } from "./data/near.js";
 import { SETS } from "./data/groups.js";
+import { DIAGRAMS, diagram } from "./data/diagrams.js";
 import tips from "./data/tips.js";
 import also from "./data/also.js";
 import { DEMOS, kit } from "./demos.js";
@@ -200,6 +201,15 @@ test("groups have three or four words, each with a line and a case that names no
     assert.ok(words.length >= 3 && words.length <= 4 && new Set(words).size === words.length, cases[0]);
     words.forEach((t, i) => assert.ok(t && notes[i] && cases[i], `${notes[i]} ${cases[i]}`));
     for (const c of cases) for (const t of words) assert.ok(!mentions(c, t), `${t.term}: ${c}`);
+  }
+});
+test("diagrams draw, belong to a word without a demo, and do not name it", () => {
+  for (const [name, { quiz, lines }] of DIAGRAMS) {
+    const t = TERMS.find((x) => x.term === name); assert.ok(t && !t.demo, name);
+    const svg = diagram(name, t.def); assert.ok(!/NaN|undefined/.test(svg), name);
+    const labels = [...svg.matchAll(/<text[^>]*>([^<]*)/g)].map((m) => m[1]).join(" ");
+    if (quiz) assert.ok(!mentions(labels, t), `${name}: ${labels}`);
+    assert.ok(lines.length > 2, name);
   }
 });
 test("prompt review", () => {

@@ -6,6 +6,7 @@ import { near } from "./data/near.js";
 import { SETS } from "./data/groups.js";
 import { MINUTES, countToday, logAnswer, lookBack, buildSession, checkPrompt, cueFor, grade, hardWords, hint, isDue, matches, picture, review, search, secondsFor, stepsFor } from "./core.js";
 import { mount } from "./demos.js";
+import { diagram } from "./data/diagrams.js";
 
 const KEY = "name-it.v1", app = document.querySelector("#app");
 const blank = () => ({ track: null, minutes: 10, areas: [], cards: {}, picked: [], day: null, mine: {}, notes: {}, mixed: [], log: [] });
@@ -36,7 +37,7 @@ function show(html, { focus = true } = {}) {
   app.querySelectorAll("[data-demo]").forEach((el) => stops.push(mount(el, el.dataset.demo, { controls: el.dataset.controls !== "no", label: el.dataset.label })));
   if (focus) { window.scrollTo(0, 0); (app.querySelector("[autofocus]") ?? app.querySelector("h1"))?.focus({ preventScroll: true }); }
 }
-const demo = (t, controls, label = controls ? `Live demo: ${t.def}` : t.plain) => (t.demo ? `<div class="demo" data-demo="${t.demo}" data-controls="${controls ? "yes" : "no"}" data-label="${esc(label)}"></div>` : "");
+const demo = (t, controls, label = controls ? `Live demo: ${t.def}` : t.plain) => (t.demo ? `<div class="demo" data-demo="${t.demo}" data-controls="${controls ? "yes" : "no"}" data-label="${esc(label)}"></div>` : t.diagram ? diagram(t.term, label.replace("Live demo", "Diagram")) : "");
 const correction = (t) => `<div class="fix">${t.vague ? `<p class="vague"><span class="sr">Vague prompt: </span><s>${esc(t.vague)}</s></p>` : ""}<p class="precise"><span class="sr">Precise prompt: </span>${esc(t.precise)}</p><button class="link" type="button" data-copy="${esc(t.precise)}">Copy prompt</button></div>`;
 const names = (t) => `${t.aka.length ? `<p class="note">Also called: ${esc(t.aka.join(", "))}</p>` : ""}${t.rel.length ? `<p class="note">Related, not the same: ${esc(t.rel.join(", "))}</p>` : ""}`;
 const trap = (t) => (t.trap ? `<h2>Watch out</h2><p>${esc(t.trap)}</p>` : "");
@@ -113,7 +114,7 @@ function step() {
   } else reveal();
 }
 const gaps = (text) => esc(text).replace(/_____/g, `<span class="gap"><span class="sr">missing word</span></span>`);
-const ask = () => { const { cue, t } = session; return cue.kind === "gap" ? `<h1 tabindex="-1" class="ask">Complete the prompt</h1><p class="precise">${gaps(cue.text)}</p>` : cue.kind === "example" ? `<h1 tabindex="-1" class="ask">What is this an example of?</h1><p class="lead eg">${esc(cue.text)}</p>` : cue.kind === "demo" ? `<h1 tabindex="-1" class="ask">Move the slider and watch</h1>${demo(t, true, t.plain)}` : `<h1 tabindex="-1" class="ask">${esc(cue.text)}</h1>${cue.kind === "situation" && !t.quiz ? demo(t, false) : ""}`; };
+const ask = () => { const { cue, t } = session; return cue.kind === "gap" ? `<h1 tabindex="-1" class="ask">Complete the prompt</h1><p class="precise">${gaps(cue.text)}</p>` : cue.kind === "example" ? `<h1 tabindex="-1" class="ask">What is this an example of?</h1><p class="lead eg">${esc(cue.text)}</p>` : cue.kind === "diagram" ? `<h1 tabindex="-1" class="ask">What does this diagram show?</h1>${diagram(t.term, t.plain)}` : cue.kind === "demo" ? `<h1 tabindex="-1" class="ask">Move the slider and watch</h1>${demo(t, true, t.plain)}` : `<h1 tabindex="-1" class="ask">${esc(cue.text)}</h1>${cue.kind === "situation" && !t.quiz ? demo(t, false) : ""}`; };
 /** The pair behind a wrong answer: the learner gave the similar word. */
 const mixUp = () => { const { ok, answer, t } = session; return ok === false && answer ? pairsOf(t).find((p) => matches(answer, p.a === t ? p.b : p.a)) ?? null : null; };
 function verdict() {
@@ -125,7 +126,7 @@ function verdict() {
 }
 function reveal() {
   // Recalled words need less help. A new or missed word shows everything, and so does a comparison with the learner's own prompt.
-  const { t, draft } = session, short = session.ok && session.typed && (session.prev || session.retry), fold = (html) => (short ? `<details class="more"><summary>${t.demo ? "Demo, prompt" : "Prompt"} and common mistake</summary>${demo(t, true)}${html}</details>` : html);
+  const { t, draft } = session, short = session.ok && session.typed && (session.prev || session.retry), fold = (html) => (short ? `<details class="more"><summary>${t.demo ? "Demo, prompt" : t.diagram ? "Diagram, prompt" : "Prompt"} and common mistake</summary>${demo(t, true)}${html}</details>` : html);
   show(`${head()}${verdict()}<p class="where">${esc(areaName(t))}</p><h1 tabindex="-1">${esc(t.term)}</h1>${listen(t)}<p class="lead">${esc(t.def)}</p>${session.cue.kind !== "situation" || session.retry ? `<p>${esc(t.plain)}</p>` : ""}${remember(t)}${short ? "" : demo(t, true)}
   ${draft ? `<h2>Your prompt</h2><p class="mine">${esc(draft)}</p><ul class="checks">${checkPrompt(draft, t).map((c) => `<li class="${c.ok ? "yes" : "no"}">${c.ok ? "Yes" : "Missing"}: ${esc(c.label)}</li>`).join("")}</ul><p>Now judge it yourself: could someone else tell when it is done? Did you say how much, where, and what must not change?</p>${feedback("Copy for feedback from the AI")}` : ""}
   ${draft ? `<h2>In a prompt</h2>${correction(t)}` : ""}${fold(`${draft ? "" : `<h2>In a prompt</h2>${correction(t)}`}${trap(t)}${twins(t, false, mixUp())}`)}${state.cards[t.id]?.miss >= 2 ? `<h2>Still hard?</h2><p>You have missed this word ${state.cards[t.id].miss} times. Link it to something you know.</p>${noteForm(t)}` : ""}<p class="next"><button class="btn" data-act="next">Continue</button></p>`);
@@ -179,7 +180,7 @@ function drawDictionary() {
   // On a phone each row scrolls sideways: keep its place, and show the chosen filter in a new row.
   for (const r of rows.children) { const on = r.querySelector("[aria-pressed=true]"); r.scrollLeft = at.get(r.ariaLabel) ?? (on && on.offsetLeft + on.offsetWidth > r.clientWidth ? on.offsetLeft - 60 : 0); }
   const list = q ? search(q, base) : [...base].sort((a, b) => a.term.localeCompare(b.term, "en", { sensitivity: "base" }));
-  const row = (t) => `<details data-id="${t.id}"><summary><span class="word">${esc(t.term)}</span><span>${esc(t.def)}</span><small>${esc(areaName(t))}${known(t.id) ? ", known" : state.cards[t.id] ? ", started" : ""}${t.demo ? ", demo" : ""}</small></summary><div class="entry"></div></details>`;
+  const row = (t) => `<details data-id="${t.id}"><summary><span class="word">${esc(t.term)}</span><span>${esc(t.def)}</span><small>${esc(areaName(t))}${known(t.id) ? ", known" : state.cards[t.id] ? ", started" : ""}${t.demo ? ", demo" : t.diagram ? ", diagram" : ""}</small></summary><div class="entry"></div></details>`;
   const letter = (t) => (/^[a-z]/i.test(t.term) ? t.term[0].toUpperCase() : "#"), letters = [...new Set(list.map(letter))];
   const none = `<p>No match here.${dict.filter !== "all" || dict.level || dict.demo ? ` <button type="button" class="link" data-filter="all" data-clear>Search the whole dictionary</button>` : ` Ask the AI: “What is the professional term for this: ${esc(q)}? Give me 3 candidates and how they differ.”`}</p>`;
   const start = q || dict.level || dict.demo ? [] : base.filter((t) => t.first >= 0 && t.area === dict.filter).sort((a, b) => a.first - b.first);
@@ -248,7 +249,7 @@ function settings() {
   app.insertAdjacentHTML("beforeend", `<h2>Your progress</h2><p>It is stored only in this browser. Save a file to move it to another device.</p><p class="row"><button class="btn quiet" data-act="export">Save to file</button><label class="btn quiet">Load from file<input class="sr" type="file" id="import" accept="application/json"></label><button class="btn quiet danger" data-act="reset">Delete progress</button></p><p id="msg" role="status"></p>
   <h2>Use it as an app</h2>${standalone() ? "<p>It is installed. It also works without internet.</p>" : `${installer ? `<p><button class="btn quiet" data-act="install">Install Name It</button></p>` : ""}<p>${installer ? "Or open" : "Open"} this page on your phone, then choose “Add to Home screen” in the browser menu (Android) or in the Share menu (iPhone). After the first visit it also works without internet.</p><p class="note">On iPhone the installed app keeps its own progress. Save yours to a file first, then load it there.</p>`}
   <h2>Why it works this way</h2><ul class="why"><li><strong>You type each word correctly once per practice, on several days.</strong> This is <a href="https://journals.sagepub.com/doi/full/10.1177/09637214221100484">successive relearning</a>. Recall spread over days also beats recall in one block (<a href="https://link.springer.com/10.1007/s10648-020-09572-8">29 studies</a>).</li>
-  <li><strong>The question changes.</strong> You get a situation, a prompt with a gap, an example, the meaning, or a live demo to name. <a href="https://www.researchgate.net/publication/321988375_Retrieving_and_applying_knowledge_to_different_examples_promotes_transfer_of_learning">Different examples</a> help you use an idea in new places.</li>
+  <li><strong>The question changes.</strong> You get a situation, a prompt with a gap, an example, the meaning, a diagram, or a live demo to name. <a href="https://www.researchgate.net/publication/321988375_Retrieving_and_applying_knowledge_to_different_examples_promotes_transfer_of_learning">Different examples</a> help you use an idea in new places.</li>
   <li><strong>Every word has a concrete example, and harder words have two from different settings.</strong> Students who got <a href="https://www.researchgate.net/publication/271922117_The_Power_of_Examples_Illustrative_Examples_Enhance_Conceptual_Learning_of_Declarative_Concepts">examples with definitions</a> understood new terms better than students who reread the definitions. Ready examples also <a href="https://eric.ed.gov/?id=EJ1170236">worked better than ones they made up</a>.</li>
   <li><strong>“Remember it” explains the name or gives you a picture.</strong> In a study of <a href="https://e-flt.nus.edu.sg/wp-content/uploads/docroot/v12n12015/vasiljevic.pdf">foreign idioms</a>, the origin of a phrase helped people keep its meaning. Memory tricks alone <a href="https://stars.library.ucf.edu/facultybib1990/1773/">can fade quickly</a>, so you still have to recall the word.</li>
   <li><strong>You guess before you learn.</strong> A wrong guess followed by the answer <a href="https://www.sciencedirect.com/science/article/abs/pii/S1041608025000597">helps you remember it</a>.</li>
@@ -321,7 +322,7 @@ document.addEventListener("change", async (e) => {
 // Entries fill in when opened, so 900 closed rows stay light.
 document.addEventListener("toggle", (e) => {
   const d = e.target, t = d.dataset?.id && byId.get(d.dataset.id), box = d.querySelector?.(".entry");
-  if (t && d.open && !box.innerHTML) box.innerHTML = `<p>${esc(t.plain)}</p>${remember(t)}${correction(t)}${t.trap ? `<p><strong>Watch out:</strong> ${esc(t.trap)}</p>` : ""}${names(t)}<p class="row"><a class="link" href="#/word/${t.id}">${t.demo ? "Try the live demo" : "Open its page"}</a> ${pick(t)}</p>`;
+  if (t && d.open && !box.innerHTML) box.innerHTML = `<p>${esc(t.plain)}</p>${t.diagram ? diagram(t.term, `Diagram: ${t.def}`) : ""}${remember(t)}${correction(t)}${t.trap ? `<p><strong>Watch out:</strong> ${esc(t.trap)}</p>` : ""}${names(t)}<p class="row"><a class="link" href="#/word/${t.id}">${t.demo ? "Try the live demo" : "Open its page"}</a> ${pick(t)}</p>`;
 }, true);
 addEventListener("hashchange", route);
 // Enter moves on from an answer. A held key does not, so the Enter that sent the answer cannot skip it.

@@ -46,6 +46,7 @@ export function cues(term) {
   const gap = names.reduce((s, n) => s.replace(new RegExp(`(?<![a-z0-9])${escapeRe(n).replace(/[ -]/g, "[ -]")}(?:e?s)?(?: \\([a-z]+\\))?(?![a-z0-9])`, "gi"), BLANK), term.precise);
   const all = [{ kind: "situation", text: term.plain }];
   if (term.quiz) all.push({ kind: "demo", text: "" });
+  if (term.shows) all.push({ kind: "diagram", text: "" });
   if (term.eg2) all.push({ kind: "example", text: term.eg2 });
   if (gap.includes(BLANK) && !mentions(gap, term)) all.push({ kind: "gap", text: gap });
   all.push({ kind: "example", text: term.eg });

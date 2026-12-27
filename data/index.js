@@ -1,3 +1,4 @@
+import { DIAGRAMS } from "./diagrams.js";
 import { prompting, agents, image } from "./ai.js";
 import { feel, design, visuals } from "./games.js";
 import { ui, look, frontend } from "./web.js";
@@ -63,7 +64,7 @@ const UNCLEAR = new Set(["context", "p95", "particles", "space", "proximity", "g
 const ALSO = new Map(also.trim().split("\n").map((l) => { const [term, list] = l.split("|"); return [term, list.split(",")]; }));
 const SECOND = new Map(second.trim().split("\n").map((l) => l.split("|")));
 const make = (area, term, level, plain, def, vague, precise, trap, extra = {}, demo = extra.demo ?? DEMO.get(term)) => ({
-  id: `${area}/${slug(term)}`, area, term, level, plain, def, vague, precise, trap, demo, quiz: !!demo && !UNCLEAR.has(demo), aka: extra.aka ?? [], also: ALSO.get(term) ?? [], rel: extra.rel ?? [], ...REMEMBER.get(term), eg2: SECOND.get(term),
+  id: `${area}/${slug(term)}`, area, term, level, plain, def, vague, precise, trap, demo, quiz: !!demo && !UNCLEAR.has(demo), diagram: DIAGRAMS.has(term), shows: !!DIAGRAMS.get(term)?.quiz, aka: extra.aka ?? [], also: ALSO.get(term) ?? [], rel: extra.rel ?? [], ...REMEMBER.get(term), eg2: SECOND.get(term),
   /** Place among the words to learn first in this area, or -1. */
   first: first[area].indexOf(term),
 });

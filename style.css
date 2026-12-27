@@ -61,6 +61,22 @@ progress::-moz-progress-bar { background: var(--blue); }
 .opt:hover { border-color: var(--blue); }
 .demo { margin: 20px 0 24px; }
 .demo canvas { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--card); border: 1.5px solid var(--line); border-radius: 10px; }
+.diagram { display: block; width: 100%; margin: 20px 0 24px; background: var(--card); border: 1.5px solid var(--line); border-radius: 10px; }
+.diagram rect, .diagram path { fill: var(--card); stroke: var(--mute); stroke-width: 1.4; }
+.diagram .a { fill: var(--bluebg); stroke: var(--blue); }
+.diagram .r { stroke: var(--red); }
+.diagram rect.g, .diagram .dash { fill: none; stroke-dasharray: 4 4; }
+.diagram .cell { stroke-dasharray: none; }
+.diagram .wire, .diagram .lid { fill: none; }
+.diagram .tip { fill: var(--mute); stroke: none; }
+.diagram .tip.a { fill: var(--blue); }
+.diagram .tip.r { fill: var(--red); }
+.diagram text { fill: var(--ink); font: 500 12px "Instrument Sans", system-ui, sans-serif; text-anchor: middle; white-space: pre; }
+.diagram text.t { fill: var(--mute); paint-order: stroke; stroke: var(--card); stroke-width: 4px; }
+.diagram text.a { fill: var(--blue); stroke: none; font-weight: 600; }
+.diagram text.tr, .diagram text.r { fill: var(--red); stroke: none; }
+.diagram text.head { font-weight: 700; }
+.diagram text.g { fill: var(--mute); text-decoration: line-through; }
 .demo-play { display: block; margin: 10px 0 0 auto; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); font: 500 15px "Instrument Sans", sans-serif; cursor: pointer; }
 .demo-task { margin: 14px 0 6px; font-weight: 600; }
 .slider { display: grid; grid-template-columns: minmax(110px, 190px) 1fr 74px; align-items: center; gap: 12px; min-height: 44px; font-size: 16px; }
