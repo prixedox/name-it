@@ -195,6 +195,7 @@ summary small { text-align: right; }
 .today .lead { max-width: 52ch; }
 .today a, .today .link, .today .where, .today .note { color: inherit; }
 .today .btn { background: var(--on); color: var(--tone); }
+.today .btn.quiet { background: none; color: inherit; box-shadow: inset 0 0 0 2px var(--on); }
 .today :focus-visible { outline-color: var(--on); }
 .today > :last-child { margin-bottom: 0; }
 .week { display: flex; gap: 8px; margin-top: 20px; }
@@ -243,3 +244,6 @@ nav svg { display: none; width: 24px; height: 24px; fill: none; stroke: currentC
 .demo, .diagram, .photo { max-width: 640px; }
 @media (min-width: 700px) { .today .week { position: absolute; right: 26px; bottom: 26px; margin: 0; } }
 #find { margin: 0 0 20px; }
+.opts { counter-reset: key; }
+@media (hover: hover) and (min-width: 700px) { .opt::before { counter-increment: key; content: counter(key); margin-right: 12px; color: var(--mute); font-weight: 400; } }
+@media (min-width: 700px) { .opts:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; } }

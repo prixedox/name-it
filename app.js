@@ -4,7 +4,7 @@ import { VAGUE } from "./data/vague.js";
 import { PAIRS, pairsOf } from "./data/pairs.js";
 import { near } from "./data/near.js";
 import { SETS } from "./data/groups.js";
-import { MINUTES, countToday, logAnswer, lookBack, buildSession, checkPrompt, cueFor, grade, hardWords, hint, isDue, matches, picture, review, search, secondsFor, stepsFor } from "./core.js";
+import { MINUTES, countToday, logAnswer, lookBack, buildSession, checkPrompt, cueFor, grade, hardWords, hint, isDue, knewIt, matches, picture, review, search, secondsFor, stepsFor, unsorted } from "./core.js";
 import { mount } from "./demos.js";
 
 const KEY = "name-it.v1", app = document.querySelector("#app");
@@ -89,7 +89,7 @@ function home() {
   const mixed = state.mixed.slice(-3).reverse().map((k) => PAIRS.find((p) => pairKey(p) === k));
   const next = Object.values(state.cards).map((c) => c.due).filter((d) => d > now).sort((a, b) => a - b)[0];
   show(`<section class="today"><h1 tabindex="-1">${plan.length ? "Today’s practice" : wait ? "Done for today" : "Nothing left for today"}</h1>
-  ${plan.length ? `<p class="lead">${[back && `${back} to repeat`, plan.length - back && `${plan.length - back} new`].filter(Boolean).join(", ")}. About ${minutes} ${minutes === 1 ? "minute" : "minutes"}.</p>${wait ? `<p>${wait} more ${wait === 1 ? "word waits" : "words wait"} for the next days. New words start again when the repeats fit into your ${state.minutes} minutes a day. <a href="#/settings">Change the time</a></p>` : ""}<p><button class="btn" data-act="start">Start practice</button></p>`
+  ${plan.length ? `<p class="lead">${[back && `${back} to repeat`, plan.length - back && `${plan.length - back} new`].filter(Boolean).join(", ")}. About ${minutes} ${minutes === 1 ? "minute" : "minutes"}.</p>${wait ? `<p>${wait} more ${wait === 1 ? "word waits" : "words wait"} for the next days. New words start again when the repeats fit into your ${state.minutes} minutes a day. <a href="#/settings">Change the time</a></p>` : ""}<p class="row"><button class="btn" data-act="start">Start practice</button> <a class="btn quiet" href="#/speed">Speed round</a></p>`
     : wait ? `<p class="lead">${wait} more ${wait === 1 ? "word waits" : "words wait"} to be repeated. The oldest come first tomorrow.</p><p><button class="btn quiet" data-act="more">Practise ${more} more now</button></p>`
     : `<p class="lead">${next ? `The next words come back on ${new Date(next).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}.` : ""} ${more ? "A short practice every day works better than a long one once a week." : `You have started every word in your areas. <a href="#/settings">Add an area</a>.`}</p>${more ? `<p><button class="btn quiet" data-act="more">Learn ${more} more now</button></p>` : ""}`}
   ${sevenDays(now)}</section>
@@ -99,6 +99,7 @@ function home() {
   ${weekView(hard)}
   <h2>Your areas</h2><ul class="areas">${state.areas.map((id) => { const all = TERMS.filter((t) => t.area === id), k = all.filter((t) => known(t.id)).length, s = all.filter((t) => state.cards[t.id]).length; return `<li><a href="#/words/${id}" data-tone="${toneOf(id)}"><span>${esc(area(id).name)}</span><span class="count">${s} of ${all.length} started, ${k} known</span><span class="bar" aria-hidden="true"><i style="width:${(s / all.length) * 100}%"></i><b style="width:${(k / all.length) * 100}%"></b></span></a></li>`; }).join("")}</ul>
   <h2>More to do</h2><ul class="guides cards">
+    <li><a href="#/speed"><strong>Speed round</strong><span>Twenty quick questions. Practice then skips the words you know and starts with the ones you missed.</span></a></li>
     <li><a href="#/pairs"><strong>Tell them apart</strong><span>${mixed.length ? `You mixed up ${mixed.map((p) => `${esc(p.a.term)} and ${esc(p.b.term)}`).join(", ")}. The next round includes ${state.mixed.length === 1 ? "this pair" : "the pairs you mixed up"}.` : "Hitstop or slow motion? Ten short cases, two to four similar words each."}</span></a></li>
     <li><a href="#/words/all/0d"><strong>Browse the demos</strong><span>Move a slider and see what a word changes. ${DEMO_WORDS.length} words have one.</span></a></li>
     <li><a href="#/improve"><strong>Improve a prompt</strong><span>Paste what you want to send and find the vague words.</span></a></li>
@@ -119,6 +120,7 @@ function setup() {
 }
 
 /** `drill` holds word ids for extra practice, which leaves the schedule alone. */
+const fourWords = (t) => shuffled([t, ...shuffled(TERMS.filter((x) => x.area === t.area && x.id !== t.id && Math.abs(x.level - t.level) <= 1)).slice(0, 3)]);
 function startSession(extra = false, drill = null) { const ids = drill ?? buildSession(TERMS, state, Date.now(), extra); if (!ids.length) return home(); session = { drill: !!drill, queue: ids, total: ids.length, done: 0, right: 0, missed: [], again: new Set(), boxes: new Map(), drafts: new Map(), i: 0 }; begin(); }
 function begin() {
   const id = session.queue[0]; if (!id) return finish();
@@ -131,8 +133,7 @@ const head = () => `<div class="progress"><span>${session.done + 1} of ${session
 function step() {
   const { t } = session, kind = session.steps[session.i], tone = toneOf(t.area);
   if (kind === "choose") {
-    const pool = shuffled(TERMS.filter((x) => x.area === t.area && x.id !== t.id && Math.abs(x.level - t.level) <= 1)).slice(0, 3);
-    const opts = shuffled([t, ...pool]);
+    const opts = fourWords(t);
     show(`${head()}<p class="where">${esc(areaName(t))}</p><h1 tabindex="-1" class="ask">${esc(t.plain)}</h1>${demo(t, false)}<p>What is this called? A guess is fine.</p><div class="opts">${opts.map((o) => `<button class="opt" data-choose="${o.id}">${esc(o.term)}</button>`).join("")}</div>`, { tone });
   } else if (kind === "type") {
     show(`${head()}<p class="where">${esc(areaName(t))}</p>${ask()}<form id="type"><label for="a">${session.cue.kind === "gap" ? "Which word is missing?" : "What is this called?"}</label><div class="row"><input id="a" autocomplete="off" autocapitalize="off" spellcheck="false" ${session.cue.kind === "demo" ? "" : "autofocus"}><button class="btn">Check</button></div><p id="hint" role="status"></p><button class="link" type="button" data-act="hint">Hint</button> &nbsp; <button class="link" type="submit" name="dunno">I don’t know</button></form>`, { tone });
@@ -245,7 +246,7 @@ function aiRequest() {
   const words = ticked().map((id) => byId.get(id));
   return `Rewrite my prompt so that it is precise. Do not do the task yet.\n\n<prompt>\n${draft}\n</prompt>\n\n${words.length ? `I mean these terms:\n${words.map((t) => `- ${t.term}: ${t.def}`).join("\n")}\n\n` : ""}First ask me up to 5 short questions about what is missing: numbers, limits, examples, and how we check that it is done. Then write the final prompt, and list the professional terms you used with a one-line meaning for each.`;
 }
-let duel = null;
+let duel = null, sprint = null;
 const shuffled = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
 /** Two to four similar words, one case: which is it? Half pairs, half groups. The learner's areas come first, a missed case returns at the end. */
 function pairs() {
@@ -264,6 +265,32 @@ function drawPair() {
   ${d.picked === null ? "" : `<p class="verdict ${ok ? "good" : "bad"}" role="status">${ok ? "Correct. " : ""}${ok ? "" : `Not ${esc(words[d.picked].term)}. `}This is ${esc(words[i].term)}.</p>`}<h1 tabindex="-1" class="ask">${esc(cases[i])}</h1>
   ${d.picked === null ? `<p>Which one is it?</p><div class="opts">${words.map((t, n) => `<button class="opt" data-duel="${n}">${esc(t.term)}</button>`).join("")}</div>`
     : `${p ? `<p><strong>${esc(p.a.term)} or ${esc(p.b.term)}?</strong> ${esc(p.diff)}</p>` : ""}<dl class="versus">${[i, ...words.keys()].filter((n, k) => !k || n !== i).map((n) => `<dt>${esc(words[n].term)}</dt><dd>${esc(notes[n])}<br><small>${n === i ? "This case" : `Case: ${esc(cases[n])}`}</small></dd>`).join("")}</dl><p class="next"><button class="btn" data-act="pair-next">Continue</button></p>`}`);
+}
+/** Speed round: twenty quick questions that sort out what the learner already knows. A guess before learning helps to remember the answer, so a miss shows it at once and goes to practice. */
+function speed() {
+  if (!state.track || !state.areas.length) return setup();
+  const words = unsorted(TERMS, state).slice(0, 20);
+  if (!words.length) return show(`<h1 tabindex="-1">Every word is sorted</h1><p class="lead">You know them or they wait for practice. <a href="#/settings">Add an area</a> for more.</p><p><a class="btn" href="#/">Back to today</a></p>`);
+  sprint = { queue: words, total: words.length, knew: [], learn: [], last: null }; drawSpeed();
+}
+function drawSpeed(missed = null) {
+  const s = sprint, t = missed ?? s.queue[0], done = s.knew.length + s.learn.length;
+  if (!t) return speedDone();
+  const bar = `<div class="progress"><span>${done + (missed ? 0 : 1)} of ${s.total}</span><progress max="${s.total}" value="${done}">${done}</progress><button class="link" data-act="speed-end">End round</button></div>`, tone = toneOf(t.area);
+  if (missed) return show(`${bar}<p class="verdict bad" role="status">${s.last ? `Not ${esc(s.last)}. ` : ""}This is ${esc(t.term)}.</p><h1 tabindex="-1" class="ask">${esc(t.plain)}</h1><p class="lead">${esc(t.def)}</p>${t.demo ? demo(t, true) : t.diagram ? diagram(t.term, `Diagram: ${t.def}`) : photo(t)}<p>${esc(t.why)}</p><p class="next"><button class="btn" data-act="speed-next">Continue</button></p>`, { tone });
+  show(`${bar}${s.last ? `<p class="verdict good" role="status">Correct: ${esc(s.last)}.</p>` : `<p class="note">Pick a word only if you know it. A miss costs nothing.</p>`}<p class="where">${esc(areaName(t))}</p><h1 tabindex="-1" class="ask">${esc(t.plain)}</h1><div class="opts">${fourWords(t).map((o) => `<button class="opt" data-speed="${o.id}">${esc(o.term)}</button>`).join("")}</div><p class="next"><button class="btn quiet" data-speed="">I don’t know</button></p>`, { tone });
+}
+function speedAnswer(id) {
+  const s = sprint, t = s.queue.shift();
+  if (id === t.id) { s.knew.push(t.id); s.last = t.term; state.cards[t.id] = knewIt(state.cards, Date.now()); save(); return drawSpeed(); }
+  s.learn.push(t.id); s.last = id ? byId.get(id).term : null; state.picked.push(t.id); save(); drawSpeed(t);
+}
+function speedDone() {
+  const s = sprint, left = unsorted(TERMS, state).length; if (!s.knew.length && !s.learn.length) { sprint = null; return home(); }
+  show(`<section class="today">${s.knew.length ? `<span class="confetti" aria-hidden="true">${"<i></i>".repeat(18)}</span>` : ""}<h1 tabindex="-1">Round finished</h1><p class="lead">You knew ${s.knew.length} of ${s.knew.length + s.learn.length} words.</p><p class="row">${left ? `<button class="btn" data-act="speed">Another round</button>` : ""}<a class="btn quiet" href="#/">Back to today</a></p></section>
+  ${s.knew.length ? `<h2>You knew these</h2><p>Practice skips them. Each comes back in two weeks or later, to check. Did you only guess one? Tap it to learn it.</p><p class="row">${s.knew.map((id) => `<button class="tag" data-guessed="${id}" data-tone="${toneOf(byId.get(id).area)}">${esc(byId.get(id).term)}</button>`).join("")}</p>` : ""}
+  ${s.learn.length ? `<h2>Next in your practice</h2><p class="wordlist">${s.learn.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}
+  <p class="note">${left ? `${left} words in your areas are not sorted yet.` : "Every word in your areas is sorted."}</p>`);
 }
 function build(id) {
   const p = PLAYBOOKS.find((x) => x.id === id);
@@ -291,10 +318,10 @@ const missing = () => show(`<h1 tabindex="-1">This page does not exist</h1><p><a
 
 const decode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
 function route() {
-  session = null; duel = null;
+  session = null; duel = null; sprint = null;
   const [, page = "", ...rest] = location.hash.split("/"), arg = decode(rest.join("/"));
   document.querySelectorAll("nav a").forEach((a) => (a.getAttribute("href") === `#/${["word", "find"].includes(page) ? "words" : page}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
-  ({ "": home, find: () => dictionary(`all/0/${arg}`), words: () => dictionary(arg), word: () => wordView(arg), build: () => build(arg), improve, pairs, settings }[page] ?? missing)();
+  ({ "": home, find: () => dictionary(`all/0/${arg}`), words: () => dictionary(arg), word: () => wordView(arg), build: () => build(arg), improve, pairs, speed, settings }[page] ?? missing)();
 }
 
 document.addEventListener("click", async (e) => {
@@ -313,6 +340,11 @@ document.addEventListener("click", async (e) => {
   else if (b.dataset.duel) { const d = duel, q = d.queue[0]; d.picked = Number(b.dataset.duel); const pair = q.p ?? pairsOf(q.words[q.i]).find((p) => [p.a, p.b].includes(q.words[d.picked]) && d.picked !== q.i); if (d.picked === q.i && !q.missed) { d.right++; if (q.p) unmix(q.p); } if (d.picked !== q.i) { q.missed = q.again = true; if (pair) mix(pair); } save(); drawPair(); }
   else if (b.dataset.act === "pair-next") { const q = duel.queue.shift(); if (q.again) { q.again = false; duel.queue.push(q); } duel.picked = null; drawPair(); }
   else if (b.dataset.act === "pairs") pairs();
+  else if ("speed" in b.dataset) speedAnswer(b.dataset.speed);
+  else if (b.dataset.act === "speed-next") { sprint.last = null; drawSpeed(); }
+  else if (b.dataset.act === "speed-end") speedDone();
+  else if (b.dataset.act === "speed") speed();
+  else if (b.dataset.guessed) { const id = b.dataset.guessed; delete state.cards[id]; state.picked.push(id); sprint.knew = sprint.knew.filter((x) => x !== id); sprint.learn.push(id); save(); speedDone(); }
   else if (b.dataset.act === "start") startSession();
   else if (b.dataset.act === "more") startSession(true);
   else if (b.dataset.act === "hard") startSession(false, hardWords(state.cards).slice(0, 10));
@@ -356,7 +388,9 @@ document.addEventListener("toggle", (e) => {
 }, true);
 addEventListener("hashchange", route);
 // Enter moves on from an answer. A held key does not, so the Enter that sent the answer cannot skip it.
-addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.repeat && !e.target.closest("a, button, input, textarea, summary")) app.querySelector("[data-act=next], [data-act=pair-next]")?.click(); });
+addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.repeat && !e.target.closest("a, button, input, textarea, summary")) app.querySelector("[data-act=next], [data-act=pair-next], [data-act=speed-next]")?.click(); });
+// Keys 1 to 4 pick an answer.
+addEventListener("keydown", (e) => { if (/^[1-4]$/.test(e.key) && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest("input, textarea")) app.querySelectorAll(".opt")[e.key - 1]?.click(); });
 // Practice does not change the address, so a link to the current address would do nothing.
 document.addEventListener("click", (e) => { const a = e.target.closest("a[href^='#/']"); if (a && a.getAttribute("href") === location.hash && !e.ctrlKey && !e.metaKey && !e.shiftKey) route(); });
 route();
@@ -367,6 +401,6 @@ if (standalone()) navigator.storage?.persist?.();
 if ("serviceWorker" in navigator && (!["localhost", "127.0.0.1"].includes(location.hostname) || location.search === "?sw")) {
   const update = !!navigator.serviceWorker.controller;
   // A new version is ready: show it now, unless the learner is in the middle of something.
-  navigator.serviceWorker.addEventListener("controllerchange", () => { if (update && !session && !duel && !draft && !["#/improve", "#/settings"].includes(location.hash)) location.reload(); });
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (update && !session && !duel && !sprint && !draft && !["#/improve", "#/settings"].includes(location.hash)) location.reload(); });
   navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => { /* the app works without it */ });
 }

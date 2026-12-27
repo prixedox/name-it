@@ -127,6 +127,20 @@ export function buildSession(terms, state, now, extra = false) {
   return out.map((t) => t.id);
 }
 
+/** Words for a speed round: never seen, not waiting for practice, from each chosen area in turn, the most used first. */
+export function unsorted(terms, state) {
+  const waiting = new Set(state.picked), queues = state.areas.map((a) => terms.filter((t) => t.area === a && !state.cards[t.id] && !waiting.has(t.id)).sort((x, y) => y.use - x.use || x.level - y.level));
+  const out = [];
+  for (let i = 0; queues.some((q) => i < q.length); i++) for (const q of queues) if (q[i]) out.push(q[i]);
+  return out;
+}
+/** Card for a word the learner already knew. Picking from four proves little, so it comes back once to be typed, in two weeks to two months, on the day with the fewest repeats. */
+export function knewIt(cards, now) {
+  const load = new Map(); for (const c of Object.values(cards)) { const d = startOfDay(c.due); load.set(d, (load.get(d) ?? 0) + 1); }
+  const days = Array.from({ length: 47 }, (_, i) => addDays(now, 14 + i));
+  return { n: 1, box: 3, due: days.reduce((best, d) => ((load.get(d) ?? 0) < (load.get(best) ?? 0) ? d : best)) };
+}
+
 export const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\([^)]*\)/g, "").replace(/[^a-z0-9+]/g, "");
 
 function distance(a, b) {

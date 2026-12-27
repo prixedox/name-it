@@ -15,7 +15,7 @@ import tips from "./data/tips.js";
 import also from "./data/also.js";
 import { DEMOS, kit } from "./demos.js";
 import FIRST from "./data/first.js";
-import { logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
+import { logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
 
@@ -138,6 +138,18 @@ test("practice fits the daily time, repeats come before new words, nothing piles
     assert.ok(worst <= 4, `${track} ${minutes}: a word came ${worst} days late`);
     assert.ok(Object.keys(st.cards).length > minutes * 3, `${track} ${minutes}: only ${Object.keys(st.cards).length} words started`);
   }
+});
+test("a speed round asks unseen words of each area, the most used first, and spreads the known ones", () => {
+  const state = { areas: ["feel", "ui"], cards: {}, picked: [] }, all = unsorted(TERMS, state), now = new Date(2026, 0, 5, 12).getTime();
+  assert.equal(all.length, TERMS.filter((t) => state.areas.includes(t.area)).length);
+  assert.deepEqual(all.slice(0, 4).map((t) => t.area), ["feel", "ui", "feel", "ui"]);
+  const feel = all.filter((t) => t.area === "feel"); assert.ok(feel.every((t, i) => !i || feel[i - 1].use >= t.use));
+  state.cards[all[0].id] = knewIt({}, now); state.picked.push(all[1].id);
+  assert.ok(!unsorted(TERMS, state).some((t) => t === all[0] || t === all[1]));
+  const cards = {}; for (const t of all.slice(0, 94)) cards[t.id] = knewIt(cards, now);
+  const days = Object.values(cards).map((c) => c.due), most = Math.max(...days.map((d) => days.filter((x) => x === d).length));
+  assert.equal(most, 2); assert.ok(days.every((d) => d >= now + 13 * DAY && d <= now + 61 * DAY));
+  assert.equal(buildSession(TERMS, { track: "engineer", areas: ["feel"], cards: { "feel/juice": knewIt({}, now) }, picked: ["ui/modal"].filter((id) => byId.has(id)) }, now).includes("feel/juice"), false);
 });
 test("the most useful words of an area come first", () => {
   for (const a of AREAS) {
