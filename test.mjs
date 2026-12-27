@@ -204,6 +204,9 @@ test("groups have three or four words, each with a line and a case that names no
     for (const c of cases) for (const t of words) assert.ok(!mentions(c, t), `${t.term}: ${c}`);
   }
 });
+test("every word has a demo, a diagram or a photo", () => {
+  for (const t of TERMS) { assert.equal(t.diagram, DIAGRAMS.has(t.term), t.term); assert.equal(t.shows, !!DIAGRAMS.get(t.term)?.quiz, t.term); assert.ok(t.demo || t.diagram || t.photo, t.term); }
+});
 test("diagrams draw, belong to a word without a demo, and do not name it", () => {
   for (const [name, { quiz, lines }] of DIAGRAMS) {
     const t = TERMS.find((x) => x.term === name); assert.ok(t && !t.demo, name);

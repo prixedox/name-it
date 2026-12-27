@@ -6,7 +6,6 @@ import { near } from "./data/near.js";
 import { SETS } from "./data/groups.js";
 import { MINUTES, countToday, logAnswer, lookBack, buildSession, checkPrompt, cueFor, grade, hardWords, hint, isDue, matches, picture, review, search, secondsFor, stepsFor } from "./core.js";
 import { mount } from "./demos.js";
-import { diagram } from "./data/diagrams.js";
 
 const KEY = "name-it.v1", app = document.querySelector("#app");
 const blank = () => ({ track: null, minutes: 10, areas: [], cards: {}, picked: [], day: null, mine: {}, notes: {}, mixed: [], log: [] });
@@ -37,6 +36,12 @@ function show(html, { focus = true } = {}) {
   app.querySelectorAll("[data-demo]").forEach((el) => stops.push(mount(el, el.dataset.demo, { controls: el.dataset.controls !== "no", label: el.dataset.label })));
   if (focus) { window.scrollTo(0, 0); (app.querySelector("[autofocus]") ?? app.querySelector("h1"))?.focus({ preventScroll: true }); }
 }
+/** The drawings are the largest file, so they load after the first screen. Until then an empty picture of the same size keeps the place. */
+let draw = (term, label) => `<svg class="diagram" viewBox="0 0 320 180" role="img" data-term="${esc(term)}" aria-label="${esc(label)}"></svg>`;
+const diagram = (term, label) => draw(term, label);
+import("./data/diagrams.js").then((m) => m.diagram, () => (term, label) => `<p class="lead">${esc(label)}</p>`).then((ready) => {
+  draw = ready; document.querySelectorAll("svg[data-term]").forEach((el) => { el.outerHTML = draw(el.dataset.term, el.getAttribute("aria-label")); });
+});
 const demo = (t, controls, label = controls ? `Live demo: ${t.def}` : t.plain) => (t.demo ? `<div class="demo" data-demo="${t.demo}" data-controls="${controls ? "yes" : "no"}" data-label="${esc(label)}"></div>` : t.diagram ? diagram(t.term, label.replace("Live demo", "Diagram")) : controls ? photo(t) : "");
 /** While it is a question, the credit has no link, because the address of a photo often names the word. The full credit follows with the answer. */
 const photo = (t, asked = false) => { const p = t.photo; return p ? `<figure class="photo"><img src="photos/${p.file}" width="${p.w}" height="${p.h}" alt="${esc(asked ? t.plain : p.look)}"><figcaption>${asked ? "" : `<strong>${esc(p.look)}</strong> `}<small>Photo: ${esc(p.author)}, ${asked ? esc(p.licence) : `<a href="${esc(p.link)}">${esc(p.licence)}</a>, <a href="${esc(p.page)}">source</a>, resized`}</small></figcaption></figure>` : ""; };

@@ -3,14 +3,14 @@ export default `
 Auto memory|memory
 Independent review|adversarial review,independent code review
 Decomposition|task decomposition
-Tie-breaker|priority,priority order,order of precedence
+Tie-breaker|priority,priority order,order of precedence,priority rule,instruction priority
 Tool use|tool definitions
 Camera angle|angle,camera height
 Backlighting|backlight
 Monochrome|monochromatic,monochromatic color scheme
 Shot size|shot,shot type
 Softbox lighting|softbox light
-Flat illustration|flat vector illustration,flat style illustration
+Flat illustration|flat vector illustration,flat style illustration,flat style
 Entity extraction|information extraction,structured extraction,structured data extraction,data extraction
 Conversation memory|long-term memory,user memory,memory,persistent memory,ai memory
 Haptics|haptic feedback,vibration
@@ -74,7 +74,7 @@ Dependency audit|dependency scanning,software composition analysis,dependency vu
 Funnel|funnel analysis
 Year over year|year-over-year comparison
 Percentile|90th percentile
-Activation|activation rate
+Activation|activation rate,aha moment
 Go-to-market plan|go-to-market strategy
 Accrual|accrual accounting
 Employee onboarding|onboarding
@@ -108,7 +108,7 @@ Visual weight|visual balance
 Version control|version history
 Legal basis|legal basis for processing
 One-on-one|one-on-one meeting
-Interview prompt|interview prompting
+Interview prompt|interview prompting,let the ai interview you
 Success check|success criteria
 Second-order effect|unintended consequences
 Integration test|integration testing
@@ -123,7 +123,7 @@ Topology|edge flow
 Combobox|autocomplete,typeahead
 Color palette|limited palette
 Microcopy|ux writing
-Readability|visual readability
+Readability|visual readability,visual clarity
 Shader|vertex shader
 Document database|schemaless database
 Formative assessment|exit ticket
@@ -135,4 +135,14 @@ Golden hour|magic hour
 Escalation|human handoff,handoff to a human
 Dropdown|select,select menu
 Stateless service|stateless servers,stateless server
+Reference|reference example
+Customer interview|customer discovery interview,user interview,customer discovery
+Prototype|clickable prototype
+Lookup formula|vlookup,xlookup
+Data import|csv import
+Non-goal|out of scope
+Speaker notes|presenter notes
+Alignment|left alignment,text alignment
+Sans-serif|sans-serif font
+Serif|serif font
 `;
