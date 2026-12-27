@@ -120,7 +120,9 @@ function setup() {
 }
 
 /** `drill` holds word ids for extra practice, which leaves the schedule alone. */
-const fourWords = (t) => shuffled([t, ...shuffled(TERMS.filter((x) => x.area === t.area && x.id !== t.id && Math.abs(x.level - t.level) <= 1)).slice(0, 3)]);
+/** The word and three others of its area. `like` puts a similar word among them, so that a rough idea is not enough. */
+const fourWords = (t, like = null) => shuffled([t, ...(like ? [like] : []), ...shuffled(TERMS.filter((x) => x.area === t.area && x !== t && x !== like && Math.abs(x.level - t.level) <= 1)).slice(0, like ? 2 : 3)]);
+const twin = (t) => { const p = shuffled(pairsOf(t))[0]; return p ? (p.a === t ? p.b : p.a) : null; };
 function startSession(extra = false, drill = null) { const ids = drill ?? buildSession(TERMS, state, Date.now(), extra); if (!ids.length) return home(); session = { drill: !!drill, queue: ids, total: ids.length, done: 0, right: 0, missed: [], again: new Set(), boxes: new Map(), drafts: new Map(), i: 0 }; begin(); }
 function begin() {
   const id = session.queue[0]; if (!id) return finish();
@@ -274,11 +276,11 @@ function speed() {
   sprint = { queue: words, total: words.length, knew: [], learn: [], last: null }; drawSpeed();
 }
 function drawSpeed(missed = null) {
-  const s = sprint, t = missed ?? s.queue[0], done = s.knew.length + s.learn.length;
+  const s = sprint, t = missed ?? s.queue[0], pair = missed && pairsOf(t).find((p) => [p.a.term, p.b.term].includes(s.last)), done = s.knew.length + s.learn.length;
   if (!t) return speedDone();
   const bar = `<div class="progress"><span>${done + (missed ? 0 : 1)} of ${s.total}</span><progress max="${s.total}" value="${done}">${done}</progress><button class="link" data-act="speed-end">End round</button></div>`, tone = toneOf(t.area);
-  if (missed) return show(`${bar}<p class="verdict bad" role="status">${s.last ? `Not ${esc(s.last)}. ` : ""}This is ${esc(t.term)}.</p><h1 tabindex="-1" class="ask">${esc(t.plain)}</h1><p class="lead">${esc(t.def)}</p>${t.demo ? demo(t, true) : t.diagram ? diagram(t.term, `Diagram: ${t.def}`) : photo(t)}<p>${esc(t.why)}</p><p class="next"><button class="btn" data-act="speed-next">Continue</button></p>`, { tone });
-  show(`${bar}${s.last ? `<p class="verdict good" role="status">Correct: ${esc(s.last)}.</p>` : `<p class="note">Pick a word only if you know it. A miss costs nothing.</p>`}<p class="where">${esc(areaName(t))}</p><h1 tabindex="-1" class="ask">${esc(t.plain)}</h1><div class="opts">${fourWords(t).map((o) => `<button class="opt" data-speed="${o.id}">${esc(o.term)}</button>`).join("")}</div><p class="next"><button class="btn quiet" data-speed="">I don’t know</button></p>`, { tone });
+  if (missed) return show(`${bar}<p class="verdict bad" role="status">${s.last ? `Not ${esc(s.last)}. ` : ""}This is ${esc(t.term)}.</p>${pair ? `<p><strong>${esc(pair.a.term)} or ${esc(pair.b.term)}?</strong> ${esc(pair.diff)}</p>` : ""}<h1 tabindex="-1" class="ask">${esc(t.plain)}</h1><p class="lead">${esc(t.def)}</p>${t.demo ? demo(t, true) : t.diagram ? diagram(t.term, `Diagram: ${t.def}`) : photo(t)}<p>${esc(t.why)}</p><p class="next"><button class="btn" data-act="speed-next">Continue</button></p>`, { tone });
+  show(`${bar}${s.last ? `<p class="verdict good" role="status">Correct: ${esc(s.last)}.</p>` : `<p class="note">Pick a word only if you know it. A miss costs nothing.</p>`}<p class="where">${esc(areaName(t))}</p><h1 tabindex="-1" class="ask">${esc(t.plain)}</h1><div class="opts">${fourWords(t, twin(t)).map((o) => `<button class="opt" data-speed="${o.id}">${esc(o.term)}</button>`).join("")}</div><p class="next"><button class="btn quiet" data-speed="">I don’t know</button></p>`, { tone });
 }
 function speedAnswer(id) {
   const s = sprint, t = s.queue.shift();
