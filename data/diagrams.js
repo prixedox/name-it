@@ -1825,6 +1825,578 @@ t 123 128 10 %
 t 199 128 50 %
 t 275 128 everyone
 t 160 162 If something breaks, few people feel it
+
+Migration ?
+T 10 16 60,50 id,name|1,Eva|2,Petr
+>a 124 48 188 48 script
+T 192 16 40,44,36 id,name,*vat|1,Eva,*-|2,Petr,*-
+t 160 112 The table gets a new column.
+t 160 132 The script is saved, so each copy
+t 160 150 of the database changes the same way.
+
+Schema ?
+f 10 14 126 108 customers
+l 24 48 id: number
+l 24 70 name: text
+l 24 92 email: text
+f 184 14 126 108 orders
+l 198 48 id: number
+l 198 70 customer_id
+l 198 92 paid: yes or no
+>a 180 66 140 46
+t 160 154 The plan of the data, not the data
+
+Eventual consistency ?
+c 14 24 80 50 Brno: 120
+c 14 90 80 50 London: 100
+>a 104 82 214 82 a few seconds
+C 226 24 80 50 Brno: 120
+C 226 90 80 50 London: 120
+t 160 168 The copies do agree, just not at once
+
+SQL query ?
+a 10 24 150 84 SELECT name^FROM customers^WHERE city = 'Brno'
+>a 164 66 194 66
+T 198 32 100 name|Eva Nova|Jan Maly
+t 160 148 A question the database understands
+
+Window function ?
+T 20 10 60,60,80,80 day,sales,so far,rank|Mon,10,*10,*2|Tue,5,*15,*3|Wed,20,*35,*1|Thu,4,*39,*4
+t 160 146 Every row stays, and next to it
+t 160 164 are numbers counted from the other rows
+
+View ?
+c 10 40 84 60 customers,^orders
+> 98 70 122 70
+a 126 40 84 60 Saved^question
+> 214 70 236 70
+g 240 40 72 60 looks like^a table
+t 160 134 It holds no data of its own.
+t 160 152 It asks again each time you open it.
+
+Materialized view ?
+c 6 40 80 60 9 million^orders
+> 90 70 106 70
+b 110 44 80 52 Counted^at night
+>a 194 70 218 70
+C 222 40 90 60 Result^is stored
+t 160 134 Opens at once,
+t 160 152 but shows last night's numbers
+
+Query plan ?
+b 90 6 140 28 Your question
+> 160 36 160 50
+r 60 54 200 28 1. read all rows: 8 s
+> 160 84 160 98
+a 60 102 200 28 2. sort: 0.1 s
+t 160 156 The database shows how it searches,
+t 160 174 and which step is slow
+
+Null ?
+T 60 14 100,100 name,phone|Eva,777 123 456|Petr,!nobody knows|Jana,602 111 222
+t 160 130 Not zero and not an empty text:
+t 160 148 the value is simply not there
+
+Data type ?
+T 30 14 80,90,90 id,price,paid on|512,1200.50,3 May|513,!cheap,4 May
+a 26 88 84 34 whole^number
+a 112 88 88 34 decimal^number
+a 202 88 88 34 date
+t 160 144 Each column takes only
+t 160 162 one kind of value
+
+Enum ?
+f 14 10 130 112 status can be
+a 26 36 106 22 new
+a 26 64 106 22 paid
+a 26 92 106 22 sent
+>r 210 66 150 66
+r 214 48 92 36 "almost paid"
+t 160 158 Only a value from the fixed list
+
+Relational database ?
+T 4 10 24,56 id,name|7,Eva|8,Petr
+T 112 10 44,60 order,customer|512,7|513,8
+T 244 10 38,34 order,item|512,shoe|513,boot
+- 84 43 112 43
+- 216 43 244 43
+t 160 116 Many tables with rows, tied together
+t 160 134 by numbers they share
+
+Document database ?
+a 14 10 136 112 { name: "Eva",^  phones: [2],^  address: { ... } }
+a 170 10 136 112 { name: "Shop",^  VAT: 123,^  open: "9 to 17" }
+t 160 144 Each record is one whole piece,
+t 160 162 and it may have a different shape
+
+Key-value store ?
+b 14 14 110 28 cart:eva
+b 14 52 110 28 cart:petr
+b 14 90 110 28 theme:eva
+>a 128 28 188 28
+>a 128 66 188 66
+>a 128 104 188 104
+a 192 14 114 28 3 items
+a 192 52 114 28 1 item
+a 192 90 114 28 dark
+t 160 154 One name, one content, like a cloakroom ticket
+
+Full-text search ?
+b 80 6 160 26 running shoes
+> 160 34 160 48
+b 20 52 280 26 1. Shoes for a long run in the rain
+b 20 84 280 26 2. We run a shoe shop in Brno
+t 160 138 Looks inside whole texts, knows that
+t 160 156 "run" and "running" belong together
+
+Optimistic locking ?
+b 10 10 120 34 Eva opens^version 5
+b 10 54 120 34 Petr opens^version 5
+>a 134 26 176 26
+>r 134 72 176 72
+a 180 10 130 34 Eva saves^version 6
+r 180 54 130 34 Petr saves 5:^refused
+t 160 122 Nobody is blocked while working.
+t 160 142 The check comes only when you save.
+
+Isolation level ?
+b 10 16 130 60 Transaction A:^changed the price,^not finished
+> 178 46 144 46
+a 182 16 128 60 Transaction B:^do I see it yet?
+t 160 108 Loose: B sees half-done work.
+t 160 128 Strict: B sees only finished work.
+t 160 156 A setting between speed and safety
+
+Backup and restore ?
+C 10 30 80 56 Database
+> 94 50 134 50 night
+c 138 30 80 56 Copy
+r 10 104 80 28 Deleted!
+>a 178 90 94 118
+t 250 62 kept^elsewhere
+t 160 160 Try the way back too, not only the copying
+
+Seed data ?
+c 10 34 84 60 New,^empty
+>a 98 64 144 64 script
+C 148 34 84 60 First^records
+l 244 48 3 users
+l 244 66 10 shoes
+l 244 84 2 orders
+t 160 134 Made-up records, so that a fresh copy
+t 160 152 has something to show
+
+Data warehouse ?
+b 8 10 80 28 Shop
+b 8 48 80 28 Accounting
+b 8 86 80 28 Adverts
+> 92 24 128 48
+> 92 62 128 62
+> 92 100 128 76
+C 132 26 84 74 All data,^5 years
+>a 220 62 238 62
+b 242 40 70 44 Reports
+t 160 144 One big store only for questions,
+t 160 162 so the shop itself is not slowed down
+
+Change data capture ?
+c 6 34 72 60 Shop
+a 118 14 90 26 + order 512
+a 118 50 90 26 ~ price 513
+a 118 86 90 26 - order 498
+> 82 64 114 64
+> 212 64 238 64
+c 242 34 72 60 Reports
+t 160 140 Not the whole table again,
+t 160 158 only what has just changed, at once
+
+Audit log ?
+T 20 14 70,60,150 when,who,what|3 May 9:12,Eva,price 100 to 120|3 May 9:40,Petr,deleted order 512|4 May 8:01,Eva,new user Jan
+t 160 130 Who changed what and when.
+t 160 150 Nobody can rewrite it.
+
+Data retention ?
+- 16 50 300 50
+b 20 32 80 36 Order^in 2026
+a 118 32 90 36 Kept for^10 years
+r 226 32 74 36 2036:^deleted
+t 160 110 How long you keep it,
+t 160 128 and what happens then
+
+Reproduction steps ?
+a 20 8 280 24 1. Open the basket
+a 20 36 280 24 2. Remove the last item
+a 20 64 280 24 3. Press Back
+b 20 98 136 34 Should be:^empty basket
+r 164 98 136 34 Is:^white page
+t 160 160 Follow it, and you see the bug too
+
+Root cause ?
+r 80 4 160 22 The page is slow
+> 160 28 160 44 why?
+b 80 46 160 22 The query is slow
+> 160 70 160 86 why?
+b 80 88 160 22 It reads all rows
+> 160 112 160 128 why?
+a 80 130 160 22 The index is missing
+t 160 172 The last one is the real reason
+
+Regression test ?
+r 6 40 84 44 Bug in May:^VAT wrong
+> 94 62 114 62
+b 118 40 60 44 Fixed
+>a 182 62 206 62
+a 210 40 104 44 This check runs^at each change
+t 160 124 The same bug never comes back
+t 160 142 without anybody noticing
+
+Unit test ?
+f 20 10 280 56 One small function
+t 160 50 addVat(100)
+> 160 70 160 86
+a 90 90 140 30 121 as expected
+t 160 146 No database, no browser,
+t 160 164 done in a millisecond
+
+End-to-end test ?
+b 6 40 66 40 Open^shop
+> 74 60 84 60
+b 88 40 66 40 Add^shoes
+> 156 60 166 60
+b 170 40 60 40 Pay
+> 232 60 242 60
+a 246 40 68 40 Mail^arrived
+t 160 24 A robot clicks through the real shop
+t 160 124 The whole way of a customer,
+t 160 142 with everything switched on
+
+Refactoring ?
+r 10 14 110 70 One function,^400 lines
+>a 124 48 176 48
+a 180 14 60 32 read
+a 250 14 60 32 check
+a 180 54 60 32 count
+a 250 54 60 32 save
+b 60 104 200 28 The result is the same
+t 160 160 Tidied inside, nothing changes outside
+
+Profiling ?
+l 14 34 load order
+b 120 20 20 22
+l 14 66 count VAT
+b 120 52 12 22
+l 14 98 make PDF
+r 120 84 150 22 9.1 s
+t 172 36 0.4 s
+t 164 68 0.2 s
+t 160 140 Measure first where the time goes,
+t 160 158 do not guess
+
+CI pipeline ?
+b 6 40 64 44 New^change
+> 72 62 86 62
+a 90 40 60 44 Build
+> 152 62 166 62
+a 170 40 60 44 Tests
+> 232 62 246 62
+b 250 40 64 44 Can go^out
+r 170 104 60 26 Stop
+>r 200 86 200 102
+t 160 160 Everybody's work, joined and checked each time
+
+Rollback ?
+b 14 30 80 40 v41^worked
+> 98 50 136 50
+r 140 30 80 40 v42^broken
+-a 180 72 180 100
+-a 180 100 54 100
+>a 54 100 54 74
+t 160 130 First return to the version that worked,
+t 160 148 then look for the mistake in peace
+
+Feature flag ?
+b 10 40 116 50 Code is already^in production
+l 160 40 New basket
+P 262 36 off
+l 160 72 For testers
+P 262 68 on
+l 160 104 Dark theme
+P 262 100 on
+t 160 152 Switch it on without a new release
+
+Observability ?
+r 104 8 112 32 Why is it slow?
+a 6 66 98 40 Logs:^what happened
+a 111 66 98 40 Metrics:^how much
+a 216 66 98 40 Traces:^which way
+> 58 64 120 44
+> 160 64 160 44
+> 262 64 200 44
+t 160 140 You can tell from outside
+t 160 158 what is going on inside
+
+Technical debt ?
+b 6 34 86 44 Quick fix^now: 1 day
+> 96 56 114 56
+r 118 44 50 34 + 1 day
+r 174 34 50 44 + 2 days
+r 230 14 60 64 + 5 days
+t 204 100 each next change costs more
+t 160 140 You saved time once,
+t 160 158 and pay interest until you clean it up
+
+Integration test ?
+a 14 40 84 44 Order^code
+- 98 62 122 62
+a 122 40 76 44 Payment^code
+- 198 62 222 62
+C 222 36 84 52 Database
+t 160 22 Do they understand each other?
+t 160 124 Each works alone. This tries them together,
+t 160 142 but without clicking through the web
+
+Smoke test ?
+l 60 34 Does it start?
+k 230 22 on
+l 60 62 Does the home page open?
+k 230 50 on
+l 60 90 Can I sign in?
+k 230 78 on
+t 160 124 One minute after release.
+t 160 142 If this fails, do not test the rest.
+
+Mock ?
+a 6 40 84 50 Your code
+> 94 62 182 62 charge 500
+g 186 34 120 60 Pretend bank:^always says OK
+t 160 122 No real money moves.
+t 160 142 At the end it can say:
+t 160 160 "I was called once, with 500"
+
+Test coverage ?
+a 60 10 200 20 line 1: checked
+a 60 34 200 20 line 2: checked
+a 60 58 200 20 line 3: checked
+r 60 82 200 20 line 4: nobody tried it
+t 160 126 75 %
+t 160 154 How much of the code the checks went through
+
+Flaky test ?
+a 20 40 50 36 ok
+a 78 40 50 36 ok
+r 136 40 50 36 failed
+a 194 40 50 36 ok
+r 252 40 50 36 failed
+t 160 26 The same code, five times
+t 160 110 Nobody changed anything.
+t 160 130 Soon nobody believes it.
+
+Test-driven development ?
+r 14 34 84 48 1. Write^a check,^it fails
+>a 102 58 114 58
+a 118 34 84 48 2. Write code^until it^passes
+>a 206 58 218 58
+b 222 34 84 48 3. Tidy^the code
+-a 264 84 264 106
+-a 264 106 56 106
+>a 56 106 56 86
+t 160 144 The check comes before the code
+
+Snapshot test ?
+b 10 24 120 60 Saved output:^Total: 1200^VAT: 208
+r 190 24 120 60 Output today:^Total: 1200^VAT: 0
+~ 134 54 186 54
+t 160 116 Compared with the stored text.
+t 160 136 Any difference: is it a bug, or do we
+t 160 154 store the new one?
+
+Visual regression test ?
+b 10 10 90 90
+z 20 22 70 14
+s 30 60 50 20 Buy
+b 115 10 90 90
+z 125 22 70 14
+s 152 74 50 20 Buy
+b 220 10 90 90
+r 240 56 64 42 moved
+t 55 120 before
+t 160 120 after
+t 265 120 difference
+t 160 160 A computer compares two pictures of the page
+
+Load test ?
+b 10 8 70 24 robot 1
+b 10 38 70 24 robot 2
+b 10 68 70 24 robot 3
+b 10 98 70 24 robot 5000
+> 84 20 146 50
+> 84 50 146 60
+> 84 80 146 70
+> 84 110 146 80
+a 150 38 70 54 Server
+> 224 65 238 65
+a 242 44 70 42 1.2 s,^limit 2 s
+t 160 154 Christmas brings 5,000 people. Will it hold?
+
+Benchmark ?
+l 14 38 version 1
+b 90 24 180 20 820 ms
+l 14 70 version 2
+b 90 56 130 20 590 ms
+l 14 102 version 3
+a 90 88 70 20 310 ms
+t 160 138 The same task, the same computer,
+t 160 156 so the numbers can be compared
+
+Bottleneck ?
+a 10 20 90 70 1000 a minute
+r 110 44 90 22 50 a minute
+a 210 20 100 70 1000 a minute
+t 160 120 Speeding up the wide parts changes nothing.
+t 160 140 Only the narrow one counts.
+
+Memory leak ?
+a 30 88 44 22 1 GB
+a 86 72 44 38 2 GB
+r 142 46 44 64 4 GB
+r 198 14 44 96 8 GB
+t 52 130 9:00
+t 108 130 12:00
+t 164 130 15:00
+t 220 130 18:00
+tr 282 60 crash
+t 160 162 It keeps taking and never gives back
+
+Stack trace ?
+r 40 6 240 26 Error: price is empty
+b 40 38 240 22 at countVat, order.js:41
+b 40 64 240 22 at saveOrder, order.js:18
+b 40 90 240 22 at onClick, button.js:7
+t 160 138 Who called whom, from the crash
+t 160 156 back to the first click
+
+Breakpoint (debugger) ?
+b 40 10 160 22 vat = price * 0.21
+a 40 38 160 22 total = price + vat
+b 40 66 160 22 save(total)
+O 26 49 7
+f 214 10 98 80 Right now
+t 263 46 price = 100
+t 263 66 vat = 21
+t 160 118 You put a dot on this line,
+t 160 136 and the program stops there
+
+Log level ?
+g 40 8 240 24 DEBUG  opened the file
+b 40 38 240 24 INFO  order 512 saved
+b 40 68 240 24 WARN  slow answer, 3 s
+r 40 98 240 24 ERROR  payment failed
+t 160 148 How serious is it?
+t 160 166 At night only the last one wakes you up
+
+Structured logging ?
+b 20 10 280 26 Order 512 of Eva failed after 3 s
+>a 160 40 160 58
+T 20 62 70,70,70,70 event,order,user,seconds|failed,*512,*Eva,*3
+t 160 136 Named fields instead of a sentence,
+t 160 154 so you can filter: all with seconds > 2
+
+Linter ?
+b 30 14 200 24 let total = 5;
+b 30 44 200 24 if (a = b) {
+tr 160 90 line 1: total is never used
+tr 160 110 line 2: did you mean ==
+t 160 144 Like a spell checker for code,
+t 160 162 complains while you write
+
+Static analysis ?
+b 10 24 90 70 Code,^nobody^starts it
+>a 104 58 126 58
+a 130 24 80 70 Reads it^and thinks^it through
+> 214 58 230 58
+r 234 24 78 70 user may^be empty^on line 41
+t 160 130 Finds mistakes
+t 160 148 without running the program
+
+Code smell ?
+r 30 10 260 26 function doAll(a, b, c, d, e, f, g)
+r 30 44 260 26 400 lines
+r 30 78 260 26 // do not touch, nobody knows why
+t 160 132 It works. But something is not right here,
+t 160 150 and it is worth a look.
+
+Dead code ?
+a 20 14 120 28 saveOrder()
+g 20 52 120 28 oldExport()
+g 20 90 120 28 printFax()
+> 200 28 144 28
+t 250 32 called daily
+t 250 70 nobody calls it
+t 250 108 nobody calls it
+t 160 154 It is safe to delete
+
+Duplication ?
+b 10 10 90 34 Basket
+b 115 10 90 34 Invoice
+b 220 10 90 34 Report
+r 10 50 90 40 price * 1.21
+r 115 50 90 40 price * 1.21
+r 220 50 90 40 price * 1.20
+t 160 122 VAT changes, you fix two places
+t 160 140 and forget the third
+
+Blue-green deployment ?
+b 6 54 66 40 Visitors
+g 180 10 130 44 Version 41^waits, just in case
+a 180 90 130 44 Version 42^running
+>a 76 78 176 110
+~ 76 66 176 34
+t 160 166 Two full copies, one switch moves all visitors
+
+Canary release ?
+b 6 54 66 44 100^visitors
+> 76 66 176 34 95
+>a 76 86 176 114 5
+b 180 12 130 44 Old version
+a 180 92 130 44 New version
+t 160 166 Watch the few first, then let the others in
+
+Semantic versioning ?
+r 40 16 60 40 2
+t 118 48 .
+b 136 16 60 40 4
+t 214 48 .
+b 232 16 60 40 1
+t 70 78 breaks^old code
+t 166 78 new, but^nothing breaks
+t 262 78 only^a fix
+t 160 140 The number says
+t 160 158 how much you should worry
+
+Changelog ?
+f 40 6 240 62 2.4.0, 3 May
+l 56 40 Added: export to PDF
+l 56 58 Fixed: wrong VAT
+f 40 76 240 48 2.3.1, 20 April
+l 56 112 Fixed: slow search
+t 160 156 What is new in each version, for people
+
+Postmortem ?
+b 14 8 292 24 What happened: shop down for 40 min
+b 14 38 292 24 Why: disk was full, no alarm
+a 14 68 292 24 What we change: alarm at 80 %
+t 160 124 Written when it is over.
+t 160 144 Looks for what failed, not for who is guilty.
+
+Service level objective ?
+z 30 40 260 24
+s 30 40 195 24
+-r 160 28 160 76
+tr 130 94 goal: 99.9 %
+t 238 94 now: 99.95 %
+t 34 32 99.8 %
+t 280 32 100 %
+t 160 150 The number we promised ourselves to keep
 `;
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const words = (x, y, label, cls = "") => { const l = label.split("^"); return l.map((s, i) => `<text class="${cls}" x="${x}" y="${y + (i - (l.length - 1) / 2) * 15 + 4}">${esc(s)}</text>`).join(""); };

@@ -25,7 +25,7 @@ Monospace|monospace font,monospaced font
 Iconography|icon set
 Brutalism|brutalist style
 Single-page application|single-page app
-Asynchronous code|async function,async code,asynchronous programming
+Asynchronous code|asynchronous,async function,async code,asynchronous programming
 Swipe gesture|swipe action,swipe to delete
 Offline-first|offline mode,offline support
 Join|left join,inner join
