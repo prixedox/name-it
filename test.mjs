@@ -204,6 +204,7 @@ test("groups have three or four words, each with a line and a case that names no
     for (const c of cases) for (const t of words) assert.ok(!mentions(c, t), `${t.term}: ${c}`);
   }
 });
+test("every word has a usage from 1 to 5", () => { for (const t of TERMS) assert.ok([1, 2, 3, 4, 5].includes(t.use), t.id); });
 test("every word has a demo, a diagram or a photo", () => {
   for (const t of TERMS) { assert.equal(t.diagram, DIAGRAMS.has(t.term), t.term); assert.equal(t.shows, !!DIAGRAMS.get(t.term)?.quiz, t.term); assert.ok(t.demo || t.diagram || t.photo, t.term); }
 });

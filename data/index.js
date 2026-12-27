@@ -1,4 +1,5 @@
 import { PHOTOS } from "./photos.js";
+import usage from "./usage.js";
 import { prompting, agents, image } from "./ai.js";
 import { feel, design, visuals } from "./games.js";
 import { ui, look, frontend } from "./web.js";
@@ -65,8 +66,10 @@ const UNCLEAR = new Set(["context", "p95", "particles", "space", "proximity", "g
 const UNSHOWN = new Set(["Service layer", "App store optimization", "Font pairing", "Neutral palette", "Dark mode"]);
 const ALSO = new Map(also.trim().split("\n").map((l) => { const [term, list] = l.split("|"); return [term, list.split(",")]; }));
 const SECOND = new Map(second.trim().split("\n").map((l) => l.split("|")));
+/** How often people in the field say a word: 5 every day, 1 rarely. An estimate, not a count. */
+const USED = new Map(Object.entries(usage).flatMap(([n, list]) => list.split("|").map((term) => [term, Number(n)])));
 const make = (area, term, level, plain, def, vague, precise, trap, extra = {}, demo = extra.demo ?? DEMO.get(term)) => ({
-  id: `${area}/${slug(term)}`, area, term, level, plain, def, vague, precise, trap, demo, quiz: !!demo && !UNCLEAR.has(demo), diagram: !demo && !PHOTOS.has(term), shows: !demo && !PHOTOS.has(term) && !UNSHOWN.has(term), photo: PHOTOS.get(term) ?? null, aka: extra.aka ?? [], also: ALSO.get(term) ?? [], rel: extra.rel ?? [], ...REMEMBER.get(term), eg2: SECOND.get(term),
+  id: `${area}/${slug(term)}`, area, term, level, plain, def, vague, precise, trap, use: USED.get(term) ?? 0, demo, quiz: !!demo && !UNCLEAR.has(demo), diagram: !demo && !PHOTOS.has(term), shows: !demo && !PHOTOS.has(term) && !UNSHOWN.has(term), photo: PHOTOS.get(term) ?? null, aka: extra.aka ?? [], also: ALSO.get(term) ?? [], rel: extra.rel ?? [], ...REMEMBER.get(term), eg2: SECOND.get(term),
   /** Place among the words to learn first in this area, or -1. */
   first: first[area].indexOf(term),
 });
