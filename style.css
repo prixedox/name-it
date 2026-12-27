@@ -77,6 +77,10 @@ progress::-moz-progress-bar { background: var(--blue); }
 .diagram text.tr, .diagram text.r { fill: var(--red); stroke: none; }
 .diagram text.head { font-weight: 700; }
 .diagram text.g { fill: var(--mute); text-decoration: line-through; }
+.photo { margin: 20px 0 24px; }
+.photo img { display: block; width: auto; max-width: 100%; height: auto; max-height: 420px; background: var(--soft); border-radius: 10px; }
+.photo figcaption { margin-top: 10px; }
+.photo strong { display: block; font-weight: 500; }
 .demo-play { display: block; margin: 10px 0 0 auto; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); font: 500 15px "Instrument Sans", sans-serif; cursor: pointer; }
 .demo-task { margin: 14px 0 6px; font-weight: 600; }
 .slider { display: grid; grid-template-columns: minmax(110px, 190px) 1fr 74px; align-items: center; gap: 12px; min-height: 44px; font-size: 16px; }

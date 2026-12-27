@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { apply, current } from "./version.mjs";
 import { AREAS, TERMS, byId } from "./data/index.js";
 import { PLAYBOOKS } from "./data/playbooks.js";
@@ -9,6 +9,7 @@ import second from "./data/second.js";
 import { pairsOf, PAIRS } from "./data/pairs.js";
 import { near, NEAR } from "./data/near.js";
 import { SETS } from "./data/groups.js";
+import { PHOTOS } from "./data/photos.js";
 import { DIAGRAMS, diagram } from "./data/diagrams.js";
 import tips from "./data/tips.js";
 import also from "./data/also.js";
@@ -210,6 +211,14 @@ test("diagrams draw, belong to a word without a demo, and do not name it", () =>
     const labels = [...svg.matchAll(/<text[^>]*>([^<]*)/g)].map((m) => m[1]).join(" ");
     if (quiz) assert.ok(!mentions(labels, t), `${name}: ${labels}`);
     assert.ok(lines.length > 2, name);
+  }
+});
+test("photos exist, are free to use, credited, and their question does not name the word", () => {
+  for (const [name, p] of PHOTOS) {
+    const t = TERMS.find((x) => x.term === name); assert.ok(t && !t.demo && !t.diagram, name);
+    assert.ok(existsSync(new URL(`photos/${p.file}`, import.meta.url)), p.file);
+    assert.match(p.licence, /^(CC0|Public domain|CC BY(-SA)? \d)/, name); assert.match(p.link, /^https?:/, name); assert.match(p.page, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, name);
+    assert.ok(p.author && p.look && +p.w && +p.h, name); assert.ok(!mentions(p.ask, t), name);
   }
 });
 test("prompt review", () => {

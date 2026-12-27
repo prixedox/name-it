@@ -47,6 +47,7 @@ export function cues(term) {
   const all = [{ kind: "situation", text: term.plain }];
   if (term.quiz) all.push({ kind: "demo", text: "" });
   if (term.shows) all.push({ kind: "diagram", text: "" });
+  if (term.photo?.ask) all.push({ kind: "photo", text: term.photo.ask });
   if (term.eg2) all.push({ kind: "example", text: term.eg2 });
   if (gap.includes(BLANK) && !mentions(gap, term)) all.push({ kind: "gap", text: gap });
   all.push({ kind: "example", text: term.eg });

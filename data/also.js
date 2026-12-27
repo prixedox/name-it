@@ -100,7 +100,7 @@ Camera punch|camera zoom punch
 Slow motion|bullet time
 Bundle|bundling
 Re-render|unnecessary re-render
-Bird's-eye view|aerial shot,top-down shot
+Bird's-eye view|aerial shot,top-down shot,aerial view
 Isometric view|isometric projection
 Overcast light|diffused light,soft light
 Editorial layout|editorial design
@@ -131,4 +131,5 @@ Popover|hover card
 Sink and faucet|money sink
 Hallucination|confabulation
 Stepper|progress indicator
+Golden hour|magic hour
 `;
