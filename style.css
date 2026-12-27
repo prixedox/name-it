@@ -242,3 +242,4 @@ nav svg { display: none; width: 24px; height: 24px; fill: none; stroke: currentC
 }
 .demo, .diagram, .photo { max-width: 640px; }
 @media (min-width: 700px) { .today .week { position: absolute; right: 26px; bottom: 26px; margin: 0; } }
+#find { margin: 0 0 20px; }

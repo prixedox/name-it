@@ -7,6 +7,9 @@ Static site, no build step, no dependencies, no tracking. Progress stays in the 
     node --test test.mjs          # content and learning-logic checks
 
 - `data/*.js`: vocabulary by area. Files named `more-*` use short `Term|level|situation|definition|prompt|aliases` lines, `data/playbooks.js`: build guides
+- `data/extra.js`: the later words, same line format, grouped by area
+- `data/usage.js`: how often each word is used, 5 to 1, an estimate
+- `data/diagrams.js`: the drawings, loaded after the first screen
 - `data/pairs.js`: words that are easy to confuse, with one case for each
 - `data/tips.js`: `Term|vague prompt|common mistake` for words from the `more-*` files
 - `data/remember/*.js`: `Term|example|why the name or a picture to remember it by`, one line for every word

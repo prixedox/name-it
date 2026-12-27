@@ -548,4 +548,398 @@ Differentiation|Fast pupils get a harder problem, slower ones a picture to help,
 Socratic questioning|You ask the AI: "Do not tell me the solution. Lead me to it by asking."
 Bloom's taxonomy|The first question in the test wants a date, the last one wants pupils to judge and to propose their own solution.
 Project-based learning|For six weeks pupils plan a real garden for the school, and on the way they learn area, budget and biology.
+Validation set|A team trains five spam filters and keeps the one that does best on 2,000 emails put aside for choosing.
+Feature engineering|For flat prices, you turn the address into the walking distance to the nearest metro station.
+Confusion matrix|A lab counts four boxes: ill and found, ill and missed, healthy and cleared, healthy and alarmed.
+Precision|A camera reports 20 stolen cars, but only 10 of them are stolen. The score is 50 %.
+Recall|A lawyer's search finds 80 of the 100 emails that matter to the case. The score is 80 %.
+Class imbalance|A factory camera has a million photos of good screws and thirty of broken ones.
+Cross-validation|Five friends run a cooking club. Each week another one is the judge and the other four cook.
+Clustering|A news site puts articles about the same event together without having a list of events.
+Loss function|A taxi app punishes late arrivals three times as much as early ones, so the model learns to promise later times.
+Learning rate|A team lowers one number from 0.1 to 0.001, and the wild error curve becomes smooth.
+Hyperparameter|Before training, a team decides: 3 layers, 64 units in each, 20 rounds.
+Data augmentation|For a voice assistant, one recorded sentence is mixed with street noise, rain and music.
+Model drift|A spam filter from three years ago lets new tricks through, because the senders changed their style.
+Decision threshold|An airport scanner rings from a certain amount of metal. Set it lower, and belts start to ring too.
+Reinforcement learning|A dog gets a treat each time it sits, and soon it sits a lot.
+Gradient descent|A robot arm misses the cup by 10 cm, corrects its numbers a little the better way, then misses by 8, 6 and 5.
+Regularization|A wild curve through every point becomes a calm one, because large bends now cost points.
+Target leakage|A model predicts late trains from the column minutes of delay, which nobody knows before the train arrives.
+Gradient boosting|XGBoost, a library behind many wins in data competitions, builds its trees one after another like this.
+Randomized controlled trial|A city draws lots: 50 schools get free breakfast this year, 50 do not, and then the marks are compared.
+Double-blind study|In a wine test the glasses have only numbers, and the waiter does not know which wine is the expensive one either.
+Systematic review|Cochrane publishes such reports for health care: all suitable studies on one treatment, found by a written plan.
+Meta-analysis|Does homework help? The numbers from 30 school studies are put together into one average answer.
+Effect size|With 10 million users, a new button wins by 0.1 percentage points. It is almost surely better, but by very little.
+Null hypothesis|A court starts from not guilty, and only strong evidence can change that.
+Independent variable|A website team shows the button in red, green or blue, and counts the clicks for each colour.
+Primary outcome|A school tests a reading app and says beforehand that only the reading score in June will decide.
+Longitudinal study|A school measures the same 30 pupils every September from the first class to the ninth.
+Observational study|Somebody sits in a cafe and counts who says thank you, without asking anybody to do anything.
+Qualitative research|A team lives in a fishing village for three months and writes down how people decide things together.
+Inclusion criteria|A summary of older studies takes only those after 2010, in English, with at least 50 people.
+Reproducibility|The chart in a report has no file and no formula behind it. A year later nobody can draw it again.
+Likert scale|After a course, ten statements such as I could follow the pace get a number from 1 to 5.
+Statistical power|A shop tests two buttons for one hour, sees no difference, and drops the better one. Too few people came.
+Publication bias|A 2008 study of antidepressant trials found that most of those with bad results were never printed or were shown as good.
+Preregistration|Medical trials are listed on public websites such as ClinicalTrials.gov, ideally before the first patient joins.
+P-hacking|The sales team cuts the data by age, city and weekday until one group at last looks better.
+Top-k retrieval|A librarian puts three books on your table, not the whole shelf.
+Query rewriting|The user types wifi ded, and the system looks for: wireless internet does not work.
+Metadata filter|In a photo archive you first tick the year 2019 and the place Oslo, and only then type: red boat.
+Cosine similarity|A music app turns songs into arrows and suggests those that point in almost the same direction.
+Time to first token|In a restaurant the bread comes after two minutes and the main course after forty, and nobody is angry.
+Batch processing|A laundry does not start the big machine for one towel. It waits until the drum is full.
+Quantization|A picture saved with 256 colours instead of millions is much smaller, and often you hardly see it.
+Knowledge graph|The police board with photos and red strings: who knows whom, and who was where.
+Support structure|Jan turns a letter T upside down before printing, so no columns are needed.
+Overhang|A cup handle that leaves the cup at a right angle droops at its start.
+Print orientation|A round tube printed standing comes out rounder than one printed lying down.
+Slicer|Eva opens a downloaded model, sets 0.2 mm layers, and the program says 3 hours and 40 grams.
+Clearance|A drawer runs smoothly because it is a little narrower than its opening.
+Gear ratio|In a clock, wheels with teeth make the hour hand turn 12 times slower than the minute hand.
+Torque|A small hobby motor that lifts 1 kg at 1 cm lifts only 100 g at 10 cm.
+Parametric model|A shelf maker's website asks for the width of your wall and changes all boards to fit.
+Bill of materials|Petr adds up the table for ten weather stations and sees that the screens cost the most.
+Pull-up resistor|A door switch with a long wire gives false alarms until a 10 kilo-ohm part ties the line to 3.3 V.
+Pulse-width modulation|A computer fan runs at half speed because its control signal is on half of the time.
+Common ground|A small motor on four AA cells obeys only after the battery minus is joined to the board.
+Motor driver|A 3D printer uses one small chip for each axis to move the motors in exact steps.
+Voltage divider|A light sensor and a fixed resistor in a row turn darkness into a voltage that a pin can read.
+Interrupt|A bike computer counts each wheel turn, even while it is drawing the screen.
+Decoupling capacitor|A radio module loses its connection when it sends, until a 10 microfarad part sits on its supply pins.
+Flyback diode|A small fan motor on a transistor gets one, because a motor has coils too.
+I2C bus|A clock module and a temperature chip share the same two pins, and the program calls each by number.
+Mise en place|A pizza cook fills the boxes with cheese, ham and olives at five, before the first guest arrives.
+Blanching|A minute in boiling water, then a cold one, and the skin of a tomato slips off.
+Deglazing|For onion soup, a little white wine frees the brown layer from the bottom of the pot.
+Reduction|A cook boils one litre of stock down to 300 ml and gets a strong, shiny sauce.
+Roux|Gumbo from Louisiana gets its deep colour from flour and fat stirred until dark brown.
+Folding|Blueberries go into muffin batter with a few slow turns, so they do not break.
+Braising|Red cabbage cooked slowly under a lid with a little vinegar and apple.
+Proofing|A sourdough loaf stands in a basket in the fridge all night and is baked at breakfast.
+Resting|The roast turkey stands on the table for 30 minutes while the cook makes the gravy.
+Julienne|Peppers cut into fine sticks are ready after two minutes in a wok.
+Brine|A turkey lies overnight in salt water in the fridge before the holiday dinner.
+Caramelization|Carrots from a hot oven have dark, sweet edges.
+Flavor profile|The label on a coffee bag says chocolate, cherry, low acid.
+Maillard reaction|A boiled steak stays grey, while the one in the hot pan turns brown and smells of roast.
+Emulsion|Milk is one too: tiny drops of fat float in water and do not separate at once.
+Baker's percentage|Two pizza recipes look different, but both turn out to have 65 of water per 100 of flour.
+Tempering|A shop dips strawberries, and the brown shell is hard and glossy after some minutes.
+Carryover cooking|Scrambled eggs that look perfect in the pan are too dry on the plate.
+Sycophancy|You say that 7 times 8 is 54, and the model says sorry and agrees with you.
+Self-critique|A student reads the essay again with the grading sheet before handing it in.
+Meta-prompting|A team lets the model rewrite its support bot text after showing it five bad answers.
+Leading question|In court, a lawyer may often not ask their own witness: you saw the red car, right?
+Multimodal prompt|Someone uploads a chart and a voice note and asks for a two-line summary of both.
+Reasoning model|A fast model fails at a logic puzzle, and the slow one gets it after 40 seconds of thinking.
+Decision matrix|A company compares four suppliers on cost, quality and delivery time before it signs.
+Self-consistency|A tool reads a blurry invoice three times and accepts the total only if two readings match.
+Lost in the middle|A model gets 20 documents and overlooks the answer in document 10.
+Ambient lighting|In a hotel lobby, hidden strips along the ceiling give a soft glow, and separate lamps stand on the desks.
+Color temperature|A photographer sees that the window light is about 5500 K and the table lamp only 2700 K, so half of the face is orange.
+Clearance (room)|A wheelchair user needs a free circle of about 150 cm in the bathroom to turn around.
+Traffic flow|A furniture shop leads visitors along one winding path past every department before they reach the till.
+Zoning|A library puts the noisy children's corner by the door and the quiet desks at the far end.
+Work triangle|A designer draws lines between the fridge, the sink and the cooker, adds them up and gets 6 m, which is fine.
+Veneer|Many pianos and guitars have a thin layer of beautiful wood on top of a plainer wood.
+MDF|A carpenter chooses a board without grain for painted doors, because the cutter leaves a clean edge in every direction.
+Paint sheen|For a photo studio you choose a matte wall, because a shiny one would reflect the lamps.
+60-30-10 rule|A website uses mostly white, some light grey for boxes, and a strong blue only for the buttons.
+Mid-century modern|The flats in the TV series Mad Men have low sofas, walnut sideboards and lamps like small planets.
+Scandinavian style|A cafe has a pale wooden floor, white walls, simple round lamps and grey wool blankets on the chairs.
+Punch list|A hotel does not open yet: the inspector walks through 80 rooms and notes every scratch and dripping tap.
+Rough-in|In a new office, the electricians pull all cables through the metal frames before the boards go on.
+Color rendering index|Under old orange street lamps a red car and a green car look almost the same brown.
+Thermal bridge|On a winter picture from a thermal camera, the house is blue, but bright lines glow around the window frames.
+Wainscoting|In an old school corridor, wooden boards protect the walls up to shoulder height from bags and shoes.
+Progressive overload|A beginner does 5 push-ups a day in January, 8 in February and 12 in March.
+One-rep max|At a powerlifting contest, each athlete gets three tries to lift the highest possible weight a single time.
+RPE|An easy run where you can chat is a 3, and the last kilometre of a race is a 9.
+Deload|A climber trains only half as long every fifth week and comes back stronger to the wall.
+Hypertrophy|After months in a leg cast one thigh is thinner, and training brings its size back.
+Superset|In the gym Jana takes a bench and a bar: ten presses, ten rows without a pause, then water.
+Training volume|A runner writes 42 km for this week and 38 km for the week before.
+Heart rate zones|On an indoor bike the screen turns blue, green, yellow and red as the pulse goes up.
+Tempo run|A half marathon runner holds 4:50 per km for 6 km on Wednesday, without one fast or slow kilometre.
+Taper|Swimmers train much less in the last two weeks before the championship and then swim their best times.
+Negative split|A swimmer does the first 200 m in 2:30 and the last 200 m in 2:24.
+VO2 max|Top cross-country skiers often reach values above 80, many healthy adults 30 to 50.
+DOMS|After helping a friend move house on Saturday, Eva cannot lift her arms without pain on Monday.
+Active recovery|Between two hard sprints on the track, the runner jogs slowly instead of standing still.
+Periodization|An Olympic team plans four years back from the final, with blocks for strength, speed and rest.
+Lactate threshold|In the lab they take a drop of blood from the ear at each speed, and at 14 km/h the curve suddenly bends up.
+Reps in reserve|The coach asks after the set: how many more could you do? Jana says three, so next time the bar gets heavier.
+Eccentric phase|Walking down a mountain makes the thighs burn, because they slow you down at every step.
+White balance|The photographer holds a grey card next to the bride, so that the dress can be corrected exactly later.
+Three-point lighting|In a 3D program you place three lights around a new model, so that everyone sees its shape at once.
+High-key lighting|Many TV comedies light the whole room evenly, so every joke happens in a bright and friendly place.
+Tracking shot|In Goodfellas the camera follows a couple through the back door, the kitchen and into the nightclub without a cut.
+Over-the-shoulder shot|In many action games the camera floats just behind the hero, so you see part of the back and what they aim at.
+Image-to-image|An architect uploads a grey 3D model of a house and gets the same house with bricks, garden and evening light.
+Rack focus|In a nature film the raindrop on the leaf gets soft, and the frog behind it gets clear.
+Tilt-shift|An architect uses the same special lens in another way, to keep the walls of a tall building straight.
+Delta time|Some old PC games ran far too fast on newer computers, because they moved a fixed step per frame.
+Raycast|A guard in a stealth game sends a line to your head, and a crate between you means that you are not seen.
+Linear interpolation|A day and night cycle blends the sky from orange to dark blue between 19:00 and 21:00.
+Terminal velocity|In many platform games a fall from ten screens is no faster at the end than a fall from three.
+Hitstun|In Super Smash Bros. a hard blow leaves you helpless in the air for longer than a light one.
+Lock-on|In a flight game a square closes around the enemy plane, and only then the missile can follow it.
+Friction|In a racing game, wet asphalt has less of it, so you must brake earlier.
+Quick time event|In Shenmue a chase through the street stops you if you do not press the shown direction in time.
+Fixed timestep|Godot runs its physics 60 times a second by default, also when the screen shows 144 pictures.
+Active frames|A sweep with a long tail in a monster game stays dangerous for half a second, so you must jump over it later.
+Super armor|The player keeps chopping with a big axe although two small wolves bite at that moment.
+Matchmaking|A football game looks for a team of about your strength and with a fast connection to you.
+Progression gating|A language app keeps lesson 5 grey until you have finished lesson 4.
+Fog of war|In Civilization the world map is covered at first and opens up as your scout walks.
+Counterplay|In a card game one player may keep a cheap card in hand that cancels an expensive spell.
+Time to kill|Halo is known for longer duels than Call of Duty, where a few bullets decide.
+Diminishing returns|In World of Warcraft a second stun on the same player soon after the first lasts shorter.
+Hub world|In Hades you wake up in the same house after each failed escape, talk to people and set out again.
+Difficulty spike|A course teaches greetings for four weeks, and in the fifth it asks for a two-page essay.
+Dynamic difficulty adjustment|A maths app gives easier tasks after two mistakes and harder ones after five right answers.
+Output randomness|In the board game Risk you choose where to attack, and only then you roll.
+Save scumming|In a football manager game somebody plays the same final five times until the cup is won.
+Ray tracing|The Pixar film Cars used it for reflections on the shiny car bodies.
+Directional light|For moonlight over a whole valley, one weak bluish light of this kind is enough.
+Alpha channel|A smoke picture has the value 200 in the middle and 0 at its soft edge.
+Emissive material|In a night city, thousands of lit windows are only bright pictures on dark walls.
+Orthographic projection|Monument Valley uses it for its impossible stairs, because near and far cannot be told apart.
+Screen tearing|In a side-scrolling game, a lamp post shows a step in the middle while the level moves.
+Nine-slice scaling|Android has its own image format for it, with the ending .9.png.
+Mipmap|Photo apps do a similar thing: the gallery loads small previews, not the full pictures.
+Subsurface scattering|The skin of Gollum in The Lord of the Rings films looked alive partly thanks to it.
+Overdraw|On a phone, an app with five full-size backgrounds under one list wastes battery.
+Clipping|A cheap speaker at full volume makes every bass drum sound like tearing paper.
+Attenuation|In the open air, a small speaker loses about 6 dB each time the distance doubles.
+MIDI|A composer changes the whole piece from flute to violin with one click, because only notes are stored.
+Stinger|A quiz show plays two seconds of music when the right answer appears.
+Time signature|The jazz piece Take Five has five beats in each bar.
+Sample rate|An old phone line uses only 8,000 a second, so voices sound dull.
+Mastering|A podcast team gives the finished episode a last check on headphones, in a car and on a phone.
+Key change|A musical lets the final song climb one step before the curtain falls.
+ADSR envelope|For a plucked string you set a start of almost zero, a quick fall and no holding.
+Voice stealing|In a battle with 200 soldiers the game drops far footsteps, so that you still hear the commander.
+Syncopation|In ska the guitar plays its short chords exactly between the beats.
+Subdivision surface|Pixar used this technique for the old chess player in the short film Geri's Game.
+Edge loop|A modeler adds a ring near the end of a pipe to keep the rim sharp after smoothing.
+Face normal|A lamp makes the roof bright only where the roof points toward it.
+Blend shape|Phone apps that put your expression on a cartoon animal move sliders such as jaw open and left eye closed.
+Forward kinematics|Software for a robot arm takes the angles of all motors and calculates where the gripper is.
+Animation curve|A door moves too evenly, so the animator pulls the graph line flat at the end to let it close gently.
+Collision mesh|A staircase often has a flat invisible ramp over it, so that the camera does not shake on every step.
+Photogrammetry|A drone takes photos above a quarry, and software calculates how much stone was removed.
+Animation retargeting|A studio buys 500 ready-made human movements and transfers them to its own robot.
+Gimbal lock|The Apollo spacecraft had a navigation platform with three rings, and the crew had to avoid certain angles.
+Instancing|A stadium scene shows 30,000 seats from one stored seat, each with its own position and color.
+Trope|An orphan learns that they are the only one who can save the world, as in many fantasy books.
+Story beat|A writer puts 40 cards on a wall, one for each important moment of the film.
+Subplot|In a detective series, each episode has a new murder, while the divorce of the detective goes on all season.
+MacGuffin|In The Maltese Falcon, everyone lies and fights for a small statue of a bird.
+Deus ex machina|In Lord of the Flies, a navy officer appears on the beach at the last moment and the hunt stops.
+Foil|In Toy Story, a careful old cowboy doll shares a room with a proud new space toy.
+Dramatic irony|In a comedy, a cook praises the new boss to a stranger, and only viewers know the stranger is that boss.
+Hero's journey|Bilbo leaves his quiet home, meets a dragon, and returns with treasure and a new character.
+Breaking the fourth wall|In the series Fleabag, the main character looks into the camera during dinner to comment on the family.
+In medias res|A film opens with someone in a wedding dress running from the police, and then jumps to two days earlier.
+Denouement|After a crime is solved, the detective drinks tea with the family and explains the last small details.
+Retcon|Tolkien rewrote a chapter of The Hobbit, so that the ring would fit The Lord of the Rings.
+Chip|A recipe app shows Vegan, Under 30 min and Cheap as small rounded labels that you can switch on.
+Context menu|In a browser, a right click on a picture offers Save image, while one on a link offers Open in new tab.
+Overflow menu|On a phone, a song in the list has a play button, and three dots lead to Share and Add to playlist.
+Floating action button|A map app keeps one round button above the map that brings you back to your own position.
+Faceted filters|A library site lets you combine language, year and author at the left of the results, each with a number.
+Tree view|A code editor shows the project files at the left, and a small arrow opens each folder.
+Truncation|A news app shows two lines of a headline and hides the rest behind three dots.
+Alert banner|A website of a city puts a red strip above all pages when the water is not safe to drink.
+List-detail view|The settings on an iPad show the topics at the left and the switches of the chosen topic at the right.
+Split button|On GitHub, the green merge control has an arrow that lets you choose another way to merge.
+Scrim|A phone menu slides in from the left, and the rest of the screen gets darker.
+Full-bleed image|A travel site opens with a beach photo that touches the left and right side of the browser.
+Masonry layout|A notes app shows short and long notes as cards that close up under each other.
+Analogous colors|A spa website uses only green, teal and blue, and nothing jumps out.
+Semantic colors|In a hospital system, yellow always means wait for a result, on every screen.
+Scroll-triggered animation|In an online news story, a map draws the route of a ship as you reach that paragraph.
+Gutter|In a comic, the white strips between the pictures tell you that a moment has passed.
+F-pattern|Someone skims a long company text: the first line fully, the next one half, then only the first words.
+Swiss style|The New York subway signs use plain white sans-serif letters in a strict order on black.
+Vertical rhythm|A web designer allows only spaces of 8, 16, 24 and 48 px, and the long page suddenly feels calm.
+Tabular figures|On a bank statement, the tens stand exactly below the tens in every row.
+Optical alignment|A round letter O is drawn slightly taller than a flat letter H, so that both seem to have the same height.
+Conditional rendering|A mail app shows a sunny picture instead of the list when you have read everything.
+Derived state|A to-do app stores only the tasks and counts "3 left" from the ones without a tick.
+Key prop|In a chat, each message carries its own id, so a new one on top does not redraw the rest.
+Responsive images|A travel site sends a wide beach photo to a laptop and a small one to an old phone.
+Prefetching|A video site gets the start of the next episode while the credits are still running.
+Focus trap|A cookie window keeps the keyboard on its three buttons until you choose one.
+Pseudo-class|With "tr:nth-child(even)" every second row of a table turns grey.
+Global store|In a music player, the bottom bar, the song list and the big cover all read the current song from one place.
+Stale closure|A chat sends your message to the first room, because the send function was made before you switched rooms.
+Render-blocking resource|A shop loads a style file of 300 KB in the head, and customers look at an empty page until it arrives.
+Islands architecture|A museum page is plain text and photos, and only the ticket calendar runs a script.
+Code signing|Windows shows "Unknown publisher" when you start a program without such a seal.
+WebView|A bank app shows its long terms as a web page, so lawyers can change them without a new version.
+Navigation stack|A link opens a product directly, so the app must also put the list under it for the way back.
+Density-independent pixel|Apple uses points for the same idea: 44 points are 132 dots on a 3x iPhone.
+Over-the-air update|A Tesla car gets new functions at night over Wi-Fi, without a visit to the garage.
+Forced update|An online game sends you to the store before a match, because all players need the same version.
+Geofencing|A shared scooter slows down by itself when it rides into a pedestrian zone.
+App not responding|Eva taps Export, the app writes a huge file on the main thread, and the whole screen stands still.
+Process death|A player answers a call during a puzzle, and the game starts again from its title screen.
+Deferred deep link|An advert for red shoes leads to the store, and after installing you see those shoes, not the home page.
+Certificate pinning|A payment terminal knows the key of its bank and drops the connection when any other appears.
+Throughput|A bakery oven makes 240 rolls an hour, though each roll needs 15 minutes.
+Performance budget|A game team allows 16 milliseconds for each frame, and physics may use only 3 of them.
+Boundary value analysis|A lift allows 8 people, so the inspector tries it with 8 and with 9.
+Big O notation|Shaking hands: with 10 guests there are 45 handshakes, with 100 guests already 4,950.
+Bug triage|Each Monday three people spend 20 minutes on new reports and give each one an owner or close it.
+Distributed tracing|A file goes through four offices, and each one stamps the time it came and left.
+Release candidate|The printer sends one last proof of the book. If nobody finds a mistake, exactly this goes to print.
+Exploratory testing|A new board game goes to players without instructions, and the author watches where they get lost.
+Property-based testing|Pack any folder and unpack it again: every file must be the same, whatever its name or size.
+Mutation testing|A teacher puts a wrong sum into the answer sheet to see if the students really check it.
+Chaos engineering|A hospital cuts the main power on a planned day to see if the generator starts.
+Denial-of-service attack|Somebody calls a pizza place all evening from 50 phones, and hungry people hear only a busy tone.
+Man-in-the-middle attack|Two companies email about an invoice, and a stranger who reads along swaps the account number.
+Privilege escalation|A visitor puts on a yellow vest from a hook, and now every door in the factory is opened for them.
+Supply chain attack|A factory gets cheap chargers from a new supplier, and some of them contain a hidden transmitter.
+Zero-day|Thieves find a trick to open a popular bike lock months before the maker hears about it.
+Output encoding|A formula sent as =1+1 is shown in the table as these four characters, not as 2.
+Command injection|A printer utility pastes the document title into a system call, and a title with && starts a second program.
+Digital signature|Jana approves a PDF contract with a certificate, and the reader shows a warning after one number is changed.
+Fail closed|The virus scanner does not answer, so the mail server holds the attachment and does not deliver it.
+Separation of duties|A developer writes a change, but only somebody else can release it to customers.
+Public-key cryptography|At a secure web address the browser and the server use such a pair to agree on a secret nobody else knows.
+Failover|The power fails in the hospital, and the generator takes over within seconds.
+Single point of failure|Only one employee knows how the pay run works, and that person is on holiday.
+Persistent volume|A game server is rebuilt every week, but the players' world lives on a separate disk.
+Container registry|The build uploads version 87, and three servers in different cities each fetch it.
+Rolling update|A hotel renovates one floor after another and stays open the whole year.
+Egress fee|A storage hall takes your boxes for free but charges for each one you carry out.
+On-premises|A factory keeps its control system in the hall, so it works even when the internet is down.
+Multi-tenancy|A shared office building has one reception and one network, but every firm has its own locked floor.
+Configuration drift|All shops of a chain got the same price list, and after a year each one has its own handwritten notes.
+GitOps|A bad change took the site down, so the team undoes one commit and the cluster repairs itself.
+Scale to zero|A lift with nobody inside turns off its lamp and fan until somebody presses the button.
+Context engineering|A new lawyer gets a one-page summary and three key documents, not the whole cellar of files.
+Context rot|After six hours of meetings, nobody in the room remembers what was agreed in the first one.
+Atomic commit|In an account book each payment has its own line, so one mistake can be corrected alone.
+Rebase|A translator moves the finished chapters from the first edition of a manual onto the second.
+Auto-accept mode|A bookkeeper signs all invoices under 500 CZK at once and looks at the list on Friday.
+Computer use|A model books a table on a website: it sees the calendar, clicks on Friday and types the name.
+Monorepo|A publisher keeps all its magazines in one shared archive, so a new logo changes everywhere at once.
+Lockfile|A cook notes the exact brand and weight of each ingredient, so the cake tastes the same in every branch.
+Agent harness|A racing engine on the floor wins nothing. It needs a car with wheels, brakes and a driver's seat.
+Reward hacking|A call centre is paid for short calls, so the staff hang up on difficult customers.
+Branch protection|A recipe book of a restaurant chain can be changed only after two head cooks have signed.
+Evergreen content|A video on how to fix a flat bicycle tyre from 2016 still gets new viewers.
+Topic sentence|A report has the line "Deliveries were late for three reasons", and then the three reasons follow.
+Click-through rate|A search result appears 500 times a week, and 25 people choose it, which gives 5 %.
+Retargeting|A language school shows a discount only to people who opened its price page last week.
+Brand positioning|Among ten hotels in the town, one is known as the place where children are welcome.
+Drip campaign|A new customer of a bank gets a welcome mail, a security guide after 2 days and an app tour after 5 days.
+Hedging|A study says "may lower the risk", because the result comes from one small group only.
+Pay-per-click|A flower shop buys the top place for "roses Brno" and is charged only when a visitor arrives.
+Engagement rate|A small account with 800 fans gets 80 reactions, while a star with a million gets only 5,000.
+UTM parameter|A museum prints one QR code for trams and one for schools, and the link endings tell the visits apart.
+Nominalization|An office writes "Payment of the fee is a requirement" where "You must pay the fee" would do.
+Time series|A smart watch writes down your pulse every minute of the night.
+Normal distribution|IQ tests are scaled so that about 68 % of people score between 85 and 115.
+Exploratory data analysis|Four small tables known as Anscombe's quartet have almost the same statistics, and only a plot shows how different they are.
+Box plot|A lab compares three machines and sees at once that one has a much taller rectangle than the others.
+Logarithmic scale|On an earthquake scale, magnitude 6 has ten times larger waves than magnitude 5.
+Waterfall chart|A family shows how 40,000 of income shrinks by rent, food and transport to 6,000 of savings.
+Regression to the mean|Francis Galton saw that very tall parents have tall children, but on the whole not as tall as themselves.
+Imputation|In a survey 6 % of people did not state their income, and it is estimated from their job and region.
+Epic|A hospital team has one big item "Online booking", with stories for the calendar, the reminder and the cancellation.
+Story points|While moving house, friends call a chair a 1 and the piano a 13.
+Definition of done|In a restaurant a plate leaves the kitchen only if it is hot, clean at the edge and checked against the order.
+Business case|A city compares a bridge, a ferry and no change at all before it asks for the money.
+Risk register|A software team notes "Only Petr knows the old server" with impact 5 and plans a training.
+Monthly recurring revenue|An app has 300 plans at 10 euros and 20 plans at 50 euros, together 4,000 euros that return next month.
+Network effect|Sellers go to the marketplace with the most buyers, and buyers go where the most sellers are.
+Opportunity cost|A company uses its own hall for storage and forgets that it could rent it out for 50,000 a month.
+Sunk cost fallacy|Britain and France kept funding the Concorde aircraft long after it was clear that it would not earn its cost back.
+Total addressable market|A maker of school desks multiplies all classrooms in the country by the price of a set and the yearly replacement rate.
+RICE score|A small fix for 500 people with impact 1, 100 % sure and one month of work gets 500 and beats the big idea.
+Kano model|Free Wi-Fi in a hotel was once a nice surprise, and today guests complain if it is missing.
+IF function|A warehouse sheet writes "order" next to each item with fewer than 10 pieces.
+Helper column|A sheet joins first name and surname in an extra column, so that a lookup has one thing to search for.
+Slicer (spreadsheet)|At a meeting, somebody clicks "March" in the panel, and three charts change together.
+Text to columns|An old system exports "2026-05-03 14:20" in one cell, and Petr needs the date and the time apart.
+Circular reference|The bonus depends on the profit, and the profit is counted after the bonus.
+Slide master|A university gives its teachers a file where the logo and page number are already in place and cannot be moved by accident.
+Heading styles|A blind reader jumps from chapter to chapter with a screen reader, because the titles are marked as titles.
+Wildcard|In a phone list, "Nov*" finds Novak, Novotny and Novy at once.
+Array formula|A single cell multiplies 500 prices by 500 amounts and shows only the grand total.
+Goal seek|A teacher finds out how many points Jan needs in the last test to finish with 80 overall.
+Regular expression|An editor turns 400 dates such as 03.05.2026 into 2026-05-03 with one pattern.
+Ideal customer profile|A payroll tool aims at firms with 50 to 200 workers and one person in the office who does it all by hand.
+Customer satisfaction score|A food delivery app asks for stars a minute after dinner arrives.
+Ticket triage|A software team looks at new bug reports for 15 minutes every morning and marks which ones cannot wait.
+First contact resolution|An internet shop lets its support staff refund up to 1,000 without asking a manager, so nobody must call twice.
+Sales cadence|A recruiter plans three messages over two weeks to one engineer and then leaves them alone.
+Buying signal|A company opens the price page of a tool four times in one week, each time from another computer.
+Battle card|A software seller opens one page during a call and reads that the rival has no support at weekends.
+Proof of concept|A warehouse lets a robot sort one shelf for a week and counts the mistakes.
+Champion|A nurse shows the new planning tool to the hospital managers and answers their doubts.
+Ticket deflection|A bank app has a button to block a lost card, and far fewer people wait on the phone.
+SPIN selling|Neil Rackham published this method in 1988 after studying thousands of sales calls.
+General ledger|A new accountant reads one export with 40,000 lines and sees everything the firm did in a year.
+Double-entry bookkeeping|Luca Pacioli described this method of the merchants of Venice in a printed book in 1494.
+Month-end close|A chain of 12 restaurants needs all food bills by the 2nd, so that the owners see the result on the 6th.
+Working capital|A builder pays for bricks and people in March, and the customer pays in June.
+EBITDA|A phone company with huge towers shows this number first, because the wear of towers makes its profit look small.
+Capital expenditure|A cloud company builds a data center for billions, and the building shows up in its costs little by little.
+Cost of goods sold|A bookshop bought 100 books and sold 60. Only the price of those 60 counts this month.
+Deferred revenue|An airline has your 4,000 in May, but it earns them only in August, when the plane flies.
+Hedging (finance)|Southwest Airlines saved a lot in the 2000s because it had fixed its fuel prices before they rose.
+Internal rate of return|You pay 100, wait two years and get 121. That is 10 % a year, because 100 x 1.1 x 1.1 = 121.
+Breach of contract|A software firm guarantees help within 4 hours and answers after three days.
+Salary band|The army publishes a table with the lowest and highest pay for each rank.
+360-degree feedback|A head teacher gets answers from teachers, parents, pupils and the town, and compares them with their own view.
+Due diligence|An investor spends six weeks reading the contracts of a startup and finds that a founder owns the code.
+Non-compete clause|A person who sells a bakery promises not to open a new one in the town for three years.
+Force majeure|In 2020, many concerts were cancelled because governments closed the halls.
+Jurisdiction|A small claims court refuses a case because the amount is above its limit.
+Statute of limitations|In many countries, small thefts cannot be punished after some years, but murder often can.
+Indemnity|A company promises its directors to pay the costs if somebody sues them for their work.
+Data processing agreement|A doctor's office signs one with the firm that runs its booking system.
+Span of control|A call center puts 15 people under one leader, but a surgery team has far fewer.
+Learning management system|A factory gives each new worker an online safety course and sees who has finished it.
+Diagnostic assessment|A ski teacher watches everybody ride one easy slope before the first lesson.
+Peer assessment|In a drawing course, everybody walks around and leaves one note at each picture.
+Flipped classroom|Two chemistry teachers in Colorado recorded their lessons in 2007 and used class time for questions.
+Direct instruction|In a kitchen, the cook cuts one onion slowly, then you cut one together, and then you cut ten.
+Wait time|Mary Budd Rowe found that many teachers paused for only about one second, and that three seconds brought longer answers.
+Mastery learning|In a swimming school, you get to the deep pool only after you swim 25 metres safely.
+Growth mindset|The psychologist Carol Dweck wrote a famous book about two ways to think about talent.
+Zone of proximal development|The psychologist Lev Vygotsky described this idea: what you can do with help today, you can do alone tomorrow.
+Backward design|Wiggins and McTighe made this way of planning known with a book for teachers in 1998.
+Universal design for learning|For the final task, everybody may choose between an essay, a recorded talk and a poster.
+API gateway|A bank lets partner apps in through one address, where every call is checked and counted.
+Async/await|A web server with one thread serves hundreds of visitors, because most of them only wait for the database.
+Time to live|A login code in a text message works for five minutes and then stops.
+Presigned URL|A video course gives each paying student a link to the lesson that works for one hour.
+gRPC|A taxi system sends the position of each car over one open HTTP/2 connection as tiny binary messages.
+Correlation ID|A hospital lab puts one barcode on the tube, the form and the result, so nothing gets mixed up.
+Repository pattern|In a test, the real store is replaced by a simple list, and the rules run in milliseconds.
+Mutex|Two threads want to write to the same log file, so each waits for its turn and no lines get mixed.
+Saga pattern|A shop takes the money, finds no stock, and sends the money back on its own.
+Transactional outbox|A bank saves a payment and a waiting text message together, so no payment goes through without a message.
+Cache stampede|All product prices were saved at midnight for one day, so all of them run out together the next midnight.
+Upsert|A weather station sends the value for 10:00 twice, and the table still has only one row for 10:00.
+Full table scan|A search with LIKE '%nova' cannot use a normal index, so the database goes through all customers.
+Composite key|In a chess table, letter and number together name one square, such as e4.
+Cascade delete|A teacher removes a quiz, and its questions and answers go with it.
+Common table expression|A company tree is read level by level with the recursive form, from the director down to each team.
+Stored procedure|Each night a small job calls close_day(), and the database adds up the sales itself.
+Backfill|The import failed from Monday to Wednesday, so on Thursday you load those three days again.
+Data lake|A hospital group keeps scans, lab files and device logs in one storage before anyone cleans them.
+Write-ahead log|PostgreSQL loses power in the middle of its work, reads this file at the start and repeats what was missing.
+Point-in-time recovery|In 2017 GitLab lost about six hours of database changes, because it had to restore a copy that old and could not replay the later changes.
+Covering index|A shop list needs only product code and price, and both are in the sorted list, so the answer comes at once.
 `;

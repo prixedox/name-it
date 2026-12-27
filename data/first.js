@@ -28,5 +28,11 @@ const LISTS = {
   finance: "Cash flow|Profit margin|Fixed costs|Break-even point|Liquidity|Variable costs|Return on investment|Payment terms|Income statement|Scenario planning|Accounts receivable|Budget|Burn rate|Balance sheet",
   people: "Job description|Constructive feedback|Structured interview|Delegation|Contract clause|Liability|Employee onboarding|STAR method|Termination clause|GDPR|One-on-one|Compliance|Intellectual property|Performance review",
   teaching: "Learning objective|Worked example|Prior knowledge|Retrieval practice|Scaffolding (learning)|Spaced repetition|Misconception|Formative assessment|Lesson plan|Socratic questioning|Differentiation|Microlearning",
+  ml: "Training data|Overfitting|Precision|Test set|Feature engineering|False positive|Confusion matrix|Data labeling|Recall|Neural network|Class imbalance|Accuracy|Clustering|Decision tree",
+  research: "Literature review|Research question|Control group|Effect size|Peer review|Systematic review|Research gap|Independent variable|Abstract|Randomized controlled trial|Study limitations|Qualitative research|Primary source|Preprint",
+  making: "Microcontroller|Infill|Sensor|Schematic|Slicer|Resistor|Layer height|Pulse-width modulation|Clearance|Breadboard|Overhang|Bill of materials|Motor driver|Parametric model",
+  cooking: "Simmer|Mise en place|Dice|Internal temperature|Ingredient substitution|Reduction|Searing|Yield|Flavor profile|Marinade|Proofing|Batch cooking|Deglazing|Seasoning",
+  interior: "Floor plan|Clearance (room)|Task lighting|Color temperature|Load-bearing wall|Zoning|Scandinavian style|Primer|Traffic flow|Open-plan layout|Ambient lighting|Drywall|MDF",
+  fitness: "Sets and reps|Progressive overload|Warm-up|Training split|One-rep max|Interval training|Range of motion|Heart rate zones|Compound exercise|Deload|Rest interval|Hypertrophy|Tempo run|Cadence",
 };
 export default Object.fromEntries(Object.entries(LISTS).map(([area, words]) => [area, words.split("|")]));

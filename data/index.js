@@ -1,5 +1,7 @@
 import { PHOTOS } from "./photos.js";
 import usage from "./usage.js";
+import extra from "./extra.js";
+import rememberExtra from "./remember/extra.js";
 import { prompting, agents, image } from "./ai.js";
 import { feel, design, visuals } from "./games.js";
 import { ui, look, frontend } from "./web.js";
@@ -28,6 +30,7 @@ export const AREAS = [
   { id: "agents", group: "AI", name: "Claude and coding agents", rows: agents },
   { id: "image", group: "AI", name: "Image and video", rows: image },
   { id: "aiapps", group: "AI", name: "Building AI features", rows: [] },
+  { id: "ml", group: "AI", name: "Machine learning", rows: [] },
   { id: "feel", group: "Games", name: "Game feel", rows: feel },
   { id: "design", group: "Games", name: "Game design", rows: design },
   { id: "visuals", group: "Games", name: "Camera, light and art", rows: visuals },
@@ -51,11 +54,16 @@ export const AREAS = [
   { id: "finance", group: "Other jobs", name: "Finance and accounting", rows: [] },
   { id: "people", group: "Other jobs", name: "HR and legal", rows: [] },
   { id: "teaching", group: "Other jobs", name: "Teaching and learning", rows: [] },
+  { id: "research", group: "Other jobs", name: "Research and science", rows: [] },
+  { id: "making", group: "Home and hobbies", name: "Electronics and 3D printing", rows: [] },
+  { id: "interior", group: "Home and hobbies", name: "Home and interior", rows: [] },
+  { id: "cooking", group: "Home and hobbies", name: "Cooking", rows: [] },
+  { id: "fitness", group: "Home and hobbies", name: "Training and fitness", rows: [] },
 ];
 
 const TIPS = new Map(tips.trim().split("\n").map((l) => { const [term, vague, trap] = l.split("|"); return [term, { vague, trap }]; }));
 /** Memory aids by term: [everyday or well-known example, why it has this name or a picture to remember it by]. */
-const REMEMBER = new Map([rememberAi, rememberGames, rememberWeb, rememberEngineering, rememberWork].join("\n").split("\n").filter(Boolean).map((l) => { const [term, eg, why] = l.split("|"); return [term, { eg, why }]; }));
+const REMEMBER = new Map([rememberAi, rememberGames, rememberWeb, rememberEngineering, rememberWork, rememberExtra].join("\n").split("\n").filter(Boolean).map((l) => { const [term, eg, why] = l.split("|"); return [term, { eg, why }]; }));
 
 export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -81,7 +89,7 @@ const parse = (area, line) => {
 
 export const TERMS = AREAS.flatMap((a) => [
   ...a.rows.map((r) => make(a.id, ...r)),
-  ...(MORE[a.id] ?? "").trim().split("\n").filter(Boolean).map((l) => parse(a.id, l)),
+  ...`${MORE[a.id] ?? ""}\n${extra[a.id] ?? ""}`.trim().split("\n").filter(Boolean).map((l) => parse(a.id, l)),
 ]);
 
 export const byId = new Map(TERMS.map((t) => [t.id, t]));
