@@ -133,4 +133,5 @@ Hallucination|confabulation
 Stepper|progress indicator
 Golden hour|magic hour
 Escalation|human handoff,handoff to a human
+Dropdown|select,select menu
 `;

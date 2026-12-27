@@ -65,6 +65,12 @@ progress::-moz-progress-bar { background: var(--blue); }
 .diagram rect, .diagram path { fill: var(--card); stroke: var(--mute); stroke-width: 1.4; }
 .diagram .a { fill: var(--bluebg); stroke: var(--blue); }
 .diagram .r { stroke: var(--red); }
+.diagram circle { fill: var(--card); stroke: var(--mute); stroke-width: 1.4; }
+.diagram .s { fill: var(--blue); stroke: var(--blue); }
+.diagram .z { fill: var(--line); stroke: none; }
+.diagram .m { fill: var(--ink); stroke: var(--card); }
+.diagram .tick { fill: none; stroke: var(--on); stroke-width: 2; }
+.diagram .arc { stroke-width: 5; stroke-linecap: round; }
 .diagram rect.g, .diagram .dash { fill: none; stroke-dasharray: 4 4; }
 .diagram .cell { stroke-dasharray: none; }
 .diagram .wire, .diagram .lid { fill: none; }
@@ -75,6 +81,8 @@ progress::-moz-progress-bar { background: var(--blue); }
 .diagram text.t { fill: var(--mute); paint-order: stroke; stroke: var(--card); stroke-width: 4px; }
 .diagram text.a { fill: var(--blue); stroke: none; font-weight: 600; }
 .diagram text.tr, .diagram text.r { fill: var(--red); stroke: none; }
+.diagram text.l { text-anchor: start; }
+.diagram text.s { fill: var(--on); stroke: none; font-weight: 600; }
 .diagram text.head { font-weight: 700; }
 .diagram text.g { fill: var(--mute); text-decoration: line-through; }
 .photo { margin: 20px 0 24px; }

@@ -1,6 +1,8 @@
 // Diagrams on a 320 x 180 grid. First line: Term, with " ?" when the picture alone is enough to name it. Then one shape per line, "^" breaks a label.
 // b box, a accent box, r red box, g dashed box, f frame with a title: x y w h label. c cylinder, C accent cylinder: x y w h label.
 // > arrow, >a accent, >r red, ~ dashed arrow, - line, -a accent line, -r red line: x1 y1 x2 y2 label. t text, tr red text: x y label (centred).
+// Screens: s solid button: x y w h label. z grey content: x y w h. l text from the left: x y label. m mouse pointer: x y.
+// o circle, O solid circle: x y radius label. R loading arc: x y radius. P switch, k checkbox: x y on|off.
 // T table: x y widths rows, rows split by "|", cells by ","; * accent cell, ! red cell, ~ faded cell.
 const TEXT = `
 Webhook ?
@@ -827,12 +829,368 @@ a 128 50 64 58 Which^box?
 b 230 8 84 34 Delivery
 b 230 62 84 34 Money
 b 230 116 84 34 Praise
+
+Call to action ?
+b 40 8 240 132
+z 100 26 120 10
+z 80 46 160 6
+z 96 58 128 6
+s 100 78 120 34 Book a table
+t 160 130 Read our story
+t 160 164 The one thing the page wants you to do
+
+Progressive disclosure ?
+b 14 10 130 116
+l 26 34 Name
+z 74 25 56 12
+l 26 60 Email
+z 74 51 56 12
+a 26 84 106 28 More options
+>a 148 98 172 98
+b 176 10 130 150
+l 188 34 Name
+z 236 25 56 12
+l 188 60 Email
+z 236 51 56 12
+a 188 80 106 68 VAT number^Second address^Note
+t 80 154 Basics first
+
+Affordance ?
+s 24 34 100 38 Save
+t 74 100 filled shape, looks
+t 74 118 like you can press it
+t 236 57 Save
+t 236 100 plain text,
+t 236 118 nobody presses it
+m 104 58
+t 160 160 The look tells you what you can do
+
+Inline validation ?
+b 50 8 220 126
+l 66 32 Email
+r 66 40 188 26 eva@gmail
+tr 160 84 Needs an ending, such as .com
+l 66 108 Phone
+z 110 99 144 12
+t 160 162 The mistake shows up while you type
+
+Design tokens ?
+f 8 10 130 124 One list
+l 20 48 brand = blue
+l 20 74 space = 16
+l 20 100 round = 8
+> 142 50 184 36
+> 142 72 184 72
+> 142 94 184 110
+s 188 18 124 32 Button
+a 188 58 124 30 Link box
+b 188 96 124 32 Label
+t 160 162 Change the value once, it changes everywhere
+
+Segmented control ?
+b 40 50 80 36 Day
+a 120 50 80 36 Week
+b 200 50 80 36 Month
+t 160 114 Joined buttons, just one is on,
+t 160 132 and the same calendar changes its view
+
+Dropdown ?
+b 80 14 160 30 Country: Czechia
+m 220 20
+a 80 48 160 84 Czechia^Slovakia^Poland^Austria
+t 160 160 Opens on click, you pick one
+
+Combobox ?
+b 80 14 160 30 slo
+a 80 48 160 56 Slovakia^Slovenia
+t 160 130 You type, and the list gets shorter.
+t 160 150 Then you pick from it.
+
+Tooltip ?
+b 60 86 40 36 B
+b 110 86 40 36 I
+b 160 86 40 36 U
+b 210 86 40 36 S
+m 134 108
+a 92 44 76 28 Italic
+t 160 156 Rest the mouse on it, and a hint appears
+
+Popover ?
+b 14 14 292 32
+s 226 18 70 24 Share
+a 156 52 150 84
+l 168 74 Invite by email
+b 168 82 126 22 eva@shop.cz
+l 168 124 Copy link
+z 24 62 110 8
+z 24 78 96 8
+z 24 94 110 8
+t 160 162 Small panel tied to its button, page still works
+
+Side panel ?
+b 20 8 280 130
+b 32 20 134 26 Order 511
+a 32 52 134 26 Order 512
+b 32 84 134 26 Order 513
+a 184 8 116 130 Order 512^^Eva Nova^3 items^Paid
+>a 312 30 290 30
+t 160 162 Slides in from the edge, the list stays in view
+
+Bottom sheet ?
+b 110 4 100 154
+z 122 20 76 8
+z 122 36 76 8
+z 122 52 56 8
+a 110 80 100 78 Share^Copy link^Delete
+z 148 85 24 4
+>a 228 150 228 92
+t 54 100 phone
+t 160 175 It rises over the page
+
+Tabs ?
+a 24 14 84 32 Details
+b 112 14 84 32 Reviews
+b 200 14 84 32 Delivery
+b 24 46 272 80
+z 40 64 220 8
+z 40 80 180 8
+z 40 96 204 8
+t 160 156 Same place, one of three contents at a time
+
+Breadcrumbs ?
+b 14 10 292 120
+a 26 24 232 28 Home / Shoes / Running / Nike Zoom
+z 26 68 80 48
+z 120 70 150 10
+z 120 88 110 8
+t 160 160 Shows where you are and the way back up
+
+Badge ?
+b 60 44 76 60 Mail
+o 134 46 13 7
+b 190 44 76 60 Basket
+o 264 46 13 2
+t 160 140 A small mark with a number on the corner
+
+Carousel ?
+z 4 34 40 80
+b 58 24 204 100 Photo 3 of 5
+z 276 34 40 80
+> 40 74 14 74
+> 280 74 306 74
+o 136 142 4
+o 148 142 4
+O 160 142 4
+o 172 142 4
+o 184 142 4
+t 160 168 Swipe sideways for the next one
+
+Hero section ?
+b 60 4 200 150
+a 60 4 200 84 Shoes that last^ten years
+s 122 64 76 18 Shop now
+z 74 102 50 40
+z 135 102 50 40
+z 196 102 50 40
+t 160 172 The big opening part, seen first
+
+Card ?
+b 14 14 90 118
+z 24 24 70 48
+l 26 94 Red shoe
+l 26 114 1,200 CZK
+b 115 14 90 118
+z 125 24 70 48
+l 127 94 Blue shoe
+l 127 114 900 CZK
+b 216 14 90 118
+z 226 24 70 48
+l 228 94 Boot
+l 228 114 2,100 CZK
+t 160 160 Everything about one item in one box
+
+Navigation bar ?
+b 20 8 280 128
+a 20 8 280 30 Shop    Sale    Stores    Contact
+z 36 54 120 10
+z 36 74 240 8
+z 36 90 220 8
+z 36 106 236 8
+t 160 162 The same strip at the top of each page
+
+Hamburger menu ?
+b 40 8 90 138
+a 46 14 30 28
+-a 52 22 70 22
+-a 52 28 70 28
+-a 52 34 70 34
+z 52 52 66 8
+z 52 68 66 8
+>a 138 28 180 28 tap
+b 188 8 90 138
+b 188 8 66 138 Shop^Sale^Stores^Contact
+t 160 170 Three lines hide the links
+
+Stepper ?
+-a 60 50 160 50
+- 160 50 260 50
+O 60 50 15 ✓
+O 160 50 15 2
+o 260 50 15 3
+t 60 90 Address
+t 160 90 Payment
+t 260 90 Done
+t 160 140 Where you are, and how many are left
+
+Progress bar ?
+z 40 60 240 16
+s 40 60 156 16
+t 160 48 Uploading photos
+t 160 102 65 %
+t 160 140 It fills up, so you see how much is left
+
+Spinner ?
+o 160 60 26
+R 160 60 26
+t 160 116 Please wait
+t 160 146 It turns, but does not say how long
+
+Toggle switch ?
+l 50 44 Wifi
+P 220 40 on
+l 50 84 Bluetooth
+P 220 80 off
+l 50 124 Flight mode
+P 220 120 off
+t 160 164 Flip it and it works at once, no Save needed
+
+Radio button ?
+l 118 40 Pay by card
+o 100 36 9
+O 100 36 4
+l 118 74 Bank transfer
+o 100 70 9
+l 118 108 Cash on delivery
+o 100 104 9
+t 160 146 Pick one, and the previous one turns off
+
+Placeholder text ?
+l 60 36 Email
+b 60 44 200 32
+t 160 65 name@example.com
+~ 160 82 160 104
+l 60 100 Email
+b 60 108 200 32 eva@shop.cz
+t 160 166 The grey hint vanishes when you type
+
+Confirmation dialog ?
+g 20 6 280 136
+a 64 26 192 94
+l 80 50 Delete 12 photos?
+l 80 68 You cannot undo this.
+b 78 82 76 26 Cancel
+r 166 82 76 26 Delete
+t 160 166 A stop before something you would regret
+
+Command palette ?
+b 30 6 260 136
+a 60 18 200 108
+b 68 26 184 24 inv
+l 76 72 New invoice
+l 76 92 Invoice settings
+l 76 112 Invite a colleague
+t 160 164 Ctrl + K: type what you want to do
+
+Infinite scroll ?
+b 100 2 120 142
+z 112 14 96 24
+z 112 46 96 24
+z 112 78 96 24
+a 112 108 96 30 loading...
+>a 240 30 240 130
+t 278 84 keep going
+t 54 84 no page 2
+t 160 174 New posts come by themselves
+
+Data table ?
+T 26 10 34,96,70,68  ,Name,City,Paid| ,Eva Nova,Brno,1200| ,Jan Maly,Praha,900| ,Petr Suk,Plzen,300
+k 36 14 off
+k 36 36 on
+k 36 58 off
+k 36 80 off
+b 26 110 80 26 Sort
+b 118 110 80 26 Filter
+b 210 110 84 26 Export
+t 160 164 Rows you can sort, filter and work with
+
+Bulk action ?
+s 40 8 240 28 3 selected: Archive
+a 40 42 240 24 Order 512
+a 40 70 240 24 Order 513
+b 40 98 240 24 Order 514
+a 40 126 240 24 Order 515
+k 50 47 on
+k 50 75 on
+k 50 103 off
+k 50 131 on
+t 160 172 Tick many, press once
+
+Drag and drop ?
+f 14 10 130 120 To do
+b 26 40 106 26 Call Eva
+g 26 76 106 26
+f 176 10 130 120 Done
+b 188 40 106 26 Pay rent
+a 160 82 106 26 Fix logo
+~ 82 116 188 116
+m 248 98
+t 160 160 Hold it, move it, let go
+
+Focus state ?
+b 28 50 76 34 Back
+a 118 44 90 46
+b 123 49 80 36 Save
+b 222 50 76 34 Help
+t 160 120 Tab key: where am I now?
+t 160 140 No mouse needed
+
+Disabled state ?
+l 60 34 Email
+b 60 42 200 30
+g 60 88 200 32 Send
+t 160 144 The button is there, but it does not react
+t 160 162 until you fill in the email
+
+Hover state ?
+b 40 44 100 38 Buy
+t 90 110 mouse away
+s 180 44 100 38 Buy
+m 248 66
+t 230 110 mouse over it
+t 160 154 It changes before you click
+
+Touch target ?
+g 100 14 120 96
+b 140 46 40 32 x
+-a 84 14 84 110
+-a 78 14 90 14
+-a 78 110 90 110
+t 50 66 48 px
+t 160 136 The icon is small, the area around it
+t 160 154 reacts to a finger as well
 `;
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const words = (x, y, label, cls = "") => { const l = label.split("^"); return l.map((s, i) => `<text class="${cls}" x="${x}" y="${y + (i - (l.length - 1) / 2) * 15 + 4}">${esc(s)}</text>`).join(""); };
 function shape(line) {
   const [kind, ...rest] = line.split(" "), n = rest.slice(0, 4).map(Number), [x, y, w, h] = n, tail = (k) => rest.slice(k).join(" ");
   if (kind === "t" || kind === "tr") return words(x, y - 4, tail(2), kind);
+  if (kind === "l") return words(x, y - 4, tail(2), "l");
+  if (kind === "z") return `<rect class="z" x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>`;
+  if (kind === "m") return `<path class="m" d="M${x} ${y}v17l4-4 3 7 3-1-3-7h6z"/>`;
+  if (kind === "o" || kind === "O") return `<circle class="${kind === "O" ? "s" : "b"}" cx="${x}" cy="${y}" r="${w}"/>${words(x, y, tail(3), kind === "O" ? "s" : "")}`;
+  if (kind === "R") return `<path class="wire a arc" d="M${x} ${y - w}a${w} ${w} 0 0 1 ${w} ${w}"/>`;
+  if (kind === "P") return `<rect class="${rest[2] === "on" ? "s" : "z"}" x="${x}" y="${y - 11}" width="42" height="22" rx="11"/><circle class="b" cx="${x + (rest[2] === "on" ? 31 : 11)}" cy="${y}" r="8"/>`;
+  if (kind === "k") return `<rect class="${rest[2] === "on" ? "s" : "b"}" x="${x}" y="${y}" width="14" height="14" rx="3"/>${rest[2] === "on" ? `<path class="tick" d="M${x + 3} ${y + 7}l3 3 5-6"/>` : ""}`;
   if (kind === "T") {
     const cols = rest[2].split(",").map(Number), rows = tail(3).split("|").map((r) => r.split(","));
     return rows.map((r, i) => r.map((c, j) => { const left = x + cols.slice(0, j).reduce((a, b) => a + b, 0), mark = "*!~".includes(c[0] || " ") ? { "*": "a", "!": "r", "~": "g" }[c[0]] : "b"; return `<rect class="cell ${mark}" x="${left}" y="${y + i * 22}" width="${cols[j]}" height="22"/>${words(left + cols[j] / 2, y + i * 22 + 11, mark === "b" ? c : c.slice(1), i ? mark : "head")}`; }).join("")).join("");
@@ -844,7 +1202,7 @@ function shape(line) {
   }
   const label = tail(4);
   if (kind === "c" || kind === "C") { const tone = kind === "C" ? "a" : "b"; return `<path class="${tone}" d="M${x} ${y + 7}a${w / 2} 7 0 0 1 ${w} 0v${h - 14}a${w / 2} 7 0 0 1 ${-w} 0z"/><path class="${tone} lid" d="M${x} ${y + 7}a${w / 2} 7 0 0 0 ${w} 0"/>${words(x + w / 2, y + h / 2 + 5, label)}`; }
-  return `<rect class="${kind === "f" ? "g" : kind}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>${label ? words(x + w / 2, kind === "f" ? y + 15 : y + h / 2, label, kind === "f" ? "head" : "") : ""}`;
+  return `<rect class="${kind === "f" ? "g" : kind}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>${label ? words(x + w / 2, kind === "f" ? y + 15 : y + h / 2, label, kind === "f" ? "head" : kind === "s" ? "s" : "") : ""}`;
 }
 export const DIAGRAMS = new Map(TEXT.trim().split("\n\n").map((d) => { const [head, ...lines] = d.split("\n"); return [head.replace(/ \?$/, ""), { quiz: head.endsWith(" ?"), lines }]; }));
 export const diagram = (term, label) => `<svg class="diagram" viewBox="0 0 320 180" role="img" aria-label="${esc(label).replace(/"/g, "&quot;")}">${DIAGRAMS.get(term).lines.map(shape).join("")}</svg>`;
