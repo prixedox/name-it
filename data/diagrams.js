@@ -1178,6 +1178,653 @@ b 140 46 40 32 x
 t 50 66 48 px
 t 160 136 The icon is small, the area around it
 t 160 154 reacts to a finger as well
+
+Component ?
+a 14 40 92 64 Product box^(written once)
+> 110 60 160 30
+> 110 72 160 72
+> 110 84 160 116
+b 164 12 142 34 Red shoe, 1200
+b 164 56 142 34 Blue shoe, 900
+b 164 100 142 34 Boot, 2100
+t 160 162 One piece, used again with different content
+
+State ?
+b 14 30 120 44 Basket (0)
+s 34 84 80 28 Add
+>a 140 60 182 60 click
+b 186 30 120 44 Basket (1)
+a 196 84 100 28 count = 1
+t 160 144 The page remembers a value,
+t 160 162 and the screen follows it
+
+Lazy loading ?
+b 90 4 140 88
+a 102 12 116 32 Photo 1
+a 102 52 116 32 Photo 2
+g 102 100 116 26 Photo 3
+g 102 132 116 26 Photo 4
+t 44 52 on screen
+t 44 118 not yet
+t 44 134 downloaded
+t 160 175 It comes only when you scroll near it
+
+Server-side rendering ?
+b 6 50 74 44 Browser
+> 82 62 126 62 asks
+a 130 30 96 84 Server builds^the full page^right now
+>a 230 72 252 72
+b 256 50 58 44 Ready^page
+t 160 146 Built again for each visit,
+t 160 164 so the content is there at once
+
+Hydration error ?
+b 14 24 130 56 Server sent:^Hello, 10:42
+r 176 24 130 56 Browser drew:^Hello, 10:43
+-r 146 52 174 52
+tr 160 108 They must be the same at the first moment
+t 160 146 The page flickers or complains in the console
+
+Semantic HTML ?
+r 14 24 130 28 <div>
+r 14 58 130 28 <div>
+r 14 92 130 28 <div>
+> 148 72 172 72
+a 176 24 130 28 <nav>
+a 176 58 130 28 <main>
+a 176 92 130 28 <button>
+t 160 152 The tag says what the thing is
+
+Code splitting ?
+r 14 34 96 84 One file^2 MB of^JavaScript
+> 114 76 146 76
+a 150 14 156 32 home.js: now
+g 150 58 156 32 chart.js: later
+g 150 102 156 32 admin.js: later
+t 160 164 One file cut into pieces
+
+List virtualization ?
+g 90 2 140 22 rows 1 to 499
+a 90 32 140 24 Row 500
+a 90 60 140 24 Row 501
+a 90 88 140 24 Row 502
+g 90 120 140 22 rows 503 to 10,000
+t 272 74 really^drawn
+t 160 168 Ten thousand rows, but only the visible ones exist
+
+Deep link ?
+f 6 10 132 60 Email
+t 72 52 See your payment
+>a 142 40 176 40
+b 180 8 130 104
+b 188 16 54 22 Items
+a 246 16 58 22 Payment
+t 245 70 Order 512
+t 160 144 The address opens the exact place inside,
+t 160 162 not the home page
+
+Props ?
+a 6 22 118 28 name = "Boot"
+a 6 60 118 28 price = 2100
+a 6 98 118 28 sale = yes
+> 126 36 176 60
+> 126 74 176 74
+> 126 112 176 88
+b 180 34 126 82 Boot^2100 CZK^SALE
+t 160 158 Values handed in from outside
+
+Side effect ?
+b 6 56 60 40 2, 3
+> 68 76 98 76
+a 102 46 96 60 add(a, b)
+> 200 76 240 76
+b 244 56 60 40 5
+~ 140 108 90 132
+~ 160 108 230 132
+r 20 134 120 28 also saves a file
+r 180 134 130 28 also sends a mail
+t 160 24 It should only return 5, but it does more
+
+Memoization ?
+b 6 14 80 34 report(May)
+> 88 31 126 31
+r 130 14 104 34 counts for 9 s
+> 236 31 262 31
+b 266 14 48 34 512
+b 6 86 80 34 report(May)
+>a 88 103 126 103
+a 130 86 104 34 I know this one
+>a 236 103 262 103
+b 266 86 48 34 512
+t 160 68 The second time, the same question
+t 160 158 The result is kept, not counted again
+
+Re-render ?
+b 14 10 130 106
+b 26 20 106 26 Menu
+b 26 52 106 26 Price: 100
+b 26 84 106 26 Reviews
+>a 148 65 172 65
+b 176 10 130 106
+g 188 20 106 26 Menu
+a 188 52 106 26 Price: 120
+g 188 84 106 26 Reviews
+t 160 142 The value changed,
+t 160 160 so this piece is drawn again
+
+Prop drilling ?
+a 100 4 120 28 Page: user = Eva
+> 160 32 160 44
+g 100 46 120 26 Layout: passes on
+> 160 72 160 84
+g 100 86 120 26 Header: passes on
+> 160 112 160 124
+a 100 126 120 28 Avatar: uses it
+t 268 82 they do not^need it
+t 160 174 Handed down through everybody
+
+Controlled input ?
+b 14 40 104 36 Eva
+a 202 40 104 36 name = "Eva"
+>a 120 50 198 50 onChange
+> 198 66 122 66
+t 160 86 value
+t 160 122 The field never keeps its own text.
+t 160 142 It shows what the code remembers.
+
+Client-side routing ?
+b 14 10 134 104
+b 22 16 118 20 /home
+z 26 48 100 12
+z 26 68 84 12
+>a 152 62 170 62
+b 174 10 134 104
+a 182 16 118 20 /shop
+s 186 48 100 12
+s 186 68 84 12
+t 160 142 A click changes the address and the content.
+t 160 160 No white flash, no full reload.
+
+Single-page application ?
+b 14 8 132 96
+a 14 8 132 24 Mail   Calendar   Files
+b 28 42 104 50 this part^is swapped
+> 200 56 150 56
+b 204 10 106 24 Mail
+b 204 44 106 24 Calendar
+b 204 78 106 24 Files
+t 160 132 Like Gmail: one HTML file for the whole app,
+t 160 150 loaded once
+
+Static site generation ?
+b 6 40 66 50 Texts
+>a 74 65 102 65
+a 106 36 90 58 Build,^once before^publishing
+> 198 65 222 65
+b 226 20 88 28 index.html
+b 226 54 88 28 about.html
+b 226 88 88 28 blog.html
+t 160 148 Pages are finished files,
+t 160 166 the visitor only picks one up
+
+Flexbox ?
+b 14 40 292 56
+a 24 50 60 36 Logo
+a 128 50 60 36 Search
+a 236 50 60 36 Basket
+~ 24 116 296 116
+t 160 142 Along one line, with the free space
+t 160 160 shared between the items
+
+CSS grid ?
+a 40 8 240 26 Header
+a 40 40 70 74 Menu
+a 116 40 164 74 Content
+a 40 120 240 22 Footer
+~ 26 8 26 142
+~ 40 154 280 154
+t 160 174 Rows and columns at the same time
+
+Media query ?
+b 10 14 176 100
+a 20 26 46 76
+a 74 26 46 76
+a 128 26 46 76
+b 226 6 70 116
+a 234 14 54 28
+a 234 48 54 28
+a 234 82 54 28
+t 98 134 wide screen
+t 261 140 phone
+t 160 168 @... (max-width: 600px) { one column }
+
+Container query ?
+b 10 10 300 116
+g 20 20 80 96
+a 28 28 64 30 photo
+a 28 62 64 30 text
+g 112 20 188 96
+a 120 28 82 80 photo
+a 208 28 84 80 text
+t 160 146 Same screen, same piece.
+t 160 164 It looks at the box it sits in.
+
+Specificity ?
+b 20 14 180 28 button: grey
+b 20 50 180 28 .buy: green
+a 20 86 180 28 #order .buy: blue
+t 252 32 weak
+t 252 68 stronger
+t 252 104 wins
+s 120 126 80 26 Buy
+t 160 172 The more exact rule beats the others
+
+Z-index ?
+b 40 60 130 70
+l 50 122 10
+b 90 38 130 70
+l 98 100 20
+a 140 16 130 70 30
+t 160 156 Which one lies on top of which
+
+Overflow ?
+b 70 30 110 40
+l 80 54 Christmas opening hours
+tr 230 80 sticks out
+t 160 116 The text is longer than its box:
+t 160 134 cut it, wrap it, or let it scroll
+
+Event bubbling ?
+f 30 6 260 126 Page: hears it third
+f 60 34 200 90 Row: hears it second
+s 100 72 120 36 Button
+m 206 88
+>a 280 104 280 20
+t 160 158 One click, and the parents hear it too
+
+Asynchronous code ?
+- 82 34 90 34
+- 224 34 232 34
+b 20 18 60 32 Order
+g 92 18 130 32 kitchen cooks
+b 234 18 60 32 Food
+a 92 60 60 32 Chat
+a 160 60 62 32 Drink
+~ 20 112 300 112 time
+t 160 144 While one thing takes long,
+t 160 162 the rest goes on
+
+Local storage ?
+f 20 10 180 106 Your browser
+a 34 40 152 28 theme = dark
+a 34 76 152 28 draft = "Hello Pe"
+b 236 44 74 40 Server
+-r 218 20 218 110
+tr 268 106 not sent
+t 160 144 Close the tab, come back tomorrow,
+t 160 162 it is still there
+
+Service worker ?
+b 6 40 64 44 Page
+> 72 52 112 52
+>a 114 74 74 74
+a 116 32 90 60 Script in the^middle, with^saved files
+> 208 62 240 62
+r 244 40 70 44 Internet:^down
+t 160 120 I have a copy, here you are
+t 160 162 The page opens even offline
+
+Progressive web app ?
+b 14 16 116 90
+z 24 28 70 8
+z 24 44 94 30
+a 24 82 94 18 Install
+>a 134 60 184 60
+b 188 6 90 120
+b 198 18 30 28
+b 238 18 30 28
+a 198 54 30 28 N
+b 238 54 30 28
+t 72 126 website
+t 160 150 Its icon sits on the phone, no store needed.
+t 160 168 Opens full screen, also offline.
+
+Bundle ?
+b 10 8 70 26 menu.js
+b 10 42 70 26 cart.js
+b 10 76 70 26 chart.js
+b 10 110 70 26 dates.js
+> 84 72 126 72
+a 130 44 96 56 app.js^all in one^file
+> 230 72 254 72
+b 258 52 56 40 Browser
+t 160 164 Many files packed into one download
+
+Tree shaking ?
+f 14 10 130 112 Library
+a 26 38 106 22 formatDate
+r 26 66 106 22 addWeeks
+r 26 94 106 22 parseZone
+> 148 66 178 66
+f 182 10 124 112 Your download
+a 192 38 104 22 formatDate
+t 244 86 nobody used^the others
+t 160 156 What you never call falls off
+
+Largest Contentful Paint ?
+b 10 10 90 90
+z 20 20 70 8
+b 115 10 90 90
+z 125 20 70 8
+z 125 36 50 8
+b 220 10 90 90
+z 230 20 70 8
+a 230 36 70 54 big photo
+t 55 118 0.4 s
+t 160 118 1.1 s
+t 265 118 2.3 s: this one
+t 160 158 When does the main thing appear?
+
+ARIA label ?
+b 50 30 60 46 x
+t 80 98 you see
+> 124 53 176 53
+a 180 30 116 46 "Close window"
+t 238 98 the reader says
+t 160 140 A name in the code for a button
+t 160 158 that has no words on it
+
+Alt text ?
+z 14 18 110 80
+r 14 18 110 80 picture^did not load
+> 130 58 158 58
+a 162 28 146 60 "A brown dog runs^on a snowy field"
+t 160 132 Words for those who cannot see it:
+t 160 150 a blind reader, a search engine
+
+Error boundary ?
+b 40 6 240 136
+z 54 18 212 12
+a 54 40 100 60 Orders
+r 166 40 100 60 Chart broke.^Try again
+z 54 112 212 14
+t 160 166 One part fails, the rest of the page lives
+
+Internationalization ?
+a 10 44 96 48 button.buy
+> 110 56 170 26
+> 110 68 170 68
+> 110 80 170 110
+b 174 10 132 32 cs: Koupit
+b 174 52 132 32 en: Buy
+b 174 94 132 32 de: Kaufen
+t 160 150 The words are not in the code,
+t 160 168 so another language is just another file
+
+Web component ?
+a 60 12 200 34 <star-rating value="4">
+> 110 50 60 74
+> 160 50 160 74
+> 210 50 260 74
+b 14 78 90 32 React
+b 115 78 90 32 Vue
+b 216 78 90 32 plain HTML
+t 160 138 Your own tag that the browser knows,
+t 160 156 so it works anywhere
+
+TypeScript type ?
+f 10 10 132 96 Order
+t 76 48 id: number
+t 76 68 name: string
+t 76 88 paid: yes or no
+> 146 40 176 32
+>r 146 74 176 86
+b 180 14 130 34 id: 512
+r 180 68 130 34 id: "abc"
+tr 245 122 a mistake before it runs
+t 160 160 A promise about what the data looks like
+
+Native app ?
+a 14 20 130 34 Written for iPhone
+> 80 56 80 78
+b 44 82 70 44 iPhone
+a 176 20 130 34 Written for Android
+> 240 56 240 78
+b 206 82 70 44 Android
+t 160 160 Each phone gets its own code
+
+Cross-platform ?
+a 104 12 112 38 One code
+> 130 52 80 80
+> 190 52 240 80
+b 44 84 70 44 iPhone
+b 206 84 70 44 Android
+t 160 160 Written once, runs on both
+
+Push notification ?
+b 6 56 76 44 Server
+>a 84 78 146 78
+b 150 4 110 140
+a 156 24 98 44 Your parcel^is here
+t 205 100 app is closed
+t 160 172 It comes to you, though you opened nothing
+
+Permission prompt ?
+b 100 2 120 146
+a 74 34 172 78
+l 86 56 Maps wants to use
+l 86 72 your location
+b 84 82 70 24 Refuse
+s 164 82 72 24 Allow
+t 160 172 The phone asks before the app may
+
+Safe area ?
+b 104 2 112 156
+r 136 8 48 14
+r 132 146 56 6
+a 110 28 100 112 Your buttons^go here
+t 264 20 camera
+t 264 152 system line
+t 52 88 nothing^hides it
+t 160 176 Keep off the edges the phone needs
+
+Tab bar (mobile) ?
+b 104 2 112 150
+z 114 14 92 12
+z 114 34 92 34
+z 114 76 92 34
+a 104 120 112 32
+o 122 136 6
+O 146 136 6
+o 172 136 6
+o 198 136 6
+t 268 140 always here
+t 160 172 Main places of the app, under your thumb
+
+Swipe gesture ?
+b 80 8 160 124
+b 92 20 136 28 Mail from Eva
+r 176 56 52 28 Delete
+a 66 56 104 28 Mail from Jan
+b 92 92 136 28 Mail from Petr
+>a 220 146 100 146
+t 160 170 The finger slides, it does not press
+
+Pull to refresh ?
+b 100 4 120 144
+o 160 30 10
+R 160 30 10
+z 112 54 96 18
+z 112 78 96 18
+z 112 102 96 18
+>a 244 30 244 110
+t 284 74 drag down
+t 160 172 At the top, pull down and let go: new items load
+
+Offline-first ?
+b 6 40 76 52 You write^a note
+>a 84 66 118 66
+a 122 40 80 52 Saved in^the phone
+~ 204 66 236 66
+b 240 40 74 52 Server
+t 220 116 when there is a signal
+t 160 152 Works in a tunnel, sends it later
+
+Background sync ?
+b 10 24 84 54 You send,^no signal
+> 96 50 118 50
+g 122 24 84 54 App closed,^phone in^your pocket
+>a 208 50 228 50
+a 232 24 80 54 Signal is^back: sent
+t 160 118 You do not have to open the app again
+
+Conflict resolution ?
+b 10 8 130 34 Phone: at 3 pm
+b 180 8 130 34 Laptop: at 5 pm
+> 76 44 130 72
+> 244 44 190 72
+a 94 76 132 40 Rule picks:^5 pm
+t 160 144 Two changes of the same thing.
+t 160 162 A rule says which one stays.
+
+App lifecycle ?
+b 6 50 66 40 Start
+> 74 70 90 70
+a 94 50 66 40 In use
+> 162 62 180 62
+> 180 80 162 80
+g 184 50 74 40 Hidden
+> 260 70 274 70
+r 278 50 38 40 End
+t 160 130 The phone may end a hidden app^without asking
+
+Splash screen ?
+s 34 6 80 124 Logo
+t 74 148 first second
+>a 122 68 198 68
+b 206 6 80 124
+z 216 20 60 10
+z 216 40 60 30
+z 216 80 60 30
+t 246 148 the app
+t 160 174 Something to look at while it opens
+
+Cold start ?
+t 60 34 Not in memory
+r 120 18 180 26 2.8 s
+t 60 84 In memory
+a 120 68 50 26 0.4 s
+t 160 130 The first opening after a restart
+t 160 148 has to load everything
+
+In-app purchase ?
+b 14 10 90 116 Level 5^locked^ 
+s 24 92 70 24 49 CZK
+>a 108 68 134 68
+a 138 38 84 60 App store^takes the^money
+> 224 68 240 68
+b 244 38 70 60 Level 5^is open
+t 160 154 You pay without leaving the app,
+t 160 172 and the store keeps a share
+
+App store listing ?
+b 60 4 200 146
+a 72 14 36 36 N
+l 118 28 Name It
+s 194 20 56 24 Get
+l 118 46 4.8 stars
+z 72 60 54 56
+z 133 60 54 56
+z 194 60 54 56
+z 72 126 176 6
+z 72 137 120 6
+t 160 172 The page people see before they install
+
+App store optimization
+b 14 10 130 26 learn words
+b 14 42 130 24 1. Other app
+b 14 70 130 24 2. Other app
+r 14 98 130 24 48. You
+> 148 70 172 70
+b 176 10 130 26 learn words
+a 176 42 130 24 1. You
+b 176 70 130 24 2. Other app
+b 176 98 130 24 3. Other app
+t 160 160 Better name, words and pictures move you up
+
+Beta testing ?
+a 10 40 88 50 New version
+>a 100 65 126 65
+b 130 40 84 50 30 people^try it first
+> 216 65 236 65
+b 240 40 74 50 Everybody
+> 170 92 170 114
+r 96 118 150 26 They found 6 mistakes
+t 160 168 Real people, before the real release
+
+Crash report ?
+b 10 24 84 72 App closed^by itself
+>r 96 60 124 60
+f 128 8 182 112 What we know
+l 140 48 Where: cart.js, line 41
+l 140 70 Phone: Pixel 8
+l 140 92 How often: 212 people
+t 160 156 Tells you why it fell, though you were not there
+
+Battery drain ?
+b 20 30 110 44
+s 24 34 102 36 9:00
+b 190 30 110 44
+r 194 34 24 36
+t 245 57 11:00
+> 136 52 184 52
+t 160 110 The app asks for the location every second,
+t 160 128 and the phone is empty by noon
+
+Biometric login ?
+b 40 6 96 128
+o 88 58 24
+o 88 58 16
+o 88 58 8
+t 88 108 finger
+>a 142 70 180 70
+a 184 46 116 48 Hello, Eva
+t 160 164 Your body instead of a password
+
+Adaptive icon ?
+a 14 30 60 60 N
+t 44 112 one drawing
+> 80 60 104 60
+O 142 60 28 N
+s 184 32 56 56 N
+t 142 112 phone A
+t 212 112 phone B
+t 160 156 Each phone cuts it into its own shape
+
+Universal link ?
+f 6 40 118 48 In a message
+t 65 76 shop.cz/boots
+>a 126 56 180 32
+> 126 76 180 104
+t 142 28 with app
+a 184 10 126 40 Shop app opens
+b 184 88 126 40 Website opens
+t 144 116 no app
+t 160 160 The same web address knows both ways
+
+Staged rollout ?
+g 14 20 66 90
+s 14 104 66 6
+g 90 20 66 90
+s 90 92 66 18
+g 166 20 66 90
+s 166 65 66 45
+s 242 20 66 90
+t 47 128 1 %
+t 123 128 10 %
+t 199 128 50 %
+t 275 128 everyone
+t 160 162 If something breaks, few people feel it
 `;
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const words = (x, y, label, cls = "") => { const l = label.split("^"); return l.map((s, i) => `<text class="${cls}" x="${x}" y="${y + (i - (l.length - 1) / 2) * 15 + 4}">${esc(s)}</text>`).join(""); };

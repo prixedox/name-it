@@ -59,7 +59,7 @@ Tweening|interpolation
 Albedo|albedo map
 Touch target|touch target size
 Component|reusable component
-Cross-platform|cross-platform development
+Cross-platform|cross-platform development,cross-platform app
 Idempotency|idempotency key
 Foreign key|foreign key constraint
 SQL query|query
