@@ -165,6 +165,8 @@ export function matches(input, term) {
     a === b || a === b + "s" || a + "s" === b || (b.length >= 6 && !opposite(a, b) && distance(a, b) <= (b.length >= 11 ? 2 : 1)));
 }
 
+/** Is it a name of the word without a typing mistake? */
+export const spelled = (input, term) => { const a = norm(input.trim().replace(/^(?:an?|the)\s+/i, "")); return [term.term, ...term.aka, ...term.also].map(norm).some((b) => a === b || a === b + "s" || a + "s" === b); };
 export function mentions(text, term) {
   const hay = norm(text);
   return [term.term, ...term.aka].some((w) => {
@@ -175,9 +177,11 @@ export function mentions(text, term) {
 }
 
 /** Only what plain code can judge reliably. The rest is left to the learner as questions. */
+/** The word with a small typing mistake somewhere in a text, by the same rule as a typed answer. */
+const nearly = (text, term) => { const list = text.split(/[^\p{L}\p{N}-]+/u), n = term.term.replace(/ \([^)]*\)/, "").split(" ").length; return list.some((_, i) => matches(list.slice(i, i + n).join(" "), term)); };
 export function checkPrompt(text, term) {
   return [
-    { ok: mentions(text, term), label: `uses "${term.term.replace(/ \(.*\)/, "")}"` },
+    { ok: mentions(text, term) || nearly(text, term), label: `uses "${term.term.replace(/ \(.*\)/, "")}"` },
     { ok: text.trim().split(/\s+/).length >= 8, label: "has enough detail (8 words or more)" },
   ];
 }
@@ -253,12 +257,19 @@ export function suggest(text, terms, field, taken = new Set()) {
   for (const [t, s] of best) sum.set(t, (sum.get(t) ?? 0) + s);
   return [...sum].filter(([t]) => t.area === field && !taken.has(t.id)).map(([t, s]) => [t.id, s * (1 + 0.2 * t.use)]).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([id]) => id);
 }
-/** Dictionary words that an AI listed as "- Term: meaning". Only the beginning of a line counts, because many terms are also everyday words. */
+/** Dictionary words that an AI listed, in a list, a table or as headings. Only the beginning of a line counts, because many terms are also everyday words. After a heading such as "Professional terms" only the rest counts, so "Scope:" in the prompt itself does not. */
 export function listed(text, terms) {
   const names = new Map(terms.flatMap((t) => [t.term.replace(/ \([^)]*\)/, ""), ...t.aka].map((n) => [norm(n), t.id])));
-  const starts = text.split("\n").map((line) => line.replace(/^[\s>|#*•–-]*(?:\d+[.)]\s*)?[*_`"“]*/, "").match(/^(.{2,60}?)[*_`"”]*\s*(?::|\||\(|\s[–—-]\s|–|—)/)?.[1]);
-  return [...new Set(starts.flatMap((n) => { const id = n && (names.get(norm(n)) ?? names.get(norm(n).replace(/s$/, ""))); return id ? [id] : []; }))];
+  const find = (n) => names.get(norm(n)) ?? names.get(norm(n).replace(/s$/, "")), lines = text.split(/\r?\n/);
+  const from = lines.findLastIndex((l) => l.length < 90 && /\b(terms|vocabulary|glossary)\b/i.test(l) && !/^\s*\|?\s*terms?\s*[|\t]/i.test(l));
+  const read = (part) => [...new Set(part.flatMap((line) => {
+    const row = line.replace(/^[\s>|#*•–-]*(?:\[[ x]\]\s*|\d+[.)]\s*)?[*_`"“‘]*/i, ""), name = row.match(/^(.{2,60}?)[*_`"”’]*\s*(?:[:|(\t→=]|\s[–—-]\s|–|—|$)/)?.[1] ?? "";
+    const ids = [name, ...name.split(/\s*[/,]\s*/)].map(find).filter(Boolean); return ids.slice(0, 1);
+  }))];
+  const after = read(lines.slice(from + 1)); return after.length ? after : read(lines);
 }
+/** The dictionary is English. A text with few words that it knows is probably in another language. */
+function english(text, terms) { const { places } = indexOf(terms), all = words(text); return all.length < 4 || all.filter((w) => places.has(stem(w))).length / all.length > 0.5; }
 /** Look through a real prompt: vague words, dictionary words already used, and the fields it may be about. */
 export function review(text, terms, vagueRows) {
   const vague = vagueRows.flatMap(([pattern, question, ids]) => {
@@ -266,7 +277,7 @@ export function review(text, terms, vagueRows) {
     return found.length ? [{ found, question, ids }] : [];
   });
   const used = terms.filter((t) => nameRe(t).test(text)).map((t) => t.id);
-  return { vague, used, taken: new Set([...used, ...vague.flatMap((v) => v.ids)]), fields: fieldsOf(text, terms) };
+  return { vague, used, taken: new Set([...used, ...vague.flatMap((v) => v.ids)]), fields: fieldsOf(text, terms), english: english(text, terms) };
 }
 
 /** Find the proper word from a plain-language description. `only` limits the answers to some of the words. */

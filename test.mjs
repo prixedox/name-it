@@ -258,6 +258,7 @@ test("prompt review", () => {
   const fit = suggest("Make the combat more satisfying. The page jumps when the image loads.", TERMS, "frontend", r.taken);
   assert.ok(fit.includes("frontend/layout-shift") && fit.length <= 6 && fit.every((id) => id.startsWith("frontend/")), fit.join());
   assert.ok(!suggest("The page jumps when the image loads.", TERMS, "frontend", new Set(["frontend/layout-shift"])).includes("frontend/layout-shift"));
+  assert.deepEqual(["Zrychli mi prosím tu stránku, je pomalá a skáče", "refactor OrderRepository.cs to use EF Core IQueryable instead of raw SqlConnection", "Make it better"].map((x) => review(x, TERMS, VAGUE).english), [false, true, true]);
   const ok = review("Add hitstop of 80 ms on sword hits.", TERMS, VAGUE);
   assert.deepEqual([ok.vague.length, ok.used], [0, ["feel/hitstop"]]);
   assert.ok(!review("Put them each in a row", TERMS, VAGUE).used.includes("sound/leitmotif"));
@@ -265,6 +266,8 @@ test("prompt review", () => {
 test("the word list in an answer of an AI", () => {
   const answer = "Here is the scope of your card:\n\nFinal prompt: add a toast.\n\n- **Hitstop**: a short freeze\n* Layout shift: content jumps\n3. Coyote Time – late jumps\n| Knockback | pushes away |\n- `Skeleton screens` (loading)\n- Hitstop: again\n- Unknown thing: no";
   assert.deepEqual(listed(answer, TERMS), ["feel/hitstop", "frontend/layout-shift", "feel/coyote-time", "feel/knockback", "ui/skeleton-screen"]);
+  const both = ["frontend/layout-shift", "ui/skeleton-screen"];
+  for (const text of ["Term\tMeaning\nLayout shift\tx\nSkeleton screen\ty", "| Term | Meaning |\n|---|---|\n| **Layout shift** | x |\n| Skeleton screen | y |", "### Layout shift\nx\n### Skeleton screen\ny", "- [ ] Layout shift / CLS → x\r\n- [x] Skeleton screens = y", "Scope: one page\nContext: shop\n\n**Professional terms used:**\n- Layout shift\n- Skeleton screen"]) assert.deepEqual(listed(text, TERMS), both, text);
   assert.deepEqual(listed("The card should have a toast and a good scope.", TERMS), []);
 });
 test("prompt check", () => {

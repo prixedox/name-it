@@ -9,6 +9,8 @@ end finish last stop
 big large huge
 small tiny little mini short
 bad worse poor
+undo revert rollback restore
+deploy deployment release publish
 delete remove erase
 buy purchase order shop
 money cash cost price pay

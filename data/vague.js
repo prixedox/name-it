@@ -47,4 +47,6 @@ export const VAGUE = [
 ["accurate|accurately|reliable|reliably|trustworthy", "How many mistakes in 100 are acceptable, and which kind of mistake is worse?", ["ml/precision", "ml/recall", "aiapps/golden-dataset", "aiapps/evals"]],
 ["asap|as soon as possible|soon|urgent|urgently|when you can", "By which day and hour, and what can be left out to make it?", ["product/milestone", "product/prioritization", "product/mvp"]],
 ["latest|up to date|up-to-date|newest", "From which date, and which source should be checked?", ["prompting/knowledge-cutoff", "prompting/grounding", "prompting/fact-checking"]],
+["blurry|blurred|blurry background", "What must stay sharp, and how soft is the rest?", ["image/depth-of-field", "image/bokeh", "image/aperture"]],
+["old movie|old film|old photo|vintage|film noir", "Which years, black and white or colour, and how much damage in the picture?", ["image/film-grain", "image/monochrome", "image/chiaroscuro", "image/style-reference"]],
 ];

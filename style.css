@@ -1,6 +1,6 @@
 @font-face { font-family: "Bricolage Grotesque"; src: url(fonts/bricolage.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
 @font-face { font-family: "Instrument Sans"; src: url(fonts/instrument.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
-:root { --bg:#f1f3f8; --card:#fff; --ink:#141a2b; --mute:#5b647a; --line:#cbd1de; --soft:#e3e7f0; --blue:#1747c9; --red:#c2321e; --bluebg:#e4eafc; --on:#fff; --green:#0b7a45; --greenbg:#e0f4e8; --redbg:#fdeae6; --tone:var(--blue); --tint:var(--bluebg); }
+:root { --bg:#f1f3f8; --card:#fff; --ink:#141a2b; --mute:#5b647a; --line:#cbd1de; --soft:#e3e7f0; --blue:#1747c9; --red:#b52c1a; --bluebg:#e4eafc; --on:#fff; --green:#0b7a45; --greenbg:#e0f4e8; --redbg:#fdeae6; --tone:var(--blue); --tint:var(--bluebg); }
 @media (prefers-color-scheme: dark) { :root { --bg:#10131c; --card:#191e2b; --ink:#e9ecf5; --mute:#a0a9be; --line:#3a4256; --soft:#262d3d; --blue:#8fabff; --red:#ff8d7a; --bluebg:#1c2747; --on:#10131c; --green:#5fd698; --greenbg:#14321f; --redbg:#3d1d1a; } }
 [data-tone=ai] { --tone:#6a35d9; --tint:#eee8fd; } [data-tone=games] { --tone:#0b7a45; --tint:#e0f4e8; } [data-tone=web-and-apps] { --tone:#1747c9; --tint:#e4eafc; }
 [data-tone=engineering] { --tone:#006a84; --tint:#dcf1f7; } [data-tone=other-jobs] { --tone:#ad4700; --tint:#fdebdc; } [data-tone=home-and-hobbies] { --tone:#b01f74; --tint:#fbe5f1; }
