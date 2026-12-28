@@ -4,7 +4,7 @@ import { VAGUE } from "./data/vague.js";
 import { PAIRS, pairsOf } from "./data/pairs.js";
 import { near } from "./data/near.js";
 import { SETS } from "./data/groups.js";
-import { countToday, logAnswer, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, matches, picture, review, search, secondsFor, stepsFor, unsorted } from "./core.js";
+import { countToday, logAnswer, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, listed, matches, picture, review, search, secondsFor, stepsFor, suggest, unsorted } from "./core.js";
 import { MINUTES } from "./data/areas.js";
 import { setupPage } from "./setup.js";
 import { mount } from "./demos.js";
@@ -235,17 +235,26 @@ function improve() {
   <form id="improve"><label for="p">Your prompt</label><textarea id="p" rows="6" placeholder="Make the combat feel better and the page more modern">${esc(draft)}</textarea><button class="btn">Check my prompt</button></form><p class="note">It is checked in your browser and not sent anywhere.</p><div id="review" tabindex="-1"></div>`);
   if (draft) drawReview();
 }
+/** Words from one field. Those already ticked stay when the field changes. */
+function drawFit(field, taken = review(draft, TERMS, VAGUE).taken) {
+  const list = document.querySelector("#fit"), keep = [...list.querySelectorAll(":checked")].map((x) => x.value);
+  list.innerHTML = [...keep, ...suggest(draft, TERMS, field, new Set([...taken, ...keep]))].map(choice).join("") || "<li>No word of this field fits. Try another field.</li>";
+  list.querySelectorAll("input").forEach((x) => { x.checked = keep.includes(x.value); });
+}
 function drawReview() {
-  const r = review(draft, TERMS, VAGUE), any = r.vague.length + r.fit.length;
+  const r = review(draft, TERMS, VAGUE), likely = r.fields.slice(0, 6);
   document.querySelector("#review").innerHTML = `${r.vague.length ? `<h2>Vague words</h2>${r.vague.map((v) => `<section class="vague-item"><h3>${v.found.map((w) => `<s>${esc(w)}</s>`).join(" ")}</h3><p>${esc(v.question)}</p><ul class="choices">${v.ids.map(choice).join("")}</ul></section>`).join("")}` : `<h2>No vague words found</h2><p>Check yourself: could someone else tell when it is done?</p>`}
-  ${r.fit.length ? `<h2>These may fit too</h2><ul class="choices">${r.fit.map(choice).join("")}</ul>` : ""}
+  <form id="field"><fieldset><legend>What is it about?</legend><p class="note">This is a guess. Tap the right field to get better words.</p>${likely.map((id, i) => `<label class="chip"><input type="radio" name="field" value="${id}" ${i ? "" : "checked"}><span>${esc(area(id).name)}</span></label>`).join("")}<select name="other" aria-label="Another field"><option value="">Another field…</option>${AREAS.filter((x) => !likely.includes(x.id)).map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select></fieldset></form>
+  <h2>Words that may fit</h2><ul class="choices" id="fit"></ul>
   ${r.used.length ? `<h2>Precise words you already use</h2><p class="wordlist">${r.used.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}
-  <h2>Next</h2><p>${any ? "Tick the words that match what you mean. Then let the AI ask you for the missing details." : "Let the AI ask you for the missing details."}</p><p class="row"><button class="btn" type="button" data-act="ask-ai">Copy request for the AI</button>${any ? `<button class="btn quiet" type="button" data-act="learn">Practise ticked words</button>` : ""}</p><p id="done" role="status"></p>`;
+  <h2>Next</h2><p>Tick the words that match what you mean. Then let the AI ask you for the missing details.</p><p class="row"><button class="btn" type="button" data-act="ask-ai">Copy request for the AI</button><button class="btn quiet" type="button" data-act="learn">Practise ticked words</button></p><p id="done" role="status"></p>
+  <form id="reply"><h2>Back from the AI?</h2><label for="r">Paste its last answer. Its professional words go to your practice.</label><textarea id="r" rows="4"></textarea><button class="btn quiet">Find the words</button><div id="found" role="status"></div></form>`;
+  drawFit(likely[0], r.taken);
 }
 const ticked = () => [...document.querySelectorAll("[name=use]:checked")].map((x) => x.value).filter((v, i, a) => a.indexOf(v) === i);
 function aiRequest() {
   const words = ticked().map((id) => byId.get(id));
-  return `Rewrite my prompt so that it is precise. Do not do the task yet.\n\n<prompt>\n${draft}\n</prompt>\n\n${words.length ? `I mean these terms:\n${words.map((t) => `- ${t.term}: ${t.def}`).join("\n")}\n\n` : ""}First ask me up to 5 short questions about what is missing: numbers, limits, examples, and how we check that it is done. Then write the final prompt, and list the professional terms you used with a one-line meaning for each.`;
+  return `Rewrite my prompt so that it is precise. Do not do the task yet.\n\n<prompt>\n${draft}\n</prompt>\n\n${words.length ? `I mean these terms:\n${words.map((t) => `- ${t.term}: ${t.def}`).join("\n")}\n\n` : ""}First ask me up to 5 short questions about what is missing: numbers, limits, examples, and how we check that it is done. Then write the final prompt, and after it list the professional terms you used, one per line, as "- Term: meaning".`;
 }
 let duel = null, sprint = null, desk = null;
 const shuffled = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
@@ -410,11 +419,17 @@ document.addEventListener("submit", (e) => {
   if (f.id === "find") { const v = f.querySelector("input").value.trim(); location.hash = `#/find/${encodeURIComponent(v)}`; return; }
   if (f.id === "note") { const v = f.querySelector("textarea").value.trim(), id = f.dataset.id; if (v) state.notes[id] = v; else delete state.notes[id]; save(); document.querySelector(".remember").outerHTML = remember(byId.get(id)); f.querySelector("#noted").textContent = v ? "Saved." : "Removed."; return; }
   if (f.id === "improve") { draft = f.querySelector("textarea").value.trim(); if (draft) { drawReview(); document.querySelector("#review").focus(); } }
+  if (f.id === "reply") {
+    const ids = listed(f.querySelector("textarea").value, TERMS), add = ids.filter((id) => !state.cards[id] && !state.picked.includes(id)); state.picked.push(...add); save();
+    f.querySelector("#found").innerHTML = ids.length ? `<p>${add.length ? `${add.length} added to your next practice.` : "You are already learning these."}</p><p class="wordlist">${ids.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : "<p>No list of known words found. Paste the answer that ends with the professional terms.</p>"; return;
+  }
   if (f.id === "type") { const v = f.querySelector("input").value.trim(); if (e.submitter?.name === "dunno") return answer(false, ""); if (v) answer(matches(v, session.t), v, true); }
   if (f.id === "write") { const v = f.querySelector("textarea").value.trim(); if (e.submitter?.name !== "skip" && !v) return; session.draft = e.submitter?.name === "skip" ? "" : v; if (session.draft) { session.drafts.set(session.t.id, v); state.mine[session.t.id] = v; save(); } session.i++; step(); }
 });
 document.addEventListener("input", (e) => { if (e.target.id === "q") { dict.q = e.target.value; drawDictionary(); } });
 document.addEventListener("change", async (e) => {
+  if (e.target.name === "field") { e.target.form.other.value = ""; return drawFit(e.target.value); }
+  if (e.target.name === "other" && e.target.value) { e.target.form.querySelectorAll("[name=field]").forEach((x) => { x.checked = false; }); return drawFit(e.target.value); }
   if (e.target.id !== "import" || !e.target.files[0]) return;
   let s; try { s = JSON.parse(await e.target.files[0].text()); } catch { /* reported below */ }
   const ok = valid(s); if (ok) { state = clean(s); save(); settings(); }

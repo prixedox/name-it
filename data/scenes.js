@@ -739,6 +739,830 @@ fitness|Give me a gym program. I am 45 and go three times a week for an hour. I 
 -fitness/cadence|Steps per minute matter for runners. They do not make you lift more.
 -fitness/taper|You have no race to rest for, and doing less will not help.
 =Write a 12 week gym program for a healthy 45 year old, 3 days a week, 60 minutes. Of 4 moves a day, at least 3 are a compound exercise. Write sets and reps for each. Stop with 2 reps in reserve. Progressive overload: add 2.5 kg when I reach the top number twice. A trainer checks my technique in week 1. I see a doctor if something hurts.
+
+feel|A girl with an umbrella is the hero of my 2D game. When she touches three bees, she loses all five hearts in half a second. Many people do not even notice that something stung her.
++feel/invincibility-frames|After one sting she is safe for a moment, so three bees cannot kill her.
++feel/hit-reaction|She jerks back and closes her eyes, so everybody sees that something stung her.
++feel/screen-shake|A tiny movement of the picture tells the player that a heart is gone.
+-feel/crosshair|The girl does not aim at anything. She only touches the bees.
+-feel/terminal-velocity|She does not fall. A speed limit for falling does not stop the stings.
+-feel/muzzle-flash|There is no gun in this game, only an umbrella and bees.
+=Fix the damage from bees in my 2D game. The girl has 5 hearts and one sting takes 1. After a sting give her invincibility frames for 1 second and let her blink during that time. Add a hit reaction of 200 ms: she leans back and closes her eyes. Add a screen shake of 4 pixels for 150 ms, with a switch to turn it off. Test: she stands in three bees for half a second and loses exactly 1 heart.
+
+feel|The pistol of my space pirate is like a toy from a cereal box. You do not know where the shot will go. It also shoots as fast as you can click, so everybody just clicks like mad.
++feel/crosshair|A small mark on the screen shows where the shot will go.
++feel/recoil|The pistol kicks back after each shot, so it stops feeling like a toy.
++feel/muzzle-flash|A short light at the end of the pistol makes each shot visible and strong.
++feel/cooldown|A short wait between two shots ends the mad clicking.
+-feel/ledge-magnetism|This pulls a jumping player to a platform. The pirate's problem is his pistol.
+-feel/quick-time-event|The pirate shoots whenever he wants. No button appears that he must press.
+-feel/air-control|Steering during a jump does not change how the pistol feels.
+=Make the pistol in my space pirate game feel real. Show a crosshair where the shot will land. Add recoil: the pistol jumps up by 3 degrees and returns in 150 ms. Add a muzzle flash of 50 ms, soft enough not to hurt the eyes. Set a cooldown of 0.3 seconds between shots, also when the player clicks faster. Put all numbers in one settings file. Test: 20 fast clicks in 3 seconds give at most 11 shots.
+
+design|In my farm game everybody is a millionaire by day 10. After that there is nothing left to buy, and people stop playing. I want them to stay until day 40.
++design/sink-and-faucet|Too much money comes in and too little goes out. Compare both sides.
++design/progression|New animals, fields and tools must open slowly, so day 20 still brings something new.
++design/diminishing-returns|The tenth cow should bring less than the first, so money does not explode.
+-design/fog-of-war|Hiding a part of the map does not make anybody less rich.
+-design/matchmaking|Players work on their own farm. Nobody needs an opponent of equal skill.
+-design/telegraphing|A warning before an attack is for fights. Here the problem is money.
+=Repair the economy of my farm game. Players have a million coins on day 10 and nothing to buy. First make a sink and faucet table: every way to earn coins and every way to spend them, per day. Use diminishing returns: each further cow brings 10 percent less than the one before. Plan the progression to day 40, with one new thing to buy every 4 days. Then calculate the coins of an average player on days 10, 20, 30 and 40. The player must always be able to afford something, but never everything.
+
+design|In my castle game you can drop the only key into the lake. Then you walk around for an hour and can never get out. People also complain that they run through the same empty corridors six times.
++design/soft-lock|The key is lost, the game goes on, and the player can never win.
++design/backtracking|Six walks through the same empty corridors are too many, so the way needs shortcuts.
++design/greyboxing|Test the new corridors with plain boxes before anybody draws a stone wall.
+-design/critical-hit|A lucky strong blow belongs to fights. Here people are stuck without a key.
+-design/loot-table|The key must always be there. Its place cannot depend on chance.
+-design/power-creep|No new item makes old ones useless. The only key is in the lake.
+=Improve the castle level of my game. First find every soft lock: list each item that the player can lose and what happens then. The key must return to its first place 10 seconds after it falls into the lake. Reduce backtracking: add shortcuts, so nobody passes the same corridor more than twice. Build the new plan by greyboxing, only with simple boxes, and let 5 people walk through it before we add art. Goal: all 5 get out within 20 minutes, even after they drop the key.
+
+visuals|The 3D kitchen in my cooking game looks like plastic. The steel pot, the wooden table and the tiles all shine in the same way. The plates seem to float above the table.
++visuals/pbr-material|Steel, wood and tiles each get real surface values, so they stop looking like plastic.
++visuals/roughness|The pot reflects clearly and the wood only softly. This one value makes the difference.
++visuals/ambient-occlusion|A soft dark area under each plate puts it firmly on the table.
+-visuals/sprite-sheet|This stores flat pictures of a movement. The kitchen is made of 3D models.
+-visuals/parallax|Layers at different speeds give depth to flat scenes. This kitchen is already 3D.
+-visuals/nine-slice-scaling|This stretches flat frames and buttons. It does nothing for a steel pot.
+=Make my 3D kitchen look real. Give the steel pot, the wooden table and the wall tiles each its own PBR material. Suggest the roughness for each one on a scale from 0 to 1, for example 0.2 for the pot and 0.7 for the wood. Turn on ambient occlusion, so the plates have a soft shadow where they touch the table. Keep at least 60 fps on my laptop. Show a picture before and after from the same place. Test: 5 people name all three materials without help.
+
+visuals|I am drawing a flat 2D game about an old steam train at night. The hills behind it move exactly as fast as the trees in front, so it looks like wallpaper. The lamps do not seem to be on, and nothing comes out of the chimney.
++visuals/parallax|Far hills must move slower than near trees. Then the wallpaper gets depth.
++visuals/bloom|A soft glow around the lamps shows that they are on.
++visuals/particle-system|Many small moving clouds give the chimney its steam.
+-visuals/shadow-acne|These are ugly stripes in computed 3D shadows. A flat 2D game has none.
+-visuals/z-fighting|This flicker comes from two 3D surfaces in one place. The train is flat.
+-visuals/subsurface-scattering|Light inside skin or wax is for realistic 3D models, not for flat hills.
+=Improve the night scene in my 2D train game. Use parallax with 4 layers: trees at 100 percent of the speed, fences at 70, hills at 30 and the moon at 0. Add bloom only to the 6 lamps, so the rest of the night stays dark. Make steam with a particle system: 20 new clouds per second, each lives 2 seconds, grows and fades. Allow at most 60 clouds at once. Goal: 60 fps on a five year old phone. Show me how to turn each effect off and compare.
+
+ui|Our site offers 900 flats for rent. People want two rooms, a balcony and at most 18,000 crowns a month, but they must look through everything. After each flat they land at the start again.
++ui/faceted-filters|People combine rooms, balcony and city part, and see how many flats remain.
++ui/range-slider|The rent goes from one number to another, so two handles fit well.
++ui/list-detail-view|The flat opens next to the list, so nobody lands at the start again.
+-ui/confirmation-dialog|Looking at a flat is not dangerous. An extra question only slows people down.
+-ui/drag-and-drop|Nobody needs to move the flats around. People need to find one.
+-ui/command-palette|Visitors come once to find a flat. They will not learn keyboard commands.
+=Redesign the search on our site with 900 flats. Add faceted filters for rooms, balcony and city part, and show the number of flats next to each choice. Use a range slider for the rent, from 5,000 to 60,000 crowns, with two fields for typing the exact numbers. On a computer use a list-detail view: the list stays on the left and the flat opens on the right. On a phone, Back returns to the same place in the list. Test: 5 people find a flat with two rooms, a balcony and rent up to 18,000 crowns in one minute.
+
+ui|My app for the heating at home shows 40 settings on one screen. My father needs only three of them. He turns on the holiday program and then calls me, because nothing tells him that it worked.
++ui/progressive-disclosure|Father sees his three settings first. The other 37 wait behind one button.
++ui/toggle-switch|The holiday program is on or off, and one look must show which.
++ui/toast|A short message says that the change worked, so father does not have to call.
+-ui/carousel|Swiping through 40 settings one by one would hide the three that he needs.
+-ui/infinite-scroll|There are exactly 40 settings. An endless list makes them harder to find.
+-ui/hero-section|A big opening picture is for a website that sells something, not for heating.
+=Simplify the main screen of my heating app for my father, aged 74. Use progressive disclosure: show only temperature, night mode and holiday program, and put the other 37 settings behind a button called More settings. Make the holiday program a toggle switch with the word On or Off next to it. After the heating really accepts a change, show a toast for 5 seconds: Holiday program is on. If it fails, show an error that stays. Test: father does 3 tasks in 2 minutes without calling me.
+
+ui|Our gardeners open the task app outside, with gloves on and the sun on the phone. They often hit the wrong button. The thing they do all day, adding a finished job, is a tiny plus in the top corner, next to seven other icons.
++ui/touch-target|A finger in a glove needs a much bigger area than a tiny icon.
++ui/floating-action-button|Adding a finished job is the main action, so it stays near the thumb.
++ui/overflow-menu|The seven less important icons go behind one button and leave more room.
+-ui/hover-state|A phone has no mouse pointer that could rest over a button.
+-ui/tooltip|A small hint needs a resting mouse. Gardeners tap with gloves.
+-ui/drag-and-drop|Pulling small things across the screen in gloves is even harder than tapping.
+=Redesign the main screen of our task app for gardeners who wear gloves. Make every touch target at least 64 x 64 dp, about 1 cm, with 16 dp between two of them. Put a floating action button with the text Add job at the bottom right. Move the other 7 icons into one overflow menu, each with a word next to it. Use dark text on a light background, so it can be read in the sun. Test outside with 4 gardeners in gloves: each adds 10 jobs with at most 1 wrong tap.
+
+look|I made the paper menu for my bistro in Word. It has five kinds of letters, and every photo and price starts somewhere else. It looks like an ad from 1995.
++look/font-pairing|Two kinds of letters that fit together replace the five that fight.
++look/grid|Invisible columns give every photo and price a fixed place.
++look/alignment|All prices end on one line, so the guest can compare them.
+-look/dark-mode|This is a paper menu. Nobody can switch it to a night version.
+-look/micro-interaction|Paper does not react when a guest touches a dish.
+-look/reduced-motion|Nothing on a printed page moves, so there is no movement to reduce.
+=Redesign the printed menu of my bistro, two A4 pages with 24 dishes. Suggest one font pairing: one typeface for headings and one for dishes, both free and with Czech letters. Put everything on a grid with 3 columns and margins of 15 mm. Use the same alignment everywhere: dish names on the left, prices on the right. Keep every dish, price and allergen number exactly as it is, and I will check them before printing. Test: 5 guests find the price of the soup within 5 seconds.
+
+look|My blog about bees is tiring to read. On a big monitor the text goes from one side to the other, and the rows almost touch. Links, warnings and buttons are all the same bright orange.
++look/line-length|Text across the whole monitor is too wide. The eye loses the next row.
++look/line-height|The rows almost touch, so they need more space between them.
++look/accent-colour|Orange stays only for the most important thing, so it is noticed again.
++look/semantic-colors|Warnings need their own fixed colour, so nobody takes them for a link.
+-look/bento-grid|Boxes of different sizes break up a long article about bees.
+-look/glassmorphism|Blurry glass behind long text makes reading even more tiring.
+-look/display-font|Letters made for big titles are hard to read in long articles.
+=Make my blog about bees easy to read. Limit the line length to 65 characters, also on a wide monitor. Set the line height to 1.6 for 18 px text. Keep orange as the accent colour, only for the main button on each page. Make links dark blue and underlined. Define semantic colors for warning, error and success, each with an icon, so the colour is not the only sign. All text needs contrast of at least 4.5 to 1. Test: 5 readers finish a 1,000 word article and point to the warning at once.
+
+frontend|I wrote a shopping list page in React. When I close the browser, the list is gone. When I remove the second item, the note from it jumps to the next one. The number of items at the top is often wrong.
++frontend/local-storage|The list is saved in the browser, so it is still there tomorrow.
++frontend/key-prop|Each item needs its own fixed label, so its note cannot jump to another item.
++frontend/derived-state|Count the items from the list each time. Then the number cannot be wrong.
+-frontend/favicon|The small picture in the browser tab does not save or count anything.
+-frontend/server-side-rendering|The list lives only in this browser. The server knows nothing about it.
+-frontend/container-query|Rules for the size of a box do not bring back a lost list.
+=Fix three bugs in my React shopping list. Save the list to local storage after each change and load it at the start. Give every item a fixed id and use it as the key prop, not the row number. Make the number at the top derived state: count it from the list and do not store it. Test: add 5 items with notes, remove the second, close the browser and open it again. I must see 4 items, the right notes and the number 4.
+
+frontend|On our hotel page the calendar opens behind the big photo. On a phone the price table sticks out and the whole page slides sideways. I also changed the button to green, but it stays blue.
++frontend/z-index|The calendar lies under the photo, so the order of the layers is wrong.
++frontend/overflow|The price table is wider than the phone, and somebody must decide what happens then.
++frontend/specificity|Another rule is stronger than yours, so the button stays blue.
+-frontend/local-storage|Saving data in the browser does not move the calendar above the photo.
+-frontend/memoization|Nothing is calculated twice here. The page only looks wrong.
+-frontend/tree-shaking|Removing unused code makes files smaller, but the table still sticks out.
+=Repair the styles of our hotel page. The calendar must open above the photo: check the z-index and explain which parent creates its own layer. On phones 360 px wide, set the overflow so that only the price table scrolls sideways, not the whole page. My green button stays blue: find the rule with higher specificity and fix it without !important. Change at most 20 lines and explain each change in one sentence. Check at 360, 768 and 1440 px in Chrome, Firefox and Safari.
+
+frontend|The page of our museum stays white for six seconds on a phone. It downloads the map, the quiz and the ticket shop first, even when I only want to see when you open.
++frontend/code-splitting|The quiz and the shop come only when somebody opens them.
++frontend/render-blocking-resource|Some file must arrive before anything is drawn. Find it and move it.
++frontend/largest-contentful-paint|It measures when the main content appears, so you can prove that it got better.
+-frontend/controlled-input|The visitor reads the opening hours and types nothing.
+-frontend/event-bubbling|How a click travels through the page does not make the first view faster.
+-frontend/optimistic-update|Nothing is being saved. The visitor waits for the first view.
+=Make our museum page show the opening hours fast on a phone. Now it is white for 6 seconds. Find every render-blocking resource and tell me which ones can wait. Use code splitting: the map, the quiz and the ticket shop load only when the visitor opens them. Measure the largest contentful paint before and after, on a cheap phone with slow 4G, 5 times each. Goal: under 2.5 seconds. The ticket shop must still work, so buy one test ticket at the end.
+
+backend|People who order our pizza can see on a map where the courier is. Every phone asks our server for the place each second. With 800 hungry people the server can hardly breathe. Later people should also write to the courier.
++backend/websocket|One open line sends the courier's place and later carries messages in both directions.
++backend/polling|Asking every second is the problem now. Slow asking stays only as a reserve.
++security/authorization|Each person may see only the courier who brings their own pizza.
+-backend/cron-job|A task at a fixed hour is for nightly work, not for a moving courier.
+-backend/presigned-url|This opens a private file for a short time. A moving courier is no file.
+-backend/orm|How code reads tables does not reduce 800 questions per second.
+=Change how our pizza map gets the place of the courier. Now 800 phones use polling every second. Replace it with one WebSocket per phone and send a new place every 5 seconds, only when the courier has moved. If the connection breaks, ask every 15 seconds until it is back. Check authorization on the server: a customer sees only the courier with their order, and only until delivery. Tell the couriers what is shared, and share it only during a delivery. Delete the places after 24 hours. Test with 1,600 fake phones.
+
+backend|Our shop asks a delivery company for the shipping price. When their system is down, our customers wait 40 seconds at the till. After a while even pages without any shipping stop working. I do not want to depend on them so much.
++backend/timeout|Forty seconds is far too long. After two seconds the shop must stop waiting.
++backend/circuit-breaker|After several failures the shop stops asking for a while, so other pages keep working.
++backend/error-handling|Somebody must decide what the customer sees when no price comes.
+-backend/graphql|Choosing fields in a question does not help when nobody answers.
+-backend/jwt|This proves who a user is. The delivery company is down, not refusing us.
+-backend/dto|A tidy object for the price is useless when no price arrives.
+=Protect our shop when the delivery company is down. Set a timeout of 2 seconds for each question about a shipping price. Add a circuit breaker: after 5 failures in a row, stop asking for 60 seconds, then try once. Write the error handling: use our fixed price of 99 crowns, tell the customer before payment and write the case into a log. We pay any difference, not the customer. Test: turn off the fake delivery company for 10 minutes. The till must answer within 3 seconds and all other pages must work normally.
+
+backend|Last month we renamed one field in our system and the phone app of 3,000 drivers stopped working. Many of them never install a new one. Next month we have to change how we send addresses.
++backend/api-versioning|Old phones keep the old form of the address, new phones get the new one.
++backend/backward-compatibility|Whatever we change, the app that drivers already have must still work.
++backend/api-contract|A written agreement about every field shows at once that a new name breaks something.
+-backend/cache-stampede|There is no sudden rush of equal work. One field got another name.
+-backend/mutex|No two threads fight for the same data. The app does not know the field.
+-backend/file-upload|Drivers do not send any files. They only read addresses.
+=We must change the address format, but 3,000 drivers use an old app. Write down the API contract first: every field, its type and an example. Use API versioning: version 1 keeps the address as one text, version 2 sends street, city and postcode. Backward compatibility is a must, so no field in version 1 may be renamed or removed. Add automatic tests that compare version 1 with the contract. Count each week how many drivers still use version 1. Switch it off only when it is under 1 percent, after two warnings to those drivers.
+
+data|In our hotel system two receptionists often open the same booking. The one who saves later wipes out the work of the first. Last week somebody also changed a room price and nobody knows who it was.
++data/optimistic-locking|The second person gets a warning before saving, so the first work is not lost.
++data/audit-log|It shows who changed the room price, and what it was before.
++data/timestamp|Every change needs its exact time, or nobody can put the events in order.
+-data/sharding|Splitting the data across servers is for huge systems. One hotel is small.
+-data/star-schema|This shape is good for reports. It does not protect a booking.
+-data/auto-increment|Counting numbers for new rows does not stop two people from overwriting each other.
+=Protect the bookings in our hotel system. Use optimistic locking with a version number: if somebody else saved in the meantime, show both versions and let the receptionist choose. Add an audit log for bookings and room prices: who, what, old value, new value and a timestamp in UTC. Nobody can edit this log, only the manager can read it, and we delete it after 12 months. Tell the staff about it. Test: two people open one booking and both save. The second one must see a warning, and no change may be lost.
+
+data|Every Monday I copy numbers from the till, the web shop and a sheet from our supplier into Excel. It takes four hours. The same order is often there twice, and I only want to know how much each of our three shops sold.
++data/etl-pipeline|A program collects the three sources every night, so nobody copies numbers by hand.
++data/deduplication|The same order comes from two places and must count only once.
++data/aggregation|Thousands of orders become one number per shop and week.
+-data/optimistic-locking|Two people do not edit the same order here. You only read and add up.
+-data/cascade-delete|This removes linked rows by itself. The report must not delete any orders.
+-data/connection-pool|Shared open connections help a busy app, not one report a week.
+=Replace my Monday work in Excel. Build a small ETL pipeline that reads the till, the web shop and the supplier's sheet every night at 2. Only read from the sources and never change them. Do the deduplication by order number, and put unclear cases into a list for me. Then do the aggregation: sales per shop and week, without names of customers. Send me a message if a source is missing. Test: compare the last 4 weeks with my Excel, order by order where the numbers differ. Every difference must have an explanation, because my Excel may be wrong too.
+
+quality|Our automatic checks turn red about every fifth time. Some of them ask a real weather website. We press Run again and then they are green. Nobody trusts them any more, and last week a real mistake got through.
++quality/flaky-test|Red and green without any change in the code. First find these checks.
++quality/mock|A fake weather website gives the same answer every time, so the result stays equal.
++quality/ci-pipeline|The place that runs the checks must stop a red change, not let it through.
+-quality/semantic-versioning|Better version numbers do not make the checks more honest.
+-quality/dead-code|Code that nobody runs cannot turn a check red every fifth time.
+-quality/big-o-notation|The checks are not too slow for big data. Their result is random.
+=About every fifth run of our tests is red for no reason. Run the whole set 50 times on the same code and list every flaky test with its number of failures. Replace the real weather website with a mock that returns 3 fixed answers: sun, storm and error. Keep one separate daily check against the real website. Change the CI pipeline so that nobody can merge a red change. A test that we switch off needs a name and a date for repair, at most 14 days. Goal: 50 runs on the same code with 50 equal results.
+
+quality|I took over a program that calculates bus fares. One function has 900 lines and the same discount is written in six places. Nobody dares to touch it, but from September we need a price for students.
++quality/unit-test|Small checks of today's prices show at once if a change breaks one.
++quality/refactoring|The 900 lines become small parts, while every fare stays the same.
++quality/duplication|One discount in six places means six chances to forget one.
+-quality/memory-leak|The program does not run out of memory. It is only hard to read.
+-quality/blue-green-deployment|A safe switch between two servers does not make 900 lines clearer.
+-quality/distributed-tracing|This follows a request through many services. Here we have one long function.
+=Help me add a student price to an old bus fare program. Go in this order. First write a unit test for each of 40 real fares, with the price that the program gives today. Then find the duplication: the discount is in 6 places, so show me each one and any difference between them. Then do the refactoring in small steps: one function for the discount, no function over 50 lines, and all 40 tests green after every step. Add the student price last, with 5 new tests. Our fare office must confirm the new prices before September.
+
+quality|The big screen in our bus station shows departures all day. In the morning it is quick, by evening it is terribly slow, and around midnight it goes black. When we turn it off and on, it is fine until the next day.
++quality/memory-leak|Slower every hour and fine after a restart: something is kept and never let go.
++quality/profiling|Measure what grows between morning and evening, so nobody has to guess.
++quality/workaround|A planned restart before midnight helps passengers now, while you look for the real mistake.
+-quality/visual-regression-test|The screen looks right in the morning. Comparing pictures does not explain the slow evening.
+-quality/mutation-testing|This checks how good your tests are, not why the screen goes black.
+-quality/acceptance-test|The customer's final check is short. The trouble comes only after many hours.
+=Our departure screen gets slower all day and dies around midnight. I think it has a memory leak. As a workaround, restart it every day at 3:00 and at 21:00, between two departures, and write each restart into a log. Then find the real reason by profiling: save the memory use every hour and compare 8:00 with 20:00. Show me the 3 things that grow most and the code that creates them. Fix one at a time. Test: a copy of the screen runs 72 hours without a restart, and memory grows by less than 5 percent.
+
+security|Somebody wrote a strange comment on the page of our fishing club. Now a window jumps up on everybody who opens it and sends them to a casino. I can delete the comment, but it will happen again.
++security/cross-site-scripting|This is the name of the hole: a comment runs as code for every visitor.
++security/output-encoding|A comment must be shown as plain text, so the browser never runs it.
++security/content-security-policy|A second wall: the browser refuses code that does not come from the club.
+-security/brute-force-attack|Nobody is guessing passwords. The attacker only wrote a comment.
+-security/password-hashing|Safe storage of passwords does not stop code inside a comment.
+-security/denial-of-service-attack|The page is not overloaded. It works and sends people to a casino.
+=Our club page has cross-site scripting in the comments. First hide all comments, old and new, and save a copy of the bad one as proof. Then add output encoding everywhere we show text from users, and search old comments for more code. Then add a Content Security Policy that allows only our own scripts: 3 days in report mode, then really blocking. End all open logins and let admins set new passwords. Test with 5 harmless examples: each must appear as plain text. A security specialist checks it before comments return. Ask today if member data was stolen, because a 72 hour deadline for reporting may apply.
+
+security|Our accountant got an email from the boss: pay 180,000 crowns to a new account today and tell nobody. It looked real and she almost did it. We are 20 people. How do we stop such tricks?
++security/phishing|A false email that looks real is exactly this trick. People must learn its signs.
++security/social-engineering|The hurry, the secret and the boss's name press on a person, not a computer.
++security/separation-of-duties|One person prepares a payment and another approves it, so one mistake is not enough.
+-security/sql-injection|Nobody sent commands to a database. Somebody wrote to a person.
+-security/path-traversal|The attacker did not read files through a changed path. He asked for money.
+-security/encryption-at-rest|Locked files on the disk do not stop somebody from paying a false invoice.
+=Our firm of 20 people got a phishing email that asked for 180,000 crowns. Write a one page rule. Use separation of duties: every payment over 20,000 crowns and every new account number needs two people. The second person calls the boss or the supplier on a number we already know, never one from the email. Plan a 30 minute training about social engineering with 5 invented examples. Nobody is punished for asking or reporting. We keep the email as proof, and our IT specialist checks the mailboxes. If money was sent, call the bank and the police at once.
+
+security|This morning all the files in our dental office have strange names and will not open. A red window wants two bitcoins by Friday. We have the names and x rays of 3,000 patients there. What do I do first?
++security/ransomware|This is the name for a program that locks files and asks for money.
++security/incident-response|The right order matters now: stop the spread, call help, keep proof, then repair.
++security/personal-data|Data of 3,000 patients is locked and maybe stolen, so a legal deadline may apply.
++data/backup-and-restore|Clean copies bring the files back without paying, but only onto clean computers.
+-security/captcha|A test for humans on a website does not open locked files.
+-security/csrf|Nobody misused a browser login. A harmful program is running in the office.
+-security/content-security-policy|This rule protects web pages. The locked files are on office computers.
+=Our dental office was hit by ransomware this morning. Write an incident response checklist for the first 24 hours. Order: unplug network cables and backup drives, turn off Wi-Fi, leave the computers on, take photos of the red window, and call a security specialist and the police. We do not pay or delete anything before they advise us. Personal data of 3,000 patients is locked and may be stolen, so a lawyer must check today what we report within 72 hours and if we must tell the patients. Plan backup and restore last: the specialist checks the copies and puts them only onto clean computers. Say who does each step.
+
+sound|I record a podcast with my uncle at my kitchen table. When he laughs, it crackles. I sound as if I sat in a bathroom, and he is sometimes very quiet and then very loud. Listeners write that they must reach for the volume all the time.
++sound/clipping|His laugh is too strong for the recording and crackles. Prevent this before you record.
++sound/reverb|The empty kitchen sends your voice back, so it sounds like a bathroom.
++sound/compression-audio|It brings his quiet words and his loud ones closer together.
++sound/loudness-normalization|Every episode gets the same level, so listeners can leave the volume alone.
+-sound/leitmotif|A short tune for each person does not make the voices clearer.
+-sound/midi|This stores notes for instruments. You record two people who talk.
+-sound/spatial-audio|Voices flying around the listener do not repair a crackling laugh.
+=Help me get a clean podcast with two voices from my kitchen. To avoid clipping, tell me how to set the recorder so that my uncle's loudest laugh stays 6 dB under the limit. To reduce reverb, suggest 3 cheap changes, such as blankets and a microphone 15 cm from the mouth. Then give me settings for light compression on each voice. Finish with loudness normalization to minus 16 LUFS for every episode. Tell me honestly what cannot be repaired in the old recording. Test: 3 people listen for 10 minutes and nobody touches the volume.
+
+sound|In my game a girl walks over snow, wood and stone, but every step is the same click. After ten minutes it drives you crazy. The river sounds equally strong everywhere, even far away in the village.
++sound/foley|Record real steps on snow, wood and stone, so they match what the player sees.
++sound/pitch-variation|Each step is a little higher or lower, so it stops being the same click.
++sound/attenuation|The river must get weaker with distance and disappear before the village.
+-sound/chord-progression|Steps and water are not music, so no order of chords can help.
+-sound/voice-over|A speaker who explains the scene does not repair the steps.
+-sound/mastering|The last treatment of a finished song does not change steps inside a game.
+=Fix the steps and the river in my game. Give me a foley recording list: 5 steps each on snow, wood and stone, with cheap things I can use at home. Never play the same recording twice in a row. Add pitch variation of up to 5 percent to each step. Set the attenuation of the river: full volume up to 3 m, half at 15 m and silence at 40 m. The village is 60 m away. Test: walk for 10 minutes with headphones, and 3 people must recognise each ground with closed eyes.
+
+sound|I need music for our school quiz. The children think for 30 seconds and a short tune plays again and again, but you can hear a hole each time it starts from the beginning. I also want something for a right and a wrong answer.
++sound/seamless-loop|The end must join the beginning exactly, so the hole disappears.
++sound/tempo|The right speed makes the tune fit exactly three times into 30 seconds.
++sound/stinger|Two very short pieces of music mark the right and the wrong answer.
+-sound/spatial-audio|All children hear one speaker in the classroom. Direction plays no role.
+-sound/voice-stealing|Only one tune plays at a time, so no old sound must make room.
+-sound/foley|Recorded steps and doors belong to a film, not to a quiz tune.
+=Write music for our school quiz that I can play from one laptop. Make a seamless loop of exactly 10 seconds, so it plays 3 times in 30 seconds. Use a tempo of 96 beats per minute and 4 bars with 4 beats. The last note must not ring over the end. Add two stingers of 1 second: a bright one for a right answer and a soft, friendly one for a wrong answer. Nobody should feel laughed at. Do not copy a known song. Test: play it for 5 minutes, and 3 people hear no hole.
+
+threed|I made a 3D model of our oak chair for the web shop. Every edge is as sharp as a knife. The wood picture is stretched on the legs. When customers turn the chair, it swings around one leg like a door.
++threed/bevel|Real wood has slightly round edges that catch the light, not knives.
++threed/uv-unwrapping|The surface must be laid flat correctly, so the wood is not stretched.
++threed/pivot-point|The chair must turn around its middle, not around one leg.
+-threed/motion-capture|Recording a moving person is for characters. A chair does not walk.
+-threed/idle-animation|A chair that breathes or moves by itself would look strange in a shop.
+-threed/blend-shape|This mixes two forms, such as a closed and a smiling mouth. Chairs need none.
+=Help me finish the 3D model of our oak chair in Blender. Add a bevel of 2 mm with 2 segments to all visible edges. Do the UV unwrapping again: put the cuts on the hidden sides, and let the wood lines run along each leg. In a test picture, all squares must stay square. Move the pivot point to the middle of the seat, seen from above, at floor level. Keep the real size of 45 x 50 x 90 cm and stay under 20,000 triangles. Test: turn the chair once around. It must stay in place.
+
+threed|My 3D postman already has bones in his arms and legs. But he stands like a frozen statue when nobody talks to him. When he speaks, his mouth stays closed. When he waves, his arm goes at one speed like a machine.
++threed/idle-animation|Breathing and small moves bring him to life while he waits.
++threed/blend-shape|Saved forms of the mouth let him speak without any bones in the lips.
++threed/animation-curve|The arm needs a slow start and a slow end, not one speed.
+-threed/photogrammetry|This makes a model from photos. The postman already exists and only needs movement.
+-threed/boolean-operation|Cutting shapes out of his body does not make him move.
+-threed/modular-kit|Parts that snap together are for walls and roofs, not for waving.
+=Bring my 3D postman to life in Blender. Make an idle animation of 6 seconds: he breathes, moves his weight and blinks twice. The end must match the start, so it can repeat. Make 5 blend shapes for his mouth: closed, A, E, O and smile, and show me how to mix them while he speaks. Then change the animation curve of the waving arm, with a slow start, a fast middle and a slow end, 1.2 seconds in total. Test: 5 people watch him for 30 seconds, and nobody calls him a machine.
+
+threed|My game needs a small town with 200 houses. I made three by hand and it took me a month. The computer is already slow with 50 copies. The player also gets stuck on every flowerpot and window frame.
++threed/modular-kit|A set of walls, roofs and doors that fit together gives many houses quickly.
++threed/instancing|200 houses can share a few stored parts, so the computer has less work.
++threed/collision-mesh|A plain invisible box around the house lets the player slide past the flowerpots.
+-threed/rigging|Houses do not bend or walk, so they need no skeleton.
+-threed/walk-cycle|The player's steps look fine. He gets stuck on the houses.
+-threed/t-pose|Standing with straight arms is for characters who wait for bones, not for houses.
+=Plan a town of 200 houses for my game. Design a modular kit of 25 parts at most: walls, corners, roofs, doors and windows, all on a 1 m raster. Show how these parts give 12 different houses. Use instancing for equal parts, so the memory holds each part only once. Give every house a simple collision mesh of at most 3 boxes, and let the player pass flowerpots and window frames without touching them. Goal: 60 fps with all 200 houses. Test: walk along every wall for 5 minutes without getting stuck once.
+
+story|My crime story happens in a ski hotel. Everybody guesses on page 20 that the cook did it, and they are right. In the last chapter the detective opens a box with a small key that I never wrote about before. Readers feel cheated.
++story/red-herring|A false clue leads readers away from the cook for a while.
++story/foreshadowing|Small early signs make the end feel fair, not like cheating.
++story/chekhov-s-gun|The key must be seen early, because important things must be shown before their use.
+-story/hero-s-journey|A long trip into an unknown world is not what a closed ski hotel needs.
+-story/bark|Short shouts from guards belong to games, not to a crime story in a book.
+-story/breaking-the-fourth-wall|A cook who speaks to the reader would destroy the tension.
+=Repair the clues in my 200 page crime story. The cook did it. Add two red herrings: one for the ski teacher and one for the owner, each with an innocent explanation later. Add foreshadowing for the cook in 3 places before page 120, never more than one sentence. Treat the small key as Chekhov's gun: show it by page 30, mention it once more, then use it in the last chapter. Give me a table with page, clue and what the reader thinks. Test: 5 readers stop at page 150, and at most 1 is sure about the cook.
+
+story|My novel is about Tomas, a taxi driver. He is good at everything and everybody likes him. My sister says that nothing really happens to him and he is the same man on the last page. His boss Radek is bad just because he is bad.
++story/character-arc|Tomas must be a different man on the last page than on the first.
++story/conflict|Tomas wants something and somebody stands in his way. Then something happens.
++story/antagonist|Radek needs his own good reason to work against Tomas.
+-story/retcon|The novel is not published yet, so you can simply rewrite the old chapters.
+-story/quest-hook|This gives a game player a reason to accept a task. Nobody plays here.
+-story/branching-dialogue|A novel has one path. The reader does not pick answers.
+=My novel about Tomas, a taxi driver, is flat. Suggest 3 versions of a character arc: what he wrongly believes at the start, what it costs him, and what he does differently at the end. Give the main conflict in one sentence: what Tomas wants and why he cannot have it. Make his boss Radek a real antagonist with a goal that he thinks is right. Then list 6 scenes in which Tomas fails or must choose. Keep the city and the names. Test: my sister reads the plan and can say in one sentence how Tomas has changed.
+
+story|My game takes place in a harbour with a lighthouse. The guards shout the same sentence every ten seconds. An old woman asks the player to find her cat, but everybody just walks away from her.
++story/bark|The guards need many short lines that fit the situation, not one sentence.
++story/quest-hook|The player needs a good reason to look for the cat.
++story/backstory|One fact from the old woman's past shows why this cat means so much.
+-story/denouement|The calm part after the end does not help at the start of a task.
+-story/three-act-structure|A plan for a whole story is too big for one shout and one request.
+-story/unreliable-narrator|Nobody tells this story. A narrator who lies does not make the cat interesting.
+=Write lines for my harbour game. For the guards write 24 barks, 6 each for a calm day, rain, a stranger and an alarm. No line over 8 words. The same line may not return within 5 minutes. For the old woman write a quest hook of at most 40 words: the cat carries the key to the lighthouse on its collar, and a ship arrives tonight. Give her a backstory of 3 sentences, but let only one fact appear in her speech. Test: 8 new players meet her, and at least 6 start to look for the cat.
+
+mobile|People open my parking app in the rain and want to pay quickly. They look at a logo for seven seconds, then they must type a long password. On newer phones the Pay button lies under the line at the bottom edge.
++mobile/cold-start|Seven seconds from the first tap is far too long. Measure exactly this time.
++mobile/biometric-login|A finger or a face replaces the long password in the rain.
++mobile/safe-area|The Pay button must stay above the line at the bottom of the phone.
+-mobile/app-store-optimization|This helps new people find the app. These people already have it.
+-mobile/screen-orientation|Turning the phone on its side does not make paying faster.
+-mobile/pull-to-refresh|Dragging a list down loads new things. Here people wait before they see anything.
+=Make paying in my parking app fast. Measure the cold start on 3 older phones, 10 times each. Now it takes 7 seconds, and the goal is under 2. List what runs at the start and what can wait until later. Offer biometric login as a choice, never as a must, and keep the password or PIN as a second way. The finger and face data stay in the phone. Put the Pay button fully inside the safe area on all phones. Always show the price before payment. Test: 5 people pay for one hour of parking within 20 seconds.
+
+mobile|House painters fill in a long order in my app while they stand at the customer's door. When somebody calls them in the middle, everything they wrote is gone. The keys also cover the last field, so they cannot see what they write.
++mobile/app-lifecycle|The app must know when a call pushes it away and save at that moment.
++mobile/process-death|The phone may close the waiting app completely, so the order must be on disk.
++mobile/virtual-keyboard|The keys cover the last field, so the form must move up.
+-mobile/in-app-purchase|The painter writes an order. He buys nothing through the app store.
+-mobile/app-store-listing|A nicer page in the store does not bring back a lost order.
+-mobile/adaptive-icon|The shape of the icon has nothing to do with a lost form.
+=Painters lose orders when somebody calls. Go through the app lifecycle and show me each moment when we must save. Save the draft on the phone 1 second after the last letter and again when the app goes to the background. After process death, open the same order with all fields filled in. When the virtual keyboard opens, keep the active field visible above it. Delete a draft after sending, or after 14 days with a warning. Test: write 12 fields, take a call, close the app from the system and open it again. No letter may be missing.
+
+mobile|After Friday's new version my bird watching app closes by itself on some phones, but never on mine. I got 14 bad reviews over the weekend. I cannot buy 20 phones. What now?
++mobile/crash-report|It shows the phone model and the place in the code where the app closed.
++mobile/emulator|Your computer can play many phone models, so you do not have to buy them.
++mobile/beta-testing|A few bird watchers try the repair on real phones before everybody gets it.
+-mobile/share-sheet|Sending a bird photo to a friend does not explain why the app closes.
+-mobile/splash-screen|A nicer first picture does not stop the app from closing.
+-mobile/home-screen-widget|A small panel among the icons adds more code and repairs nothing.
+=My bird app closes by itself on some phones since Friday. First stop Friday's version in the store. Then read the crash reports that the store already has. Add our own to the next version, with consent and without names or places of birds. Group them by phone model and system version, and show me the top 3. Try to repeat each one in an emulator with the same system version. After the repair, start beta testing with 20 volunteers on at least 8 phone models for 3 days. Release it only if nobody sees the problem. Write a polite answer to the 14 reviews.
+
+cloud|Members of our garden club upload photos to our site and write comments. Every time I put a new version online, all photos and comments are gone. I had to ask people twice to send everything again.
++cloud/object-storage|Photos live in their own place outside the app, so new versions cannot touch them.
++cloud/persistent-volume|The comments are in a database, and its disk must survive each new version.
++data/backup-and-restore|If something still goes wrong, you have copies and need not ask people again.
+-cloud/dns-record|The address of the site works. The photos disappear behind it.
+-cloud/load-balancer|The site does not have too many visitors. It loses its data.
+-cloud/vpn|A private tunnel to the server does not keep photos during a new version.
+=Our garden club site loses all photos and comments with each new version. First copy everything that is there now. Then move the photos to object storage, private by default, and let the site show them to members only. Put the database with comments on a persistent volume that stays when the app is replaced. Set up backup and restore: one copy every night, kept for 30 days in another place. Test on a copy of the site: add 10 photos and 10 comments, release 3 times, then restore one night copy. All 20 must be there each time.
+
+cloud|I rented a web address for my pottery shop, but it still opens an advert of the company that sold it to me. My shop only works under a long ugly link. The browser also warns people that it is not safe.
++cloud/domain-name|Tell the AI exactly which address you rented, where, and until when.
++cloud/dns-record|The address still leads to the seller. This entry must lead to your shop.
++cloud/ssl-certificate|It proves the address is yours and encrypts the connection, so the warning disappears.
+-cloud/horizontal-scaling|More machines do not help when the address leads to another company.
+-cloud/container-registry|A store for packed apps does not connect an address with a shop.
+-cloud/scale-to-zero|Turning the shop off when nobody visits does not remove the warning.
+=My shop runs under a long link, and I want it under my own domain name, hana-pottery.example. Ask me first which company sold me the name and where the shop runs. Then tell me which DNS record to change, with the exact fields, and what must stay so that my email still works. Let me save the old settings first. Next, set up an SSL certificate that renews itself, and send every http visit to https. The change can take up to 48 hours. Nobody enters card data before the warning is gone.
+
+cloud|All orders of our bakery run on one old computer under the stairs. Last winter it died and we wrote orders on paper for two days. The man who set it up has left, and nobody knows how he did it.
++cloud/single-point-of-failure|One old computer stops the whole bakery. Find every part like this.
++cloud/disaster-recovery|You need a tested plan that brings the orders back in hours, not days.
++cloud/infrastructure-as-code|The setup is written in files, so it does not leave with one man.
+-cloud/edge-computing|Servers near visitors around the world do not help one bakery.
+-cloud/multi-tenancy|One system for many firms is not needed. There is only your bakery.
+-cloud/localhost|This is only the name a computer uses for itself. It protects no orders.
+=Our bakery depends on one old computer under the stairs. First copy all its data today and check that the copy opens on another machine. Then list every single point of failure: computer, disk, internet, power and people who know the password. Suggest a new setup for at most 60 euros a month, written as infrastructure as code, so anybody after us can rebuild it. Never put passwords into these files. Write a disaster recovery plan on one page: orders work again within 4 hours, and we lose at most 1 hour of data. Test it twice a year.
+
+prompting|I must give a speech at my sister's wedding on Saturday. Write it for me. The last one you made was so general that it could be about anybody.
++prompting/interview-prompt|The AI knows no stories about your sister, so it must ask you first.
++prompting/context|Who listens, how long you speak and what is private decide what fits.
++prompting/negative-example|You have a bad speech already. Paste it and say what is wrong with it.
+-prompting/structured-output|Fixed fields are for a program that reads the answer. Guests will hear a speech.
+-prompting/knowledge-cutoff|Your sister's stories were never in the training data, before or after any date.
+-prompting/self-consistency|The most frequent of several speeches would be even more general.
+=Help me write a wedding speech for my sister Klara, 3 minutes, at most 400 words. Context: 70 guests, our grandparents sit in front, and her first marriage must not be mentioned. Use this as an interview prompt: ask me 6 questions, one at a time, before you write anything. The old speech below is a negative example, because it has no real event in it. Use only facts from my answers. Check: at least 3 sentences could be about nobody but Klara.
+
+prompting|We want to close our shop on Saturdays. I am sure it is a good idea and my team loves it. Write down why it is right.
++prompting/devil-s-advocate|Everybody already says yes, so somebody must argue against the plan.
++prompting/second-order-effect|Saturday customers may try a rival and then stay there on weekdays too.
++prompting/confidence-level|You see which points are known and which are only a guess.
+-prompting/temperature|More or less random wording does not show if the plan is good.
+-prompting/delimiter|There is one short question here, with no long parts to keep separate.
+-prompting/multimodal-prompt|You need arguments and sales numbers. No picture or sound is part of this.
+=We think about closing our shop on Saturdays. Saturday brings 18 percent of our weekly sales, and two people work that day. First give the 3 best reasons for it. Then play devil's advocate and give the 3 strongest reasons against it. Name one second-order effect for customers and one for staff. Add a confidence level to each point: high, medium or low, and say why. End with a 6 week test and the sales number that would make us open again.
+
+agents|Claude Code has worked on my booking site for three hours. At first it was great, now it forgets what we agreed and repeats old mistakes. I want to continue tomorrow.
++agents/context-rot|Three hours of old text make the answers worse. A fresh session helps.
++agents/handoff-document|Tomorrow's session can read what you agreed and which mistakes to avoid.
++agents/commit|The working code of today is saved before a new session touches it.
+-agents/auto-accept-mode|Changing files without asking does not bring back what it forgot.
+-agents/gitignore|Hiding files from Git does not help the agent to remember decisions.
+-agents/computer-use|Moving a mouse on the screen has nothing to do with a tired session.
+=We stop here, because I see context rot after three hours. Do not start new work. Write a handoff document, HANDOFF.md, of at most 60 lines: what works, what we decided and why, 3 mistakes not to repeat, open problems and the next step. Run the tests and write down the result. Show me the list of changed files, without passwords or keys. After my yes, make one commit. Tomorrow a new session reads the file and tells me the plan in 5 sentences before it changes anything.
+
+agents|An AI should go through our online shop each night and repair dead links. Nobody sits at the computer then. Last month a tool like this deleted half of the menu.
++agents/headless-mode|The agent must run at night without a screen and without anybody typing.
++agents/sandbox|It works in a closed place, so it cannot change the real shop.
++agents/branch|The repairs wait on their own line of work and the menu stays safe.
++agents/diff|In the morning you see each changed line, also if a menu item disappeared.
+-agents/vibe-coding|Taking changes without reading them is how you lose half of a menu.
+-agents/monorepo|You have one shop. Putting several projects together repairs no link.
+-agents/lockfile|It fixes the versions of installed packages. A dead link is not a package.
+=Set up a nightly job at 2:00 that runs the agent in headless mode. It works in a sandbox with a copy of the shop code and no passwords for the live shop. It may only read our public pages and change link addresses, at most 20 a night. It must never delete a menu item. It saves the work on a new branch. At 8:00 I get the diff and a list of old and new links, and only I publish them. If more than 20 links are dead, it stops and reports.
+
+image|I am writing a children's book about a hedgehog called Bodlinka. I need 12 pictures. She looks different in each one, sometimes with a red scarf, sometimes without, and once she was like a photo.
++image/character-sheet|One page with Bodlinka from all sides shows how she must always look.
++image/style-reference|The same sample picture for all 12 pages keeps the colours and lines together.
++image/flat-illustration|Naming one simple drawn style stops the sudden photo look.
+-image/shutter-speed|This is a setting of a real camera. Nobody takes a photo of Bodlinka.
+-image/jump-cut|This skips time in a video. A book has still pages.
+-image/rack-focus|Moving the sharp area works only in film, not on a printed page.
+=First make a character sheet of Bodlinka the hedgehog: front, side, back and 3 faces. She always wears a red scarf and has a white belly. Style: flat illustration with 6 solid colours and no shadows. Wait until I approve it. Then use the sheet and my attached drawing as the style reference for all 12 pages, one page at a time. After each page check 4 things: scarf, belly, body size and colours. Make the page again if one of them is wrong.
+
+image|My photos of tiny earrings for my online shop are yellow, and only half of each earring is sharp. I take them with a phone on the kitchen table.
++image/white-balance|The kitchen lamp makes silver look yellow. This setting makes white look white again.
++image/macro-shot|An earring is about 2 cm, so you must photograph it from very close.
++image/depth-of-field|So close, only a thin slice is sharp. You need the whole earring sharp.
+-image/golden-hour|Evening sun is warm and would make the yellow silver even more yellow.
+-image/dutch-angle|A tilted camera adds tension to a film. The earring stays yellow and half sharp.
+-image/volumetric-light|Beams in fog or dust look dramatic, but they hide small silver details.
+=Write a one page guide for my earring photos with a phone at a window, without the kitchen lamp. Explain how to set the white balance with a sheet of white paper. For each macro shot, tell me how to start close, then move back until the depth of field covers the whole earring, and crop later. Use a small stand and the timer. I will test it on 5 pairs. Check: the paper looks white, and both the hook and the stone are sharp at full size.
+
+aiapps|When people type "warm shoes for snow" in our shop, they get nothing, because we call them winter boots. The product code KX-204 must still work too. And sold out things come first.
++aiapps/embedding|It stores the meaning, so "warm shoes for snow" lands close to winter boots.
++aiapps/hybrid-search|Meaning finds the boots and exact words find the code KX-204.
++aiapps/metadata-filter|A simple rule on stock keeps sold out products away from the top.
+-aiapps/speech-to-text|People type their wishes. There is no voice to turn into words.
+-aiapps/content-moderation|Nobody writes harmful posts here. They only look for boots.
+-aiapps/conversation-memory|One short query about boots needs no facts from earlier chats.
+=Improve the search in our shop with 3,000 products. Create an embedding from the name and description of each product. Use hybrid search, so that both "warm shoes for snow" and the code KX-204 work. Add a metadata filter that shows only products in stock, with a switch to see the rest. Test 60 real queries without customer names, 20 of them codes. Goal: the right product is in the first 5 results for 54 of 60, and first for every code that is in stock. List all misses.
+
+aiapps|Our dental clinic wants a chat helper on the website. Somebody will surely ask it which pills to take, or try to find out things about another patient.
++aiapps/guardrails|The helper needs fixed limits: no advice on pills and no patient details.
++aiapps/red-teaming|Try the nasty questions yourself before a stranger does it on the real site.
++aiapps/escalation|A person in pain must reach the clinic staff, not a chat window.
++aiapps/data-leakage|Details of another patient must never appear, so test for exactly this.
+-aiapps/batch-processing|A visitor waits for an answer now, not for one big run at night.
+-aiapps/cosine-similarity|A score for two lists of numbers does not protect a patient's data.
+-aiapps/quantization|A model that needs less memory can still give bad advice on pills.
+=Build a chat helper for our dental clinic. It says that it is an AI. It answers only about opening hours, prices and how to book. To prevent data leakage it gets no access to patient records and asks for no health details. Guardrails: no diagnosis and no advice on medicine. Escalation: with pain it gives our phone number, and with trouble breathing it says call 112 at once. Before the start do red teaming with 50 tricky questions. A dentist reads all answers. Goal: zero medical advice and zero patient details.
+
+ml|I have 600 photos of apples from our orchard. The computer should say good or rotten. My brother and I have looked at them all, but we do not always agree.
++ml/data-labeling|You two disagree, so you need one written rule for what counts as rotten.
++ml/test-set|Photos that the computer never saw show if it works on new apples.
++ml/data-augmentation|600 photos are few. Turned and darker copies give it more to learn from.
+-ml/clustering|You already know the two groups, good and rotten. Nothing has to be discovered.
+-ml/gradient-boosting|This is strong on tables with columns. You have raw photos.
+-ml/reinforcement-learning|Your photos can get right answers, so no trial with rewards is needed.
+=Train a model that sorts apple photos into good and rotten. We have 600 photos. For data labeling, write a half page rule with 5 example photos. My brother and I label alone, then decide together where we differ. Put 100 photos, 50 of them rotten, into a test set and do not touch them until the end. Use data augmentation only on the other 500: turn, mirror, change brightness. Goal in the test set: at least 45 of the 50 rotten apples are found, and at most 5 good ones are called rotten. Show me all the mistakes. A person still checks apples before sale.
+
+ml|Our model has caught junk emails since 2023. It was great, but now more and more junk comes through. It also throws away real orders from customers.
++ml/model-drift|Junk mail of today looks different from the mails of 2023.
++ml/training-data|The model needs fresh examples of new junk and of real orders.
++ml/false-positive|A real order in the junk folder costs you money, so count these separately.
++ml/decision-threshold|You can choose how sure the model must be before it moves a mail.
+-ml/underfitting|A model that is too simple would have been bad in 2023 as well.
+-ml/clustering|You know the two groups, junk and real. No unknown groups are needed.
+-ml/target-leakage|It worked well on real mail for years, so no input gave the answer away.
+=Our junk filter from 2023 is getting worse. Check for model drift: compare its results on 500 mails from 2023 and 500 from last month. Then build new training data from 4,000 recent mails, with names and addresses removed, and keep them on our server. Train again and keep two sets of 1,000 newer mails, each with 500 real ones. Set the decision threshold on the first set, with at most 1 false positive, then test once on the second. Never delete a mail, only move it to a folder that Jana checks daily. Show old and new results in one table.
+
+ml|Which members of our gym will quit next month? I have a table of 2,000 people and all their visits, and I know who quit last year. The boss wants to understand why the computer names somebody.
++ml/feature-engineering|A raw list of visits says little. "Days since the last visit" says a lot.
++ml/decision-tree|The boss can follow a few yes and no questions on one page.
++ml/validation-set|You need separate members to choose how many questions the model may ask.
+-ml/neural-network|Its many hidden connections cannot tell the boss a simple reason.
+-ml/data-labeling|Your table already says who quit. Nobody has to add answers by hand.
+-aiapps/embedding|You have dates and visits, not texts whose meaning must be compared.
+=Predict which gym members will quit next month. Data: 2,000 members with visits and who quit last year. Replace names with numbers first. Do feature engineering: days since the last visit, visits in the last 30 days, change against the month before. Use only what was known before the month began. Train a decision tree with at most 4 levels on 1,200 members. Choose the depth on a validation set of 400 and test once on the last 400. Show the tree on one page. We only use it to offer help, never to punish anybody.
+
+writing|I must write to our director about moving the office. My text has six pages, and he reads only the first lines on his phone.
++writing/executive-summary|Half a page with the result and the decision you need is what he will read.
++writing/inverted-pyramid|He stops early, so the most important facts must come first.
++writing/topic-sentence|If each paragraph opens with its main idea, he can jump through the rest.
+-writing/clickbait|A tempting title that promises too much would cost you the director's trust.
+-writing/drip-campaign|Automatic mails over weeks are for customers. He needs one text and one decision.
+-writing/hashtag|These words group posts on social media. This is a letter to one person.
+=Shorten my six pages about moving the office to two. Start with an executive summary of at most 80 words: we want to move by 1 September, it costs 600,000 CZK, and we need a yes by 15 May. Order the rest as an inverted pyramid: decision, costs, risks, details. Begin each paragraph with a topic sentence of at most 15 words. Do not add facts or change numbers. Check: the first 5 lines on a phone show the date, the price and the decision.
+
+writing|My page about repairing bikes in Olomouc is nowhere on Google. The few people who come leave at once. They want prices, and I show them the history of our family.
++writing/search-intent|Visitors want a price and a date. The family history answers another question.
++writing/keyword|The page should use the words people type, such as "bike repair Olomouc".
++writing/meta-description|Two lines under the link can show the price before anybody clicks.
+-writing/hashtag|This groups posts on social networks. It does not bring your page up in Google.
+-writing/ghostwriting|Who signs the text is not the problem. The prices are missing.
+-writing/call-out-quote|A big quote from the family story still tells nobody the price.
+=Rewrite my page about bike repair. The search intent is clear: people want the price, the time and the address. Put a table with my 8 real prices at the top and move the family history to its own page. Suggest one main keyword and 3 related ones, and use them naturally in the title and headings. Write a meta description of at most 150 characters with the lowest price. Mark every fact that you do not know. After 8 weeks I compare visits and calls with today.
+
+writing|Write the text for the page of our dog hotel. People are afraid their dog will be sad or get ill there. We have many happy guests, but nobody can see that.
++writing/objection-handling|Answer the two fears openly: a sad dog and an ill dog.
++writing/social-proof|Real words from happy owners calm new owners more than your own praise.
++writing/landing-page|One page with one goal leads a worried owner to book a visit.
+-writing/hedging|"Your dog will probably be fine" makes a worried owner even more afraid.
+-writing/nominalization|"The provision of accommodation" sounds cold. Owners want to hear warm, simple verbs.
+-writing/jargon|Special words from animal care would only confuse a worried owner.
+=Write a landing page for our dog hotel, at most 250 words, with one goal: book a free visit. Audience: owners who leave their dog for the first time. Do objection handling for 2 fears. Sad dog: three walks a day and a daily photo. Ill dog: the vet is 10 minutes away and we call you at once. For social proof use the 3 attached quotes, whose owners agreed in writing. Do not invent quotes or numbers. Check: a new reader finds both answers within 20 seconds.
+
+analysis|In October 10,000 people opened the page of our online course and only 90 bought it. I do not know where we lose them.
++analysis/funnel|It counts how many people are left at each step, from page to payment.
++analysis/conversion-rate|90 of 10,000 is 0.9 percent. You need this number for each step.
++analysis/segmentation|Maybe only phone users give up. One total for everybody hides that.
+-analysis/moving-average|Smoothing the days does not show at which step people leave.
+-analysis/pie-chart|Slices of a circle show shares, not the way from one step to the next.
+-analysis/imputation|You are not missing values. You are missing buyers.
+=Find where we lose visitors of our course page. Data: October, 10,000 visitors, 90 buyers, only anonymous totals from people who accepted tracking. Build a funnel with 4 steps: page, price, form, payment. Give the conversion rate from each step to the next. Then do a segmentation by phone and computer, and by new and returning visitors. Name the one step that loses the most people and 3 possible reasons to test. Check: the last step must show exactly 90 buyers.
+
+analysis|Our shops with more staff sell more. So the boss wants two extra people in every shop. I have the complete numbers for 40 shops.
++analysis/correlation|Staff and sales go up together. That alone does not prove that staff bring sales.
++analysis/confounding-variable|Big shops in busy streets have both more staff and more sales.
++analysis/scatter-plot|40 points, staff against sales, show the link and the strange shops at once.
+-analysis/funnel|There are no steps that customers go through, only two numbers for each shop.
+-analysis/imputation|The numbers are complete, so there are no holes to fill with estimates.
+-analysis/pie-chart|40 thin slices would not show how staff and sales belong together.
+=Check if more staff really bring more sales. Data: 40 shops with staff, monthly sales, floor size and people passing by. Draw a scatter plot of staff against sales and give the correlation. Then test each possible confounding variable: compare only shops of similar size and similar street. Say clearly what this data cannot prove. Finally plan a trial: 2 extra people in 5 shops, chosen by chance from 10 similar ones, for 3 months. Tell me how many extra sales would pay for two wages.
+
+analysis|I asked 30 people in front of our sports centre if the town needs a new swimming pool. 27 said yes. I want to write in the newspaper that 90 percent of the town want it.
++analysis/sampling-bias|People at a sports centre like sport. They do not speak for the whole town.
++analysis/sample-size|30 answers are very few for a sentence about a whole town.
++analysis/confidence-interval|It shows how far the true number may be from 90 percent.
+-analysis/moving-average|You asked once, on one day. There is no line over time to smooth.
+-analysis/waterfall-chart|Nothing grows or falls from a start value here. You have one yes or no question.
+-analysis/cohort-analysis|Nobody is followed over time, so there are no starting groups to compare.
+=Check my claim before I send it to the newspaper. I asked 30 people at the sports centre and 27 want a new pool. Explain the sampling bias in 2 sentences. Calculate the 95 percent confidence interval for 27 of 30, and say why it does not repair the bias. Then write an honest sentence that I may print today. Plan a better survey: sample size of 400, addresses chosen by chance, no names stored, one neutral question that also mentions the cost.
+
+product|About 200 people a month sign up for my language app. Most never finish the first lesson. Those who pay usually leave after two months. What should I do?
++product/activation|The finished first lesson is the moment that counts, and most people never reach it.
++product/churn|It tells you which share of paying people you lose each month.
++analysis/cohort-analysis|Follow the people of each month on their own and see when they stop.
+-product/total-addressable-market|The size of the whole market does not explain why people stop after one lesson.
+-product/gantt-chart|Bars on a time axis plan a project. You do not know the problem yet.
+-product/network-effect|People learn alone in this app. More users do not make lesson one better.
+=Help me keep more people in my language app. About 200 people sign up each month. Activation means that a person finishes lesson 1 within 24 hours. Calculate it for the last 6 months. Do a cohort analysis by month of sign-up and show the monthly churn of paying users. Use user numbers, no names or emails. Then suggest 3 changes to lesson 1, each testable in 2 weeks. Goal: activation goes up by 10 points. Tell me what data is missing before you guess.
+
+product|Our bakery moves to a new building and must open on 30 June. There are electricians, ovens and permits. Everybody thinks that somebody else takes care of it. The last move was six weeks late.
++product/critical-path|Permit, power, ovens, test baking: a delay in this chain moves the opening day.
++product/raci-matrix|One name for each job ends "I thought you did it".
++product/risk-register|Late ovens or a missing permit need a plan and an owner now.
+-product/freemium|A free basic version is a way to sell apps. It does not move ovens.
+-product/kano-model|This sorts product features by how customers feel. You have a move to organise.
+-product/product-market-fit|People already buy your bread. The question is how to open on time.
+=Plan our bakery move with the opening on 30 June. Here is my list of 25 jobs with their length in days. Show the critical path and the last safe start day of each job on it. Make a RACI matrix with exactly one responsible person per job. Write a risk register with the 8 biggest risks, an owner and a plan B. A licensed electrician approves the power before we connect any oven. Keep 10 free days before 30 June. Check: no job is without a name.
+
+product|A dentist ordered a simple website from us. Now he also wants a shop, an app and three languages, all for the same price. We start next week and I do not want to fight with him.
++product/scope-creep|The job grows with every call, but the price stays the same.
++product/specification|One written page says what you will build, before the work starts.
++product/non-goal|Shop and app must be written down as "not now", so nobody expects them.
++product/definition-of-done|Both sides must know when the website is finished and can be paid.
+-product/total-addressable-market|The number of all dentists does not settle what this one gets.
+-product/network-effect|The site does not get better when other dentists have one too.
+-product/sunk-cost-fallacy|You start next week. No past spending pulls you to go on.
+=Help me stop scope creep before we start. The dentist ordered a website with 5 pages for 40,000 CZK. Write a one page specification: pages, one language, 2 rounds of changes, ready in 4 weeks. List each non-goal: shop, app, two more languages, with the note that each can get its own price later. Add a definition of done with 5 points we can both tick. Then write a friendly email of at most 120 words that asks him to confirm the specification before Monday.
+
+office|I must send 240 letters to parents, each with the name of the child and a different amount to pay. In my table first name and last name are in one cell. Some amounts look like 1200.5.
++office/mail-merge|One letter and one table give you 240 letters without copying names.
++office/text-to-columns|It splits "Eva Mala" into two cells, so the letter can say "Dear parents of Eva".
++office/number-format|It turns 1200.5 into 1,200.50 CZK, so every amount looks the same.
+-office/slide-master|This controls the look of a presentation. You are sending letters.
+-office/circular-reference|A formula that needs its own result is an error, not a help.
+-office/goal-seek|You know every amount already. No unknown input has to be found.
+=Explain step by step how to send 240 letters with Word and Excel. First copy the sheet. Use text to columns to split first and last name, and list rows with three names for a check by hand. Set a number format such as 1,200.50 CZK and show me how to keep it in the letter. Then build the mail merge with child, amount and date. I give you 3 invented rows, no real names. Before printing I compare 10 letters with the table and check that there are exactly 240.
+
+office|Our shared folder is chaos. There is contract_final, contract_final2 and contract_new_Eva. Yesterday we sent an old one to a customer. Four people change the same text and nobody sees who changed what.
++office/naming-convention|One rule for file names replaces final, final2 and new_Eva.
++office/version-control|One current file with a history shows which contract is the right one.
++office/track-changes|Everybody sees who changed which sentence, and one person accepts or rejects it.
++office/approval-workflow|Nothing goes to a customer before one named person has said yes.
+-office/conditional-sum|It adds numbers under a condition. Your problem is contract texts.
+-office/freeze-panes|A fixed top row helps in long tables, not with four copies of a contract.
+-office/autofill|Continuing a series of cells does not tell you which contract is valid.
+=Write one page of rules for our contracts, for 4 people. Naming convention: customer, date, topic, for example Novak_2027-03-01_rent. Version control: one file per contract in our shared folder, old states only in its history, no copies. Everybody edits with track changes on. Approval workflow: Eva checks, our lawyer approves new conditions, then Eva sends a PDF. Add a plan for cleaning the folder: move old files to an archive, delete nothing. Test: a new colleague finds the valid contract of 3 customers in one minute each.
+
+office|Every month I add up by hand what each department spent. The table has 3,000 rows. I want to see at once everything over 5,000 crowns. When I scroll down, I do not know which column is which.
++analysis/pivot-table|It adds up 3,000 rows by department in a few clicks.
++office/conditional-formatting|Every amount over 5,000 gets a colour by itself, also next month.
++office/freeze-panes|The top row stays in place, so you always see the column names.
+-office/mail-merge|It makes many letters from one table. You need totals, not letters.
+-office/text-recognition|Your numbers are already in cells, not in a photo or a scan.
+-office/heading-styles|These mark chapters in a document. A table with amounts has none.
+=Help me with an Excel table of 3,000 expenses with the columns date, department, item and amount. Give me clicks, no program code. First, freeze panes so that the top row stays visible. Second, conditional formatting that makes amounts over 5,000 CZK orange. Third, a pivot table with the total per department and month, and how to refresh it when I add new rows. Work on a copy. Check: the grand total equals the plain sum of the amount column to the last crown.
+
+sales|Tomorrow I talk to a hotel that wants 500 towels, but 30 percent cheaper. I can go down by 10 percent at most. I always say yes too quickly.
++sales/negotiation|You need a plan of what you give and what you want back.
++sales/batna|If you know your other buyer, you can calmly say no to 30 percent.
++sales/volume-discount|A lower price for a bigger order gives the hotel a fair reason to pay.
+-sales/ticket-triage|This sorts requests from customers by urgency. You have one talk about one price.
+-sales/net-promoter-score|Asking if they would recommend you does not protect your price tomorrow.
+-sales/canned-response|One fixed answer for common questions does not fit a talk about 100,000 crowns.
+=Prepare me for a negotiation with a hotel tomorrow, 30 minutes. They want 500 towels. Our price is 200 CZK each and my limit is 180. My BATNA is a spa that will take 300 pieces at 190. Offer a volume discount: 5 percent for 500 pieces, 10 percent for 1,000 in one year. Give me 3 things to ask for in return, such as payment in 14 days. Write calm answers to "30 percent or nothing". Then play the buyer for 5 rounds and tell me each time I go below 180.
+
+sales|Our three salespeople write their customers into paper notebooks. When Pavel was ill, two big orders were forgotten. I never know what we will probably sell this month.
++sales/crm|All customers and talks are in one place, also when Pavel is ill.
++sales/sales-pipeline|You see each open order and how far it is.
++sales/win-rate|If you win one offer in four, you can estimate this month.
+-sales/elevator-pitch|A 30 second introduction does not save an order from a lost notebook.
+-sales/first-contact-resolution|This measures support requests solved at once. You have forgotten orders.
+-sales/price-anchoring|A high first price changes one talk, not your view of all orders.
+=Help us move from three notebooks to one simple CRM for 3 salespeople and about 150 customers. List the 8 fields we really need, no private remarks, and who may see them. Describe a sales pipeline with 5 stages and a clear rule for moving from one to the next. Every open order has a next step and a deputy. Calculate the win rate per stage from last year's 80 offers and use it to estimate this month. Give me a 2 week plan. Check: no order without a next date.
+
+sales|We sell freezers. Our support gets the same ten questions about delivery all day long. Meanwhile a man with a broken freezer full of meat waits three days for a word from us.
++sales/ticket-triage|The broken freezer must go before "when will my parcel come".
++sales/ticket-deflection|A delivery page answers the ten questions, so many people need not write.
++sales/canned-response|Ten good prepared texts save your people from typing the same thing all day.
++sales/first-response-time|Three days is far too long. Measure it separately for urgent cases.
+-sales/commission|Pay for each sale does not bring a faster answer to the man.
+-sales/spin-selling|These questions help to sell. This man already bought and needs help.
+-sales/battle-card|A page about beating a rival does not repair a freezer.
+=Improve our support for freezers: 120 requests a day, 3 people. Set up ticket triage with 3 levels: broken device, order problem, general question. The first response time for a broken device is one hour in working time. For ticket deflection, write a delivery page that answers the ten common questions. Write a canned response for each of them, at most 60 words, with a place for the name and the order number. A person reads each one before it goes out. Measure for 4 weeks and compare with today's three days.
+
+finance|I want to buy an ice cream machine for my kiosk for 90,000 crowns. One ice cream sells for 45 and the mix with the cone costs me 15. Is it worth it?
++finance/variable-costs|Mix and cone cost 15 for each ice cream, so 30 crowns stay with you.
++finance/break-even-point|You need to know how many ice creams pay for power and cleaning.
++finance/payback-period|It tells you after how many months the 90,000 crowns are back.
++finance/scenario-planning|A rainy summer sells far less, so calculate a bad season too.
+-finance/accounts-receivable|Kiosk customers pay at once. Nobody owes you money for an ice cream.
+-finance/audit|Checking old books does not tell you if a new machine will pay.
+-finance/deferred-revenue|You hand over the ice cream at once. Nobody pays months before.
+=Check if an ice cream machine for 90,000 CZK pays off at my kiosk. The season has 5 months. Price 45 CZK, variable costs 15 CZK each, power and cleaning 3,000 CZK a month. Calculate the break-even point per month in pieces. Do scenario planning with 300, 600 and 1,000 ice creams a month, and give the payback period in season months for each. Show every formula. Check: at 100 pieces a month the result is zero. List what I forgot, for example VAT and repairs, and I will ask my accountant.
+
+finance|The money from big customers comes to my carpentry shop after 70 days, or when I have called three times. But I must buy wood today. Eleven bills are open right now.
++finance/accounts-receivable|A list of the eleven open bills by age shows whom to call first.
++finance/payment-terms|A deposit and 14 days, agreed before the work, shorten the wait.
++finance/working-capital|It shows how much money you need to buy wood until customers pay.
+-finance/depreciation|Spreading the price of a saw over years brings no money for wood.
+-finance/ebitda|This number ignores when the money arrives, and that is your whole problem.
+-finance/internal-rate-of-return|You are not choosing an investment. You are waiting for eleven payments.
+=Help my carpentry shop get its money sooner. I attach 11 open bills with numbers instead of customer names. Make a table of accounts receivable by age: up to 30, 31 to 60 and over 60 days. Write 3 polite reminders, from friendly to firm. Suggest new payment terms for future orders: 40 percent before the start, the rest in 14 days. Calculate the working capital I need for 70 days if I spend 60,000 CZK a month on wood. Check: the table total equals all 11 bills. My accountant and a lawyer check the terms.
+
+finance|We planned 400,000 crowns for the town festival and spent 520,000. On Monday the town council wants to know why. I have a box of receipts and the old plan.
++finance/budget|The old plan by item is what you must compare the receipts with.
++finance/variance-analysis|It explains the 120,000 crowns item by item: higher price, more pieces or not planned.
++analysis/waterfall-chart|One picture leads the council from 400,000 to 520,000 in clear steps.
+-finance/compound-interest|No savings grow here. The festival simply cost more than planned.
+-finance/markup|This is added to a cost to get a selling price. The council asks about spending.
+-finance/hedging-finance|A deal against future prices cannot explain money that is already spent.
+=Explain to the town council why the festival cost 520,000 CZK and not 400,000. I attach the budget with 12 items and a list of all receipts. Do a variance analysis per item: plan, real cost, difference, and the reason: price, amount or not planned. If you do not know the reason, write "ask", do not guess. Draw a waterfall chart from 400,000 to 520,000 with the 5 biggest differences and "other". Check: all differences add up to exactly 120,000. End with 3 lessons for next year on one page.
+
+people|A new colleague comes to our accounting team on Monday. The last one sat alone for two weeks without a computer, and she left after a month.
++people/employee-onboarding|A plan for the first weeks replaces two lonely weeks without work.
++people/mentoring|One experienced colleague is there for small questions, so she does not sit alone.
++office/checklist|Computer, email, desk and keys must be ticked off before Monday.
+-people/statute-of-limitations|Time limits for going to court do not help anybody to feel welcome.
+-people/trademark|Protecting your company name has nothing to do with her first day.
+-people/force-majeure|A missing computer is no flood or war. You can order it today.
+=Plan the employee onboarding for a new accountant who starts on Monday. Write a checklist for this week: computer, email, access rights, desk, keys, each with a name and a day. Make a plan for week 1, week 2 and month 1, with one real task from day 2. Set up mentoring with Jana, 30 minutes a day in week 1, then once a week for 3 months. Add 4 questions for a short talk on days 5 and 30. Check: on Friday at noon every point is ticked.
+
+people|There are usually 20 of us in the call centre, and six people left this year. The boss says young people are lazy. I want to know the real reason.
++people/employee-turnover|Six of 20 is 30 percent. Compare that with last year and similar companies.
++people/exit-interview|The people who leave can tell you why, if you ask in a safe way.
++people/company-culture|Maybe the way people treat each other pushes them out, not laziness.
+-people/non-disclosure-agreement|A promise to keep secrets makes people silent. You want them to talk.
+-people/indemnity|A promise to pay for a loss does not explain why six people went.
+-people/power-of-attorney|Nobody has to sign legal papers in the name of somebody else here.
+=Help me find out why people leave our call centre. Calculate the employee turnover: 6 of 20 this year, and compare it with last year. Write an exit interview with 8 open questions about pay, shifts, the boss and company culture. It is voluntary, HR leads it and not the direct boss, and we ask before we take notes. Report only reasons that at least 3 people named, without names. Do not explain anything by age. End with 3 changes that we can test in 3 months.
+
+people|A freelancer will draw our logo and send our newsletter to 3,000 customers. We only agreed on the phone. What if she sells the picture to somebody else, or loses the addresses?
++people/intellectual-property|Without a written rule the logo may still belong to her, even after you pay.
++people/data-processing-agreement|She will handle 3,000 addresses for you, so the law asks for this contract.
++people/liability|You must agree who pays if the addresses get lost.
+-people/severance-pay|She is not your employee, so there is no job to end with such money.
+-people/span-of-control|How many people one boss leads does not matter with one freelancer.
+-people/probation-period|This belongs to a job contract. She sells you a service.
+=Prepare notes for our lawyer about a contract with a freelancer. She will design a logo for 15,000 CZK and send a newsletter to 3,000 customers who agreed to get it. List the points to agree on: who gets the intellectual property in the logo and when, if she may sell it again, the liability for lost data, and deadlines. Add a separate list for the data processing agreement: purpose, security, deletion after the job. Write 6 questions for the lawyer. Do not write final contract text. She gets no addresses before both contracts are signed.
+
+teaching|My evening English class is quiet. I ask something, nobody speaks, and after one second I say the answer myself. Only Tomas talks. They are shy adults at level A2.
++teaching/wait-time|One second is too short. Five seconds give a shy adult time to build a sentence.
++teaching/think-pair-share|They try the answer with one neighbour first, so speaking up is less scary.
++teaching/role-play|Ordering in a cafe gives everybody a part, not only Tomas.
+-teaching/summative-assessment|A final exam would make shy people even more afraid to open their mouth.
+-teaching/distractor|Wrong options belong to tests with offered answers. You want people to speak.
+-teaching/learning-management-system|Software for materials and marks does not break the silence in the room.
+=Plan a 60 minute English class for 9 shy adults at level A2. Topic: ordering in a cafe. Use think-pair-share 3 times: 1 minute alone, 2 minutes in pairs, then the class. Mark every place where I must keep a wait time of 5 seconds, and tell me what to do in the silence. End with a role play in threes: waiter, guest, difficult guest, with cards and 8 useful sentences. Nobody has to speak in front of all. Check: each person speaks for at least 5 minutes, and Tomas not much more.
+
+teaching|I show our 12 new shop assistants how to use the till. I talk for two hours about 40 functions, and the next day they know nothing. Some of them have worked in shops before.
++teaching/cognitive-load|40 functions in two hours are too many for any head.
++teaching/scaffolding-learning|First they work with a help card and a colleague, later without them.
++teaching/diagnostic-assessment|A short check at the start shows who already knows a till.
+-teaching/socratic-questioning|Nobody can find the refund button by thinking about your clever questions.
+-teaching/comprehensible-input|This is for learning a foreign language. They need to press the right keys.
+-teaching/concept-map|A drawing of linked ideas does not train the hands to give a refund.
+=Redesign my till training for 12 new shop assistants. Start with a diagnostic assessment: 5 small tasks at the till in 5 minutes, so I can make two groups. Lower the cognitive load: only the 8 functions they need each day, in 4 blocks of 20 minutes, and half of each block is practice. Plan the scaffolding: day 1 with a help card and a colleague, day 3 only the card, day 5 alone. Use training mode, no real money. Goal: on day 5 each person does 8 tasks with at most 1 mistake.
+
+teaching|I need the final test for my course on working safely with forklifts. Last time everybody had 100 percent, because the longest answer was always the right one.
++teaching/multiple-choice-question|This is the kind of task you use, and each one must be written well.
++teaching/distractor|The wrong answers must sound possible and be as long as the right one.
++teaching/summative-assessment|The result decides who has passed, so the limit must be clear before.
+-teaching/icebreaker|A game that helps new people talk does not make the final test fair.
+-teaching/growth-mindset|Believing that you can learn is nice, but it does not repair guessable answers.
+-teaching/microlearning|Very short lessons do not change the answers in your test.
+=Write a summative assessment for my forklift safety course, 20 tasks, 30 minutes, using only the attached course text. Each multiple-choice question has 4 options and one right answer. Every distractor is a real mistake that drivers make and has a similar length to the right answer. Mix the positions. Give me the key with the page of the text. The limit is 18 of 20, and some points about life and health must all be right. A certified instructor checks everything, and a driving test follows. Try it on 5 people without the course: they should fail.
+
+research|We make a new pillow. Does it help with back pain? I want to give it to 40 friends and ask them after a week if they feel better.
++research/control-group|Back pain often gets better by itself. People without the new pillow show how often.
++research/placebo|A normal pillow in the same cover shows what hope alone can do.
++research/primary-outcome|Choose one result before you start, such as pain from 0 to 10.
++people/informed-consent|Your friends must know what you test and that they can stop.
+-research/bibliography|A list of books does not show if your pillow works.
+-research/doi|This number identifies a published paper. You have not measured anything yet.
+-research/primary-source|Old original documents help a historian. You need new measurements.
+=Plan a fair test of our new pillow for 4 weeks. A computer puts people by chance into two groups. The control group gets a placebo: a normal pillow in the same cover. The primary outcome is pain from 0 to 10 after 4 weeks. Write a one page text for informed consent: purpose, data, risks, that some people get a normal pillow, and that anybody can stop at any time. A doctor and an ethics board check the plan before we start. Ask a statistician if 40 people are enough. Nobody stops a treatment for this test.
+
+research|I measured if coffee makes students type faster. Nothing came out. Then I tried 20 other comparisons and one was great: women on Tuesdays. I want to publish that.
++research/p-hacking|With 20 tries, one great result by pure luck is no surprise.
++research/preregistration|Write down the Tuesday idea in public first, then test it on new students.
++research/study-limitations|Readers must learn that you made 21 comparisons and not only one.
+-research/qualitative-research|You measured typing speed. Long talks would not show if Tuesday was luck.
+-research/likert-scale|Agreeing or disagreeing in five steps does not measure how fast somebody types.
+-research/meta-analysis|This joins the numbers of several studies. You have only one.
+=Help me report my coffee study honestly. I had 60 students and one planned comparison: typing speed with and without coffee. It showed no clear difference. After that I made 20 more comparisons. Explain in 4 sentences why the result "women on Tuesdays" may come from p-hacking. Write the results part with all 21 comparisons in one table. Write the study limitations in 100 words. Then draft a preregistration for a new study that tests only the Tuesday idea with new students. Check: no sentence says that coffee works.
+
+research|I want to ask the people in our home for seniors how they like the food and the activities. The boss wants numbers, but I also want to hear their stories. Many of them see badly.
++research/likert-scale|Five steps, from no agreement to full agreement, give the boss his numbers.
++research/qualitative-research|A few longer talks bring the stories that no number can tell.
++people/informed-consent|Each person must understand the talk and be free to say no.
+-research/double-blind-study|Nobody gets a secret treatment here. You only ask about soup and singing.
+-research/p-hacking|Trying many analyses until one looks good is cheating, not a way to listen.
+-research/preprint|The boss needs a short report, not a paper put online for scientists.
+=Help me ask 50 seniors in our home about food and activities. Write 8 short sentences with a Likert scale of 5 steps. I read them aloud, and a large print version is ready. Add qualitative research: talks of 20 minutes with 8 people and 4 open questions. Write a text for informed consent in simple words: it is voluntary, we store no names, and saying no changes nothing in their care. If somebody cannot decide alone, I ask their legal representative first, and I stop if the person does not want to talk. Report the numbers and 5 typical sentences that nobody can recognise.
+
+making|My 3D prints come loose from the plate after ten minutes and I get plastic spaghetti. I am making a box with a lid, and the lid is so tight that I need a knife to open it.
++making/bed-adhesion|The first layer does not hold, so the box moves and becomes spaghetti.
++making/clearance|Lid and box have the same size. A small gap lets the lid slide.
++making/parametric-model|If the gap is one named number, you can try 0.2 or 0.3 mm quickly.
+-making/torque|Nothing turns in a box with a lid. It only has to slide.
+-making/breadboard|This holds wires and small electronic parts. Your box has no circuit.
+-making/pull-up-resistor|It keeps an electric input stable. A tight lid is not electric.
+=Help me print a PLA box, 80 x 60 x 40 mm, with a lid. First, bed adhesion: give me a list of 5 checks in the right order, from cleaning the cold plate to the height of the first layer. Second, make a parametric model in OpenSCAD with length, width, height, wall and clearance as named values at the top. Start with a clearance of 0.3 mm on each side. I first print small test pieces with 0.2, 0.3 and 0.4 mm. Check: the lid opens with two fingers and does not fall off.
+
+making|I want to open the small door of my chicken house each morning with an Arduino and a little motor. The door is a light flap. My push button sometimes acts as if a ghost pressed it.
++making/servo-motor|It turns the flap to 90 degrees and holds it there, without extra switches.
++making/pull-up-resistor|The open input picks up noise. This keeps it calm until you press.
++making/common-ground|Motor and Arduino have two supplies, so their minus sides must be joined.
++making/torque|You must know if the little motor is strong enough to lift the flap.
+-making/voltage-divider|The button is only on or off. No part of a voltage is needed.
+-making/infill|This is the inside of a 3D print. Nothing is printed here.
+-making/overhang|This is a problem of shapes in 3D printing. Your flap needs a motor.
+=Plan an Arduino door for my chicken house. The flap weighs 150 g and is 20 cm long. Calculate the torque needed to lift it and choose a servo motor with twice as much. Give the motor its own 5 V supply and connect a common ground with the Arduino. Use the internal pull-up resistor for the button. Open at 7:00 with a clock module, and move slowly, so that no chicken gets hurt. Show the wiring as a table and give me the code. Test: 50 times open and close without a chicken inside, and no false press in one hour.
+
+making|I made a lamp from an LED strip on a test board with loose wires. It falls apart when I touch it. I want to give five of them to friends, and in the evening the light should be softer.
++making/soldering|Fixed metal joints do not fall apart when a friend moves the lamp.
++making/pulse-width-modulation|Switching the strip on and off very fast makes the light look softer.
++making/bill-of-materials|For five lamps you need a full list with numbers and prices.
++making/short-circuit|Two touching wires can get very hot in a gift, so test for it.
+-making/servo-motor|Nothing has to move to an angle. The lamp only shines.
+-making/gear-ratio|There are no toothed wheels in a lamp with an LED strip.
+-making/overhang|This is a problem in 3D printing. Your lamp is wires and a strip.
+=Turn my test lamp into 5 gifts. It has a 5 V LED strip (1 A) and an Arduino. Use only a ready made, certified 5 V supply for 2 A, add a fuse on the 5 V side, and do no work at 230 V. Dim the strip with pulse-width modulation in 3 steps through a transistor. Write a bill of materials for 5 lamps with prices, at most 400 CZK each. Explain the soldering in 8 steps, unplugged and with fresh air. Before I first switch on each lamp, I test for a short circuit with a meter. Somebody with experience checks all five.
+
+interior|Our narrow hall has dark red walls and I want them light. Last time the red came through the white. The children touch the lower half with dirty hands and bump into it with their bikes.
++interior/primer|A blocking first coat keeps the red from coming through the light paint.
++interior/paint-sheen|A flat matte wall keeps every finger mark. A satin one can be wiped.
++interior/wainscoting|Panels on the lower half take the hits from bikes and dirty hands.
+-interior/rough-in|Pipes and cables in open walls are not part of a painting job.
+-interior/work-triangle|This plans the sink, cooker and fridge. Your hall has none of them.
+-interior/thermal-bridge|A cold spot in the wall is not why the red shines through.
+=Plan the painting of our hall: 6 m long, 1.2 m wide, walls 2.6 m high, now dark red. First tell me how to find out if the old paint contains lead, and to call a specialist if it does. Then choose a primer that blocks strong colours. Name a paint sheen that I can wipe with a wet cloth. Add wainscoting up to 1 m, at most 15 mm thick, because the hall is narrow. Give litres, prices and drying times. Check: after a test square of 50 x 50 cm no red is visible in daylight.
+
+interior|We live in one room of 32 square metres. I work there, my son sleeps there and we all eat there. To get to the balcony everybody walks behind my chair. Things lie everywhere.
++interior/zoning|Work, sleep and food each need their own part of the room.
++interior/traffic-flow|The way to the balcony must not go behind your chair.
++interior/built-in-furniture|A bed with cupboards made for one wall gives the things a place.
+-interior/open-plan-layout|You already have one room without walls. That is the problem.
+-interior/kitchen-island|A big block in the middle takes space and stands in everybody's way.
+-interior/mid-century-modern|Thin wooden legs are a style. They give your son no quiet corner.
+=Plan our room of 8 x 4 m for 3 people. The door is in one short wall and the balcony is in the other. Do the zoning for work, sleep and food, and give the size of each part. Improve the traffic flow: a free path of 90 cm from the door to the balcony that does not pass behind my chair. Suggest built-in furniture for one long wall: a bed and 4 m of cupboards, fixed by a carpenter. Draw 2 versions with sizes, each under 80,000 CZK. Check: nothing blocks the door, balcony or heater.
+
+interior|The builder finishes our bathroom on Friday and wants the last 40,000 crowns. The filling between the tiles crumbles, one door scratches the floor, and in the mirror my face looks green.
++interior/punch-list|Write down every fault with a date before the last money goes out.
++interior/grout|This is the filling that crumbles, and water can get behind the tiles.
++interior/color-rendering-index|A low number can make skin look green. Ask for 90 or more.
+-interior/accent-wall|One wall in another colour does not repair faults in a new bathroom.
+-interior/scandinavian-style|White walls and light wood do not stop the filling from crumbling.
+-interior/60-30-10-rule|Sharing out colours does not help. The lamp shows them wrongly.
+=Help me check our new bathroom before Friday. Make a punch list as a table: place, fault, photo number, who repairs it, date. Start with three: crumbling grout, the door that scratches the floor, and the green light. Ask for a lamp with a color rendering index of at least 90 that is made for bathrooms and is fitted by an electrician. Add 15 more points to check. Write a polite message to the builder: we want the repairs before we pay the last 40,000 CZK. A lawyer checks first if our contract allows this.
+
+cooking|My chicken breast is always dry. I am afraid of raw meat, so I leave it in the pan for half an hour. When I cut it, a lake runs out on the board.
++cooking/brine|Half an hour in salt water helps the lean meat to stay juicy.
++cooking/internal-temperature|A thermometer tells you when it is safe, so you need not guess.
++cooking/resting|Five minutes of waiting before you cut keep more of the lake inside.
+-cooking/al-dente|Firm in the middle is for pasta. Chicken must be cooked through.
+-cooking/proofing|Only yeast dough has to rise. There is no dough in this pan.
+-cooking/roux|Flour and fat make a sauce thick. The meat stays just as dry.
+=Give me a recipe for 2 chicken breasts of 180 g for 2 people. Start with a brine: 500 ml cold water and 25 g salt, 30 minutes in the fridge, then dry the meat and throw the water away. Give the heat and minutes for each side in a pan. The internal temperature must reach 74 C in the thickest part, measured with a thermometer. If it is lower, I cook on. Then 5 minutes of resting on a clean plate. Remind me to wash hands, knife and board. Check: both pieces reach 74 C, because colour alone does not show if chicken is safe.
+
+cooking|My bread is flat and hard like a brick. I take 500 g of flour, some water and some yeast, always by feeling. I mix it for a minute and put it straight into the oven.
++cooking/kneading|One minute is too short. Ten minutes make the dough smooth and stretchy.
++cooking/proofing|The yeast needs time to fill the dough with gas before the oven.
++cooking/baker-s-percentage|65 percent water means 325 g for 500 g of flour, so no more guessing.
+-cooking/blanching|A short bath in boiling water is for vegetables, not for a loaf.
+-cooking/deglazing|You bake bread. There are no brown bits in a pan for a sauce.
+-cooking/emulsion|Mixing oil and water into a smooth sauce does not make bread rise.
+=Write a recipe for one simple loaf with 500 g of flour. Give all amounts in grams and as baker's percentage: water 65, salt 2, dry yeast 1. Explain kneading by hand for 10 minutes and how the dough should feel. Give two times for proofing at 24 C: about 60 minutes in the bowl and 40 minutes in the form, and show me the finger test. Add oven heat and minutes. Check: the middle of the loaf reaches 96 C and it sounds hollow. Tell me what to change if it is still flat.
+
+cooking|I cook a vegetable curry for 6 guests on Saturday and it always ends in panic. Some carrots are raw, others are mush, because I cut them as it comes. It tastes only hot and nothing else.
++cooking/mise-en-place|Everything is cut, measured and in bowls before the pan gets hot.
++cooking/julienne|Carrots in equal thin sticks are all ready at the same moment.
++cooking/flavor-profile|Sour, salty, sweet and fresh must stand next to hot.
+-cooking/kneading|There is no dough in a curry that you could press and fold.
+-cooking/resting|Waiting before you cut is for cooked meat. Your curry has only vegetables.
+-cooking/baker-s-percentage|This is a way to write bread recipes by the weight of flour.
+=Write a recipe for a vegetable curry with coconut milk for 6 people, ready in 50 minutes. Begin with a mise en place list: each item, grams, cut and bowl number. Cut carrots and peppers in julienne, 3 mm thick, and tell me in which order and how many minutes everything cooks. Describe the flavor profile: hot 2 of 5, plus lime, salt, a little sugar and fresh herbs, and when I taste it. Remind me to ask all guests about allergies by Thursday. Check: no carrot is raw or mushy, and nothing is cut after the pan is hot.
+
+fitness|My half marathon is in six weeks. I always start like a rocket and walk the last 5 km. In the week before the race I train the most, to be sure.
++fitness/taper|Hard training in the last week makes you tired at the start. Do less.
++fitness/negative-split|A calm first half leaves you legs for the last 5 km.
++fitness/tempo-run|Twenty hard but steady minutes teach you a speed you can hold.
+-fitness/one-rep-max|The heaviest weight you can lift once does not help after 16 km.
+-fitness/hypertrophy|Bigger muscles are not what you miss. You start too fast.
+-fitness/superset|Two gym exercises without a break do not teach you to start slowly.
+=Make a 6 week plan for my half marathon. I run 35 km a week in 4 runs. My goal is 2:10 hours. Add one tempo run a week, from 20 up to 30 minutes. Plan a taper for the last 2 weeks: 30 percent less, then 50 percent less. Give me a race plan with a negative split: minutes per km for each 5 km, first half 1 minute slower than the second. Check: the times add up to 2:10. With chest pain I stop and call 112. With an injury I see a doctor.
+
+fitness|I sit at a computer all day. I want to exercise at home for 20 minutes, without buying anything. When I squat, I get only halfway down, and my shoulders are stiff.
++fitness/bodyweight-training|Squats and push-ups at a table need no machine and no money.
++fitness/range-of-motion|You get only halfway down, so train to move a little deeper each week.
++fitness/circuit-training|Five exercises one after another fit into 20 minutes.
+-fitness/taper|Doing less before a race makes no sense. You have no race and just begin.
+-fitness/lactate-threshold|This is a number for trained runners and cyclists, not for your first squats.
+-fitness/negative-split|A faster second half is a plan for a race, not for stiff shoulders.
+=Make a 6 week plan of bodyweight training at home, 3 days a week, 20 minutes, no equipment. I am 38, healthy and a beginner. Start with 3 easy minutes. Then circuit training: 5 exercises, 40 seconds each, 20 seconds of break, 3 rounds. Include 2 exercises for a better range of motion in hips and shoulders, and an easier version of each exercise. I go only as deep as I can without pain. Test in weeks 1, 3 and 6: how deep I squat on a side photo. If something hurts, I stop and ask a doctor or physiotherapist.
+
+fitness|I ride my bike four times a week, and every ride is as hard as I can. My legs are heavy all the time. For two months I have been getting slower, not faster.
++fitness/heart-rate-zones|They make sure that an easy ride is really easy, not half hard.
++fitness/active-recovery|A slow half hour on flat roads moves heavy legs without tiring them.
++fitness/deload|One planned easy week gives your body time to repair itself.
+-fitness/personal-best|Chasing a new record on each ride is what made you so tired.
+-fitness/one-rep-max|The heaviest single lift in the gym does not explain slow, heavy legs.
+-fitness/bodyweight-training|Adding push-ups and squats gives tired legs even more work.
+=Change my cycling plan for 8 weeks. I ride 4 times a week, 6 hours, always hard. Week 1 is a deload: half the hours, all easy. From week 2, use heart rate zones: 2 easy rides in zone 2, 1 hard ride, and 1 active recovery ride of 30 minutes in zone 1. Repeat the easy week in week 5. Explain how I find my zones without a hard test. Check: at the same pulse, I ride the same 10 km loop faster in week 8 than in week 2. I have been tired for two months, so I see a doctor first.
 `;
 export const SCENES = LINES.trim().split(/\n\n+/).map((block) => {
   const [first, ...rest] = block.split("\n"), [area, vague] = first.split("|"), of = (sign) => rest.filter((l) => l[0] === sign).map((l) => l.slice(1));

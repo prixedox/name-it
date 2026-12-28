@@ -228,26 +228,45 @@ function rank(query, terms) {
   return docs.flatMap((d, i) => (score[i] ? [{ d, s: score[i] * (0.4 + 0.6 * covered[i] / all) * (1 + 0.04 * d.t.use) }] : []));
 }
 
-const MIN_FIT = 9;
-/** Words that may fit a prompt: the best for each part of it, and those from the field the whole prompt is about first. */
-function suggest(text, terms, taken) {
-  const sum = new Map(), best = new Map(), field = new Map();
-  for (const { d, s } of rank(text, terms)) sum.set(d.t, s * 0.35);
+const fields = new WeakMap();
+/** The fields a text may be about, best first. The first opinion is naive Bayes over everything that the words of each field say. */
+export function fieldsOf(text, terms) {
+  const { docs, places } = indexOf(terms);
+  if (!fields.has(terms)) {
+    const size = new Map(), said = new Map();
+    for (const [w, list] of places) { const by = new Map(); for (const [i, n] of list) { const a = docs[i].t.area, c = Math.min(n, 3); by.set(a, (by.get(a) ?? 0) + c); size.set(a, (size.get(a) ?? 0) + c); } said.set(w, by); }
+    fields.set(terms, { size, said });
+  }
+  const { size, said } = fields.get(terms), sum = (m) => [...m.values()].reduce((x, y) => x + y, 0), whole = sum(size), score = new Map([...size.keys()].map((a) => [a, 0]));
+  for (const w of new Set(words(text).map(stem))) if (said.has(w)) { const by = said.get(w), base = sum(by) / whole; for (const [a, n] of size) score.set(a, score.get(a) + Math.log(((by.get(a) ?? 0) + 100 * base) / (n + 100) / base)); }
+  // The fields of the best fitting words are the second opinion. Together they are right more often than either alone.
+  const fit = new Map([...size.keys()].map((a) => [a, 0])); for (const { d, s } of rank(text, terms).sort((a, b) => b.s - a.s).slice(0, 20)) fit.set(d.t.area, fit.get(d.t.area) + s);
+  const even = (m) => { const mean = sum(m) / m.size, wide = Math.sqrt([...m.values()].reduce((s, x) => s + (x - mean) ** 2, 0) / m.size) || 1; return (a) => (m.get(a) - mean) / wide; };
+  const one = even(score), two = even(fit);
+  return [...size.keys()].sort((a, b) => one(b) + two(b) - one(a) - two(a));
+}
+/** Words of one field that may fit a prompt: its best part counts, and the whole text. */
+export function suggest(text, terms, field, taken = new Set()) {
+  const sum = new Map(), best = new Map();
+  for (const { d, s } of rank(text, terms)) sum.set(d.t, s);
   for (const part of text.split(/[.!?;:,\n]+| and | but | so | when | because /i)) if (words(part).length > 1) for (const { d, s } of rank(part, terms)) if (s > (best.get(d.t) ?? 0)) best.set(d.t, s);
   for (const [t, s] of best) sum.set(t, (sum.get(t) ?? 0) + s);
-  const top = [...sum].sort((a, b) => b[1] - a[1]).slice(0, 40);
-  for (const [t, s] of top) field.set(t.area, (field.get(t.area) ?? 0) + s);
-  const most = Math.max(...field.values());
-  return top.map(([t, s]) => [t.id, s * (1 + 2 * field.get(t.area) / most)]).filter(([id, s]) => s >= MIN_FIT && !taken.has(id)).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([id]) => id);
+  return [...sum].filter(([t]) => t.area === field && !taken.has(t.id)).map(([t, s]) => [t.id, s * (1 + 0.2 * t.use)]).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([id]) => id);
 }
-/** Look through a real prompt: vague words, dictionary words already used, and words that may fit. */
+/** Dictionary words that an AI listed as "- Term: meaning". Only the beginning of a line counts, because many terms are also everyday words. */
+export function listed(text, terms) {
+  const names = new Map(terms.flatMap((t) => [t.term.replace(/ \([^)]*\)/, ""), ...t.aka].map((n) => [norm(n), t.id])));
+  const starts = text.split("\n").map((line) => line.replace(/^[\s>|#*•–-]*(?:\d+[.)]\s*)?[*_`"“]*/, "").match(/^(.{2,60}?)[*_`"”]*\s*(?::|\||\(|\s[–—-]\s|–|—)/)?.[1]);
+  return [...new Set(starts.flatMap((n) => { const id = n && (names.get(norm(n)) ?? names.get(norm(n).replace(/s$/, ""))); return id ? [id] : []; }))];
+}
+/** Look through a real prompt: vague words, dictionary words already used, and the fields it may be about. */
 export function review(text, terms, vagueRows) {
   const vague = vagueRows.flatMap(([pattern, question, ids]) => {
     const found = [...new Set([...text.matchAll(new RegExp(`(?<![a-z0-9])(?:${pattern})(?![a-z0-9])`, "gi"))].map((m) => m[0].toLowerCase()))];
     return found.length ? [{ found, question, ids }] : [];
   });
-  const used = terms.filter((t) => nameRe(t).test(text)).map((t) => t.id), taken = new Set([...used, ...vague.flatMap((v) => v.ids)]);
-  return { vague, used, fit: suggest(text, terms, taken) };
+  const used = terms.filter((t) => nameRe(t).test(text)).map((t) => t.id);
+  return { vague, used, taken: new Set([...used, ...vague.flatMap((v) => v.ids)]), fields: fieldsOf(text, terms) };
 }
 
 /** Find the proper word from a plain-language description. `only` limits the answers to some of the words. */

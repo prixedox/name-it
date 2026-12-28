@@ -16,7 +16,7 @@ import tips from "./data/tips.js";
 import also from "./data/also.js";
 import { DEMOS, kit } from "./demos.js";
 import FIRST from "./data/first.js";
-import { logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
+import { listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
 
@@ -254,10 +254,18 @@ test("prompt review", () => {
   for (const [p, q, ids] of VAGUE) { assert.doesNotThrow(() => new RegExp(p)); assert.ok(q.endsWith("?") || q.endsWith(".")); for (const id of ids) assert.ok(byId.has(id), id); }
   const r = review("Make the combat more satisfying. The page jumps when the image loads.", TERMS, VAGUE);
   assert.ok(r.vague.some((v) => v.found.includes("satisfying") && v.ids.includes("feel/hitstop")));
-  assert.ok(r.fit.includes("frontend/layout-shift"), r.fit.join());
+  assert.ok(r.fields.length === AREAS.length && r.fields.slice(0, 4).includes("frontend"), r.fields.slice(0, 4).join());
+  const fit = suggest("Make the combat more satisfying. The page jumps when the image loads.", TERMS, "frontend", r.taken);
+  assert.ok(fit.includes("frontend/layout-shift") && fit.length <= 6 && fit.every((id) => id.startsWith("frontend/")), fit.join());
+  assert.ok(!suggest("The page jumps when the image loads.", TERMS, "frontend", new Set(["frontend/layout-shift"])).includes("frontend/layout-shift"));
   const ok = review("Add hitstop of 80 ms on sword hits.", TERMS, VAGUE);
   assert.deepEqual([ok.vague.length, ok.used], [0, ["feel/hitstop"]]);
   assert.ok(!review("Put them each in a row", TERMS, VAGUE).used.includes("sound/leitmotif"));
+});
+test("the word list in an answer of an AI", () => {
+  const answer = "Here is the scope of your card:\n\nFinal prompt: add a toast.\n\n- **Hitstop**: a short freeze\n* Layout shift: content jumps\n3. Coyote Time – late jumps\n| Knockback | pushes away |\n- `Skeleton screens` (loading)\n- Hitstop: again\n- Unknown thing: no";
+  assert.deepEqual(listed(answer, TERMS), ["feel/hitstop", "frontend/layout-shift", "feel/coyote-time", "feel/knockback", "ui/skeleton-screen"]);
+  assert.deepEqual(listed("The card should have a toast and a good scope.", TERMS), []);
 });
 test("prompt check", () => {
   const t = byId.get("feel/hitstop");
