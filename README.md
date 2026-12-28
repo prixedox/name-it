@@ -16,6 +16,7 @@ Static site, no build step, no dependencies, no tracking. Progress stays in the 
 - `data/tips.js`: `Term|vague prompt|common mistake` for words from the `more-*` files
 - `data/remember/*.js`: `Term|example|why the name or a picture to remember it by`, one line for every word
 - `core.js`: scheduling, answer matching, prompt checks, plain-language search
+- `start.js`: draws the first screen (`setup.js`, `data/areas.js`) before the dictionary is loaded
 - `demos.js`: interactive canvas demos, `app.js`: views and routing
 
 Add a word: add a row in `data/`, then run `node version.mjs` (updates the offline copy) and the tests. They reject a word without a memory aid, and a situation or example that gives the word away.

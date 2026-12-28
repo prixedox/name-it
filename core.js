@@ -1,10 +1,9 @@
 // Pure learning logic, no DOM. Tested in test.mjs.
 import { FORMS, SAME } from "./data/synonyms.js";
+export { MINUTES } from "./data/areas.js";
 export const DAY = 86400000;
 // Growing gaps keep the daily workload small; research finds them no better than equal gaps for memory.
 export const INTERVALS = [0, 1, 3, 7, 16, 35, 90];
-/** Daily time in minutes that the learner can choose. */
-export const MINUTES = [5, 10, 20];
 /** Most new words a day, for a daily time. More would come back as repeats that do not fit. */
 export const newPerDay = (minutes) => Math.round(minutes / 2);
 

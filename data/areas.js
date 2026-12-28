@@ -1,0 +1,40 @@
+// The areas without their words. The first screen needs only this small file.
+export const AREAS = [
+  { id: "prompting", group: "AI", name: "Prompting basics" },
+  { id: "agents", group: "AI", name: "Claude and coding agents" },
+  { id: "image", group: "AI", name: "Image and video" },
+  { id: "aiapps", group: "AI", name: "Building AI features" },
+  { id: "ml", group: "AI", name: "Machine learning" },
+  { id: "feel", group: "Games", name: "Game feel" },
+  { id: "design", group: "Games", name: "Game design" },
+  { id: "visuals", group: "Games", name: "Camera, light and art" },
+  { id: "sound", group: "Games", name: "Sound and music" },
+  { id: "threed", group: "Games", name: "3D and animation" },
+  { id: "story", group: "Games", name: "Story and dialogue" },
+  { id: "ui", group: "Web and apps", name: "Interface parts" },
+  { id: "look", group: "Web and apps", name: "Visual design and motion" },
+  { id: "frontend", group: "Web and apps", name: "Frontend" },
+  { id: "mobile", group: "Web and apps", name: "Mobile apps" },
+  { id: "backend", group: "Engineering", name: "Backend and APIs" },
+  { id: "data", group: "Engineering", name: "Databases" },
+  { id: "quality", group: "Engineering", name: "Testing, speed and release" },
+  { id: "security", group: "Engineering", name: "Security" },
+  { id: "cloud", group: "Engineering", name: "Cloud and hosting" },
+  { id: "writing", group: "Other jobs", name: "Writing and marketing" },
+  { id: "analysis", group: "Other jobs", name: "Data analysis" },
+  { id: "product", group: "Other jobs", name: "Product and business" },
+  { id: "office", group: "Other jobs", name: "Office and spreadsheets" },
+  { id: "sales", group: "Other jobs", name: "Sales and support" },
+  { id: "finance", group: "Other jobs", name: "Finance and accounting" },
+  { id: "people", group: "Other jobs", name: "HR and legal" },
+  { id: "teaching", group: "Other jobs", name: "Teaching and learning" },
+  { id: "research", group: "Other jobs", name: "Research and science" },
+  { id: "making", group: "Home and hobbies", name: "Electronics and 3D printing" },
+  { id: "interior", group: "Home and hobbies", name: "Home and interior" },
+  { id: "cooking", group: "Home and hobbies", name: "Cooking" },
+  { id: "fitness", group: "Home and hobbies", name: "Training and fitness" },
+];
+
+export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+/** Daily time in minutes that the learner can choose. */
+export const MINUTES = [5, 10, 20];

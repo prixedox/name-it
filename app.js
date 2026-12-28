@@ -4,7 +4,9 @@ import { VAGUE } from "./data/vague.js";
 import { PAIRS, pairsOf } from "./data/pairs.js";
 import { near } from "./data/near.js";
 import { SETS } from "./data/groups.js";
-import { MINUTES, countToday, logAnswer, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, matches, picture, review, search, secondsFor, stepsFor, unsorted } from "./core.js";
+import { countToday, logAnswer, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, matches, picture, review, search, secondsFor, stepsFor, unsorted } from "./core.js";
+import { MINUTES } from "./data/areas.js";
+import { setupPage } from "./setup.js";
 import { mount } from "./demos.js";
 
 const KEY = "name-it.v1", app = document.querySelector("#app");
@@ -84,6 +86,8 @@ const wordOfDay = (now) => {
   return `<section class="daily" data-tone="${toneOf(t.area)}"><div><p class="where">Word of the day</p><h2><a href="#/word/${t.id}">${esc(t.term)}</a></h2><p>${esc(t.def)}</p><p class="note">${esc(t.eg)}</p></div>${diagram(t.term, `Diagram: ${t.def}`)}</section>`;
 };
 function home() {
+  // start.js may have drawn the first screen already. Drawing it again would lose the choices made meanwhile.
+  if (!state.track && app.querySelector("#setup") && !app.querySelector("#msg")) return;
   if (!state.track || !state.areas.length) return setup();
   const now = Date.now(), due = TERMS.filter((t) => isDue(state.cards[t.id], now)).length, seen = Object.keys(state.cards).length, plan = buildSession(TERMS, state, now), hard = hardWords(state.cards), more = plan.length ? 0 : buildSession(TERMS, state, now, true).length;
   const back = plan.filter((id) => state.cards[id]).length, wait = due - back, minutes = Math.max(1, Math.round(plan.reduce((s, id) => s + secondsFor(byId.get(id), state.cards[id], state.track), 0) / 60));
@@ -109,17 +113,7 @@ function home() {
   ${seen ? "" : `<p class="note">A word counts as known after you recall it several times over about two weeks.</p>`}`);
 }
 
-function setup() {
-  const groups = [...new Set(AREAS.map((a) => a.group))];
-  show(`<h1 tabindex="-1" class="hero"><s>Make it feel better.</s><span>Add 80 ms of hitstop.</span></h1>
-  <p class="lead">AI builds what you can name. Learn the words that people in the field use, and practise putting them into prompts.</p>
-  <form id="setup"><fieldset><legend>How much have you built before?</legend>
-  <label class="pick"><input type="radio" name="track" value="beginner" ${state.track !== "engineer" ? "checked" : ""}><span><strong>I am new to this</strong>You guess from four words, see an example, then type the word from memory.</span></label>
-  <label class="pick"><input type="radio" name="track" value="engineer" ${state.track === "engineer" ? "checked" : ""}><span><strong>I build software already</strong>You answer from memory and write the prompt first. Words you know get skipped quickly.</span></label></fieldset>
-  <fieldset><legend>How much time do you have a day?</legend>${MINUTES.map((m) => `<label class="chip"><input type="radio" name="minutes" value="${m}" ${state.minutes === m ? "checked" : ""}><span>${m} minutes</span></label>`).join("")}<p class="note">Repeats come first. New words fill the rest, so you never collect more than you can repeat.</p></fieldset>
-  <fieldset><legend>What do you want to build?</legend>${groups.map((g) => `<div class="group" data-tone="${slug(g)}"><h3>${g}</h3>${AREAS.filter((a) => a.group === g).map((a) => `<label class="chip"><input type="checkbox" name="area" value="${a.id}" ${(state.areas.length ? state.areas : ["prompting"]).includes(a.id) ? "checked" : ""}><span>${esc(a.name)}</span></label>`).join("")}</div>`).join("")}</fieldset>
-  <p class="error" role="alert" hidden>Choose at least one area.</p><button class="btn">Save and continue</button></form>`);
-}
+function setup() { show(setupPage(state)); }
 
 /** `drill` holds word ids for extra practice, which leaves the schedule alone. */
 /** The word and three others of its area. `like` puts a similar word among them, so that a rough idea is not enough. */

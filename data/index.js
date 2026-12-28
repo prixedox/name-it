@@ -1,3 +1,4 @@
+import { AREAS, slug } from "./areas.js";
 import { PHOTOS } from "./photos.js";
 import usage from "./usage.js";
 import extra from "./extra.js";
@@ -23,49 +24,14 @@ import rememberWeb from "./remember/web.js";
 import rememberEngineering from "./remember/engineering.js";
 import rememberWork from "./remember/work.js";
 
+export { AREAS, slug };
 const MORE = { ...moreAi, ...moreGames, ...moreWeb, ...moreEngineering, ...moreWork };
 
-export const AREAS = [
-  { id: "prompting", group: "AI", name: "Prompting basics", rows: prompting },
-  { id: "agents", group: "AI", name: "Claude and coding agents", rows: agents },
-  { id: "image", group: "AI", name: "Image and video", rows: image },
-  { id: "aiapps", group: "AI", name: "Building AI features", rows: [] },
-  { id: "ml", group: "AI", name: "Machine learning", rows: [] },
-  { id: "feel", group: "Games", name: "Game feel", rows: feel },
-  { id: "design", group: "Games", name: "Game design", rows: design },
-  { id: "visuals", group: "Games", name: "Camera, light and art", rows: visuals },
-  { id: "sound", group: "Games", name: "Sound and music", rows: [] },
-  { id: "threed", group: "Games", name: "3D and animation", rows: [] },
-  { id: "story", group: "Games", name: "Story and dialogue", rows: [] },
-  { id: "ui", group: "Web and apps", name: "Interface parts", rows: ui },
-  { id: "look", group: "Web and apps", name: "Visual design and motion", rows: look },
-  { id: "frontend", group: "Web and apps", name: "Frontend", rows: frontend },
-  { id: "mobile", group: "Web and apps", name: "Mobile apps", rows: [] },
-  { id: "backend", group: "Engineering", name: "Backend and APIs", rows: backend },
-  { id: "data", group: "Engineering", name: "Databases", rows: data },
-  { id: "quality", group: "Engineering", name: "Testing, speed and release", rows: quality },
-  { id: "security", group: "Engineering", name: "Security", rows: security },
-  { id: "cloud", group: "Engineering", name: "Cloud and hosting", rows: [] },
-  { id: "writing", group: "Other jobs", name: "Writing and marketing", rows: writing },
-  { id: "analysis", group: "Other jobs", name: "Data analysis", rows: analysis },
-  { id: "product", group: "Other jobs", name: "Product and business", rows: product },
-  { id: "office", group: "Other jobs", name: "Office and spreadsheets", rows: [] },
-  { id: "sales", group: "Other jobs", name: "Sales and support", rows: [] },
-  { id: "finance", group: "Other jobs", name: "Finance and accounting", rows: [] },
-  { id: "people", group: "Other jobs", name: "HR and legal", rows: [] },
-  { id: "teaching", group: "Other jobs", name: "Teaching and learning", rows: [] },
-  { id: "research", group: "Other jobs", name: "Research and science", rows: [] },
-  { id: "making", group: "Home and hobbies", name: "Electronics and 3D printing", rows: [] },
-  { id: "interior", group: "Home and hobbies", name: "Home and interior", rows: [] },
-  { id: "cooking", group: "Home and hobbies", name: "Cooking", rows: [] },
-  { id: "fitness", group: "Home and hobbies", name: "Training and fitness", rows: [] },
-];
+const ROWS = { prompting, agents, image, feel, design, visuals, ui, look, frontend, backend, data, quality, security, writing, analysis, product };
 
 const TIPS = new Map(tips.trim().split("\n").map((l) => { const [term, vague, trap] = l.split("|"); return [term, { vague, trap }]; }));
 /** Memory aids by term: [everyday or well-known example, why it has this name or a picture to remember it by]. */
 const REMEMBER = new Map([rememberAi, rememberGames, rememberWeb, rememberEngineering, rememberWork, rememberExtra].join("\n").split("\n").filter(Boolean).map((l) => { const [term, eg, why] = l.split("|"); return [term, { eg, why }]; }));
-
-export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const DEMO = new Map(Object.entries(DEMOS).map(([id, d]) => [d.of, id]));
 /** Demos that fit two words equally well, so they cannot be a question. */
@@ -88,7 +54,7 @@ const parse = (area, line) => {
 };
 
 export const TERMS = AREAS.flatMap((a) => [
-  ...a.rows.map((r) => make(a.id, ...r)),
+  ...(ROWS[a.id] ?? []).map((r) => make(a.id, ...r)),
   ...`${MORE[a.id] ?? ""}\n${extra[a.id] ?? ""}`.trim().split("\n").filter(Boolean).map((l) => parse(a.id, l)),
 ]);
 
