@@ -71,8 +71,8 @@ test("the last seven days are summed up from the log", () => {
   assert.deepEqual([lookBack(log, NOW).right, lookBack(log, NOW).asked, lookBack(log, NOW).slipping], [4, 6, ["b"]]);
   assert.equal(lookBack(log, at(-30)).asked, 0);
 });
-test("intermediate and advanced words have a second example", () => {
-  for (const t of TERMS) assert.equal(!!t.eg2, t.level >= 2, t.id);
+test("every word has a second example", () => {
+  for (const t of TERMS) assert.ok(t.eg2, t.id);
   const all = TERMS.flatMap((t) => [t.eg, t.eg2]).filter(Boolean);
   assert.equal(new Set(all).size, all.length, "no example belongs to two words");
   assert.equal(second.trim().split("\n").length, TERMS.filter((t) => t.eg2).length);
@@ -108,8 +108,8 @@ test("every word has several different questions that do not give it away", () =
     for (const c of all) assert.ok(!mentions(c.text, t), `${t.id}: ${c.kind} gives the word away`);
     assert.notEqual(cueFor(t, undefined, false).kind, cueFor(t, undefined, true).kind, t.id);
     for (const track of ["beginner", "engineer"]) for (const pattern of [[1], [0], [1, 0], [1, 1, 0]]) {
-      let card, before = cueFor(t, card, false).kind;
-      for (let i = 0; i < 8; i++) { card = grade(card, !!pattern[i % pattern.length], track, NOW); const now = cueFor(t, card, false).kind; assert.notEqual(now, before, `${t.id}: ${track} gets the same question twice in a row`); before = now; }
+      let card, before = cueFor(t, card, false).text + cueFor(t, card, false).kind;
+      for (let i = 0; i < 8; i++) { card = grade(card, !!pattern[i % pattern.length], track, NOW); const now = cueFor(t, card, false).text + cueFor(t, card, false).kind; assert.notEqual(now, before, `${t.id}: ${track} gets the same question twice in a row`); before = now; }
     }
   }
   assert.equal(hint(byId.get("feel/coyote-time")), "C····· T···".replace("T", "t"));
@@ -192,6 +192,8 @@ test("answers accept typos and aliases, not wrong words", () => {
   for (const a of ["", "knockback", "shake"]) assert.ok(!matches(a, t), a);
   assert.ok(!matches("authentication", byId.get("security/authorization")));
   assert.ok(!matches("authorization", byId.get("security/authentication")));
+  for (const [a, id] of [["unsupervised learning", "ml/supervised-learning"], ["dependent variable", "research/independent-variable"], ["denormalization", "data/normalization"]]) assert.ok(!matches(a, byId.get(id)), a);
+  assert.ok(matches("supervized learning", byId.get("ml/supervised-learning")));
 });
 test("confusable pairs have a case for each word that does not name it", () => {
   for (const p of PAIRS) {
@@ -252,6 +254,8 @@ test("prompt check", () => {
   assert.ok(checkPrompt("make it better", t).every((c) => !c.ok));
 });
 test("plain-language search finds the word", () => {
+  for (const [q, id] of [["customer leaves", "product/churn"], ["again after an error", "backend/exponential-backoff"], ["photo has dark corners", "visuals/vignette"]]) assert.ok(search(q, TERMS).slice(0, 5).some((t) => t.id === id), `${q}: ${search(q, TERMS).slice(0, 5).map((t) => t.term)}`);
+  assert.ok(search("sound", TERMS, 40, (t) => t.area === "sound").every((t) => t.area === "sound"));
   const top = (q) => search(q, TERMS).slice(0, 3).map((t) => t.id);
   assert.ok(top("screen trembles after explosion").includes("feel/screen-shake"));
   assert.ok(top("grey shapes while loading").includes("ui/skeleton-screen"));

@@ -11,6 +11,7 @@ Static site, no build step, no dependencies, no tracking. Progress stays in the 
 - `data/usage.js`: how often each word is used, 5 to 1, an estimate
 - `data/diagrams.js`: the drawings, loaded after the first screen
 - `data/pairs.js`: words that are easy to confuse, with one case for each
+- `data/synonyms.js`: everyday words that mean the same, for the search
 - `data/tips.js`: `Term|vague prompt|common mistake` for words from the `more-*` files
 - `data/remember/*.js`: `Term|example|why the name or a picture to remember it by`, one line for every word
 - `core.js`: scheduling, answer matching, prompt checks, plain-language search

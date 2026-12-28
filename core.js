@@ -1,4 +1,5 @@
 // Pure learning logic, no DOM. Tested in test.mjs.
+import { FORMS, SAME } from "./data/synonyms.js";
 export const DAY = 86400000;
 // Growing gaps keep the daily workload small; research finds them no better than equal gaps for memory.
 export const INTERVALS = [0, 1, 3, 7, 16, 35, 90];
@@ -50,6 +51,8 @@ export function cues(term) {
   if (term.photo?.ask) all.push({ kind: "photo", text: term.photo.ask });
   if (term.eg2) all.push({ kind: "example", text: term.eg2 });
   if (gap.includes(BLANK) && !mentions(gap, term)) all.push({ kind: "gap", text: gap });
+  // Two examples in a row feel like the same question, so the second one moves forward if nothing stands between them.
+  else if (term.eg2 && all.length > 2) all.splice(1, 0, all.pop());
   all.push({ kind: "example", text: term.eg });
   if (!mentions(term.def, term)) all.push({ kind: "meaning", text: term.def });
   return all;
@@ -153,12 +156,14 @@ function distance(a, b) {
   return prev[b.length];
 }
 
+/** A short beginning that turns the meaning around is no typo: supervised and unsupervised, dependent and independent. */
+const opposite = (a, b) => { const [short, long] = a.length < b.length ? [a, b] : [b, a]; return long.endsWith(short) && /^(?:un|in|im|ir|il|non|dis|de|re|a)$/.test(long.slice(0, long.length - short.length)); };
 /** Accept the term, an alias or another right answer, with or without an article, plural s, and small typos in longer words. */
 export function matches(input, term) {
   const a = norm(input.trim().replace(/^(?:an?|the)\s+/i, ""));
   if (!a) return false;
   return [term.term, ...term.aka, ...term.also].map(norm).some((b) =>
-    a === b || a === b + "s" || a + "s" === b || (b.length >= 6 && distance(a, b) <= (b.length >= 11 ? 2 : 1)));
+    a === b || a === b + "s" || a + "s" === b || (b.length >= 6 && !opposite(a, b) && distance(a, b) <= (b.length >= 11 ? 2 : 1)));
 }
 
 export function mentions(text, term) {
@@ -178,14 +183,64 @@ export function checkPrompt(text, term) {
   ];
 }
 
-const STOP = new Set("a an the and or but of to in on at for with is are was be it its i my me you your they them that this so not do does when what how want wants like have has just very too more make makes should would can cannot from by as if then".split(" "));
-const words = (s) => s.toLowerCase().replace(/[^a-z0-9+ ]/g, " ").split(/\s+/).filter((w) => w.length > 1 && !STOP.has(w));
-const stem = (w) => w.replace(/(ing|ies|ed|es|s|e|y)$/, "");
+const STOP = new Set("a an the and or but of to in on at for with is are was were be been it its i my me you your they them their that this these those so not do does did when what which who how want wants like have has had just very too more most make makes making made should would can cannot could from by as if then than there here some thing things something someone somebody people one get gets got no we us our he she his her him will about into out up also only every each all any go goes let lets need needs use used using put because while where call called".split(" "));
+const words = (s) => s.toLowerCase().replace(/['’]s\b/g, "").replace(/n['’]t\b/g, "").replace(/[^a-z0-9+ ]/g, " ").split(/\s+/).filter((w) => w.length > 1 && !STOP.has(w));
+const stem = (form) => {
+  const w = FORMS.get(form) ?? form;
+  let s = w.length > 4 ? w.replace(/ies$/, "y").replace(/(ss|sh|ch|x)es$/, "$1").replace(/([^s])s$/, "$1") : w.length === 4 ? w.replace(/([^su])s$/, "$1") : w;
+  const root = s.replace(/(ing|ed|er|ly)$/, "");
+  if (root.length >= 3 && /[aeiouy]/.test(root)) s = root.replace(/([bdfgklmnprt])\1$/, "$1");
+  return s.replace(/e$/, "").replace(/y$/, "i");
+};
+const NEAR = new Map();
+for (const line of SAME) { const g = [...new Set(line.map(stem))]; for (const w of g) NEAR.set(w, [...new Set([...(NEAR.get(w) ?? []), ...g.filter((x) => x !== w)])]); }
 
 /** Whole-word pattern for the term and its other names, longest first. */
 const nameRe = (term) => new RegExp(`(?<![a-z0-9])(?:${[term.term.replace(/ \([^)]*\)/, ""), ...term.aka].sort((a, b) => b.length - a.length).map((n) => escapeRe(n).replace(/[ -]/g, "[ -]")).join("|")})s?(?![a-z0-9])`, "i");
 
-const MIN_FIT = 8;
+/** What each text of a word says about its meaning. The weights were tuned on 132 described words and checked on 132 others. */
+const WEIGHT = { plain: 3, def: 2.5, eg: 0.7, eg2: 0.7, why: 0.7, vague: 0.5, precise: 0.4, trap: 0.4 };
+const indexes = new WeakMap();
+function indexOf(terms) {
+  if (indexes.has(terms)) return indexes.get(terms);
+  const docs = [], places = new Map(); let total = 0;
+  for (const t of terms) {
+    const count = new Map(), add = (text, weight) => { for (const w of words(text ?? "").map(stem)) count.set(w, (count.get(w) ?? 0) + weight); };
+    add([t.term, ...t.aka, ...t.also].join(" "), 2); for (const [field, weight] of Object.entries(WEIGHT)) add(t[field], weight);
+    const length = [...count.values()].reduce((s, n) => s + n, 0); total += length;
+    const i = docs.push({ t, length, names: [t.term, ...t.aka, ...t.also].map(norm), rel: t.rel.map(norm) }) - 1;
+    for (const [w, n] of count) { if (!places.has(w)) places.set(w, []); places.get(w).push([i, n]); }
+  }
+  indexes.set(terms, { docs, places, mean: total / docs.length });
+  return indexes.get(terms);
+}
+/** How well each word fits a description (BM25): rare words count more, a synonym about half, and words that cover the whole description win. */
+function rank(query, terms) {
+  const { docs, places, mean } = indexOf(terms), q = [...new Set(words(query).map(stem))], score = new Float64Array(docs.length), covered = new Float64Array(docs.length); let all = 0;
+  const rarity = (w) => { const n = places.get(w)?.length ?? 0; return Math.log(1 + (docs.length - n + 0.5) / (n + 0.5)); };
+  for (const w of q) {
+    const best = new Map(), own = rarity(w); all += own;
+    const take = (x, factor) => { for (const [i, n] of places.get(x) ?? []) { const s = factor * Math.min(rarity(x), own + 1) * n * 2.2 / (n + 1.2 * (0.4 + 0.6 * docs[i].length / mean)); if (s > (best.get(i) ?? 0)) best.set(i, s); } };
+    take(w, 1); for (const x of NEAR.get(w) ?? []) take(x, 0.45);
+    // An unfinished or unknown word: take what begins like it.
+    if (!places.has(w) && w.length > 3) for (const x of places.keys()) if (x.startsWith(w) || (x.length > 3 && w.startsWith(x))) take(x, 0.7);
+    for (const [i, s] of best) { score[i] += s; covered[i] += Math.min(own, s); }
+  }
+  return docs.flatMap((d, i) => (score[i] ? [{ d, s: score[i] * (0.4 + 0.6 * covered[i] / all) * (1 + 0.04 * d.t.use) }] : []));
+}
+
+const MIN_FIT = 9;
+/** Words that may fit a prompt: the best for each part of it, and those from the field the whole prompt is about first. */
+function suggest(text, terms, taken) {
+  const sum = new Map(), best = new Map(), field = new Map();
+  for (const { d, s } of rank(text, terms)) sum.set(d.t, s * 0.35);
+  for (const part of text.split(/[.!?;:,\n]+| and | but | so | when | because /i)) if (words(part).length > 1) for (const { d, s } of rank(part, terms)) if (s > (best.get(d.t) ?? 0)) best.set(d.t, s);
+  for (const [t, s] of best) sum.set(t, (sum.get(t) ?? 0) + s);
+  const top = [...sum].sort((a, b) => b[1] - a[1]).slice(0, 40);
+  for (const [t, s] of top) field.set(t.area, (field.get(t.area) ?? 0) + s);
+  const most = Math.max(...field.values());
+  return top.map(([t, s]) => [t.id, s * (1 + 2 * field.get(t.area) / most)]).filter(([id, s]) => s >= MIN_FIT && !taken.has(id)).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([id]) => id);
+}
 /** Look through a real prompt: vague words, dictionary words already used, and words that may fit. */
 export function review(text, terms, vagueRows) {
   const vague = vagueRows.flatMap(([pattern, question, ids]) => {
@@ -193,34 +248,14 @@ export function review(text, terms, vagueRows) {
     return found.length ? [{ found, question, ids }] : [];
   });
   const used = terms.filter((t) => nameRe(t).test(text)).map((t) => t.id), taken = new Set([...used, ...vague.flatMap((v) => v.ids)]);
-  const fit = new Map(), docs = terms.map(entry), rarity = new Map();
-  const has = (d, w) => d.body.includes(w) || d.name.includes(w);
-  for (const sentence of text.split(/[.!?;\n]+/)) {
-    const q = [...new Set(words(sentence).map(stem))].filter((w) => w.length > 2);
-    for (const w of q) if (!rarity.has(w)) rarity.set(w, Math.log(terms.length / (1 + docs.filter((d) => has(d, w)).length)));
-    for (const d of docs) {
-      const hits = q.filter((w) => has(d, w)), score = hits.reduce((s, w) => s + rarity.get(w), 0);
-      // One shared word, or two common ones such as "write" and "app", are a coincidence.
-      if (hits.length >= 2 && score >= MIN_FIT && !taken.has(d.t.id)) fit.set(d.t.id, Math.max(fit.get(d.t.id) ?? 0, score));
-    }
-  }
-  return { vague, used, fit: [...fit].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id]) => id) };
+  return { vague, used, fit: suggest(text, terms, taken) };
 }
 
-/** Find the proper word from a plain-language description. */
-const index = new WeakMap();
-const entry = (t) => {
-  if (!index.has(t)) index.set(t, { t, names: [t.term, ...t.aka].map(norm), name: words([t.term, ...t.aka].join(" ")).map(stem), body: words(`${t.plain} ${t.def} ${t.vague} ${t.rel.join(" ")}`).map(stem), rel: t.rel.map(norm) });
-  return index.get(t);
-};
-export function search(query, terms, limit = 40) {
-  const q = [...new Set(words(query).map(stem))].filter((w) => w.length > 1);
-  const typed = norm(query), docs = terms.map(entry);
-  if (!typed) return [];
+/** Find the proper word from a plain-language description. `only` limits the answers to some of the words. */
+export function search(query, terms, limit = 40, only = null) {
+  const typed = norm(query), found = new Map(); if (!typed) return [];
+  for (const { d, s } of rank(query, terms)) found.set(d, s);
   // A typed name wins over a description: exact, then beginning of a name.
-  const named = (d) => (d.names[0] === typed ? 2000 : d.names.includes(typed) ? 1000 : d.rel.includes(typed) ? 700 : d.names.some((n) => n.startsWith(typed)) ? 500 : 0);
-  const hit = (list, w) => list.some((x) => x === w || (w.length > 3 && x.startsWith(w)));
-  const weight = new Map(q.map((w) => [w, Math.log(1 + terms.length / (1 + docs.filter((d) => hit(d.body, w) || hit(d.name, w)).length))]));
-  return docs.map((d) => ({ t: d.t, s: q.reduce((s, w) => s + weight.get(w) * (hit(d.name, w) ? 1.3 : hit(d.body, w) ? 1 : 0), named(d)) }))
-    .filter((r) => r.s > 0).sort((a, b) => b.s - a.s).slice(0, limit).map((r) => r.t);
+  for (const d of indexOf(terms).docs) { const bonus = d.names[0] === typed ? 2000 : d.names.includes(typed) ? 1000 : d.rel.includes(typed) ? 700 : d.names.some((n) => n.startsWith(typed)) ? 500 : 0; if (bonus) found.set(d, (found.get(d) ?? 0) + bonus); }
+  return [...found].filter(([d]) => !only || only(d.t)).sort((a, b) => b[1] - a[1]).slice(0, limit).map(([d]) => d.t);
 }

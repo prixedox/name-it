@@ -1,4 +1,4 @@
-// Term|second example, from a different setting than the first one. Every intermediate and advanced word has one.
+// Term|second example, from a different setting than the first one. Every word has one.
 export default `
 Grounding|The bot answers from the staff handbook and shows the page number under each sentence.
 Rubric|The AI must grade 200 essays, so you tell it what earns 1, 3 or 5 points for argument, structure and language.
@@ -942,4 +942,629 @@ Data lake|A hospital group keeps scans, lab files and device logs in one storage
 Write-ahead log|PostgreSQL loses power in the middle of its work, reads this file at the start and repeats what was missing.
 Point-in-time recovery|In 2017 GitLab lost about six hours of database changes, because it had to restore a copy that old and could not replay the later changes.
 Covering index|A shop list needs only product code and price, and both are in the sorted list, so the answer comes at once.
+Acceptance criteria|The baker is paid if the cake has three layers, says "Anna 30" and arrives by noon.
+Constraint|The new wardrobe may be at most 180 cm wide, because the wall ends there.
+Context|Before the first lesson, the teacher learns that Petr is 60, knows no English and flies to London in May.
+Output format|The boss wants the sales numbers as a table with three columns, not as a long email.
+Reference|Marie gives the tailor her favourite old jacket and says: "Copy the collar and pockets from this one."
+Scope|The mechanic agrees to change the brakes only. The radio and the scratched door are not part of the job.
+Edge case|The lift was tested with one to eight people, but what happens when somebody presses all the buttons at once?
+Hallucination|The chatbot recommends a book with a title, author and year, but no such book was ever written.
+Role prompting|"You are a strict maths teacher with 20 years of practice. Check my homework."
+Prompt template|"Write a birthday message for [name], who is [age] and loves [hobby]." Tom fills the gaps for each colleague.
+Knowledge cutoff|The chatbot names last year's champion, because its learning ended before this year's final was played.
+Iteration|Lucie cooks the soup, tastes it, adds a little salt, tastes again, and repeats until it is right.
+Open question|The trip is booked, but one line on the list still says: "Who will feed the cat?"
+Assumption|Karel did not check the opening hours. He simply believed that the shop was open on Sunday.
+Devil's advocate|Everybody at the meeting likes the plan, so Jana attacks it on purpose to see if it survives.
+Prompt engineering|Ondra changes one sentence in his request to the chatbot, compares the answers and writes down which wording worked better.
+Instruction|In the message "Shorten this speech to one minute: Dear guests...", it is the part before the colon.
+Ambiguity|"I saw the man with the telescope." Who had the telescope, he or I?
+Brainstorming|The family shouts out 30 names for the new puppy, even silly ones, and chooses only after dinner.
+Fact-checking|Before the speech, Pavel looks up each number in the official statistics and crosses out two wrong ones.
+Brain dump|Before the move, Hana writes every worry on one page in any order, and sorts them the next day.
+Agent|You ask the AI to fix a bug. It opens files, runs tests, sees an error and tries again alone.
+CLAUDE.md|Tomáš writes "always run the tests, never touch the old folder" once, and the coding assistant reads it at every start.
+Diff|The screen shows line 12 with a minus in red and the new line 12 with a plus in green.
+Slash command|In the coding assistant, Filip types /clear and a new, empty conversation starts.
+Checkpoint|Before the AI rewrites ten files, the tool remembers how they looked, so one click brings them all back.
+Commit|Petra finishes the contact form and saves this step in Git with the message "Add contact form".
+Branch|The shop's code is in Git. One programmer builds the new cart in a separate line of commits, and the main line stays untouched.
+Gitignore|One small text file says ".env" and "node_modules/", so passwords and downloaded packages stay out of the project's history.
+Vibe coding|Alena asks the AI for a recipe app, clicks around, says "make it nicer" and never looks at the code.
+Slop|The shop has 300 product texts from a chatbot. All say "perfect for every occasion" and none says the size.
+Repository|A new colleague gets one link. Behind it are all files of the app and each change since 2019.
+Terminal|There are no icons and no buttons. Jakub writes "ls", presses Enter and gets a list of files.
+README|Before trying a stranger's program, you open the text that explains what it does and how to install it.
+Push|Radek saved five commits on the train without internet. At home he uploads them, and his colleagues can see them.
+Clone|On her first day, Klára downloads the company's whole project from GitHub, together with all its old versions.
+Revert|Tuesday's commit broke the search. A new commit takes back only that change, and Wednesday's work stays.
+Usage limit|The free plan allows 20 pictures a day. After number 20, Iveta must wait until tomorrow or pay.
+Boilerplate|Every contract from this office has the same two pages about law and signatures. Only the names differ.
+Aspect ratio|An old television picture is 4:3, so on a modern 16:9 screen there are black bars at the sides.
+Rule of thirds|The phone camera shows a grid of nine boxes, and you put the child's face where two lines cross.
+Golden hour|At noon the old castle looked flat. At seven in the evening its walls were orange, with long soft shadows.
+Camera angle|The estate agent holds the phone near the ceiling in one photo and at knee height in the next.
+Backlighting|You photograph a friend in front of a bright window, and her face comes out almost black.
+Blue hour|The sun set twenty minutes ago. The bridge lamps shine, and the sky behind them is deep and cool.
+Overcast light|The photographer is glad that clouds cover the whole sky, because no guest will have hard shadows under the eyes.
+Macro shot|One drop of water on a leaf fills the whole picture, and you can see the tiny veins under it.
+Bird's-eye view|The cook photographs the table from straight above, so all the plates look like perfect circles.
+Flat illustration|The safety card shows a passenger as simple shapes in three solid colours, without shadows or depth.
+Line art|The tattoo is a rose made of one thin black outline, with nothing filled in.
+Monochrome|The invitation uses only pink: a pale background, a darker frame and very dark letters.
+Composition|Before he takes the picture, Marek moves the vase left and the apples closer, until the whole view feels balanced.
+Upscaling|The logo file is only 300 pixels wide. A program makes it 1,200 pixels wide and guesses the missing details.
+Storyboard|For a 30 second advert, the agency shows the client twelve small drawings in a row, one for each scene.
+Exposure|In the first photo of the candle everything is black, in the second all is white, the third is right.
+Aperture|For the portrait, Lenka opens the hole in the lens wide, and the street behind the face becomes soft.
+Shutter speed|At night the camera collects light for ten seconds, so the passing cars become long red lines.
+Time-lapse|A camera takes one picture of the sky every ten seconds, and in the video the clouds race along.
+Vector graphic|The map is stored as points and curves, not pixels, so you can zoom in and lines stay sharp.
+Streaming|The chatbot's long recipe grows on the screen line by line, and you start reading before it is finished.
+Citation|The AI says that the trial had 400 people, and a click on [2] opens the study that says so.
+Escalation|The chatbot cannot solve the double payment, so it sends the whole chat to a human in the billing team.
+Classification|The program reads each incoming email and marks it as invoice, complaint, order or other.
+Semantic search|Milan types "something warm for my neck", and the shop finds scarves, although that word was never typed.
+Multimodal model|You show the AI a photo of a broken chair and tell it aloud what happened, and it understands both.
+Open-weight model|David saves the AI's file of 8 GB on his laptop and uses it on a plane without internet.
+Content moderation|On the school forum, a program hides insults within seconds, and a teacher checks the unclear ones.
+Sentiment analysis|The program reads 5,000 comments about the new tram line: 60 % pleased, 25 % angry, the rest neutral.
+Speech-to-text|The journalist uploads an hour of a recorded interview and gets twelve pages to read.
+Training data|To teach a program to hear bird songs, a club collects 20,000 recordings with the name of each bird.
+Test set|Of 10,000 X-ray pictures, 1,000 are locked away, and the finished program sees them only for its final exam.
+Overfitting|The program knows all 500 practice photos of dogs perfectly, but it fails on a photo of the neighbour's dog.
+Underfitting|A program predicts ice cream sales with one straight line, so it misses summer and winter, even in old data.
+Data labeling|Ten students listen to 3,000 recordings and write "dog", "car" or "rain" next to each one.
+Accuracy|The program sorted 200 letters and put 184 in the right box, so its score is 92 %.
+False positive|The shop alarm rings at the door, but the customer has paid for everything.
+False negative|The airport scanner shows nothing unusual, although there is a knife in the bag.
+Neural network|Pixels enter the first layer, thousands of small units pass numbers on, and the last layer says "cat".
+Decision tree|The bank's program asks: income over 30,000? Any old debt? Each reply leads to another question, until yes or no.
+Supervised learning|The program gets 5,000 emails, each already marked "spam" or "not spam", and learns to mark new ones.
+Hitstop|When the hammer hits the robot, the picture stands still for a twentieth of a second, then the robot flies.
+Screen shake|A meteor lands near the player, and for half a second the whole view jumps left and right.
+Coyote time|The rabbit has already run past the edge of the roof, but for a tenth of a second you can still jump.
+Easing|The side menu starts quickly and slows down softly before it stops, like a car at a red light.
+Knockback|The bear slaps the knight, and he slides three metres backwards.
+Hitbox|The programmer draws an invisible rectangle around the axe. Whatever this rectangle touches loses health.
+Recoil|If you hold the trigger, the machine gun pulls upwards, so you must keep moving the mouse down.
+Muzzle flash|In the dark cellar, each shot lights the wall with a short yellow burst at the end of the pistol.
+Hit flash|Each time the arrow hurts the spider, its whole body turns red for a tenth of a second.
+Ragdoll|After the explosion, the guard's arms and legs swing loosely, and he falls over the fence differently each time.
+Dash|You tap the button, and the ninja shoots four metres forward in an instant, past the spikes.
+Double jump|The frog leaps over the river, and in the middle of the air it leaps again to reach land.
+Aim assist|You point the bow a little beside the target, and the game gently pulls the arrow to it.
+Cooldown|The wizard throws a fireball, and the button stays grey for eight seconds before he can throw another.
+Combo|Kick, kick, spin: press them quickly in this order, and each hit flows into the next. The counter shows 3.
+Slow motion|In the football replay, the ball needs five seconds to cross the line, and you see every drop of sweat.
+Crosshair|Four short lines in the centre of the screen turn red when an enemy stands exactly behind them.
+Collision detection|The game asks many times a second whether the car overlaps the barrier, and if so, it stops the car.
+Frame rate|On the old computer the game draws 15 pictures each second and jerks, on the new one it draws 120.
+Parry|The knight lifts his shield exactly as the blow lands. The enemy's arm flies back, and he stands open.
+Dodge roll|The giant's club comes down, and the hunter curls up, tumbles to the side and is on her feet again.
+Damage numbers|You hit the slime with a spoon and a white "3" jumps out. With the sword it is "58".
+Key rebinding|Simona broke her finger, so in the settings she moves jumping from the space bar to the mouse.
+Charge attack|Hold the button for two seconds, the hammer glows, and the blow is three times stronger than a quick tap.
+Core loop|In the farm game you plant, water, harvest, sell, buy more seeds and start again.
+Telegraphing|The snake always hisses and pulls its head back one second before it bites, so you can jump away.
+Difficulty curve|Levels one to three have one slow enemy each, level ten has five fast ones, and nobody feels lost.
+Progression|On day one you own a small boat. After ten hours you have a fleet and sail to new seas.
+Risk and reward|The short road is full of wolves but has a chest of gold. The long road is safe and empty.
+Onboarding|On first start, the budget app helps you enter one expense and shows one chart, all in two minutes.
+Game mechanic|In this puzzle you can turn gravity upside down with one button, and every level uses that rule.
+Roguelike|You die on floor six. The next try starts on floor one, with new rooms and no old weapons.
+Permadeath|Your best soldier falls in mission nine. The game deletes him, and no older save can bring him back.
+Procedural generation|Nobody drew this cave. The computer built it from a few rules and a random number. The next will differ.
+Skill tree|First you learn Small Fire. From there, lines lead to Big Fire or Fire Shield, for one point each.
+Fail state|If the patient's health reaches zero or the clock runs out, the hospital level is over and you must restart.
+Win condition|The rules of the board game say: the first player with ten points ends the game and gets the glory.
+Pacing|The designer puts a calm walk on the beach between two chases, so that players can breathe.
+Backtracking|Now that you have the diving suit, you return to the lake from the first hour and explore its bottom.
+Idle game|Your bakery sells bread while you sleep. In the morning you collect the coins and buy a second oven.
+Playtest|Five children try the new board game, and the designer writes down each place where they get stuck.
+Boss fight|After twenty small spiders, the door closes and their giant queen comes down, with her own music and health bar.
+Experience points|You cook a meal and get 20, catch a fish and get 35. At 100 your hero reaches level two.
+Hit points|The troll has 80. Your arrow takes 15, so 65 are left before he falls.
+Power-up|The racing car drives over a shining box and gets a rocket engine for five seconds.
+Critical hit|Your knife normally takes 10. This time, by pure luck, the number is yellow and says 25.
+Grinding|To buy the 5,000 coin armour, Honza kills the same rats for 3 coins each, the whole evening.
+Side quest|The king waits to be saved, but first you choose to help an old woman find her lost glasses.
+Status effect|The ice arrow makes the enemy walk at half speed for six seconds, with a small snowflake above his head.
+Rim light|The black cat sits in a dark room, but a lamp behind it paints a thin shining edge around it.
+Bloom|The magic sword is so bright that its light softly spills over its edges into the dark air around it.
+Field of view|In the settings you change 60 degrees to 100, and suddenly you see the enemies at your sides too.
+Parallax|You swipe the phone's home screen, and the wallpaper moves less than the icons, so it seems to lie deeper.
+Silhouette|The toilet doors have two solid black shapes, one of a man and one of a woman, without any details.
+Art direction|All artists get the same two pages: round shapes, warm colours, thick outlines, nothing realistic. Now everything fits together.
+Fog|The racing game draws only 200 metres of road. Everything further away melts into pale grey.
+Vignette|When the hero is almost dead, the edges of the picture go dark, and only the middle stays clear.
+Motion blur|When the racing car goes over 200, the trees beside the road turn into long soft stripes.
+Cel shading|The 3D robot has only one light and one dark tone of blue, with a hard border between them.
+Pixel art|The artist draws a cat on a grid of 16 x 16 squares and colours them one by one.
+Color palette|The brand uses dark blue, cream, coral and grey, and no poster may use anything else.
+Sprite sheet|One file has a grid of 24 small pictures of a knight: walking, jumping and fighting, step by step.
+Tileset|From 40 small squares with grass, water, path and wall, Bára puts together the whole village map.
+Particle system|The designer sets 200 tiny leaves, a random speed and a life of three seconds, and autumn wind blows.
+Focal point|On the wedding photo everybody wears grey except the bride in red, so you look at her before anyone else.
+Texture|The 3D table looks like plastic, until the artist wraps a photo of oak wood around it.
+Sprite|In the 2D space game, the ship is one little picture with a transparent background that moves left and right.
+Heads-up display|While you explore the cave, hearts sit in one corner, your arrows in another, a small map in the third.
+Skybox|The game world stands inside a huge cube, and its inner walls are painted with stars and distant planets.
+Post-processing|Each frame is already drawn. Then the game makes it warmer, darkens the corners and adds film grain on top.
+Concept art|The team has no 3D dragon yet, only ten painted versions, and they choose the one with the broken horn.
+Lens flare|You film your friend against the low sun, and a chain of pale coloured circles runs across the shot.
+Ambience|In the harbour scene you hear gulls, waves and far engines the whole time, even when nothing happens.
+Sound cue|Two rising notes tell the train passengers that the doors are about to close, so nobody needs to look.
+Reverb|The singer recorded in a small dry room, so the engineer makes the voice sound as if in a cathedral.
+Seamless loop|The menu music lasts 40 seconds and plays for an hour, but nobody can say where it begins again.
+Tempo|The dance teacher plays the same song at 90 beats a minute for beginners and at 120 for the others.
+Major and minor|The pianist lowers one note of the chord by a half step, and the sunny song suddenly sounds sad.
+Verse and chorus|At the campfire only Jirka knows the words of each new part, but all join when the same lines return.
+Sound effect|In the radio play, somebody knocks two coconut halves together, and listeners hear a horse.
+Melody|Grandma forgot the words of the old song, but she can still whistle it note by note.
+Mixing|Each instrument was recorded separately. Now the engineer makes the bass quieter and the voice clearer, so all fit together.
+Crossfade|At the end of the scene the rain slowly gets quieter while the noise of the train rises over it.
+Voice-over|The advert shows a family at breakfast, and a woman we never see tells us about the new butter.
+Panning|With headphones on, you hear the bee start at your right ear and fly across to the left.
+Text to speech|A blind man opens a news article, and his phone reads it to him in an artificial voice.
+Crescendo|The drummer begins with a whisper, hits harder with each bar, and after a minute the whole hall is shaking.
+Polygon count|The artist reduces the statue from 200,000 triangles to 5,000, and the game runs smoothly again.
+Low poly|The island game has trees made of a few big triangles and hills with clear flat sides, all on purpose.
+Keyframe|The ball is on the floor at second 0 and up at second 1. The animator sets only these moments.
+Idle animation|You put down the controller, and the wizard scratches his beard and moves his weight to the other leg.
+Walk cycle|The animator draws left step and right step once, repeats them, and the postman can cross the whole town.
+Tweening|The circle is small at second 0, big at second 2. The software makes all sizes on the way.
+Bevel|The carpenter takes the sharp 90 degree edge off the table top, so a narrow sloping strip runs around it.
+Pivot point|The clock hand must turn around its end in the centre of the clock, not around its own middle.
+Mesh|You switch off colours in the 3D program, and the car becomes a net of points, lines and small surfaces.
+Extrusion|You draw a flat star, pull it up by two centimetres, and you have a thick solid star.
+Digital sculpting|On a tablet, Nela pushes and smooths a soft 3D lump until it has cheeks, wrinkles and ears.
+Rendering|The architect's 3D house is finished. The computer now works all night to make one realistic picture of it.
+Motion capture|A dancer wears markers on her elbows and knees, cameras follow them, and a cartoon bear dances exactly like her.
+T-pose|The new 3D figure stands upright like the first letter of "table", arms level, and waits for its skeleton.
+Premise|What if only one musician on Earth remembered the Beatles? A whole film grows from this one question.
+Stakes|If the baker does not win the contest on Sunday, the bank takes the family shop.
+Character arc|On page one Olga is afraid to speak to strangers. On the last page she leads a crowd of 1,000.
+Show, don't tell|The writer deletes "Dad was angry" and writes "Dad put the cup down so hard that the handle broke".
+Point of view|The writer changes "I opened the letter" to "She opened the letter", and now we stand outside the woman's head.
+World-building|The author decides that her planet has two suns, money made of salt and a law against singing at night.
+Plot hole|The thief was locked in a cell in chapter four. In chapter five he is at a party, without explanation.
+Cliffhanger|The episode ends as the phone rings and she whispers: "But you are dead." You must wait a week.
+Conflict|The daughter wants to study music in Berlin, and her father needs her to take over the farm.
+Three-act structure|First we meet the climber, then comes the long hard way up, and finally the summit and the return home.
+Protagonist|The novel has forty people in it, but we follow Ema: her goal, her mistakes and her final decision.
+Antagonist|Ema wants to save the old cinema, and the rich builder does everything to tear it down.
+Backstory|The detective never drinks. The author knows why: ten years before chapter one, a drunk driver killed his brother.
+Plot twist|On the last pages we learn that the kind doctor who helped the police was the murderer all along.
+Flashback|The old man touches the piano, and the film shows him at six, playing with his mother. Then we return.
+Climax|After two hours of searching, the mother finally faces the kidnapper on the roof, and everything is decided there.
+Theme|A thief, a nurse and a king all lie in this novel, and the book keeps asking what honesty costs.
+Visual hierarchy|On the concert poster the band's name is huge, the date is medium, and the ticket rules are tiny.
+Call to action|At the end of the charity's page, after the story, one orange button says "Give 200 Kč".
+Empty state|You have not saved any recipes yet, so the page shows a pot and the words "Add your first recipe".
+Skeleton screen|For a second the news app shows a pale box and three pale bars, then photo and text replace them.
+Toast|You add a song to a list, "Added" slides up at the bottom, and three seconds later it is gone.
+Modal|You click "Delete account". The page behind goes dark, and you must choose "Yes" or "Cancel" before anything else.
+Accordion|On the hotel page you tap "Parking" and the text unfolds below. Tap again and only the heading is left.
+Sticky header|You scroll down through 200 shoes, but the bar with the menu and cart never leaves the top edge.
+Responsive layout|Turn the tablet from tall to wide, and the four photos below each other move into two rows of two.
+Inline validation|You type a password and leave the box, and under it you read at once: "Add at least one number".
+Dropdown|You click the field "Month", twelve names appear under it, and you choose May.
+Tooltip|In a drawing program, you rest the mouse on a brush, and a tiny note says "Brush (B)".
+Tabs|A hotel page has Rooms, Prices and Reviews side by side, and a click swaps the content below them.
+Breadcrumbs|Above a school document you read: Year 5 > Biology > Plants > Leaves, and each part is a link.
+Badge|In a food app, a small circle with the number 2 sits on the corner of the basket icon.
+Carousel|A museum site shows one painting at a time, with arrows left and right and five dots below.
+Hero section|A mountain hotel's site opens with a huge photo of snow, one big sentence and a Book button.
+Card|On a pet shelter's site, every dog has its own framed rectangle with a photo, name and age.
+Navigation bar|On every page of a museum site, the same strip at the top offers Visit, Exhibitions, Tickets and About.
+Hamburger menu|On a restaurant's phone site, you tap three stacked lines, and Food, Drinks and Contact slide out.
+Progress bar|A language course shows a strip that is filled to one third after 10 of 30 lessons.
+Spinner|You press Pay, and a small ring goes round and round until the bank answers.
+Toggle switch|In a smart home app, you slide a small knob to the right and the kitchen light comes on.
+Radio button|A quiz question has four answers with small circles, and choosing B clears the dot at A.
+Placeholder text|The phone box shows a pale "e.g. 777 123 456", and it disappears when you start typing.
+Confirmation dialog|You press Cancel flight, and a small window asks: "Cancel the flight for 3 people? Yes / No".
+Infinite scroll|A recipe site has no page 2: when you get near the bottom, twenty more dishes appear.
+Drag and drop|In a seating plan for a wedding, you grab Uncle Karel with the mouse and release him at table 4.
+Hover state|On a cinema seat map, a free seat turns light green while the mouse pointer is over it.
+Checkbox|When you order a pizza online, you can tick olives, ham and corn, or leave all three squares empty.
+Text field|A library form has an empty box after "Book title", and Petr types The Little Prince into it.
+Search bar|In a music app, you type "piano" into the box with a magnifying glass and get 200 songs.
+Avatar|In an online game, each player in the list has a small round picture, perhaps a fox or robot.
+Date picker|To book a dentist, you click the field, a page of March opens, and you click on Tuesday the 9th.
+Sidebar|In a school app, a narrow strip on the left always lists Lessons, Grades, Lunches and Messages.
+Footer|Under the last article on a newspaper site, a dark strip holds the publisher's address, privacy rules and job offers.
+Range slider|In a photo app, you pull a round handle along a line to set the brightness from 0 to 100.
+White space|An invitation has only two names and a date in the middle, and the rest of the paper stays blank.
+Contrast ratio|A tester measures the yellow letters on a white ticket: about 1.1 to 1, while 4.5 to 1 is needed.
+Line height|Grandma cannot follow the printed recipe, so Eva leaves more room between one row of text and the next.
+Grid|A photo book divides every page into 12 equal invisible columns, and all pictures start and end on them.
+Accent colour|A bank app is all grey and white, and only the Pay button is orange.
+Alignment|On a restaurant menu, all dish names begin at one invisible vertical line, and all prices end at another.
+Serif|The novel is printed in Garamond, where the letter l stands on a tiny foot.
+Sans-serif|A hospital door sign uses Helvetica: every stroke of the letter T ends plainly, with no little feet.
+Monospace|On a printed shop receipt, every digit takes the same width, so the numbers form straight columns.
+Font weight|On a poster, the band name and the city have the same size, but the name uses much fatter strokes.
+Hue|Two shirts are equally bright and equally strong in colour, but one is red and the other is blue.
+Saturation|An old T-shirt was bright red, and after fifty washes it is still red, but dull and greyish.
+Gradient|A cocktail is red at the bottom and slowly becomes orange and then yellow at the top.
+Dark mode|At night a map app changes to a black background with pale streets, so it does not blind the driver.
+Border radius|In a chat app, the message boxes had sharp corners, and the designer changed them from 0 to 12 pixels.
+Minimalism|A watch has two hands and a plain face, with no numbers, no date and no pattern.
+Above the fold|You open a hotel page on a laptop, and the Book button is there before you move the page.
+Mood board|Before the wedding, Jana puts photos of flowers, fabrics and lamps on one page to show the style she wants.
+Typography|For a cookbook, Petr picks two fonts, sets the size of titles and decides the gaps between letters and lines.
+Opacity|In a map app, you set the rain layer to 40 percent, so the streets are still visible under it.
+Flat design|The new washing machine icon is a white square with one blue circle, without shine, shadow or depth.
+Fade-in|On a museum screen, the next painting starts invisible and becomes clear during two seconds.
+Symmetry|You fold a paper heart down the middle, and the two halves cover each other exactly.
+Pastel colors|The baby's room has walls in very light yellow, cushions in powder pink and a curtain in soft sky blue.
+Hex code|The web designer asks for the exact blue of the logo, and Eva writes #0000FF in her email.
+Display font|A bakery sign has huge curly letters for the name, but the opening hours use a simple typeface.
+Component|A hotel site has one star rating element, used on room, restaurant and review pages with different numbers.
+State|A chess app remembers whose turn it is and where each piece stands, and redraws the board when this changes.
+Lazy loading|A news site fetches the map at the end of the article only when the reader gets close to it.
+Semantic HTML|A screen reader can jump straight to the menu, because its code says nav and not just div.
+Props|A weather box in the code is given city="Oslo" once and city="Rome" the next time, and it shows each one.
+Single-page application|A web mail program loads one document at the start, and then inbox, calendar and contacts all appear inside it.
+Flexbox|Five buttons of a music player sit in one row, and one CSS rule shares the free room between them.
+CSS grid|A photo gallery's style sets three columns and four rows at once, and one picture covers two of each.
+Media query|A restaurant's style sheet says: when the page is printed on paper, hide the menu and the video.
+Z-index|A cookie notice has the number 100 and the chat bubble has 50, so the notice covers the bubble.
+Overflow|A name label is 100 pixels wide, but "Maximiliana Kratochvílová" needs 180, so the end runs over the edge.
+Local storage|A browser game keeps your best score on your own computer, and it is still there after a restart.
+Bundle|A build tool takes 140 script files of a ticket site and makes one file for the browser to download.
+Alt text|A photo on a shelter's page does not load, and "Brown dog with one white ear" appears in its place.
+DOM|A script finds the list object in the loaded page, adds a child to it, and a fourth song appears.
+CSS selector|A style rule starts with "nav a", so it changes only the links inside the menu.
+Box model|A photo has 300 px, but 10 px padding and a 2 px border on both sides make it 324.
+Event handler|In a browser game, one function is called each time the player presses the space key, and the figure jumps.
+Viewport|A tester makes the browser window narrower, from 1200 to 400 pixels, and only one column of the page fits.
+Browser developer tools|Petr right clicks a headline, chooses Inspect, and changes its size live in a panel, only on his screen.
+Favicon|A bakery's site has a tiny bread roll next to its title in the list of bookmarks.
+Hot reload|A game maker saves a new jump height, and the running game uses it at once, without starting again.
+Native app|A bank pays one team to write in Swift for iPhone and another to write in Kotlin for Android.
+Cross-platform|A small team writes its running tracker once in Flutter and publishes it for both Android and iOS.
+Push notification|The phone is in your pocket and the football app is closed, but it buzzes: "Goal! 2:1".
+Tab bar (mobile)|A bank app has Accounts, Payments, Cards and More as four icons along the lower edge of the phone.
+Swipe gesture|In an e-book, you slide your finger from right to left across the screen, and the next page comes.
+Pull to refresh|At the station, you drag the list of trains down with your finger, release it, and new delays appear.
+Splash screen|You open a bank app, and for one second there is only its logo on blue, before the login.
+App store listing|Before you download a program for runners, you read its description, look at the pictures and see 4.6 stars.
+Beta testing|Fifty runners use an unfinished running app for three weeks and tell the makers what does not work.
+Crash report|A map app closed suddenly, and its makers received the phone model, the system version and the failing line.
+Long press|You hold your finger on a chat message for a second, and Reply, Copy and Delete appear.
+Virtual keyboard|You tap the chat box on a tablet, and rows of letters rise from the bottom of the glass.
+Emulator|Petr has no Android tablet, so his laptop pretends to be one, and he tries his recipe app there.
+Screen orientation|A piano app works only when you hold the phone sideways, because upright the keys would be too narrow.
+Home screen widget|Between the phone's app icons, a small calendar panel always shows your next meeting, without opening the calendar.
+Geolocation|You lost your phone, and a map on your laptop shows that it is in the park.
+App store review|Google checks a new children's game for four days and refuses it, because its privacy text is missing.
+Share sheet|You read an article on the phone, tap one icon, and a panel offers Eva, WhatsApp, Mail and Copy link.
+Endpoint|A weather service has one address for today's temperature, /today, and a different one for the week, /week.
+Cache|A cook keeps a big pot of ready soup, so she does not cook a new one for every guest.
+Pagination|A library server sends books 1 to 50 first, and books 51 to 100 only when you ask for more.
+REST API|A cinema program sends GET to /films/7 to read a film and PUT to the same address to change it.
+Polling|Petr is waiting for a letter, so he walks to the mailbox every hour and looks inside.
+Status code|A program saves a new recipe, and the server answers 201, which means that it was created.
+Session|After you log in to a library site, it knows you on every page until you log out.
+Cron job|A school server sends the lunch menu to parents every Monday at 6:00, and nobody presses anything.
+Timeout|The ticket machine waits 30 seconds for your card, and then it cancels the purchase.
+File upload|For a job application, you choose cv.pdf on your laptop, and a bar shows it going to the company's site.
+JSON|A music program saves a song as {"title": "Rain", "minutes": 3, "tags": ["slow", "piano"]}.
+HTTP method|A calendar app calls one address twice: first with PUT to change the meeting, then with DELETE to remove it.
+Request body|A recipe app sends a new recipe to the server, and the title and ingredients travel after the headers.
+Query parameter|A hotel link ends with ?guests=2&nights=3, and the page shows only rooms that fit.
+CRUD|A recipe app lets you write a new recipe, open it, edit it and throw it away, and nothing more.
+HTTP header|A server sends a photo, and a separate line before it says Content-Type: image/jpeg.
+Error handling|If the weather server does not answer, the code catches the problem and shows yesterday's forecast with a short note.
+SDK|A maker of smart lamps gives programmers a download with ready functions, examples and tools for controlling the lamps.
+Migration|File 014 adds the column "allergies" to the pupils table, and every programmer runs it on their own database.
+Foreign key|The database refuses to save a grade for pupil 881, because the pupils table has no such number.
+Primary key|A car park table has three red Škodas, but each row has its own number that never repeats.
+Schema|For a vet's database, Eva plans a table of animals: name as text, birth as date, a link to owners.
+SQL query|A librarian types SELECT title FROM books WHERE year = 1999 and gets 42 titles.
+Join|One table has players with a team number, another has team names, and the result shows both side by side.
+Null|In a weather table, the sensor was broken on Tuesday, so the temperature is not 0, it is simply unknown.
+Data type|In a table of runners, the name is text, the start number an integer and the birthday a date.
+Relational database|A vet keeps owners, animals and visits in three separate tables, and shared numbers connect them.
+Backup and restore|A student copies her thesis to a second disk each night. When the laptop dies, she loads it from there onto a new one.
+WHERE clause|A vet wants to see only cats older than ten, so he ends the SQL command with a condition.
+One-to-many relationship|A school class has 25 pupils, but every pupil is in exactly one class.
+Entity-relationship diagram|On a whiteboard, a vet's database is drawn as three boxes, Owner, Animal and Visit, with lines between them.
+UUID|Each weather station gives its own records names like 9b2e4c10-7a3f-4d58-9c61-0e8f5a7b2d34, and no central office hands them out.
+Auto-increment|A new patient is saved without a number, and the vet's database gives 1058, because the last one had 1057.
+Timestamp|A door system saves 2026-03-14 07:58:21 when Petr opens the office with his card.
+Default value|A new order in the restaurant table gets the status "waiting", unless somebody writes something else.
+Data integrity|After moving 9,000 library records, Jana checks that none is lost, none is doubled and every loan has a reader.
+Reproduction steps|"Open the calendar, choose 29 February, press Save. Expected: event saved. What I got: empty page."
+Unit test|A tiny program calls only the function that turns Celsius into Fahrenheit and checks that 100 gives 212.
+Refactoring|Eva splits one giant function of a chess game into six small ones, and the game plays exactly as before.
+Rollback|The new timetable caused chaos at the school, so on Thursday everybody used the previous one again.
+Bottleneck|Four cooks make 80 pizzas an hour, but the only oven can bake 30, so guests wait.
+Stack trace|A game stops, and the screen lists: error in divide(), called by average(), called by showScore(), line 52.
+Breakpoint (debugger)|Petr marks line 30 of his game, the program freezes there, and he reads that lives is 3.
+Linter|Before the game even runs, a tool reads its files and warns: "line 12: variable score is never used".
+Dead code|A game dropped its two player mode in 2022, but 300 lines for it remain, and nothing ever runs them.
+Duplication|The rule for the pupil discount is written in three files, so Eva must fix the same mistake three times.
+Changelog|A map app's page lists: 3.2 adds bike routes, 3.1 repairs the search, 3.0 brings a new look.
+Test case|Input: birthday 29 February 2027. Step: press Save. Expected result: the form says that this day does not exist.
+Assertion|One line in an automatic check of a chess program fails unless a new board has exactly 32 pieces.
+Debugging|A game gives players minus one life, so Petr checks the values line by line and finds the wrong sign.
+Happy path|A guest finds a free room, types a correct name, pays at the first try and gets the booking email.
+Hotfix|On Saturday night nobody can log in to the train app, so a tiny repair is released within the hour.
+Workaround|The zip on Jana's jacket is broken, so she closes it with safety pins until the tailor has time.
+Acceptance test|The school tries the finished timetable program for a week against the agreed list, and only then signs and pays.
+Authentication|At the exam, the teacher checks each student's ID card to be sure that it is really that person.
+Authorization|In a hospital system, a nurse may read the ward's records, but only a doctor may sign a prescription.
+Secret management|The database password is not in the program's files. The app gets it from a guarded vault that logs access.
+Input validation|A booking form refuses a stay that ends before it starts, and a phone number with letters.
+Two-factor authentication|To open her email on a new laptop, Eva types her password and then confirms the login on her phone.
+Encryption in transit|You send a message in a cafe, and someone recording the Wi-Fi sees only nonsense on the way.
+Brute-force attack|A program tries every four digit PIN on a stolen tablet, one after another, until one opens it.
+Phishing|A message that looks like your school's asks for your password on a page with a slightly wrong address.
+Vulnerability|A ticket site has a mistake: change the number in the link, and you can see the tickets of strangers.
+Personal data|A gym keeps each member's home address, birth date and photo, so it must protect the list by law.
+API key|A map service sends Petr's program a long secret text, and it counts all his requests under that text.
+Firewall|The school's network lets web pages through, but it stops every connection from outside to the teachers' computers.
+Malware|Petr installs a free game from a strange site, and it secretly records everything he types.
+Ransomware|A dentist opens an attachment, all patient files become unreadable, and a note asks for Bitcoin to get them back.
+Password manager|Petr's browser add-on invents "x9!Lq#27vTz" for a new forum, saves it, and types it for him next time.
+Allowlist|A school tablet opens only 12 sites that the teacher named, and every other address is blocked.
+Security patch|Researchers found a way to break into a router, and its maker released an update that closes this hole.
+CAPTCHA|To add a comment, you must type the bent letters from a picture, so that robots cannot post.
+Container|On the server, Eva's web game runs in its own closed box with its libraries and settings, apart from the other programs.
+Virtual machine|One strong server pretends to be ten separate computers, each with its own operating system.
+CDN|A game studio keeps copies of its update in 60 cities, so players in Tokyo download it from Tokyo.
+DNS record|Eva adds one line at her domain company, so that the name of her bakery points to 203.0.113.20.
+SSL certificate|A small bank site forgot to renew a file that is valid for 90 days, and browsers warn all visitors.
+Staging environment|The new ticket system first runs on a hidden twin of the real site, open only to the team.
+Environment|Programmers break things in "dev", testers click in "test", and customers use "production", each with its own database.
+Cost alert|Petr rents servers for his game, and an email comes when the month's bill reaches 500 CZK.
+Deployment|On Tuesday the finished version of the school app is copied to the live server, and parents start using it.
+Localhost|Petr's laptop runs a small web server, and he visits it from the same laptop without any internet.
+Port|A mail server and a web server share one machine, and the numbers 25 and 443 keep their traffic apart.
+SSH|From a train, Eva logs in to a school server with a key file and restarts it by typed commands.
+Uptime|A weather service promises to be available 99.9 percent of the year, so it may fail for under nine hours.
+Domain name|A school pays every year so that people can type its short web address and not a row of numbers.
+VPN|A student in Spain connects through an encrypted tunnel to the university network and opens the library's internal pages.
+Software as a service|A dentist pays monthly for a booking program that runs in the browser, and its maker takes care of updates.
+Target audience|Before writing a leaflet about hearing aids, Jana decides that it is for people over 65 and their children.
+Tone of voice|A children's museum writes "Come and touch everything!", while a law office writes "We kindly invite you to a meeting."
+Hook (writing)|A travel article opens with: "At 3 a.m. somebody knocked on our tent, 40 km from the nearest village."
+Executive summary|A 60 page report on a bridge starts with half a page: build it, cost 80 million, decide by May.
+Active voice|The editor changes "The cake was eaten by Tom" to "Tom ate the cake".
+Headline|Above the article about the storm, big letters say: "Wind Takes Roof Off School".
+Outline|Before her speech, Eva notes only: childhood, first job, the accident, what I learned, thanks.
+Plain language|A tax form changed "failure to remit payment shall incur a penalty" to "If you pay late, you pay more".
+Jargon|Two sailors say "ease the sheet and bear away", and the guest on the boat understands nothing.
+Filler words|Eva cuts "I would just like to actually say that lunch is ready" to "Lunch is ready".
+Metaphor|A tired teacher writes: "My classroom is a zoo", although there are only 25 children in it.
+Storytelling|A fire safety talk starts with the Novák family, who woke up at night because of a cheap smoke alarm.
+Social proof|A course page says "12,400 students finished this course" and shows quotes from five of them.
+Unique selling point|Many taxi firms work in town, but only one has a child seat in every car, and advertises it.
+Buyer persona|A bike shop imagines "Karel, 52, teacher, bad knee, rides on Sundays" and writes every ad for him.
+Newsletter|On the first day of each month, the zoo emails news about its animals to 3,000 people who signed up.
+Subject line|In the teacher's inbox, Jana's unopened mail shows as "Tom is ill, back on Thursday".
+Landing page|A dentist's ad for teeth cleaning leads to a page with one offer, no menu and one button: Book.
+Keyword|Many people type "how to remove red wine stain" into Google, so a cleaning blog uses exactly these words.
+Content calendar|A zoo's table for May says: 3 May baby seal video, 10 May quiz, 17 May interview with the vet.
+Slogan|For more than 20 years, McDonald's has ended its ads with "I'm lovin' it".
+Caption|In a biology book, small words under a drawing say: "Figure 4: A bee collects pollen from an apple flower."
+Hashtag|Runners in Brno add #BrnoRuns to their photos, and one click shows all of them together.
+Sales copy|A hotel's page says: "Wake up to the sea. Book by Sunday and breakfast is free."
+Search engine optimization|A bike shop rewrites its page titles and speeds up its site, and Google shows it higher without any payment.
+Paraphrasing|A student reads a paragraph about volcanoes, closes the book and writes the same idea in her own sentences.
+Clickbait|"Doctors were shocked by this man's breakfast!" You open the article, and he only ate two eggs.
+Cliché|In every second football interview, the player says: "We take it one game at a time."
+Pivot table|From 5,000 library loans, Excel makes a small summary with months down the side, book types across, and counts inside.
+Outlier|Nine houses in the street use about 100 litres of water a day, and one uses 4,000.
+Median|Seven runners finish, and the coach reads only the time of the fourth: three were faster, three slower.
+Conversion rate|Of 400 people who opened the charity's email, 12 sent money, so the charity writes down 3 %.
+Key performance indicator|The hospital wants shorter waiting, so each week the director looks at one figure: average minutes until a doctor comes.
+Trend|Babies' names get shorter every decade, even if a few single years go the other way.
+Year over year|The ski resort had 9,000 guests this February and 8,000 last February, so it reports growth of 12.5 %.
+Forecast|From ten years of passenger numbers, the airport estimates how many people will fly next August.
+Missing data|In the survey, 40 of 300 people skipped the question about income, and those boxes are empty.
+Data cleaning|Before counting club members, Jana deletes people listed twice and corrects a birth year of 2097.
+Dashboard|On the wall of the control room, one screen shows late trains, free drivers and closed tracks right now.
+Bar chart|Five candidates stand side by side as columns, and the tallest column got the most votes.
+Line chart|The price of petrol for each day of the year is joined into one curve that goes up and down.
+Mean|Four friends drove 100, 200, 300 and 400 km. Add it up, divide by four, and you get 250.
+Weighted average|You buy 3 kg of apples at 20 and 1 kg at 40, so one kilo cost 25, not 30.
+Percentage point|A party had 20 % of the votes and now has 25 %. It gained 5 of these.
+Pie chart|The survey about pets is drawn as a round cake: the biggest piece is dogs, the thinnest is fish.
+Stacked bar chart|One column per hospital shows all patients, and its coloured layers show children, adults and seniors.
+Data visualization|A doctor in London drew cholera deaths as marks on a street map, and most stood around one water pump.
+Drill-down|The headmaster clicks on the school's absence total, then on class 7B, then on one pupil's missed days.
+Per capita|A village of 500 people makes 200 tonnes of waste a year. The report says: 400 kg for every inhabitant.
+MVP|Two friends first release an app for walking dogs that can only book a walk, to learn if people want it.
+User story|"As a night nurse, I want a dark screen, so that I do not wake the patients."
+Specification|Before the factory sews 500 jackets, it gets pages with the sizes, fabric, zip type and what is not included.
+Freemium|In the language app all lessons cost nothing, but learning offline and without adverts costs 200 a month.
+Roadmap|The museum shows its sponsors: new entrance in spring, children's hall in autumn, night tours next year.
+Backlog|The repair shop has 34 bikes waiting on a list, with the most urgent at the top.
+Sprint|From Monday to Friday the team builds only the login page, shows it, and then plans the next short round.
+Milestone|In the plan for the new vaccine, one date is marked with a flag: first test finished.
+Scope creep|The wedding was for 30 guests in a garden. Then came a band, a tent, fireworks and 90 more guests.
+Customer interview|Before designing a lunch box, Eva asks ten parents one by one how they packed lunch yesterday.
+Pain point|Patients say it again and again: they must call the clinic six times before somebody picks up.
+Wireframe|On paper, Jan draws grey boxes where the ticket app will have its menu, search field and button.
+Prototype|The students print a plastic handle, let five old people open a jar with it, and then change the shape.
+Business model|The gym earns from monthly fees, a partner runs the coffee machine, and most members come through local firms.
+Retention|In September 50 children joined the choir, and in June 40 of them were still singing there.
+Competitive analysis|Before opening a hostel, Petr visits the four others in town and writes down their prices, beds and reviews.
+SWOT analysis|The football club fills four boxes: good youth team, old stadium, new sponsor in town, rival club nearby.
+Retrospective|Two days after the theatre premiere, the crew sits down and writes what helped, what failed and what to change.
+Deliverable|The contract with the photographer says what you must receive at the end: 200 edited photos and one printed album.
+Pareto principle|The IT desk finds that five kinds of faults cause about four fifths of all the calls.
+Kanban board|In the bike workshop, a paper note for each bike moves from "Waiting" to "In repair" to "Ready".
+Gantt chart|For the festival, long strips over the weeks show ticket sales from May to July and stage building from June.
+Stand-up|Every day at 7:30 the nurses meet for ten minutes: what is done, what is next, who is stuck.
+Pilot project|The city puts electric buses on one line for half a year before it buys them for all 30 lines.
+Cell reference|In the wedding budget you write =C4*50, so when the price in the fourth row changes, the total changes too.
+Lookup formula|You type a pupil's number, and the sheet finds the right row in the school list and shows the class.
+Conditional formatting|In the fridge log, every temperature above 8 turns orange as soon as the cook types it.
+Conditional sum|From the list of all club trips, the sheet totals the kilometres only in rows where the driver is Petr.
+Mail merge|The dentist has one reminder text and a table of 300 patients, and the computer prints 300 personal reminders.
+CSV file|The bank lets you download your payments as plain text: 2026-03-01,shop,-250 on one line, the next payment below.
+Workflow automation|When a patient books online, the calendar, the text message and the doctor's list are updated without any human click.
+Trigger|A new photo lands in the folder, and exactly that starts the program that makes it smaller and sends it.
+Meeting agenda|Two days before the parents' evening, everybody gets a list: school trip, new canteen, questions, end at 18:30.
+Meeting minutes|Jana missed the house owners' gathering, but one page tells her who came and that the new roof was approved.
+Action item|After the talk about the leaking roof, one line stays on the board: Petr, get three offers, by 10 June.
+Checklist|Before every take-off, the pilots read the same points aloud and confirm them one by one.
+Slide deck|At the conference, the doctor clicks through 15 pages with big photos and few words on the wall behind her.
+Speaker notes|The teacher's screen also shows her private reminder "tell the story about the bridge", but pupils see only the picture.
+Time blocking|A student marks Tuesday 14:00 to 16:00 in the calendar as "chemistry only" and refuses any other plans then.
+Naming convention|In the hospital, every room is called by floor, wing and number, such as 3-B-12, and nobody invents other labels.
+Filter|From the list of 900 library books, Eva shows only German ones printed after 2020, and the rest stay hidden.
+Freeze panes|In the wide timetable you move right to December, but the column with teachers' surnames stays at the left edge.
+Keyboard shortcut|In a video call, Jan holds Ctrl and presses D to switch off his microphone without touching the mouse.
+Track changes|The teacher returns the essay file with every correction in colour, and the pupil clicks yes or no each time.
+Table of contents|You open the manual of a washing machine, and the first page sends you to "Cleaning, 14" and "Faults, 31".
+Number format|You type 1234.5 in the sheet, and it appears as 1,234.50 Kč, but the sheet still calculates with 1234.5.
+Autofill|You enter 1 January in the shift plan, drag down with the mouse, and all dates of the month appear.
+Out-of-office reply|You write to your professor on Friday, and at once a message says she is at a conference until Wednesday.
+Lead|A father filled in the form on the swimming school's website, but he has not paid for any course yet.
+Sales pipeline|The solar panel firm has columns on the wall: 12 first calls, 6 home visits, 4 price offers, 2 contracts.
+Cold email|A photographer writes to a hotel owner she has never met and offers new pictures of the rooms.
+Elevator pitch|At a party somebody asks about your start-up, and you explain it in two sentences before the drinks come.
+Follow-up|A week after the job talk, Petr writes again: "Is there any news about the position?"
+Upsell|You book a normal hotel room, and the receptionist offers one with a sea view for 500 more.
+Cross-sell|You buy running shoes, and the shop assistant asks if you also need socks and a spray for them.
+Quote|The moving company looks at the flat and writes: two men, one van, 6,500 in total, valid for 30 days.
+Decision maker|The teachers love the new software, but only the headmistress can approve the purchase, so the seller asks for her.
+Negotiation|The flat owner wants 18,000 a month, Jana offers 15,000, and they shake hands on 16,500 with a parking place.
+Support ticket|Eva reports slow internet, and the provider's system shows: case 7731, open, technician Jan.
+Canned response|The city library gets the question about lost cards daily, so staff insert the same saved paragraph with two clicks.
+Case study|The software firm publishes four pages on how one hospital in Brno used its program and cut waiting by half.
+Referral|Your neighbour praises her dentist, you book a visit, and the dentist thanks her with a small gift.
+Prospecting|Jan sells coffee machines. Every Monday he looks up 20 offices he has never spoken to and calls them.
+CRM|The seller is ill, but her colleague opens the program and sees every call, offer and birthday of her clients.
+Sales quota|Each member of the phone team has to sign 40 new contracts by the end of March.
+Commission|The gallery sells a painting for 20,000 and keeps 40 % of it for finding the buyer.
+Troubleshooting|The car does not start. The mechanic checks the battery, the fuel, then the starter, until he finds the fault.
+Active listening|Petr puts his phone away, lets his daughter finish and says: "So you felt left out at the party, right?"
+Volume discount|One printed T-shirt costs 300, but if the school orders 200 of them, each costs 180.
+Cash flow|The builder has big orders, but clients pay in 60 days and wages must go out this Friday.
+Profit margin|A shop sells a jacket for 1,000 and keeps 150 after all costs, so it writes down 15 %.
+Break-even point|The concert costs 60,000 and a ticket is 300, so with 200 tickets sold the organisers are exactly at zero.
+Fixed costs|The bus company pays for insurance and the garage every month, even when no bus leaves.
+Variable costs|The more T-shirts the workshop prints, the more it pays for ink and cotton.
+Budget|Before the school trip, the teacher writes: 20,000 comes from parents, 12,000 goes to the bus, 8,000 to the hostel.
+VAT|A plumber's price is 1,000, the customer pays 1,210, and the plumber sends the 210 to the tax office.
+Invoice|After the wedding, the photographer sends a numbered page: 8 hours of work, 16,000, account number, pay by 30 June.
+Payment terms|The furniture maker and the hotel agree: 30 % before work starts, the rest within 30 days, fee for delay.
+Return on investment|Solar panels cost 200,000 and saved 260,000 over their life, so the family calculates a gain of 30 %.
+Compound interest|A debt of 1,000 grows by 20 % a year. After two years it is 1,440, not 1,400.
+Diversification|Eva puts her savings into bonds, shares from many countries and a small flat, so one bad year hurts less.
+Revenue|The theatre sold 500 tickets for 400 each and writes down 200,000, before it pays the actors.
+Net income|The last line of the airline's yearly report says 40 million, after fuel, wages, loan interest and tax.
+Asset|The farm lists its land, two tractors and 60 cows with their value, because all of it is worth money.
+Purchase order|The hospital sends its supplier form no. 5521: 1,000 pairs of gloves, 2 Kč each, deliver by Monday.
+Interest rate|Two banks offer the same mortgage, one for 4.5 % a year and the other for 5.2 %.
+Expense report|After client visits, the seller fills in a form with petrol, parking and a hotel, adds receipts and is repaid.
+Audit|Once a year, an outside accountant checks the charity's books and confirms that the donations were recorded correctly.
+Sunk cost|Jan studied law for three years and hates it. Those years are gone, whether he stays or changes school.
+Job description|The hospital writes what the new night nurse will do, who she reports to and which certificate she needs.
+STAR method|Asked about a conflict, Jana says what was happening, what her job was, what she did and how it ended.
+Cover letter|With the list of her schools and jobs, Eva sends one page on why she wants this zoo job.
+Employee onboarding|In the first days, the new cook gets a uniform, a kitchen tour and an older cook to follow.
+Performance review|Every December, the headmaster sits down with each teacher and they go through the past year's goals and results.
+Constructive feedback|"Your song starts well, but the middle is too fast. Try it slower with a metronome."
+One-on-one|Every Thursday the head nurse has coffee with a different nurse, just those two, and asks how work is going.
+Delegation|The head chef stops writing the shift plan himself. He gives the job to Petr and lets him decide how to do it.
+Non-disclosure agreement|Before the test audience sees the unfinished film, everybody signs that they will not talk about the story.
+Contract clause|Point 7 of the football player's agreement says that he may leave if the club falls to a lower league.
+Terms and conditions|Before you rent a shared scooter, the app shows a long text: who may ride, who pays for damage.
+GDPR|This European rule from 2018 is why a school asks parents before it puts photos of children on its website.
+Company culture|In one firm people admit mistakes openly and call the director by first name, in another everybody fears to speak.
+Probation period|The new driver has a permanent contract, but until the end of June either side can stop it easily.
+Shortlist|Eighty architects sent designs for the new library, and the jury invites only the best four to present them.
+Reference check|The school likes the new teacher, but first the headmaster calls her old school and asks how she worked.
+Full-time equivalent|The library has three people at 20 hours and one at 40, so the city's table shows 2.5 workers.
+Mentoring|For a whole year, a retired baker meets a young shop owner once a month and shares what he learned.
+Severance pay|The bank closes the branch, and Jana leaves with four extra salaries because her position no longer exists.
+Trademark|A small cafe had to change its sign, because another firm had legally registered the same name for coffee.
+Power of attorney|Eva is in hospital, so her brother sells her car with a signed paper that lets him act for her.
+Learning objective|The first-aid course page promises: at the end you will be able to put a person into the recovery position.
+Lesson plan|The swimming teacher writes for Tuesday: 10 minutes floating, 20 minutes kicking with boards, 10 minutes games, boards needed.
+Worked example|The tax guide takes one imaginary family and fills in the whole form with them, line after line, with reasons.
+Spaced repetition|A medical student goes over the names of bones today, in three days, in ten days and in a month.
+Flashcard|Eva turns over a small piece of paper: "Capital of Peru?" on one side, "Lima" on the other.
+Mnemonic|To know which months have 31 days, children count them on their knuckles.
+Microlearning|Shop staff get one two-minute video on their phone before each shift, and today it is about folding shirts.
+Curriculum|The nursing school decides what students study in each of the three years, from anatomy to work in hospitals.
+Classroom management|From the first day, 7B knows where to sit, how to ask to speak and what happens when somebody disturbs.
+Warm-up activity|English class begins with three minutes of throwing a ball and naming animals, and then comes the new grammar.
+Gap-fill exercise|Pupils hear a song and write the words that were left out of the printed text.
+Multiple-choice question|The capital of Australia is: a) Sydney, b) Canberra, c) Perth. Circle one letter.
+Icebreaker|On the first evening of the camp, children find somebody with the same birthday month and learn their name.
+Role play|In the sales course, Jan pretends to be an angry customer and Eva practises how to calm him.
+Concept map|On the board, "heart" and "blood" stand in circles, and the arrow between them says "pumps".
+Think-pair-share|The teacher asks why Rome fell: one minute of silence, two minutes with your neighbour, then answers for everybody.
+Literature review|The first chapter of Petr's thesis goes through 50 published studies on sleep and shows where they agree.
+Abstract|Jana searches a database of medical articles and reads only the 200 words under each title to choose three.
+Peer review|The journal sends Eva's article on old bridges to three engineers she does not know, and they send back comments.
+Control group|One hundred pupils learn with the new app, and another hundred learn as before, so that you can compare results.
+Placebo|In a pain study, some people get a cream with no drug in it, but it looks exactly the same.
+Research question|Eva writes one sentence above her study plan: "Do trees in a street lower the summer temperature in nearby flats?"
+Research gap|Many studies look at bees in fields, but Petr finds none about bees on city roofs, so he starts there.
+Primary source|For her work on the war, Jana reads soldiers' own letters in the archive instead of a modern history book.
+Study limitations|Near the end of the article, the team admits that the test lasted two weeks and included no older people.
+Preprint|The team puts its virus study online on Monday with a note: not yet reviewed by other scientists.
+Bibliography|After the last chapter of a book about Rome come six pages of authors, titles and years, in alphabetical order.
+DOI|The handbook moved to a new website twice, but the code 10.1000/182 in Eva's notes still opens the right document.
+Microcontroller|Inside a washing machine, one small chip reads the buttons and the water level and always runs the same program.
+Breadboard|In the school club, children push parts and wires into a plastic block with holes and need no hot iron.
+Resistor|A small part marked 220 ohms sits before the lamp in the toy, so that less current reaches it.
+Sensor|A small part in the greenhouse feels how wet the soil is and sends the value to the watering system.
+Soldering|Jana melts a thin silver wire with a hot tip, and the chip's legs stay fixed to the green board.
+Schematic|To repair an old radio, Petr follows lines and symbols on paper that show what is connected to what.
+Short circuit|A mouse bites through a cable, the two bare wires touch, and the fuse blows at once.
+Servo motor|The robot arm gets the command "45 degrees", its elbow turns exactly there and stays, even when you push it.
+Filament|In the middle of printing a toy dinosaur the spool runs empty, so Eva loads a roll of green plastic.
+Infill|Petr cuts his printed hook in half and sees a honeycomb inside. For a stronger hook he sets 50 %.
+Layer height|Jan changes the printer setting from 0.3 to 0.1 mm. The figure looks smoother, but printing takes three times longer.
+Bed adhesion|After ten minutes the printed part slides around on the plate, because its first lines did not hold there.
+Floor plan|Before moving, Jana cuts paper sofas to scale and pushes them around on a drawing of the rooms from above.
+Open-plan layout|The family takes out two walls, and now children do homework at the table while father cooks beside them.
+Task lighting|A strip of LEDs under the kitchen cabinet shines straight on the worktop where Petr cuts vegetables.
+Dimmer|You turn a round knob on the bedroom wall, and the lamp goes from bright to a soft glow.
+Load-bearing wall|The architect marks one wall in red: this one must stay, because the roof rests on it.
+Drywall|Petr wants to hang a small shelf, but the wall is only a thin gypsum panel, so a plain screw will not hold.
+Grout|A day after the bathroom tiles are glued, the worker presses a grey paste into the lines between them.
+Baseboard|When you mop the hall, the mop hits a painted wooden strip at the bottom and not the wall itself.
+Primer|Before painting the shiny old door, Jana puts on a special first coat, so that the colour holds well.
+Accent wall|In the small office, Eva paints only the side behind the desk orange and leaves the other three light grey.
+Kitchen island|Four children sit around a block with a sink in the middle of the room while Dad cooks there.
+Built-in furniture|The joiner measures the space under the stairs and makes drawers that fit only there and cannot be moved.
+Backsplash|Behind the sink, Petr glues a sheet of glass to the wall, so that water does not damage the paint.
+Simmer|The beef stew stays on low heat for two hours, and only a few small bubbles come up.
+Sauté|Thin strips of courgette go into a hot pan with a little oil and are stirred for four minutes.
+Dice|For the salsa, Eva cuts tomatoes and onions into little cubes, all about half a centimetre.
+Marinade|In the evening, Jan puts tofu with soy sauce, garlic and ginger into the fridge and fries it next day.
+Searing|Before the beef goes into the slow oven, each side gets one minute in a very hot pan.
+Al dente|The packet says 9 minutes for soft noodles, but Petr stops at 7, because he likes them with some bite.
+Seasoning|Before serving, the cook tastes the potato salad and adds a little more salt, pepper and vinegar.
+Internal temperature|Jana pushes a thin probe into the centre of the roast and reads the number on the display.
+Kneading|Grandmother pushes the bun dough away with her palm, folds it back, turns it, and does this for ten minutes.
+Ingredient substitution|There is no honey at home, so Eva sweetens the salad dressing with maple syrup.
+Yield|Under the title of the soup it says "serves 4", so for eight guests Jan doubles everything.
+Batch cooking|On Saturday Petr makes 40 meatballs, eats five and freezes the rest in small bags for busy evenings.
+Sets and reps|Jana's plan says 4 x 12 push-ups, so she does twelve, rests, and repeats until she has four rounds.
+Warm-up|Before the dance class starts for real, everybody walks, circles their arms and bends gently for ten minutes.
+Cool-down|In the last five minutes of the cycling class, everybody pedals slowly without resistance until they breathe normally.
+Compound exercise|When Petr lifts a heavy bar from the floor, his ankles, knees, hips, back and hands all work together.
+Bodyweight training|In a hotel room, Jana does lunges, planks and push-ups on a towel, and her muscles hurt the next day.
+Range of motion|After the shoulder injury, Jan can lift his arm only to 90 degrees, but each week a little higher.
+Personal best|Last year Eva ran 5 km in 28 minutes. Today she needs only 27, faster than ever before, and her friends clap.
+Cadence|On the flat the cyclist picks an easier gear, and her legs turn 90 times per minute instead of 60.
+Interval training|In the pool, Petr swims 50 metres very fast, then one length slowly, and does this ten times.
+Rest interval|Between two rounds of push-ups, Jana sits on the bench for exactly 90 seconds and drinks some water.
+Training split|Petr trains the upper body on Tuesday and Friday, and the legs on Wednesday and Sunday.
+Circuit training|In the park, the group does squats, then push-ups, then rope jumping without stopping, and then starts again from squats.
 `;
