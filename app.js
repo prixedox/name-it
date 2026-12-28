@@ -4,11 +4,11 @@ import { VAGUE } from "./data/vague.js";
 import { PAIRS, pairsOf } from "./data/pairs.js";
 import { near } from "./data/near.js";
 import { SETS } from "./data/groups.js";
-import { MINUTES, countToday, logAnswer, lookBack, buildSession, checkPrompt, cueFor, grade, hardWords, hint, isDue, knewIt, matches, picture, review, search, secondsFor, stepsFor, unsorted } from "./core.js";
+import { MINUTES, countToday, logAnswer, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, matches, picture, review, search, secondsFor, stepsFor, unsorted } from "./core.js";
 import { mount } from "./demos.js";
 
 const KEY = "name-it.v1", app = document.querySelector("#app");
-const blank = () => ({ track: null, minutes: 10, areas: [], cards: {}, picked: [], day: null, mine: {}, notes: {}, mixed: [], log: [] });
+const blank = () => ({ track: null, minutes: 10, areas: [], cards: {}, picked: [], day: null, mine: {}, notes: {}, mixed: [], log: [], fixed: [] });
 /** Pairs the learner mixed up are saved by their two words, so that new pairs in the list do not shift them. */
 const pairKey = (p) => `${p.a.id}+${p.b.id}`;
 const valid = (s) => s && typeof s === "object" && [null, "beginner", "engineer"].includes(s.track) && Array.isArray(s.areas) && s.cards && typeof s.cards === "object";
@@ -18,6 +18,7 @@ function clean(s) {
   return { track: s.track, minutes: MINUTES.includes(s.minutes) ? s.minutes : 10, areas: s.areas.filter((a) => AREAS.some((x) => x.id === a)), cards,
     picked: Array.isArray(s.picked) ? s.picked.filter((id) => byId.has(id)) : [],
     mine: texts(s.mine), notes: texts(s.notes), mixed: Array.isArray(s.mixed) ? s.mixed.filter((k) => PAIRS.some((p) => pairKey(p) === k)) : [],
+    fixed: Array.isArray(s.fixed) ? s.fixed.filter((k) => typeof k === "string") : [],
     log: Array.isArray(s.log) ? s.log.filter((e) => Number.isFinite(e?.d) && byId.has(e.id) && Number.isInteger(e.from) && Number.isInteger(e.to)) : [],
     day: Number.isFinite(s.day?.start) && Number.isInteger(s.day?.count) ? { start: s.day.start, count: s.day.count, spent: Number.isFinite(s.day.spent) ? s.day.spent : 0 } : null };
 }
@@ -100,6 +101,7 @@ function home() {
   <h2>Your areas</h2><ul class="areas">${state.areas.map((id) => { const all = TERMS.filter((t) => t.area === id), k = all.filter((t) => known(t.id)).length, s = all.filter((t) => state.cards[t.id]).length; return `<li><a href="#/words/${id}" data-tone="${toneOf(id)}"><span>${esc(area(id).name)}</span><span class="count">${s} of ${all.length} started, ${k} known</span><span class="bar" aria-hidden="true"><i style="width:${(s / all.length) * 100}%"></i><b style="width:${(k / all.length) * 100}%"></b></span></a></li>`; }).join("")}</ul>
   <h2>More to do</h2><ul class="guides cards">
     <li><a href="#/speed"><strong>Speed round</strong><span>Twenty quick questions. Practice then skips the words you know and starts with the ones you missed.</span></a></li>
+    <li><a href="#/fix"><strong>Fix the prompt</strong><span>Five vague prompts. Choose the words that make each one precise, then see the better version.</span></a></li>
     <li><a href="#/pairs"><strong>Tell them apart</strong><span>${mixed.length ? `You mixed up ${mixed.map((p) => `${esc(p.a.term)} and ${esc(p.b.term)}`).join(", ")}. The next round includes ${state.mixed.length === 1 ? "this pair" : "the pairs you mixed up"}.` : "Hitstop or slow motion? Ten short cases, two to four similar words each."}</span></a></li>
     <li><a href="#/words/all/0d"><strong>Browse the demos</strong><span>Move a slider and see what a word changes. ${DEMO_WORDS.length} words have one.</span></a></li>
     <li><a href="#/improve"><strong>Improve a prompt</strong><span>Paste what you want to send and find the vague words.</span></a></li>
@@ -251,7 +253,7 @@ function aiRequest() {
   const words = ticked().map((id) => byId.get(id));
   return `Rewrite my prompt so that it is precise. Do not do the task yet.\n\n<prompt>\n${draft}\n</prompt>\n\n${words.length ? `I mean these terms:\n${words.map((t) => `- ${t.term}: ${t.def}`).join("\n")}\n\n` : ""}First ask me up to 5 short questions about what is missing: numbers, limits, examples, and how we check that it is done. Then write the final prompt, and list the professional terms you used with a one-line meaning for each.`;
 }
-let duel = null, sprint = null;
+let duel = null, sprint = null, desk = null;
 const shuffled = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
 /** Two to four similar words, one case: which is it? Half pairs, half groups. The learner's areas come first, a missed case returns at the end. */
 function pairs() {
@@ -297,6 +299,36 @@ function speedDone() {
   ${s.learn.length ? `<h2>Next in your practice</h2><p class="wordlist">${s.learn.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}
   <p class="note">${left ? `${left} words in your areas are not sorted yet.` : "Every word in your areas is sorted."}</p>`);
 }
+/** Fix the prompt: choose the words that help one vague request, then see why. Practice asks for single words, real work asks which words belong together. The scenes load only here. */
+async function fix() {
+  show(`<h1 tabindex="-1">Fix the prompt</h1><p class="note">Loading…</p>`);
+  const here = location.hash, { SCENES } = await import("./data/scenes.js").catch(() => ({}));
+  if (location.hash !== here) return;
+  if (!SCENES) return show(`<h1 tabindex="-1">Fix the prompt</h1><p>This exercise did not load. Check the connection and try again.</p><p><a class="btn" href="#/fix">Try again</a></p>`);
+  if (SCENES.every((x) => state.fixed.includes(x.key))) state.fixed = [];
+  const rank = (x) => (state.fixed.includes(x.key) ? 0 : 2) + state.areas.includes(x.area);
+  desk = { queue: shuffled(SCENES).sort((x, y) => rank(y) - rank(x)).slice(0, 5), done: 0, right: 0, missed: [] };
+  drawFix();
+}
+function drawFix(picked = null) {
+  const d = desk, q = d.queue[0], total = d.done + d.queue.length;
+  if (!q) return show(`<section class="today">${d.right * 2 >= total ? `<span class="confetti" aria-hidden="true">${"<i></i>".repeat(18)}</span>` : ""}<h1 tabindex="-1">Round finished</h1><p class="lead">You chose exactly the right words for ${d.right} of ${total} prompts.</p><p class="row"><button class="btn" data-act="fix">Another round</button><a class="btn quiet" href="#/">Back to today</a></p></section>${d.missed.length ? `<h2>Words you missed</h2><p class="wordlist">${d.missed.map((id) => wordLink(byId.get(id))).join(" ")}</p><p><button class="btn quiet" data-act="fix-learn">Add them to my practice</button> <span id="done" role="status"></span></p>` : ""}<h2>Now your own</h2><p>Take a prompt you want to send today and <a href="#/improve">find its vague words</a>.</p>`);
+  const tone = toneOf(q.area), bar = `<div class="progress"><span>${d.done + 1} of ${total}</span><progress max="${total}" value="${d.done}">${d.done}</progress><a href="#/">End round</a></div><p class="where">${esc(area(q.area).name)}</p>`;
+  if (!picked) {
+    q.order ??= shuffled([...q.good, ...q.bad]);
+    return show(`${bar}<h1 tabindex="-1" class="ask">Which words make this prompt better?</h1><p class="request">${esc(q.vague)}</p><p>${q.good.length} of these ${q.order.length} words help here.</p><div class="opts many">${q.order.map(([id]) => `<button class="opt" data-word="${id}" aria-pressed="false"><span>${esc(byId.get(id).term)}<small hidden>${esc(byId.get(id).def)}</small></span></button>`).join("")}</div><p><button class="link" data-act="meanings">Show the meanings</button></p><p class="next"><button class="btn" data-act="fix-check" disabled>Check</button></p>`, { tone });
+  }
+  const found = q.good.filter(([id]) => picked.includes(id)).length, wrong = q.bad.filter(([id]) => picked.includes(id)).length, all = found === q.good.length && !wrong;
+  const line = ([id, why], helps) => { const on = picked.includes(id); return `<li class="${on === helps ? "yes" : "no"}"><strong>${esc(byId.get(id).term)}</strong> <small>${on === helps ? (helps ? "You chose it" : "You left it out") : helps ? "You missed it" : "You chose it, but it does not help"}</small><br>${esc(why)}</li>`; };
+  const bold = q.good.map(([id]) => byId.get(id)).flatMap((t) => [t.term.replace(/ \([^)]*\)/, ""), ...t.aka]).sort((a, b) => b.length - a.length).map((n) => escapeRe(esc(n)).replace(/[ -]/g, "[ -]"));
+  show(`${bar}<p class="verdict ${all ? "good" : "bad"}" role="status">${all ? "Exactly right." : `You found ${found} of ${q.good.length}${wrong ? `, and ${wrong} that ${wrong === 1 ? "does" : "do"} not help` : ""}.`}</p><h1 tabindex="-1" class="ask">The better prompt</h1><p class="note">Before: ${esc(q.vague)}</p><div class="fix"><p class="precise">${esc(q.better).replace(new RegExp(`(?<![a-z0-9])(?:${bold.join("|")})(?![a-z0-9])`, "gi"), "<strong>$&</strong>")}</p><button class="link" type="button" data-copy="${esc(q.better)}">Copy prompt</button></div>
+  <h2>These help</h2><ul class="why">${q.good.map((x) => line(x, true)).join("")}</ul><h2>These do not help here</h2><ul class="why">${q.bad.map((x) => line(x, false)).join("")}</ul><p class="next"><button class="btn" data-act="fix-next">Continue</button></p>`, { tone });
+}
+function fixCheck() {
+  const d = desk, q = d.queue[0], picked = [...document.querySelectorAll("[data-word][aria-pressed=true]")].map((b) => b.dataset.word), missed = q.good.map(([id]) => id).filter((id) => !picked.includes(id));
+  if (!missed.length && picked.length === q.good.length) d.right++;
+  d.missed.push(...missed.filter((id) => !d.missed.includes(id))); state.fixed = [...state.fixed.filter((k) => k !== q.key), q.key]; save(); drawFix(picked);
+}
 function build(id) {
   const p = PLAYBOOKS.find((x) => x.id === id);
   // Guides with the most words from the learner's areas come first.
@@ -325,10 +357,10 @@ const missing = () => show(`<h1 tabindex="-1">This page does not exist</h1><p><a
 
 const decode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
 function route() {
-  session = null; duel = null; sprint = null;
+  session = null; duel = null; sprint = null; desk = null;
   const [, page = "", ...rest] = location.hash.split("/"), arg = decode(rest.join("/"));
   document.querySelectorAll("nav a").forEach((a) => (a.getAttribute("href") === `#/${["word", "find"].includes(page) ? "words" : page}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
-  ({ "": home, find: () => dictionary(`all/0/${arg}`), words: () => dictionary(arg), word: () => wordView(arg), build: () => build(arg), improve, pairs, speed, settings }[page] ?? missing)();
+  ({ "": home, find: () => dictionary(`all/0/${arg}`), words: () => dictionary(arg), word: () => wordView(arg), build: () => build(arg), improve, pairs, speed, fix, settings }[page] ?? missing)();
 }
 
 document.addEventListener("click", async (e) => {
@@ -351,6 +383,12 @@ document.addEventListener("click", async (e) => {
   else if (b.dataset.act === "speed-next") { sprint.last = null; drawSpeed(); }
   else if (b.dataset.act === "speed-end") speedDone();
   else if (b.dataset.act === "speed") speed();
+  else if (b.dataset.word) { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); document.querySelector("[data-act=fix-check]").disabled = !document.querySelector("[data-word][aria-pressed=true]"); }
+  else if (b.dataset.act === "meanings") { document.querySelectorAll("[data-word] small").forEach((x) => { x.hidden = false; }); b.remove(); }
+  else if (b.dataset.act === "fix-check") fixCheck();
+  else if (b.dataset.act === "fix-next") { desk.queue.shift(); desk.done++; drawFix(); }
+  else if (b.dataset.act === "fix-learn") { const add = desk.missed.filter((id) => !state.cards[id] && !state.picked.includes(id)); state.picked.push(...add); save(); document.querySelector("#done").textContent = add.length ? `${add.length} added to your next practice.` : "You are already learning these."; }
+  else if (b.dataset.act === "fix") fix();
   else if (b.dataset.guessed) { const id = b.dataset.guessed; delete state.cards[id]; state.picked.push(id); sprint.knew = sprint.knew.filter((x) => x !== id); sprint.learn.push(id); save(); speedDone(); }
   else if (b.dataset.act === "start") startSession();
   else if (b.dataset.act === "more") startSession(true);
@@ -395,9 +433,9 @@ document.addEventListener("toggle", (e) => {
 }, true);
 addEventListener("hashchange", route);
 // Enter moves on from an answer. A held key does not, so the Enter that sent the answer cannot skip it.
-addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.repeat && !e.target.closest("a, button, input, textarea, summary")) app.querySelector("[data-act=next], [data-act=pair-next], [data-act=speed-next]")?.click(); });
-// Keys 1 to 4 pick an answer.
-addEventListener("keydown", (e) => { if (/^[1-4]$/.test(e.key) && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest("input, textarea")) app.querySelectorAll(".opt")[e.key - 1]?.click(); });
+addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.repeat && !e.target.closest("a, button, input, textarea, summary")) app.querySelector("[data-act=next], [data-act=pair-next], [data-act=speed-next], [data-act=fix-next]")?.click(); });
+// Number keys pick an answer.
+addEventListener("keydown", (e) => { if (/^[1-9]$/.test(e.key) && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest("input, textarea")) app.querySelectorAll(".opt")[e.key - 1]?.click(); });
 // Practice does not change the address, so a link to the current address would do nothing.
 document.addEventListener("click", (e) => { const a = e.target.closest("a[href^='#/']"); if (a && a.getAttribute("href") === location.hash && !e.ctrlKey && !e.metaKey && !e.shiftKey) route(); });
 route();
@@ -408,6 +446,6 @@ if (standalone()) navigator.storage?.persist?.();
 if ("serviceWorker" in navigator && (!["localhost", "127.0.0.1"].includes(location.hostname) || location.search === "?sw")) {
   const update = !!navigator.serviceWorker.controller;
   // A new version is ready: show it now, unless the learner is in the middle of something.
-  navigator.serviceWorker.addEventListener("controllerchange", () => { if (update && !session && !duel && !sprint && !draft && !["#/improve", "#/settings"].includes(location.hash)) location.reload(); });
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (update && !session && !duel && !sprint && !desk && !draft && !["#/improve", "#/settings"].includes(location.hash)) location.reload(); });
   navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => { /* the app works without it */ });
 }

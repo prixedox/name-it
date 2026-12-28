@@ -9,6 +9,7 @@ import second from "./data/second.js";
 import { pairsOf, PAIRS } from "./data/pairs.js";
 import { near, NEAR } from "./data/near.js";
 import { SETS } from "./data/groups.js";
+import { SCENES } from "./data/scenes.js";
 import { PHOTOS } from "./data/photos.js";
 import { DIAGRAMS, diagram } from "./data/diagrams.js";
 import tips from "./data/tips.js";
@@ -209,6 +210,16 @@ test("a neighbouring word outside the dictionary gets an explanation and is not 
   const t = byId.get("analysis/distribution");
   assert.match(near(t, "a Histogram"), /is the chart/);
   assert.equal(near(t, "banana"), "");
+});
+test("scenes offer words that help and words that do not, and the better prompt uses the first ones", () => {
+  assert.equal(new Set(SCENES.map((x) => x.key)).size, SCENES.length);
+  for (const { area, vague, good, bad, better } of SCENES) {
+    const ids = [...good, ...bad].map(([id]) => id); assert.ok(AREAS.some((a) => a.id === area), area);
+    assert.ok(good.length >= 3 && good.length <= 4 && bad.length === 3 && new Set(ids).size === ids.length, vague);
+    for (const [id, why] of [...good, ...bad]) assert.ok(byId.has(id) && why && !mentions(vague, byId.get(id)), `${id}: ${vague}`);
+    for (const [id] of good) assert.ok(mentions(better, byId.get(id)), `${id} is not in: ${better}`);
+  }
+  for (const a of AREAS) assert.ok(SCENES.some((x) => x.area === a.id), `no scene for ${a.id}`);
 });
 test("groups have three or four words, each with a line and a case that names none of them", () => {
   const all = SETS.flatMap((g) => g.cases); assert.equal(new Set(all).size, all.length);

@@ -40,7 +40,7 @@ export function secondsFor(term, card, track) {
 }
 
 const BLANK = "_____";
-const escapeRe = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+export const escapeRe = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** Different questions for one word, so that the learner recalls the idea and not one memorised sentence. */
 export function cues(term) {
   const names = [term.term.replace(/ \([^)]*\)/, ""), term.term, ...term.aka].sort((a, b) => b.length - a.length);
