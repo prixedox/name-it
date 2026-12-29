@@ -279,7 +279,7 @@ progress::-webkit-progress-value { transition: width .45s ease-out; }
 details.group { margin-bottom: 8px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--tint); content-visibility: visible; }
 .group summary { padding: 13px 0; }
 .group summary strong { color: var(--tone); font-size: 18px; }
-.group summary small { display: block; padding-right: 30px; }
+.group summary small { display: block; text-align: left; padding-right: 30px; }
 .group[open] summary small { display: none; }
 .group[open] { padding-bottom: 8px; }
 .group .chip { background: var(--card); }
@@ -318,6 +318,7 @@ mark { background: var(--redbg); color: var(--red); text-decoration: underline w
 #judged ul { display: grid; gap: 10px; }
 #judged .tag { margin-left: 6px; }
 .next .link { margin-left: 14px; }
+.next [role="status"]:empty { display: none; }
 .daily + .row { margin-top: 20px; }
 #own label { margin-top: 16px; }
 .choices li > span { padding: 10px 0; flex: 1; }

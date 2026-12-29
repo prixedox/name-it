@@ -784,6 +784,7 @@ Schematic|Show me how the electronics are connected.|Its layout says nothing abo
 Short circuit|Something gets hot and nothing works.|Unplug the power before you look for it. Batteries can overheat and burn.
 Servo motor|Make the motor open the lid.|Do not power it from the board pin. Give it its own 5 V supply and join the grounds.
 Filament|What plastic should I print with?|It takes up water from the air. Store it dry, or the print gets bubbles and threads.
+Stringing|My print has hairs, make it clean.|Dry the plastic first. A wet spool makes threads that no setting removes.
 Infill|Make the print lighter inside.|More walls often make a part stronger than a higher percentage does.
 Layer height|Print it in better quality.|Half the thickness means about twice the time. It should stay under 80 percent of the nozzle width.
 Bed adhesion|The print keeps moving while printing.|Clean the plate first. Finger grease is a common reason why it fails.
@@ -824,6 +825,7 @@ Reduction|Make the sauce thicker.|Salt stays while water leaves. Add salt at the
 Roux|My sauce has lumps.|Cook it for a minute or two before the liquid goes in, or the sauce tastes of raw flour.
 Folding|Mix the egg whites into the chocolate.|Stop when you see no more white lines. Every extra turn pushes air out.
 Braising|Make this cheap meat soft.|Use tough cuts with much connective tissue. A lean fillet only gets dry.
+Sous vide|Cook my steak perfectly.|The meat comes out pale. Dry it well and brown it for one minute on each side in a very hot pan.
 Proofing|My bread is hard and flat.|Too long is bad too: the dough falls together in the oven. Press it with a finger to test.
 Resting|My steak is always dry.|Do not wrap it tightly. The steam makes the crust soft.
 Julienne|Cut the carrots thin.|First cut flat slices, then stack them and cut sticks. Round slices roll away.

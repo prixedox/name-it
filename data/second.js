@@ -618,6 +618,7 @@ Reduction|A cook boils one litre of stock down to 300 ml and gets a strong, shin
 Roux|Gumbo from Louisiana gets its deep colour from flour and fat stirred until dark brown.
 Folding|Blueberries go into muffin batter with a few slow turns, so they do not break.
 Braising|Red cabbage cooked slowly under a lid with a little vinegar and apple.
+Sous vide|Eggs lie in water of exactly 63 degrees for 45 minutes, and the yolk becomes soft like cream.
 Proofing|A sourdough loaf stands in a basket in the fridge all night and is baked at breakfast.
 Resting|The roast turkey stands on the table for 30 minutes while the cook makes the gravy.
 Julienne|Peppers cut into fine sticks are ready after two minutes in a wok.
@@ -1527,6 +1528,7 @@ Schematic|To repair an old radio, Petr follows lines and symbols on paper that s
 Short circuit|A mouse bites through a cable, the two bare wires touch, and the fuse blows at once.
 Servo motor|The robot arm gets the command "45 degrees", its elbow turns exactly there and stays, even when you push it.
 Filament|In the middle of printing a toy dinosaur the spool runs empty, so Eva loads a roll of green plastic.
+Stringing|Two chess pieces are printed side by side, and fine plastic hairs hang between them like cobweb.
 Infill|Petr cuts his printed hook in half and sees a honeycomb inside. For a stronger hook he sets 50 %.
 Layer height|Jan changes the printer setting from 0.3 to 0.1 mm. The figure looks smoother, but printing takes three times longer.
 Bed adhesion|After ten minutes the printed part slides around on the plate, because its first lines did not hold there.

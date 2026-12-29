@@ -83,6 +83,7 @@ Schematic|The page in a repair manual with zigzag lines and battery symbols is o
 Short circuit|A coin between keys in a pocket touches both ends of a loose 9 V battery, and it gets hot.|The current takes the short way home and skips all the work.
 Servo motor|In a model plane, it tilts the flaps on the wings to the exact angle you ask for.|The word comes from Latin servus, servant: you say the angle, it obeys.
 Filament|A common spool holds 1 kg of PLA thread that is 1.75 mm thick.|It looks like thick fishing line on a spool.
+Stringing|Hobby printers test it with two small towers and count the hairs between them.|Think of melted cheese that pulls strings when you lift a slice of pizza.
 Infill|A decorative vase or figure often needs only 10 to 15 percent of plastic inside.|Like a honeycomb inside a chocolate bar: mostly air, but it holds.
 Layer height|A 40 mm tall cube has 200 slices at 0.2 mm.|Think of a stack of paper: thin sheets make a smooth hill, thick boards make stairs.
 Bed adhesion|Jana washes the plate with soap, and the box stays in place to the end.|The first layer must hold on like a sticker, or everything above it moves.
@@ -123,6 +124,7 @@ Reduction|Balsamic vinegar boiled down to a dark syrup for strawberries.|Water f
 Roux|White sauce for lasagne starts with butter and flour in a pot.|French for reddish brown, the colour it takes when you cook it longer.
 Folding|Chocolate mousse stays airy because the egg whites go in with slow turns of a spatula.|Cut down the middle, go under, lift over, as if you turn a page.
 Braising|Beef bourguignon cooks for hours with red wine under a lid until a fork is enough.|First fire, then a long warm bath up to the knees.
+Sous vide|Restaurants keep steaks at 54 degrees for hours and brown them only when a guest orders.|French for "under vacuum": the air is sucked out of the bag before it goes into the water.
 Proofing|Pizza dough stands under a towel for an hour and doubles its size.|The yeast has to show that it is alive. The bubbles are the evidence.
 Resting|A steak that stands for five minutes leaves a much smaller puddle on the plate.|After the hard work in the pan, the meat may sit down for five minutes.
 Julienne|The thin carrot sticks in a Vietnamese banh mi sandwich.|Picture a box of matches made of carrots.

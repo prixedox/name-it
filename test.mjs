@@ -324,12 +324,12 @@ test("plain-language search finds the word", () => {
 });
 
 test("advice for a vague word depends on the field, and phrasings and examples help", async () => {
-  const { SCENES } = await import("./data/scenes.js"), [clean] = review("make the code cleaner", TERMS, VAGUE).vague;
+  const { SCENES } = await import("./data/scenes.js"), { SITUATIONS } = await import("./data/situations.js"), [clean] = review("make the code cleaner", TERMS, VAGUE).vague;
   assert.ok(advise(clean, "quality").ids.includes("quality/refactoring")); assert.ok(advise(clean, "look", true).ids.includes("look/minimalism")); assert.ok(!advise(clean, "sound", true).ids.some((id) => id.startsWith("look/")));
   await addPhrases(); reindex(TERMS); const top = (q, n) => search(q, TERMS, n).map((t) => t.id);
   assert.ok(TERMS.filter((t) => t.say).length > 1200);
   for (const [q, id] of [["jump feels floaty", "feel/gravity-scale"], ["when I resize the window everything breaks", "ui/responsive-layout"], ["the same order is saved twice", "backend/idempotency"], ["money customers pay every month", "finance/monthly-recurring-revenue"]]) if (byId.has(id)) assert.ok(top(q, 5).includes(id), `${q}: ${top(q, 5)}`);
-  const words = suggest("The sword fight in my game feels weak. Make the hits better.", TERMS, ["feel", "design"], new Set(), asCases(SCENES)); assert.ok(words.includes("feel/hitstop"), String(words)); assert.ok(words.length <= 4);
+  const fight = "The sword fight in my game feels weak. Make the hits better.", cases = asCases(SCENES, SITUATIONS), words = suggest(fight, TERMS, review(fight, TERMS, VAGUE).fields, new Set(), cases); assert.ok(suggest(fight, TERMS, "sound", new Set(), cases).every((id) => id.startsWith("sound/"))); assert.ok(words.includes("feel/hitstop"), String(words)); assert.ok(words.length <= 4);
 });
 
 test("advice follows the thing that a vague word describes", () => {
@@ -341,6 +341,7 @@ test("advice follows the thing that a vague word describes", () => {
   assert.equal(ids("Make the button nicer and the email nicer.", "ui").length, 2);
   for (const text of ["Make the page pop.", "The explosion should feel epic.", "The sound is annoying."]) assert.equal(ids(text, "ui").length, 1, text);
   const plan = review("Split this epic into user stories.", TERMS, VAGUE); assert.deepEqual([plan.vague.length, plan.used.includes("product/epic")], [0, true]);
+  assert.equal(review("Write an epic story about a dragon.", TERMS, VAGUE).vague.length, 1);
   assert.ok(!review("The explosion should feel epic.", TERMS, VAGUE).used.includes("product/epic"));
 });
 

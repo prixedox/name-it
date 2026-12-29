@@ -1,5 +1,8 @@
 // How people describe a word when they do not know it: "id|phrase; phrase; phrase". Loaded after the start, only the search and "Improve my prompt" use it.
 export default `
+cooking/sous-vide|cook meat slowly in a water bath; meat in a plastic bag in warm water; steak at exact temperature
+making/stringing|plastic strings between parts of my 3d print; print looks hairy; spider web on the print
+look/tabular-figures|numbers in a table jump when they change; digits have different widths; prices do not line up in the column
 prompting/acceptance-criteria|how do we know it is finished; checklist to say yes, this is okay; what must work before I approve it
 prompting/constraint|do it but without installing anything extra; it must fit into this budget; you are not allowed to go over this
 prompting/context|AI has no idea about my situation; explain my company and project first; it answers like to a total stranger

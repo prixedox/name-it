@@ -14075,6 +14075,29 @@ t 200 14 90°
 t 160 136 You name the angle. It turns there
 t 160 156 and holds it, even if you push a little
 
+Stringing ?
+b 40 40 50 90
+b 230 40 50 90
+- 90 58 160 74
+- 160 74 230 58
+- 90 78 160 92
+- 160 92 230 78
+- 90 100 160 112
+- 160 112 230 100
+- 20 130 300 130
+t 160 152 hairs between two towers
+
+Sous vide ?
+- 60 40 60 140
+- 60 140 260 140
+- 260 140 260 40
+- 60 60 260 60
+b 110 78 90 40 steak
+- 290 40 290 130
+o 290 134 7
+t 288 28 54 °C
+t 160 164 a closed bag in warm water
+
 Filament ?
 o 60 58 46
 o 60 58 36

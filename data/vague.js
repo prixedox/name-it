@@ -77,11 +77,22 @@ export const VAGUE = [
   [W]: ["Who comes to the page, and what is the one thing they should do?", ["ui/call-to-action", "ui/visual-hierarchy", "writing/value-proposition", "writing/a-b-test"]],
   writing: ["Who reads it, and what is their biggest doubt?", ["writing/value-proposition", "writing/objection-handling", "ui/call-to-action", "writing/headline"]],
   sound: ["Which part should people hum afterwards?", ["sound/leitmotif", "sound/verse-and-chorus"]] }],
+["stable|unstable|stability", "How often does it fail now, and what may happen at most?", ["quality/regression-test", "prompting/success-check"], {
+  [E]: ["How often does it fail now, and under how many users?", ["quality/load-test", "backend/exponential-backoff", "quality/structured-logging"]],
+  [W]: ["How often does it fail now, and on which device?", ["mobile/crash-report", "quality/regression-test", "frontend/layout-shift"]],
+  [G]: ["How often does it crash, and at which place?", ["quality/reproduction-steps", "feel/frame-rate", "design/playtest"]] }],
+["aggressive|pushy|harsh|rude", "Which words or actions feel too strong, and to whom?", ["writing/tone-of-voice", "prompting/few-shot-examples"], {
+  [G]: ["How close, how often and how hard does the enemy attack?", ["design/difficulty-curve", "feel/cooldown", "design/telegraphing", "design/behavior-tree"]] }],
+["warmer|colder|darker|brighter|too dark|too bright|gloomy", "Is it the light or the colours, and how much?", ["prompting/reference"], {
+  interior: ["Is it the lamps, the walls or the daylight?", ["interior/color-temperature", "interior/ambient-lighting", "interior/dimmer", "interior/accent-wall"]],
+  image: ["Where does the light come from, and which colours should win?", ["image/color-grading", "image/key-light", "image/golden-hour"]],
+  [G]: ["Is it the light, the colours or the fog?", ["visuals/color-palette", "visuals/tone-mapping", "visuals/global-illumination"]],
+  [W]: ["Which colours, and can people still read the text?", ["look/dark-mode", "look/saturation", "look/contrast-ratio"]] }],
 ["friendly|polite|warm|formal|human|natural|sound like ai|sounds like ai|like a robot", "Can you paste two samples that sound right?", ["writing/tone-of-voice", "prompting/few-shot-examples"]],
 ["fix it|make it work|doesn't work|does not work|not working|broken|bug|works on my computer", "What did you do, what did you expect, and what happened?", ["quality/reproduction-steps", "quality/root-cause", "quality/regression-test"]],
 ["don't break|do not break|without breaking|don't change anything else|keep everything", "How will you know that nothing broke?", ["quality/regression-test", "prompting/scope", "prompting/success-check"]],
 ["everything|whole|all of it|complete|completely|full", "What is in, and what is out?", ["prompting/scope", "product/non-goal", "prompting/decomposition"]],
-["sometimes|from time to time|randomly", "When exactly? What is the same each time it happens?", ["quality/reproduction-steps", "quality/root-cause"], {
+["sometimes|from time to time|randomly", "When exactly? What is the same each time it happens?", [], {
   [E]: ["When exactly? What is the same each time it happens?", ["quality/reproduction-steps", "backend/race-condition", "quality/structured-logging", "quality/root-cause"]],
   aiapps: ["In how many answers of 100, and for which questions?", ["aiapps/evals", "aiapps/golden-dataset", "prompting/hallucination"]] }],
 ["big|bigger|small|smaller|huge|tiny", "Compared with what? Give a size or a number.", ["prompting/constraint", "prompting/reference"], {
@@ -106,7 +117,7 @@ export const VAGUE = [
   sound: ["Is it too loud, too sharp or repeated too often?", ["sound/pitch-variation", "sound/attenuation", "sound/low-pass-filter", "sound/ducking"]],
   [G]: ["At which place do players get angry, and what do they lose there?", ["design/difficulty-spike", "design/fail-state", "design/quality-of-life-improvement", "design/playtest"]],
   [W]: ["At which step, and what does the person want to do there?", ["product/pain-point", "product/usability-test", "ui/progressive-disclosure"]] }],
-["weird|strange|ugly|odd|awful|terrible|looks off|feels off|looks wrong", "What do you see, and what should it look like instead?", ["prompting/reference", "quality/reproduction-steps"], {
+["weird|strange|ugly|odd|awful|terrible|looks off|feels off|looks wrong", "What do you see, and what should it look like instead?", ["prompting/reference"], {
   [W]: ["What do you see: wrong places, sizes or colours?", ["look/alignment", "look/white-space", "look/complementary-colors", "look/font-pairing"]],
   [G]: ["What do you see: the shape, the light or the movement?", ["visuals/art-direction", "visuals/color-palette", "feel/easing", "visuals/z-fighting"]],
   image: ["Which part is wrong, and what should it look like?", ["image/negative-prompt", "image/inpainting", "image/style-reference"]],

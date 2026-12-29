@@ -1486,6 +1486,7 @@ making/schematic|I built a door alarm and want to send others a clear drawing of
 making/short-circuit|When I plug in my homemade lamp, the fuse goes off at once.|Water dropped on my toy's electronics, there was a spark and the battery got hot.
 making/servo-motor|My robot arm should stop at exactly 45 degrees, but it just keeps spinning.|I want my model plane's tail flap to move a bit left and right.
 making/filament|My 3D printer makes strings and popping sounds since the spool stood in a damp room.|I want to print a flexible phone case. Tell me what to load into the printer.
+making/stringing|My printed dragon has a beard of fine hairs between its legs.|The two halves of my phone stand come out with cobwebs in the gap.
 making/infill|My printed door stop is hollow and broke when somebody stepped on it.|My 3D printed chess pieces take nine hours and use lots of plastic on the inside.
 making/layer-height|You can see steps like stairs on the face of my printed figure.|My printed flower pot takes 14 hours. It can look rough, just make it quicker.
 making/bed-adhesion|The corners of my printed box lift up from the plate after an hour.|My printer makes a ball of plastic spaghetti because the first lines come loose.
@@ -1556,6 +1557,7 @@ cooking/reduction|I have two liters of weak beef stock and want a strong, shiny 
 cooking/roux|My mac and cheese sauce is thin like milk. I have butter and flour.|My gumbo is pale and watery. I want it dark, thick and nutty from the start.
 cooking/folding|My sponge cake comes out flat because I stir the flour into the eggs too hard.|I beat the whipped cream into the mango puree and it lost all its fluff.
 cooking/braising|I have lamb legs, some wine and a heavy pot with a lid. Plan the afternoon.|My beef cheeks were like rubber after 20 minutes in the pan.
+cooking/sous-vide|My chicken breast is always dry, and I have a pot that holds exactly 62 degrees.|How do restaurants get twenty steaks pink inside at the same moment?
 cooking/proofing|My cinnamon rolls go straight from shaping into the oven and come out like stones.|My kitchen is cold in winter and the pizza dough stays small.
 cooking/resting|I cut my roast duck right from the oven and juice ran all over the board.|Plan the last 20 minutes before I slice a big roast beef, so it stays juicy.
 cooking/julienne|My spring rolls look rough because the peppers and cucumber are in thick chunks.|The chef wants the vegetables for the garnish like matches, and mine look like fingers.
