@@ -4,13 +4,13 @@ import { VAGUE } from "./data/vague.js";
 import { PAIRS, pairsOf } from "./data/pairs.js";
 import { near } from "./data/near.js";
 import { SETS } from "./data/groups.js";
-import { countToday, logAnswer, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, listed, matches, newPerDay, spelled, startOfDay, picture, review, search, secondsFor, stepsFor, suggest, unsorted } from "./core.js";
+import { countToday, logAnswer, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, listed, merge, matches, newPerDay, spelled, startOfDay, picture, review, search, secondsFor, stepsFor, suggest, unsorted } from "./core.js";
 import { MINUTES } from "./data/areas.js";
 import { setupPage } from "./setup.js";
 import { mount } from "./demos.js";
 
 const KEY = "name-it.v1", app = document.querySelector("#app");
-const blank = () => ({ track: null, minutes: 10, areas: [], cards: {}, picked: [], day: null, mine: {}, notes: {}, mixed: [], log: [], fixed: [] });
+const blank = () => ({ track: null, minutes: 10, areas: [], cards: {}, picked: [], day: null, mine: {}, notes: {}, mixed: [], log: [], fixed: [], dropped: [], at: 0 });
 /** Pairs the learner mixed up are saved by their two words, so that new pairs in the list do not shift them. */
 const pairKey = (p) => `${p.a.id}+${p.b.id}`;
 const valid = (s) => s && typeof s === "object" && [null, "beginner", "engineer"].includes(s.track) && Array.isArray(s.areas) && s.cards && typeof s.cards === "object";
@@ -20,13 +20,47 @@ function clean(s) {
   return { track: s.track, minutes: MINUTES.includes(s.minutes) ? s.minutes : 10, areas: s.areas.filter((a) => AREAS.some((x) => x.id === a)), cards,
     picked: Array.isArray(s.picked) ? s.picked.filter((id) => byId.has(id)) : [],
     mine: texts(s.mine), notes: texts(s.notes), mixed: Array.isArray(s.mixed) ? s.mixed.filter((k) => PAIRS.some((p) => pairKey(p) === k)) : [],
+    dropped: Array.isArray(s.dropped) ? s.dropped.filter((id) => byId.has(id)) : [], at: Number.isFinite(s.at) ? s.at : 0,
     fixed: Array.isArray(s.fixed) ? s.fixed.filter((k) => typeof k === "string") : [],
     log: Array.isArray(s.log) ? s.log.filter((e) => Number.isFinite(e?.d) && byId.has(e.id) && Number.isInteger(e.from) && Number.isInteger(e.to)) : [],
     day: Number.isFinite(s.day?.start) && Number.isInteger(s.day?.count) ? { start: s.day.start, count: s.day.count, spent: Number.isFinite(s.day.spent) ? s.day.spent : 0 } : null };
 }
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); return valid(s) ? clean(s) : blank(); } catch { return blank(); } }
 let state = load(), session = null, paused = null, stops = [], guideTrack = null;
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* private mode: progress lasts until the tab closes */ } };
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* private mode: progress lasts until the tab closes */ } };
+const save = () => { state.at = Date.now(); store(); if (link) { clearTimeout(waiting); waiting = setTimeout(sync, 15000); } };
+
+/** Optional sync with a personal store. Nothing is sent before the learner opens a sync link and confirms it. */
+const LINK = "name-it.sync", HOST = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/;
+let link = null, waiting = 0, busy = false, synced = "";
+try { const l = JSON.parse(localStorage.getItem(LINK)); if (HOST.test(l?.host) && typeof l.key === "string") link = l; } catch { /* no sync */ }
+const sorted = (x) => (!x || typeof x !== "object" ? x : Array.isArray(x) ? x.map(sorted) : Object.fromEntries(Object.keys(x).sort().map((k) => [k, sorted(x[k])])));
+const flat = (x) => JSON.stringify(sorted(x));
+async function sync() {
+  clearTimeout(waiting); if (!link || busy) return;
+  busy = true; const used = link, headers = { "X-Key": used.key }, url = `https://${used.host}/state`;
+  try {
+    const r = await fetch(url, { headers }); if (!r.ok) throw new Error(r.status === 403 ? "The key is not valid." : `The store answered ${r.status}.`);
+    const raw = await r.json(); if (used !== link) return;
+    const there = valid(raw) ? clean(raw) : null, before = flat(state);
+    if (there) state = used.first ? { ...merge({ ...state, at: 0 }, there), at: Math.max(state.at, there.at) } : merge(state, there);
+    if (used.first) { delete used.first; localStorage.setItem(LINK, JSON.stringify(used)); }
+    const changed = flat(state) !== before; if (changed) store();
+    if (!there || flat(state) !== flat(there)) { const body = JSON.stringify(state), p = await fetch(url, { method: "PUT", headers: { ...headers, "Content-Type": "application/json" }, body, keepalive: body.length < 60000 }); if (!p.ok) throw new Error(`The store answered ${p.status}.`); }
+    synced = `Synced at ${new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}.`;
+    // New words or repeats from the other device: show them, unless the learner is in the middle of something.
+    if (changed && ["", "#/"].includes(location.hash) && !session && !paused && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) home();
+  } catch (e) { synced = `Not synced: ${e instanceof TypeError ? "no connection." : e.message} It tries again later.`; } finally { busy = false; }
+  const box = document.querySelector("#synced"); if (box) box.textContent = synced;
+}
+const unlink = () => { link = null; synced = ""; clearTimeout(waiting); try { localStorage.removeItem(LINK); } catch { /* nothing stored */ } };
+/** Address #/sync/<host>/<key>. The key leaves the address bar at once. */
+function connectView(arg) {
+  const [host = "", key = ""] = arg.split("/"); if (!HOST.test(host) || !key) return missing();
+  history.replaceState(null, "", "#/settings");
+  show(`<h1 tabindex="-1">Connect this browser?</h1><p class="lead">Your progress will be stored at <strong>${esc(host)}</strong> and joined with the progress there.</p><p>Continue only if this is your own link. Everyone who has it can read and change your progress, your notes and the prompts you wrote here.</p><p class="row"><button class="btn" data-act="connect">Connect</button><a class="btn quiet" href="#/">Cancel</a></p>`);
+  app.querySelector("[data-act=connect]").addEventListener("click", async () => { link = { host, key, first: true }; try { localStorage.setItem(LINK, JSON.stringify(link)); } catch { /* until the tab closes */ } await sync(); location.hash = "#/settings"; route(); }, { once: true });
+}
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const area = (id) => AREAS.find((a) => a.id === id);
 const areaName = (t) => area(t.area).name;
@@ -121,7 +155,7 @@ const fourWords = (t, like = null) => shuffled([t, ...(like ? [like] : []), ...s
 const twin = (t) => { const p = shuffled(pairsOf(t))[0]; return p ? (p.a === t ? p.b : p.a) : null; };
 /** Adds words to the coming practices. Says when they come, because new words a day are limited. */
 function learn(ids) {
-  const add = ids.filter((id) => !state.cards[id] && !state.picked.includes(id)), most = newPerDay(state.minutes); state.picked.push(...add); save();
+  const add = ids.filter((id) => !state.cards[id] && !state.picked.includes(id)), most = newPerDay(state.minutes); state.picked.push(...add); state.dropped = state.dropped.filter((id) => !add.includes(id)); save();
   return !add.length ? "You are already learning these." : state.picked.length > most ? `${add.length} added. You get up to ${most} new words a day, and the words you choose come first.` : `${add.length} added to your next practice.`;
 }
 function startSession(extra = false, drill = null) { const ids = drill ?? buildSession(TERMS, state, Date.now(), extra); if (!ids.length) return home(); paused = null; session = { drill: !!drill, queue: ids, total: ids.length, done: 0, right: 0, missed: [], again: new Set(), boxes: new Map(), drafts: new Map(), i: 0 }; begin(); }
@@ -249,7 +283,7 @@ function drawFit(field, taken = review(draft, TERMS, VAGUE).taken) {
   document.querySelectorAll("#review [name=use]").forEach((x) => { x.checked = chosen.ids.includes(x.value); });
 }
 function drawReview() {
-  const r = review(draft, TERMS, VAGUE), likely = r.fields.slice(0, 6), field = chosen.field ?? likely[0];
+  const r = review(draft, TERMS, VAGUE, state.areas), likely = r.fields.slice(0, 6), field = chosen.field ?? likely[0];
   document.querySelector("#review").innerHTML = `${!r.english ? `<h2>Is this another language?</h2><p>This page knows only English words. Write the prompt in English, or copy the request below: the AI understands your language and answers with the English terms.</p>` : `${r.vague.length ? `<h2>Vague words</h2>${r.vague.map((v) => `<section class="vague-item"><h3>${v.found.map((w) => `<s>${esc(w)}</s>`).join(" ")}</h3><p>${esc(v.question)}</p><ul class="choices">${v.ids.map(choice).join("")}</ul></section>`).join("")}` : `<h2>No vague words found</h2><p>Check yourself: could someone else tell when it is done?</p>`}
   <form id="field"><fieldset><legend>What is it about?</legend><p class="note">This is a guess. Tap the right field to get better words.</p>${likely.map((id) => `<label class="chip"><input type="radio" name="field" value="${id}" ${id === field ? "checked" : ""}><span>${esc(area(id).name)}</span></label>`).join("")}<select name="other" aria-label="Another field"><option value="">Another field…</option>${AREAS.filter((x) => !likely.includes(x.id)).map((x) => `<option value="${x.id}" ${x.id === field ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></fieldset></form>
   <h2>Words that may fit</h2><ul class="choices" id="fit"></ul>`}
@@ -354,8 +388,9 @@ function setUp(f) {
 }
 function settings() {
   setup(); app.querySelector("h1").outerHTML = `<h1 tabindex="-1">Settings</h1>`; app.querySelector(".lead").outerHTML = `<p class="note">Changes are saved at once.</p>`; app.querySelector("#setup .btn").textContent = "Back to today";
-  app.insertAdjacentHTML("beforeend", `<h2>Your progress</h2><p>It is stored only in this browser. Save a file to move it to another device.</p><p class="row"><button class="btn quiet" data-act="export">Save to file</button><label class="btn quiet">Load from file<input class="sr" type="file" id="import" accept="application/json"></label><button class="btn quiet danger" data-act="reset">Delete progress</button></p><p id="msg" role="status"></p>
-  <h2>Use it as an app</h2>${standalone() ? "<p>It is installed. It also works without internet.</p>" : `${installer ? `<p><button class="btn quiet" data-act="install">Install Name It</button></p>` : ""}<p>${installer ? "Or open" : "Open"} this page on your phone, then choose “Add to Home screen” in the browser menu (Android) or in the Share menu (iPhone). After the first visit it also works without internet.</p><p class="note">On iPhone the installed app keeps its own progress. Save yours to a file first, then load it there.</p>`}
+  app.insertAdjacentHTML("beforeend", `<h2>Your progress</h2>${link ? `<p>It is synced with <strong>${esc(link.host)}</strong>. <span id="synced" role="status">${esc(synced)}</span></p><p class="row"><button class="btn quiet" data-act="sync">Sync now</button><button class="btn quiet" data-act="copy-link">Copy link for another device</button><button class="btn quiet" data-act="unlink">Turn off sync here</button></p>` : `<p>It is stored only in this browser. Save a file to move it to another device.</p>`}<p class="row"><button class="btn quiet" data-act="export">Save to file</button><label class="btn quiet">Load from file<input class="sr" type="file" id="import" accept="application/json"></label><button class="btn quiet danger" data-act="reset">Delete progress</button></p><p id="msg" role="status"></p>
+  <h2>Daily reminder</h2><p>A short practice every day only works if you remember it. Put it into your calendar.</p><form id="remind"><label for="at">Time</label><div class="row"><input id="at" type="time" value="19:00" required><button class="btn quiet" name="google">Add to Google Calendar</button><button class="btn quiet" name="file">Calendar file</button></div></form>
+  <h2>Use it as an app</h2>${standalone() ? "<p>It is installed. It also works without internet.</p>" : `${installer ? `<p><button class="btn quiet" data-act="install">Install Name It</button></p>` : ""}<p>${installer ? "Or open" : "Open"} this page on your phone, then choose “Add to Home screen” in the browser menu (Android) or in the Share menu (iPhone). After the first visit it also works without internet.</p><p class="note">On iPhone the installed app keeps its own progress. ${link ? "Connect it with your sync link." : "Save yours to a file first, then load it there."}</p>`}
   <h2>Why it works this way</h2><ul class="why"><li><strong>You type each word correctly once per practice, on several days.</strong> This is <a href="https://journals.sagepub.com/doi/full/10.1177/09637214221100484">successive relearning</a>. Recall spread over days also beats recall in one block (<a href="https://link.springer.com/10.1007/s10648-020-09572-8">29 studies</a>).</li>
   <li><strong>The question changes.</strong> You get a situation, a prompt with a gap, an example, the meaning, a diagram, a photo, or a live demo to name. <a href="https://www.researchgate.net/publication/321988375_Retrieving_and_applying_knowledge_to_different_examples_promotes_transfer_of_learning">Different examples</a> help you use an idea in new places.</li>
   <li><strong>Every word has a concrete example, and harder words have two from different settings.</strong> Students who got <a href="https://www.researchgate.net/publication/271922117_The_Power_of_Examples_Illustrative_Examples_Enhance_Conceptual_Learning_of_Declarative_Concepts">examples with definitions</a> understood new terms better than students who reread the definitions. Ready examples also <a href="https://eric.ed.gov/?id=EJ1170236">worked better than ones they made up</a>.</li>
@@ -380,7 +415,7 @@ function route() {
   pause(); duel = null; sprint = null; desk = null;
   const [, page = "", ...rest] = location.hash.split("/"), arg = decode(rest.join("/"));
   document.querySelectorAll("nav a").forEach((a) => (a.getAttribute("href") === `#/${["word", "find"].includes(page) ? "words" : page}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
-  ({ "": home, find: () => dictionary(`all/0/${arg}`), words: () => dictionary(arg), word: () => wordView(arg), build: () => build(arg), improve, pairs, speed, fix, settings }[page] ?? missing)();
+  ({ "": home, find: () => dictionary(`all/0/${arg}`), words: () => dictionary(arg), word: () => wordView(arg), build: () => build(arg), improve, pairs, speed, fix, settings, sync: () => connectView(arg) }[page] ?? missing)();
 }
 
 document.addEventListener("click", async (e) => {
@@ -425,19 +460,29 @@ document.addEventListener("click", async (e) => {
     document.querySelector("#a").focus(); }
   else if (b.dataset.act === "accept") { const pair = mixUp(); if (pair) { unmix(pair); save(); } session.ok = true; record(true); step(); }
   else if (b.dataset.say) { const u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = "en-US"; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }
-  else if (b.dataset.pick) { const id = b.dataset.pick, on = state.picked.includes(id); state.picked = on ? state.picked.filter((x) => x !== id) : [...state.picked, id]; save(); b.textContent = on ? "Add to next practice" : "Remove from next practice"; }
+  else if (b.dataset.pick) { const id = b.dataset.pick, on = state.picked.includes(id); state.picked = on ? state.picked.filter((x) => x !== id) : [...state.picked, id]; state.dropped = [...state.dropped.filter((x) => x !== id), ...(on ? [id] : [])]; save(); b.textContent = on ? "Add to next practice" : "Remove from next practice"; }
   else if (b.dataset.act === "install") { const i = installer; installer = null; await i.prompt(); await i.userChoice; if (location.hash === "#/settings") settings(); }
   else if (b.dataset.act === "next") advance();
   else if (b.dataset.act === "resume") { session = resumable(); paused = null; if (!session) return home(); step(); if (session.text) document.querySelector("#w").value = session.text; }
   else if (b.dataset.act === "quit") { pause(); home(); }
+  else if (b.dataset.act === "sync") { document.querySelector("#synced").textContent = "Syncing…"; sync(); }
+  else if (b.dataset.act === "unlink") { unlink(); settings(); }
+  else if (b.dataset.act === "copy-link") { const box = document.querySelector("#synced"), url = `${location.origin}${location.pathname}#/sync/${link.host}/${link.key}`; try { await navigator.clipboard.writeText(url); box.textContent = "Copied. Send it only to yourself."; } catch { box.innerHTML = `Copying is blocked. Select the link: <textarea readonly rows="3" aria-label="Sync link">${esc(url)}</textarea>`; } }
   else if (b.dataset.act === "export") { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(state)], { type: "application/json" })); a.download = "name-it-progress.json"; a.click(); URL.revokeObjectURL(a.href); }
-  else if (b.dataset.act === "reset" && confirm("Delete all progress in this browser? This cannot be undone.")) { state = blank(); paused = null; save(); location.hash = "#/"; route(); }
+  else if (b.dataset.act === "reset" && confirm(`Delete all progress in this browser? This cannot be undone.${link ? " Sync is turned off here. The synced copy stays." : ""}`)) { unlink(); state = blank(); paused = null; save(); location.hash = "#/"; route(); }
 });
 document.addEventListener("submit", (e) => {
   e.preventDefault(); const f = e.target;
   if (f.id === "setup") { if (setUp(f)) { if (location.hash && location.hash !== "#/") location.hash = "#/"; else route(); } return; }
   if (f.id === "find") { const v = f.querySelector("input").value.trim(); location.hash = `#/find/${encodeURIComponent(v)}`; return; }
-  if (f.id === "note") { const v = f.querySelector("textarea").value.trim(), id = f.dataset.id; if (v) state.notes[id] = v; else delete state.notes[id]; save(); document.querySelector(".remember").outerHTML = remember(byId.get(id)); f.querySelector("#noted").textContent = v ? "Saved." : "Removed."; return; }
+  if (f.id === "remind") {
+    const pad = (n) => String(n).padStart(2, "0"), stamp = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`, d = new Date(), [h, m] = f.at.value.split(":"); d.setHours(h, m, 0, 0); if (d < Date.now()) d.setDate(d.getDate() + 1);
+    const end = new Date(+d + state.minutes * 60000), page = location.origin + location.pathname, title = "Name It: practise words";
+    if (e.submitter?.name !== "file") { open(`https://calendar.google.com/calendar/render?${new URLSearchParams({ action: "TEMPLATE", text: title, dates: `${stamp(d)}/${stamp(end)}`, recur: "RRULE:FREQ=DAILY", details: page })}`, "_blank", "noopener"); return; }
+    const a = document.createElement("a"), now = new Date().toISOString().replace(/[-:]|\.\d+/g, ""); a.download = "name-it-reminder.ics";
+    a.href = URL.createObjectURL(new Blob([["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Name It//EN", "BEGIN:VEVENT", `UID:name-it-${+d}`, `DTSTAMP:${now}`, `DTSTART:${stamp(d)}`, `DTEND:${stamp(end)}`, "RRULE:FREQ=DAILY", `SUMMARY:${title}`, `DESCRIPTION:${page}`, "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${title}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n")], { type: "text/calendar" })); a.click(); URL.revokeObjectURL(a.href); return;
+  }
+  if (f.id === "note") { const v = f.querySelector("textarea").value.trim(), id = f.dataset.id; state.notes[id] = v; save(); document.querySelector(".remember").outerHTML = remember(byId.get(id)); f.querySelector("#noted").textContent = v ? "Saved." : "Removed."; return; }
   if (f.id === "improve") { const v = f.querySelector("textarea").value.trim(); if (v !== draft) chosen = { field: null, ids: [] }; draft = v; if (draft) { drawReview(); document.querySelector("#review").focus(); } }
   if (f.id === "reply") {
     const text = f.querySelector("textarea").value, ids = listed(text, TERMS), inside = ids.length ? [] : review(text, TERMS, []).used;
@@ -472,7 +517,8 @@ addEventListener("keydown", (e) => { if (e.key.length === 1 && e.key !== " " && 
 addEventListener("keydown", (e) => { if (/^[1-9]$/.test(e.key) && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest("input, textarea")) app.querySelectorAll(".opt")[e.key - 1]?.click(); });
 // Practice does not change the address, so a link to the current address would do nothing.
 document.addEventListener("click", (e) => { const a = e.target.closest("a[href^='#/']"); if (a && a.getAttribute("href") === location.hash && !e.ctrlKey && !e.metaKey && !e.shiftKey) route(); });
-route();
+document.addEventListener("visibilitychange", () => { if (document.hidden ? waiting : true) sync(); });
+route(); sync();
 
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installer = e; if (location.hash === "#/settings") settings(); });
 if (standalone()) navigator.storage?.persist?.();

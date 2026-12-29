@@ -157,12 +157,14 @@ function distance(a, b) {
 
 /** A short beginning that turns the meaning around is no typo: supervised and unsupervised, dependent and independent. */
 const opposite = (a, b) => { const [short, long] = a.length < b.length ? [a, b] : [b, a]; return long.endsWith(short) && /^(?:un|in|im|ir|il|non|dis|de|re|a)$/.test(long.slice(0, long.length - short.length)); };
+/** Real words one letter away from a term. They are another answer, not a typo. */
+const OTHER = new Set(["mindmap", "denounce"]);
 /** Accept the term, an alias or another right answer, with or without an article, plural s, and small typos in longer words. */
 export function matches(input, term) {
   const a = norm(input.trim().replace(/^(?:an?|the)\s+/i, ""));
   if (!a) return false;
   return [term.term, ...term.aka, ...term.also].map(norm).some((b) =>
-    a === b || a === b + "s" || a + "s" === b || (b.length >= 6 && !opposite(a, b) && distance(a, b) <= (b.length >= 11 ? 2 : 1)));
+    a === b || a === b + "s" || a + "s" === b || (b.length >= 6 && !OTHER.has(a) && !opposite(a, b) && distance(a, b) <= (b.length >= 11 ? 2 : 1)));
 }
 
 /** Is it a name of the word without a typing mistake? */
@@ -234,7 +236,8 @@ function rank(query, terms) {
 
 const fields = new WeakMap();
 /** The fields a text may be about, best first. The first opinion is naive Bayes over everything that the words of each field say. */
-export function fieldsOf(text, terms) {
+export const OWN = 0.8;
+export function fieldsOf(text, terms, own = []) {
   const { docs, places } = indexOf(terms);
   if (!fields.has(terms)) {
     const size = new Map(), said = new Map();
@@ -247,7 +250,9 @@ export function fieldsOf(text, terms) {
   const fit = new Map([...size.keys()].map((a) => [a, 0])); for (const { d, s } of rank(text, terms).sort((a, b) => b.s - a.s).slice(0, 20)) fit.set(d.t.area, fit.get(d.t.area) + s);
   const even = (m) => { const mean = sum(m) / m.size, wide = Math.sqrt([...m.values()].reduce((s, x) => s + (x - mean) ** 2, 0) / m.size) || 1; return (a) => (m.get(a) - mean) / wide; };
   const one = even(score), two = even(fit);
-  return [...size.keys()].sort((a, b) => one(b) + two(b) - one(a) - two(a));
+  // People mostly write about their own areas, so these win when it is close.
+  const total = (a) => one(a) + two(a) + (own.includes(a) ? OWN : 0);
+  return [...size.keys()].sort((a, b) => total(b) - total(a));
 }
 /** Words of one field that may fit a prompt: its best part counts, and the whole text. */
 export function suggest(text, terms, field, taken = new Set()) {
@@ -271,13 +276,13 @@ export function listed(text, terms) {
 /** The dictionary is English. A text with few words that it knows is probably in another language. */
 function english(text, terms) { const { places } = indexOf(terms), all = words(text); return all.length < 4 || all.filter((w) => places.has(stem(w))).length / all.length > 0.5; }
 /** Look through a real prompt: vague words, dictionary words already used, and the fields it may be about. */
-export function review(text, terms, vagueRows) {
+export function review(text, terms, vagueRows, own = []) {
   const vague = vagueRows.flatMap(([pattern, question, ids]) => {
     const found = [...new Set([...text.matchAll(new RegExp(`(?<![a-z0-9])(?:${pattern})(?![a-z0-9])`, "gi"))].map((m) => m[0].toLowerCase()))];
     return found.length ? [{ found, question, ids }] : [];
   });
   const used = terms.filter((t) => nameRe(t).test(text)).map((t) => t.id);
-  return { vague, used, taken: new Set([...used, ...vague.flatMap((v) => v.ids)]), fields: fieldsOf(text, terms), english: english(text, terms) };
+  return { vague, used, taken: new Set([...used, ...vague.flatMap((v) => v.ids)]), fields: fieldsOf(text, terms, own), english: english(text, terms) };
 }
 
 /** Find the proper word from a plain-language description. `only` limits the answers to some of the words. */
@@ -287,4 +292,19 @@ export function search(query, terms, limit = 40, only = null) {
   // A typed name wins over a description: exact, then beginning of a name.
   for (const d of indexOf(terms).docs) { const bonus = d.names[0] === typed ? 2000 : d.names.includes(typed) ? 1000 : d.rel.includes(typed) ? 700 : d.names.some((n) => n.startsWith(typed)) ? 500 : 0; if (bonus) found.set(d, (found.get(d) ?? 0) + bonus); }
   return [...found].filter(([d]) => !only || only(d.t)).sort((a, b) => b[1] - a[1]).slice(0, limit).map(([d]) => d.t);
+}
+
+/** Joins the progress of two devices. For each word the state with more reviews wins, everything else comes from the device used last. */
+export function merge(a, b) {
+  const [last, other] = (a.at ?? 0) >= (b.at ?? 0) ? [a, b] : [b, a], main = last.track ? last : other, cards = { ...other.cards };
+  for (const [id, c] of Object.entries(last.cards)) if (!cards[id] || (c.n ?? 0) >= (cards[id].n ?? 0)) cards[id] = c;
+  const log = new Map([...other.log, ...last.log].map((e) => [`${e.d} ${e.id}`, e])), [x, y] = [last.day, other.day];
+  return {
+    ...last, track: main.track, minutes: main.minutes, areas: main.areas, cards,
+    // A word that was taken off the list on the last device does not come back from the other one.
+    picked: [...new Set([...last.picked, ...other.picked.filter((id) => !last.dropped.includes(id))])].filter((id) => !cards[id]),
+    notes: { ...other.notes, ...last.notes }, mine: { ...other.mine, ...last.mine }, fixed: [...new Set([...other.fixed, ...last.fixed])],
+    log: [...log.values()].sort((p, q) => p.d - q.d),
+    day: !x || !y ? x ?? y : x.start !== y.start ? (x.start > y.start ? x : y) : { start: x.start, count: Math.max(x.count, y.count), spent: Math.max(x.spent, y.spent) },
+  };
 }

@@ -159,7 +159,7 @@ BATNA|A second supplier has already offered 95, so you can leave the table at 10
 Variance analysis|Marketing spent 20% over budget, and the report shows that one trade fair caused nearly all of it.
 Accrual|Staff earn a yearly bonus that is paid next January, so each month of this year already carries one twelfth of it.
 Net present value|A new machine will save money for ten years. Turned into today's money, is it more than the price?
-Legal basis|You may keep invoices because the law orders it, but for the newsletter you need a yes.
+Legal basis|You may keep invoices because the law orders it, but to send a newsletter to strangers you need a yes.
 Interleaving|Homework with one fraction, one percentage and one equation, and you must first see which is which.
 Cognitive load|A slide with a chart, two paragraphs and a talking teacher: nobody can follow all of it.
 Distractor|In a test on 3 + 4 × 2, one option is 14, for those who add first.
@@ -1567,4 +1567,32 @@ Interval training|In the pool, Petr swims 50 metres very fast, then one length s
 Rest interval|Between two rounds of push-ups, Jana sits on the bench for exactly 90 seconds and drinks some water.
 Training split|Petr trains the upper body on Tuesday and Friday, and the legs on Wednesday and Sunday.
 Circuit training|In the park, the group does squats, then push-ups, then rope jumping without stopping, and then starts again from squats.
+Jank|The list on an old phone moves in jumps when you pull it with your finger.
+Scroll restoration|You look at a photo in your phone gallery, close it, and still see June 2021.
+Core Web Vitals|A shop owner sees one green and two orange results in Search Console.
+Redirect|You type the old name of a bank and land on the site of the bank that bought it.
+Structured data|A museum page tells the machine: this is an event, on 5 May, for 200 CZK.
+Sitemap|A real estate firm adds 30 new houses, and the list of addresses for Google grows by 30 lines.
+Canonical URL|A shoe is under Sale, Men and New, but only the address in Men should be found.
+Input mask|A card number splits itself into groups of four while you type.
+Autosave|The power goes out, and the long email is still in Drafts.
+Step size|Map zoom goes 1x, 2x, 4x, and nothing between.
+Level design|An escape room leads you from the easy lock near the door to the hard one in the last room.
+Landmark|In a festival crowd, friends agree to meet under the big wheel.
+Point of interest|The navigation shows a waterfall next to your road, and you stop there for lunch.
+Minimap|In a strategy game you click into the small square at the bottom to jump to your base.
+Fast travel|You click on the harbour sign and the screen shows the ship arriving.
+Quality-of-life improvement|A button Take all replaces twenty separate clicks.
+Exploit|A quest gives its reward again each time you leave the house and return.
+Spawn point|After losing, you always start again next to the blue flag.
+Replay value|A detective case is over when you know the murderer, so it needs other secrets for the second evening.
+Heightmap|Real hills around a town come into the game from a grey satellite file.
+Pathfinding|The robot vacuum returns to its station around the table legs.
+Navigation mesh|Zombies avoid the lake, because nobody covered it with walkable pieces.
+Off-by-one error|You book a hotel from Monday to Friday, and the page charges five nights instead of four.
+Time scale|In a city game you press the third arrow and a day passes in ten seconds.
+Photorealism|The furniture shop shows a room that nobody ever built, and no customer notices.
+Burned-in subtitles|The old copy of a film has Czech text on it, and no menu can remove it.
+Thumbnail|In the phone gallery you find the right photo among 40 tiny ones.
+Cost basis|Three bags of coffee for 200, 220 and 180 cost you 600 together, whatever they cost today.
 `;

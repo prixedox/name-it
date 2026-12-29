@@ -699,7 +699,7 @@ interior|We are redoing our kitchen, it has only 9 square metres. We always bump
 -interior/kitchen-island|In 9 square metres, a block in the middle takes the last walking space.
 -interior/veneer|A thin sheet of real wood changes the look of doors, not the crowded space.
 -interior/accent-wall|One wall in a strong colour does not stop two people from colliding.
-=Suggest 2 layouts for our kitchen, 3 x 3 m, photos attached. Draw each floor plan to scale. Keep the work triangle under 6 m. Leave a clearance of at least 110 cm where two people work. We may open the living room side, but it could be a load-bearing wall, so a structural engineer decides first. An expert also checks it for pipes and cables. List all widths, so I can check them with tape on the floor.
+=Suggest 2 layouts for our kitchen, 3 x 3 m, photos attached. Draw each floor plan to scale. Keep the work triangle under 6 m. Leave a clearance of at least 120 cm where two people work. We may open the living room side, but it could be a load-bearing wall, so a structural engineer decides first. An expert also checks it for pipes and cables. List all widths, so I can check them with tape on the floor.
 
 cooking|My beef stew is always tough and the sauce is like water. I have 1 kg of beef shoulder and a free Sunday afternoon.
 +cooking/searing|Brown the beef in a very hot pan first, so the stew tastes deeper.

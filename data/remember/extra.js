@@ -607,7 +607,7 @@ Due diligence|Before buying a used car, you check the papers, the engine and if 
 Non-compete clause|A hairdresser leaves and may not open a salon in the same street for a year.|You leave the race, and for a time you may not run for the other team.
 Force majeure|A volcano in Iceland closed the sky over Europe in 2010, and planes could not fly.|French for superior force: something stronger than both sides of the deal.
 Jurisdiction|Police from one country cannot simply arrest somebody on the other side of the border.|From Latin words for law and saying: who may say what the law is here.
-Statute of limitations|You find an unpaid bill from fifteen years ago, but no judge will help you now.|Picture an hourglass next to every claim: when the sand is down, the court door shuts.
+Statute of limitations|You find an unpaid bill from fifteen years ago, but if the customer says that it is too late, no judge will help you now.|Picture an hourglass next to every claim: when the sand is down, the court door shuts.
 Indemnity|A moving company agrees to pay the house owner if its people break the lift and the owner is asked for money.|From the Latin for unhurt: the other side promises that you come out without a wound.
 Data processing agreement|An online shop signs one with the company that stores its orders in the cloud.|You lend your guest list to a helper, and this paper says what the helper may do with it.
 Span of control|A ship's captain gives orders to 5 officers, not to all 200 sailors.|Spread your fingers: how many people can one hand hold?
@@ -668,4 +668,32 @@ Data lake|A car maker saves every sensor file from its test drives as it comes a
 Write-ahead log|A shop assistant first writes the sale in a notebook and only then moves the goods on the shelves.|The name tells the order: write first in the list, ahead of the real change.
 Point-in-time recovery|An update without a filter sets all prices to zero, and the team returns to the second before it.|Think of a video of your database: you rewind to the exact second before the glass falls.
 Covering index|The list at the back of a cookbook shows the page and also the cooking time, so you need not open the recipe.|It covers the whole question, as a blanket covers the whole bed.
+Jank|A video call where the face stops for a moment every few seconds.|Think of a junk car: it moves, but it jerks.
+Scroll restoration|You close a novel with a bookmark and open it later on the same page.|Restore means put back. The old place is put back.
+Core Web Vitals|A doctor checks pulse, pressure and temperature before anything else.|Vital signs of a patient, but for a web page.
+Redirect|The post office forwards your letters after you move.|Re-direct: point in another direction.
+Structured data|A recipe in the search results shows 4.8 stars and 25 minutes.|Data with a structure: not just text, but name and value.
+Sitemap|The contents page at the front of a school book.|A map of the site.
+Canonical URL|A person has three nicknames, but one name in the passport.|Canon means the official version, as with the canon of a story.
+Input mask|A paper form with one small box for each letter of your name.|A mask lies over the field and shows only the allowed holes.
+Autosave|You write in Google Docs and there is no Save button anywhere.|Auto means by itself.
+Step size|The volume of a TV jumps from 10 to 11, or from 10 to 15.|The size of one step on the stairs.
+Level design|A shop puts milk at the back, so you walk past everything else.|Level here means one stage of a game, not height.
+Landmark|In Paris you look for the Eiffel Tower and know where you are.|A mark on the land.
+Point of interest|A road sign tells you that a castle is 2 km to the left.|A point that wakes your interest.
+Minimap|Navigation in a car shows only the next few streets.|Mini map: a small map.
+Fast travel|A lift takes you to floor 20 instead of the stairs.|Travel, but fast.
+Quality-of-life improvement|A hook by the door, so you stop looking for your keys.|Life in the app gets better, the app stays the same.
+Exploit|A coupon that can be used twice for the same order.|To exploit means to use something fully for yourself.
+Spawn point|The arrival gate where all passengers come out.|To spawn is what fish do: many small ones suddenly appear.
+Replay value|A card game is different every evening. A puzzle you solve once.|The value that is left when you play again.
+Heightmap|A chocolate relief made from a photo: the brighter the spot, the thicker the chocolate.|A map of heights.
+Pathfinding|Navigation finds a way around the closed bridge.|Find a path.
+Navigation mesh|Lines on the floor of a factory show where people may walk.|A mesh, a net of flat pieces, laid over the floor for navigation.
+Off-by-one error|A fence of 10 metres with a post every metre needs 11 posts, not 10.|The result is off by one.
+Time scale|You watch a lecture at double speed.|The scale says how much game time fits into one real second.
+Photorealism|A wax figure that visitors take for a guard.|Real like a photo.
+Burned-in subtitles|A clip on a phone that you understand in a tram without sound.|Burned into the picture like a brand into wood.
+Thumbnail|The cover of a magazine at the newsstand.|As small as the nail of your thumb.
+Cost basis|You sell a house for 5 million. First you ask what you paid for it.|The cost that is the base for the profit.
 `;

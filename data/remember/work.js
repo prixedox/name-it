@@ -192,7 +192,7 @@ Job description|"You will open the shop, order goods and train two trainees."|A 
 Structured interview|All six candidates get the same seven questions in the same order.|A driving test: each driver goes the same route and gets points on the same sheet.
 STAR method|"The till broke at Christmas. I had to... So I... The queue was gone in ten minutes."|Situation, Task, Action, Result.
 Cover letter|"I have shopped at yours for ten years, and I know what I would improve."|It covered the CV in the envelope.
-Applicant tracking system|A program throws out a CV, because the text was in a picture.|Like tracking a parcel: at any moment you see where each application is.
+Applicant tracking system|A program cannot read a CV, because the text was in a picture.|Like tracking a parcel: at any moment you see where each application is.
 Employee onboarding|A laptop on the desk, lunch with the team, a small first task by Wednesday.|Welcome on board.
 Performance review|"This year you brought 12 customers. Let us look at what helped."|A football team watches the match again on video: what worked, what did not?
 Constructive feedback|"The slides had 80 words each, and people stopped listening. Try one picture."|To construct is to build: it builds, it does not demolish.

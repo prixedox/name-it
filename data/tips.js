@@ -870,7 +870,7 @@ Traffic flow|Move the furniture so the room works better.|Draw the paths first a
 Zoning|Organise my one-room flat.|Each area needs its own light and its own rug or furniture group. A line on the plan alone is not visible in the room.
 Work triangle|Make cooking in this kitchen easier.|It fits one cook. For two cooks or a kitchen along one wall, plan separate work zones.
 Veneer|Is this table real wood?|You can sand it only very gently, because the wood layer is often thinner than 1 mm.
-MDF|What cheap board can I use for shelves?|Water makes it swell for good. Its fine dust is harmful: use dust extraction and an FFP2 or FFP3 mask when you cut it.
+MDF|What cheap board can I use for shelves?|Water makes it swell for good. Its fine dust is harmful: use dust extraction and a well fitted FFP3 mask when you cut it.
 Paint sheen|Which paint should I buy for the hallway?|More shine is easier to wash but shows every bump in the wall.
 60-30-10 rule|Pick colours that go together.|It is a starting point, not a law. Nobody measures the area exactly.
 Mid-century modern|Make it look retro but classy.|Do not buy everything in this style. One or two pieces are enough, or the room looks like a film set.
@@ -889,7 +889,7 @@ Range of motion|Tell me how to squat properly.|Too much weight usually makes the
 Personal best|I want to run faster than before.|Do not try for one in every training. Test it only every few weeks, when you are rested.
 Cadence|Help me run with lighter steps.|There is no perfect number for everybody. Raise it by about 5 percent, not at once to 180.
 Interval training|Give me a run that makes me faster.|Once or twice a week is enough for most people. The easy parts must be really easy.
-Rest interval|How should I do my squats?|For heavy lifting, short breaks make you weaker, not fitter. Two to three minutes are normal.
+Rest interval|How should I do my squats?|For heavy lifting, short breaks mean fewer good repeats. Two to three minutes are normal.
 Training split|Plan my week at the gym.|Choose it by the days you really have. A 6-day plan done for 3 days misses half of the body.
 Circuit training|Make a fast workout for a group.|Do not put two exercises for the same muscles next to each other.
 Progressive overload|Help me get stronger over time.|Change one thing at a time: weight, repeats or rounds. Big jumps bring pain and not progress.
@@ -1369,4 +1369,32 @@ Data lake|Keep all our files somewhere for later.|Without names, owners and desc
 Write-ahead log|Do not lose data when the power goes out.|It can fill the disk when a copy server or an archive job stops reading it. Watch its size.
 Point-in-time recovery|Bring back what we deleted this afternoon.|Everything after the chosen moment is gone. Restore to a second server first and copy back only what you need.
 Covering index|Make this one query as fast as possible.|Every extra column makes the index bigger and each write slower. Do this only for a few important queries.
+Jank|The game lags a bit.|An average of 60 frames per second can hide it. Look at the slowest frames.
+Scroll restoration|Fix the page, it always jumps to the top.|The rows must be loaded again first. Otherwise there is nowhere to scroll to.
+Core Web Vitals|Make the page better for Google.|Good numbers on your computer say little. Look at the data from real visitors.
+Redirect|The old links do not work.|Do not send every old address to the home page. Send each one to the page that replaced it.
+Structured data|Make Google understand my page.|Mark only what visitors can really see on the page.
+Sitemap|Get my pages into Google.|It helps Google to find pages. It does not promise that they will be shown.
+Canonical URL|Google shows the wrong link.|It is a strong hint for Google, not an order. Visitors can still open the other addresses.
+Input mask|Fix the date field.|Let people paste a value and delete it normally. Also check it on the server.
+Autosave|Do not lose my changes.|Do not use it alone where one wrong change costs money. Show what was changed and let people go back.
+Step size|The plus button is annoying.|Fixed small steps are slow for big numbers. Let steps grow, or allow typing.
+Level design|Make the map more interesting.|Start with simple boxes and test. Nice models hide a boring space.
+Landmark|Players get lost.|If everything is tall and special, nothing helps to find the way.
+Point of interest|Put more stuff on the map.|Thirty copies of the same camp are one idea, not thirty places.
+Minimap|Show me where I am.|If players watch only it, they stop looking at the world.
+Fast travel|Walking takes too long.|If it is free and everywhere, players never see the world between.
+Quality-of-life improvement|Make the game less annoying.|Some work is the fun part. Remove the boring clicks, not the challenge.
+Exploit|People are cheating.|Fun tricks can stay. Fix those that make the rest of the game useless.
+Spawn point|They appear in the wrong place.|Check that the place is free first. Otherwise two of them stand inside each other.
+Replay value|Make the game longer.|Higher numbers alone are not a new experience. Change decisions, not only difficulty.
+Heightmap|Make some hills.|A picture with only 256 greys makes steps on the slopes. Use 16 bits.
+Pathfinding|The workers are stupid.|Hundreds of searches in one frame slow the game down. Spread them over time.
+Navigation mesh|They get stuck.|Build it again when the map changes. Otherwise they walk around things that are gone.
+Off-by-one error|The number is wrong.|Do not just subtract one. Find out where counting starts, at 0 or at 1.
+Time scale|Make the test faster.|Physics can break at high speed. Compare a few rounds with normal speed.
+Photorealism|Make it look real.|The word alone does little. Name the lens, the light and the small mistakes of real things.
+Burned-in subtitles|Add text to the video.|They cannot be changed or switched off later. Keep a version without them.
+Thumbnail|Make a catchy picture.|It must be true. If the video does not keep the promise, people leave in seconds.
+Cost basis|How much did I earn?|Moving coins between your own accounts is not a new purchase.
 `;

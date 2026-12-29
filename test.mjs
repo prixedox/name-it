@@ -16,7 +16,7 @@ import tips from "./data/tips.js";
 import also from "./data/also.js";
 import { DEMOS, kit } from "./demos.js";
 import FIRST from "./data/first.js";
-import { listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
+import { merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
 
@@ -269,6 +269,17 @@ test("the word list in an answer of an AI", () => {
   const both = ["frontend/layout-shift", "ui/skeleton-screen"];
   for (const text of ["Term\tMeaning\nLayout shift\tx\nSkeleton screen\ty", "| Term | Meaning |\n|---|---|\n| **Layout shift** | x |\n| Skeleton screen | y |", "### Layout shift\nx\n### Skeleton screen\ny", "- [ ] Layout shift / CLS → x\r\n- [x] Skeleton screens = y", "Scope: one page\nContext: shop\n\n**Professional terms used:**\n- Layout shift\n- Skeleton screen"]) assert.deepEqual(listed(text, TERMS), both, text);
   assert.deepEqual(listed("The card should have a toast and a good scope.", TERMS), []);
+});
+test("two devices join their progress", () => {
+  const base = { track: "engineer", minutes: 10, areas: ["feel"], cards: {}, picked: [], notes: {}, mine: {}, mixed: [], log: [], fixed: [], dropped: [], day: null, at: 1 };
+  const phone = { ...base, at: 5, minutes: 5, cards: { "feel/hitstop": { box: 2, n: 3, due: 9 }, "ui/modal": { box: 1, n: 1, due: 4 } }, picked: ["ui/toast"], dropped: ["ui/badge"], notes: { "ui/toast": "" }, log: [{ d: 3, id: "ui/modal", ok: true, from: 0, to: 1 }], day: { start: 100, count: 2, spent: 60 }, fixed: ["a"] };
+  const pc = { ...base, at: 4, cards: { "feel/hitstop": { box: 1, n: 4, due: 7 }, "ui/toast": { box: 1, n: 1, due: 3 } }, picked: ["ui/badge", "data/join"], notes: { "ui/toast": "old", "ui/modal": "kept" }, log: [{ d: 2, id: "feel/hitstop", ok: false, from: 2, to: 1 }, { d: 3, id: "ui/modal", ok: false, from: 0, to: 1 }], day: { start: 100, count: 3, spent: 40 }, fixed: ["b"] };
+  const m = merge(phone, pc);
+  assert.deepEqual(merge(pc, phone), m, "the order does not matter"); assert.deepEqual(merge(m, pc), m, "joining again changes nothing"); assert.deepEqual(merge(m, m), m);
+  assert.deepEqual([m.cards["feel/hitstop"].n, Object.keys(m.cards).length, m.minutes], [4, 3, 5]);
+  assert.deepEqual(m.picked, ["data/join"], "started and dropped words do not come back");
+  assert.deepEqual([m.notes["ui/toast"], m.notes["ui/modal"], m.day, m.log.map((e) => e.ok), m.fixed.sort()], ["", "kept", { start: 100, count: 3, spent: 60 }, [false, true], ["a", "b"]]);
+  assert.equal(merge({ ...base, track: null, areas: [], at: 9 }, pc).track, "engineer", "a new device takes over the settings");
 });
 test("prompt check", () => {
   const t = byId.get("feel/hitstop");

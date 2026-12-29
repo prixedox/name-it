@@ -5,6 +5,284 @@
 // o circle, O solid circle: x y radius label. R loading arc: x y radius. P switch, k checkbox: x y on|off.
 // T table: x y widths rows, rows split by "|", cells by ","; * accent cell, ! red cell, ~ faded cell.
 const TEXT = `
+Jank ?
+t 160 22 Time for each picture on the screen
+a 20 100 24 30
+a 50 100 24 30
+a 80 100 24 30
+r 110 40 24 90
+a 140 100 24 30
+a 170 100 24 30
+a 200 100 24 30
+- 14 90 306 90
+t 268 82 limit 16 ms
+tr 122 150 120 ms, you see a jump
+
+Scroll restoration ?
+f 10 20 84 120 List
+z 18 48 68 18
+a 18 72 68 24 Row 57
+z 18 102 68 18
+>a 98 70 130 70
+f 134 20 60 120 Row 57
+>a 198 70 222 70
+t 210 58 Back
+f 226 20 84 120 List
+z 234 48 68 18
+a 234 72 68 24 Row 57
+z 234 102 68 18
+t 160 164 Back at the same place
+
+Core Web Vitals
+a 10 40 92 70 Main content^2.5 s
+a 114 40 92 70 Reaction^200 ms
+a 218 40 92 70 Movement^0.1
+t 56 130 loads
+t 160 130 answers
+t 264 130 stays still
+t 160 164 Google measures these three
+
+Redirect ?
+b 8 30 110 44 /contact.php
+>a 122 52 192 52 moved to
+a 196 30 116 44 /contact
+o 60 130 16 You
+>a 80 124 190 82
+t 160 166 Old link, new page, no error
+
+Structured data ?
+f 8 24 128 116 Page
+l 18 66 Novak Bakery
+l 18 92 Main Street 5
+l 18 118 7:00 to 15:00
+>a 142 82 176 82
+T 182 40 56,72 *name,Novak|*address,Main St.|*open,7 to 15
+t 160 164 The machine knows what each line is
+
+Sitemap ?
+f 90 10 140 136 For Google
+l 104 48 /
+l 104 70 /houses
+l 104 92 /about
+l 104 114 /contact
+o 40 80 22 Robot
+>a 66 80 86 80
+t 160 168 All pages in one list
+
+Canonical URL ?
+b 8 14 124 34 /shoe?color=red
+b 8 62 124 34 /shoe?sort=price
+b 8 110 124 34 /sale/shoe
+>a 136 31 204 68
+>a 136 79 204 79
+>a 136 127 204 90
+a 208 56 100 46 /shoe
+t 160 168 One of them is the main one
+
+Input mask ?
+f 30 30 260 80 Date
+a 44 62 28 34 0
+a 76 62 28 34 1
+t 112 84 .
+a 120 62 28 34 1
+a 152 62 28 34 2
+t 188 84 .
+g 196 62 80 34 YYYY
+t 160 146 Dots appear by themselves
+
+Autosave ?
+f 60 16 200 108 Settings
+l 76 60 Sound
+P 210 50 on
+l 76 96 Map
+P 210 86 off
+a 110 134 100 30 Saved
+
+Step size ?
+s 20 50 44 40 -
+b 72 50 90 40 20 kg
+s 170 50 44 40 +
+>a 218 70 240 70
+a 244 50 68 40 22.5 kg
+t 160 130 One tap adds 2.5
+
+Level design
+b 8 60 52 44 Start
+> 62 82 86 82
+r 90 60 52 44 Fight
+> 144 70 170 44
+> 144 94 170 122
+a 174 20 60 44 Secret
+b 174 106 60 44 Rest
+> 236 44 260 70
+> 236 126 260 96
+s 262 62 50 44 End
+
+Landmark ?
+b 14 100 34 40
+b 54 92 34 48
+b 200 98 34 42
+b 240 104 34 36
+a 126 22 40 118 Tower
+o 290 124 10
+~ 278 116 172 50
+t 160 164 Seen from everywhere
+
+Point of interest ?
+g 10 14 300 132
+-a 20 126 100 90
+-a 100 90 190 104
+-a 190 104 300 40
+O 100 90 9
+O 190 104 9
+O 270 58 9
+t 100 74 Cave
+t 190 130 Wreck
+t 250 40 Old mill
+t 160 166 A reason to stop on the way
+
+Minimap ?
+f 20 14 280 130 Game
+o 256 74 32
+O 256 78 5
+t 240 62 x
+t 272 60 x
+z 40 90 60 40
+z 120 70 50 60
+t 160 164 A small view from above, in the corner
+
+Fast travel ?
+g 10 20 300 110
+O 50 100 9
+O 262 50 9
+t 50 78 Village
+t 262 86 Harbour
+~ 66 94 246 56
+t 160 158 Click, and you are there
+
+Quality-of-life improvement ?
+b 14 24 40 30 click
+b 58 24 40 30 click
+b 14 62 40 30 click
+b 58 62 40 30 click
+b 14 100 40 30 click
+b 58 100 40 30 click
+>a 116 78 176 78
+s 184 54 120 48 Take all
+t 160 162 The same work, less annoying
+
+Exploit ?
+b 20 30 90 44 Buy for 10
+a 210 30 90 44 Sell for 12
+>a 114 44 206 44
+>r 206 64 114 64
+tr 160 104 plus 2 each round, forever
+t 160 150 The rules allow it, but nobody wanted it
+
+Spawn point ?
+f 10 16 300 116 Workshop
+g 40 60 50 50
+g 135 60 50 50
+g 230 60 50 50
+O 65 85 12
+O 160 85 12
+t 255 90 free
+t 160 160 One marked place for each
+
+Replay value ?
+b 8 60 60 44 Start
+>a 72 74 116 36
+>a 72 82 116 82
+>a 72 92 116 130
+a 120 16 90 38 As a thief
+a 120 64 90 38 As a mage
+a 120 112 90 38 As a cook
+t 264 40 1st time
+t 264 88 2nd time
+t 264 136 3rd time
+
+Heightmap
+z 14 40 26 80
+b 40 40 26 80
+a 66 40 26 80
+b 92 40 26 80
+z 118 40 26 80
+>a 152 80 178 80
+- 184 120 212 100
+- 212 100 244 36
+- 244 36 276 100
+- 276 100 306 120
+t 80 146 Bright = high
+t 246 146 Land
+
+Pathfinding ?
+O 30 80 10
+r 120 24 30 100 Wall
+a 256 62 50 36 Goal
+~ 44 80 116 80
+-a 40 90 100 146
+-a 100 146 170 146
+>a 170 146 252 92
+t 60 60 not straight
+
+Navigation mesh ?
+a 14 20 100 50
+a 14 72 60 70
+r 78 76 80 62 Table
+a 118 20 100 50
+a 162 72 56 70
+t 268 50 Blue: walk
+tr 268 106 Red: no way
+
+Off-by-one error ?
+t 160 24 Wanted: 5
+a 30 40 40 34 1
+a 76 40 40 34 2
+a 122 40 40 34 3
+a 168 40 40 34 4
+a 214 40 40 34 5
+r 260 40 40 34 6
+tr 280 100 one too many
+t 160 150 Where does counting start, at 0 or at 1?
+
+Time scale ?
+t 60 30 Real time
+b 14 44 92 36 1 minute
+>a 112 62 150 62 x 20
+t 232 30 Time in the game
+a 156 44 152 36 20 minutes
+t 160 130 The same world, only faster
+
+Photorealism
+f 14 20 130 110 Drawing
+o 78 82 26
+f 176 20 130 110 Like a photo
+O 240 82 26
+z 208 108 66 10
+t 160 160 Light, shadow, small mistakes
+
+Burned-in subtitles ?
+f 50 14 220 120 Video
+o 160 68 20
+s 90 98 140 28 I am ready!
+t 160 160 Part of the picture, always visible
+
+Thumbnail ?
+a 14 20 90 54 WOW!
+l 114 42 24 hours in a cave
+l 114 62 120,000 views
+b 14 92 90 54
+l 114 114 My trip, part 3
+l 114 134 85 views
+
+Cost basis ?
+b 14 14 110 32 Bought for 200
+b 14 54 110 32 Bought for 220
+b 14 94 110 32 Fees 10
+>a 130 70 170 70
+a 176 48 130 46 You paid 430
+t 160 160 Profit = value today minus this
+
 Webhook ?
 b 8 55 92 60 Payment^company
 a 220 55 92 60 Your^server

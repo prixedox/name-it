@@ -257,5 +257,5 @@ nav svg { display: none; width: 24px; height: 24px; fill: none; stroke: currentC
 .why small { font-size: 15px; }
 .why .yes small { color: var(--green); }
 .why .no small { color: var(--red); }
-select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; }
+select, input[type=time] { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; }
 #field { margin-top: 26px; }

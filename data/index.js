@@ -37,7 +37,7 @@ const DEMO = new Map(Object.entries(DEMOS).map(([id, d]) => [d.of, id]));
 /** Demos that fit two words equally well, so they cannot be a question. */
 const UNCLEAR = new Set(["context", "p95", "particles", "space", "proximity", "grid", "queue", "embedding"]);
 /** Words whose diagram helps to remember but does not give one clear answer, so it cannot be a question. */
-const UNSHOWN = new Set(["Service layer", "App store optimization", "Font pairing", "Neutral palette", "Dark mode"]);
+const UNSHOWN = new Set(["Level design", "Photorealism", "Heightmap", "Core Web Vitals", "Service layer", "App store optimization", "Font pairing", "Neutral palette", "Dark mode"]);
 const ALSO = new Map(also.trim().split("\n").map((l) => { const [term, list] = l.split("|"); return [term, list.split(",")]; }));
 const SECOND = new Map(second.trim().split("\n").map((l) => l.split("|")));
 /** How often people in the field say a word: 5 every day, 1 rarely. An estimate, not a count. */

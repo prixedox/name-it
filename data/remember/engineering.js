@@ -160,7 +160,7 @@ Principle of defense in depth|Moat, wall, gate, guard, locked chamber.|From the 
 Personal data|A name with a phone number and a birthday.|Anything on an envelope that leads the postman to you: name, address, number.
 Data anonymization|In the study there is only "woman, 40 to 50, Moravia".|Greek "an-onyma", without a name.
 Honeypot|A fake safe with an alarm, left in plain sight.|A pot of honey attracts the bear.
-Incident response|Fire: ring, get out, count people, call 150.|Somebody faints in the tram: one calls for help, one holds their head, one makes room.
+Incident response|Fire: warn everyone, get out, call 150 at once, then count people.|Somebody faints in the tram: one calls for help, one holds their head, one makes room.
 Container|A box from Shanghai goes on a ship, train or truck without repacking.|To contain is to hold inside: a lunchbox holds the meal, the fork and the napkin together.
 Docker image|A frozen ready meal: you cook it once, pack it, and any kitchen can heat it and get the same dinner.|An image is a still picture, and a container is it brought to life.
 Docker Compose|One switch starts the stage lights, sound and smoke together.|A composer writes for the whole orchestra.
