@@ -1391,6 +1391,7 @@ Exploit|People are cheating.|Fun tricks can stay. Fix those that make the rest o
 Spawn point|They appear in the wrong place.|Check that the place is free first. Otherwise two of them stand inside each other.
 Behavior tree|Make the enemies smarter.|Start with three branches. A tree with fifty is as hard to understand as the code it replaced.
 Gravity scale|The jump feels floaty, fix it.|Change it only while the character falls. A higher value all the time also makes the jump lower.
+Save point|Do not make players start again.|Never save in the middle of a fall or a fight. The player would load a lost position again and again.
 Replay value|Make the game longer.|Higher numbers alone are not a new experience. Change decisions, not only difficulty.
 Heightmap|Make some hills.|A picture with only 256 greys makes steps on the slopes. Use 16 bits.
 Pathfinding|The workers are stupid.|Hundreds of searches in one frame slow the game down. Spread them over time.

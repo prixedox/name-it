@@ -20,7 +20,7 @@ export const TASKS = [
   t("blender|3d models?", "threed"),
   t("claude|codex|sub-?agents?", "agents"),
   t("living room|bedroom|sofa|my (?:flat|apartment)", "interior"),
-  t("landing page|web design", "look"),
+  t(`landing page|web design|${make}(?:web ?page|web ?site|home ?page)`, "look"),
 ];
 
 // Things a vague word can describe, and where its advice comes from: the first key that the row in vague.js knows. The thing nearest to the vague word in the same sentence counts.

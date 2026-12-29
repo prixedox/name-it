@@ -353,6 +353,7 @@ design/difficulty-spike|My puzzle game is relaxed until puzzle twelve, and then 
 design/dynamic-difficulty-adjustment|When someone dies five times in my ninja game, it should quietly help them a bit.|My math game for kids should notice good answers and give harder tasks by itself.
 design/output-randomness|My soldier aims from one meter with a 95 percent chance and still misses.|In my farming game, you plant perfect seeds and a dice roll destroys the harvest.
 design/save-scumming|In my casino game, people load the file from before each bet until they win.|My spy game loses all tension because players go back in time after every small mistake.
+design/save-point|When my hero dies in the ice cave, he walks twenty minutes from the village again.|My phone game is played on the bus, and people lose everything when they get off.
 design/level-design|My skateboard park in the game is only a flat field with three ramps.|The bank in my heist game is one long corridor with guards and no other routes.
 design/landmark|In my desert game, every dune looks the same and people walk in circles.|My theme park game needs something tall that visitors can always use to orient themselves.
 design/point-of-interest|My ocean map is huge, but sailors find nothing worth stopping for.|There are twenty minutes of empty forest between two towns in my bear game.

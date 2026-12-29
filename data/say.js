@@ -1,5 +1,6 @@
 // How people describe a word when they do not know it: "id|phrase; phrase; phrase". Loaded after the start, only the search and "Improve my prompt" use it.
 export default `
+design/save-point|the game saves where you were; continue from the same place after I die; players lose their progress
 cooking/sous-vide|cook meat slowly in a water bath; meat in a plastic bag in warm water; steak at exact temperature
 making/stringing|plastic strings between parts of my 3d print; print looks hairy; spider web on the print
 look/tabular-figures|numbers in a table jump when they change; digits have different widths; prices do not line up in the column
@@ -651,7 +652,7 @@ backend/correlation-id|follow one request across all services; which logs belong
 backend/repository-pattern|SQL is all over my code; hide database behind one class; getById and save in one place per entity
 backend/mutex|only one thread at a time here; other must wait until first is done; two threads overwrite each other's number
 data/database-index|make lookup in big table fast; search by surname is super slow; like the register at the back of a book
-data/n-1-query|page hits the db again for every item; hundreds of tiny selects in the log; why so many db calls for one list
+data/n-1-query|page hits the db again for every item; hundreds of tiny selects in the log; why so many db calls for one list; query runs once per row; one more database call for every item in the list
 data/migration|change table structure without breaking existing records; script to update db layout between versions; my database is behind the new code
 data/transaction|do all steps or nothing; half of the changes got saved; undo everything if one step fails
 data/normalization|same info repeated in many tables; I must update the phone number everywhere; split big table so nothing repeats

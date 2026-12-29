@@ -82,10 +82,18 @@ export const VAGUE = [
   [W]: ["How often does it fail now, and on which device?", ["mobile/crash-report", "quality/regression-test", "frontend/layout-shift"]],
   [G]: ["How often does it crash, and at which place?", ["quality/reproduction-steps", "feel/frame-rate", "design/playtest"]] }],
 ["aggressive|pushy|harsh|rude", "Which words or actions feel too strong, and to whom?", ["writing/tone-of-voice", "prompting/few-shot-examples"], {
+  sound: ["Is it too loud, or are the high tones too strong?", ["sound/equalization", "sound/low-pass-filter", "sound/compression-audio"]],
   [G]: ["How close, how often and how hard does the enemy attack?", ["design/difficulty-curve", "feel/cooldown", "design/telegraphing", "design/behavior-tree"]] }],
+["scary|scarier|creepy|spooky|tense|mysterious|cute|cuter|dangerous|alive|lively|magical", "What should people see or hear in that moment?", ["prompting/reference"], {
+  [G]: ["What should the player see or hear, and what do they not know yet?", ["sound/ambience", "design/telegraphing", "visuals/silhouette", "visuals/fog"]],
+  sound: ["Which sounds, how loud, and what comes after the silence?", ["sound/ambience", "sound/stinger", "sound/reverb"]],
+  story: ["What does the reader know that the hero does not?", ["story/foreshadowing", "story/dramatic-irony", "story/stakes"]],
+  image: ["Where does the light come from, and what stays hidden?", ["image/key-light", "image/chiaroscuro", "image/color-grading", "image/composition"]] }],
 ["warmer|colder|darker|brighter|too dark|too bright|gloomy", "Is it the light or the colours, and how much?", ["prompting/reference"], {
   interior: ["Is it the lamps, the walls or the daylight?", ["interior/color-temperature", "interior/ambient-lighting", "interior/dimmer", "interior/accent-wall"]],
   image: ["Where does the light come from, and which colours should win?", ["image/color-grading", "image/key-light", "image/golden-hour"]],
+  sound: ["Is it the key, the instruments or the high tones?", ["sound/major-and-minor", "sound/instrumentation", "sound/equalization", "sound/low-pass-filter"]],
+  story: ["What bad thing happens, and how does the reader feel after it?", ["story/stakes", "story/conflict", "story/theme"]],
   [G]: ["Is it the light, the colours or the fog?", ["visuals/color-palette", "visuals/tone-mapping", "visuals/global-illumination"]],
   [W]: ["Which colours, and can people still read the text?", ["look/dark-mode", "look/saturation", "look/contrast-ratio"]] }],
 ["friendly|polite|warm|formal|human|natural|sound like ai|sounds like ai|like a robot", "Can you paste two samples that sound right?", ["writing/tone-of-voice", "prompting/few-shot-examples"]],

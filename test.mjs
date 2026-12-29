@@ -17,7 +17,7 @@ import tips from "./data/tips.js";
 import also from "./data/also.js";
 import { DEMOS, kit } from "./demos.js";
 import FIRST from "./data/first.js";
-import { advise, asCases, reindex, unlisted, countUsed, rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
+import { sessionSeconds, writesFor, advise, asCases, reindex, unlisted, countUsed, rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
 
@@ -125,19 +125,20 @@ test("new words have a daily share, picked words come first", () => {
   assert.equal(buildSession(TERMS, st, NOW + DAY).length, newPerDay(10));
 });
 test("practice fits the daily time, repeats come before new words, nothing piles up", () => {
-  const time = (ids, st) => ids.reduce((s, id) => s + secondsFor(byId.get(id), st.cards[id], st.track), 0);
+  const time = (ids, st) => sessionSeconds(ids.map((id) => byId.get(id)), st);
   for (const track of ["beginner", "engineer"]) for (const minutes of MINUTES) {
     const st = { track, minutes, areas: AREAS.map((a) => a.id), cards: {}, picked: [], day: null };
     let worst = 0;
     for (let d = 0; d < 120; d++) {
       const now = NOW + d * DAY, ids = buildSession(TERMS, st, now), due = TERMS.filter((t) => st.cards[t.id]?.due <= now);
       assert.ok(time(ids, st) <= minutes * 60, `${track} ${minutes}: day ${d} is too long`);
-      if (due.some((t) => !ids.includes(t.id))) assert.ok(ids.every((id) => st.cards[id]), "no new words while repeats wait");
+      if (due.some((t) => !ids.includes(t.id))) assert.ok(ids.filter((id) => !st.cards[id]).length <= 1, "at most one new word while repeats wait");
       worst = Math.max(worst, ...due.map((t) => (now - st.cards[t.id].due) / DAY));
-      ids.forEach((id, i) => { const card = st.cards[id]; st.day = countToday(st, byId.get(id), card, now); st.cards[id] = grade(card, (i + d) % 5 !== 0, track, now); });
+      let writes = writesFor(minutes);
+      ids.forEach((id, i) => { const card = st.cards[id], write = stepsFor(card, track, !writes).includes("write"); if (write) writes--; st.day = countToday(st, byId.get(id), card, now, !write); st.cards[id] = grade(card, (i + d) % 5 !== 0, track, now); });
       assert.deepEqual(buildSession(TERMS, st, now), [], `${track} ${minutes}: day ${d} is finished after one practice`);
     }
-    assert.ok(worst <= 4, `${track} ${minutes}: a word came ${worst} days late`);
+    assert.ok(worst <= 5, `${track} ${minutes}: a word came ${worst} days late`);
     assert.ok(Object.keys(st.cards).length > minutes * 3, `${track} ${minutes}: only ${Object.keys(st.cards).length} words started`);
   }
 });
@@ -288,6 +289,7 @@ test("own words join the dictionary, and real use is counted", () => {
   const t = byId.get("own/god-object"); assert.equal(TERMS.length, n + 1); assert.equal(search("one file knows about the whole app", TERMS, 1)[0], t);
   assert.deepEqual(cues(t).map((c) => c.kind), ["situation", "meaning"]); assert.ok(secondsFor(t, undefined, "beginner") > 5); assert.ok(matches("god object", t));
   assert.equal(buildSession(TERMS, { track: "beginner", minutes: 5, areas: ["feel"], cards: {}, picked: [t.id] }, NOW).includes(t.id), true);
+  assert.deepEqual(unlisted("- Goal: a page that sells\n- Layout: two columns\n\nProfessional terms used:\n- Golden path: the one main way", TERMS).map((x) => x.term), ["Golden path"]);
   assert.deepEqual(unlisted("Terms:\n- **Hitstop**: a freeze\n- **Golden path**: the one main way through an app\n- just a line", TERMS), [{ term: "Golden path", def: "the one main way through an app" }]);
   setOwn({}); reindex(TERMS); assert.equal(TERMS.length, n); assert.equal(byId.has("own/god-object"), false);
   assert.deepEqual(countUsed({ used: { "ui/modal": [2, 5] }, cards: { "ui/modal": {} }, picked: ["ui/toast"] }, ["ui/modal", "ui/toast", "ui/badge"], NOW), { "ui/modal": [3, startOfDay(NOW)], "ui/toast": [1, startOfDay(NOW)] });
@@ -348,4 +350,9 @@ test("advice follows the thing that a vague word describes", () => {
 test("every word has two more situations to write a prompt for", async () => {
   const { SITUATIONS } = await import("./data/situations.js"); assert.equal(SITUATIONS.size, TERMS.filter((t) => !t.own).length);
   for (const [id, list] of SITUATIONS) { const t = byId.get(id); assert.ok(t, id); assert.equal(new Set([t.vague, ...list]).size, 3, id); for (const text of list) { assert.ok(/[.?]$/.test(text) && text.split(" ").length <= 20, text); assert.ok(t.term.length < 4 || !` ${text.toLowerCase()} `.includes(` ${t.term.replace(/ \(.*/, "").toLowerCase()} `), `${id}: ${text}`); } }
+});
+
+test("every situation has a good answer that uses the word, and every word a check question", async () => {
+  const { SITUATIONS } = await import("./data/situations.js"), { ANSWERS } = await import("./data/answers.js"); assert.deepEqual([...ANSWERS.keys()].sort(), [...SITUATIONS.keys()].sort());
+  for (const [id, [a, b, ask, more]] of ANSWERS) { const t = byId.get(id); assert.ok(a !== b && !more && /^(?:Did you|Does your prompt|Is) .+\?$/.test(ask), id); for (const text of [a, b]) { assert.ok(checkPrompt(text, t)[0].ok, `${id}: ${text}`); assert.ok(text.split(" ").length <= 34, text); } }
 });

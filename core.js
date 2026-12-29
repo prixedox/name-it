@@ -30,10 +30,13 @@ export function grade(card, ok, track, now, hinted = false) {
 /** The AI judged the learner's prompt as wrong or half right: the word comes back in three days with the writing task. */
 export const rewrite = (card, now) => ({ ...card, box: 2, due: Math.min(card.due, addDays(now, 3)) });
 
-/** Exercise steps. Beginners guess and see a worked example first; engineers must produce the answer first. */
+/** Most prompts to write in one practice. Writing takes a minute, so without a limit a short practice has no time left for new words. */
+export const writesFor = (minutes) => Math.max(1, Math.floor(minutes / 5));
+/** Exercise steps. `quick` leaves out the writing. Beginners guess and see a worked example first; engineers must produce the answer first. */
 export function stepsFor(card, track, quick = false) {
+  if (!card && track !== "engineer") return ["choose", "reveal"];
   if (quick) return ["type", "reveal"];
-  if (!card) return track === "engineer" ? ["type", "write", "reveal"] : ["choose", "reveal"];
+  if (!card) return ["type", "write", "reveal"];
   return card.box % 2 === 0 ? ["type", "write", "reveal"] : ["type", "reveal"];
 }
 
@@ -108,11 +111,17 @@ export function countToday(state, term, card, now, quick = false) {
   return { start: startOfDay(now), count: today.count + (card ? 0 : 1), spent: (today.spent ?? 0) + secondsFor(term, card, state.track, quick) };
 }
 
+/** Estimated seconds of a whole practice, with its limit of prompts to write. */
+export function sessionSeconds(list, state) {
+  let writes = writesFor(state.minutes ?? 10);
+  return list.reduce((sum, t) => { const card = state.cards[t.id], s = secondsFor(t, card, state.track, !writes); if (stepsFor(card, state.track, !writes).includes("write")) writes--; return sum + s; }, 0);
+}
 /** Fills the daily time: words the learner picked, then repeats, then new words if every repeat fits. While more repeats wait than there are minutes, only one picked word gets in, or a long list would push the repeats out for weeks. `extra` asks for one more round after today's time is used up. */
 export function buildSession(terms, state, now, extra = false) {
   const minutes = state.minutes ?? 10, most = newPerDay(minutes), share = extra ? most : Math.max(0, most - newToday(state, now));
   let left = minutes * 60 - (extra || state.day?.start !== startOfDay(now) ? 0 : state.day.spent ?? 0);
-  const fits = (t) => { const s = secondsFor(t, state.cards[t.id], state.track, state.quick); if (s > left) return false; left -= s; return true; };
+  let writes = state.quick ? 0 : writesFor(minutes);
+  const fits = (t) => { const card = state.cards[t.id], s = secondsFor(t, card, state.track, !writes); if (s > left) return false; left -= s; if (stepsFor(card, state.track, !writes).includes("write")) writes--; return true; };
   const inAreas = terms.filter((t) => state.areas.includes(t.area));
   // Take one word from each chosen area in turn, the most useful first, then by level. Engineers start at level 2 and get basic words last.
   const rank = (t) => (state.track === "engineer" ? [0, 300, 100, 200][t.level] + (t.first < 0 ? 99 : t.first) : t.first < 0 ? t.level * 100 : t.first);
@@ -121,12 +130,13 @@ export function buildSession(terms, state, now, extra = false) {
   const waiting = terms.filter((t) => isDue(state.cards[t.id], now)).sort((a, b) => state.cards[a.id].due - state.cards[b.id].due);
   // Words the learner picked come first, whatever their area.
   const fresh = (state.picked ?? []).map((id) => terms.find((t) => t.id === id)).filter((t) => t && !state.cards[t.id]).slice(0, waiting.length > minutes ? Math.min(share, 1) : share).filter(fits);
-  const stop = waiting.findIndex((t) => !fits(t)), due = stop < 0 ? waiting : waiting.slice(0, stop);
+  const next = () => { let best = -1; queues.forEach((q, i) => { if (q.length && (best < 0 || learned[i] < learned[best])) best = i; }); return best; };
+  // One new word gets its time before the repeats, or a short practice would have none for a week. Not while many repeats wait.
   queues.forEach((q, i) => { queues[i] = q.filter((t) => !fresh.includes(t)); });
+  if (!fresh.length && share && (extra || state.day?.start !== startOfDay(now)) && waiting.length <= minutes * 2) { const i = next(); if (i >= 0 && fits(queues[i][0])) { fresh.push(queues[i].shift()); learned[i]++; } }
+  const stop = waiting.findIndex((t) => !fits(t)), due = stop < 0 ? waiting : waiting.slice(0, stop);
   while (stop < 0 && fresh.length < share && queues.some((q) => q.length)) {
-    let best = -1;
-    queues.forEach((q, i) => { if (q.length && (best < 0 || learned[i] < learned[best])) best = i; });
-    if (!fits(queues[best][0])) break;
+    const best = next(); if (!fits(queues[best][0])) break;
     fresh.push(queues[best].shift());
     learned[best]++;
   }
@@ -182,7 +192,7 @@ export function mentions(text, term) {
   return [term.term, ...term.aka].some((w) => {
     const n = norm(w);
     if (n.length <= 4) return new RegExp(`(^|[^a-z0-9])${w.toLowerCase().replace(/[^a-z0-9 ]/g, "\\$&")}s?($|[^a-z0-9])`).test(text.toLowerCase());
-    return hay.includes(n) || (n.endsWith("ing") && hay.includes(n.slice(0, -3)));
+    return hay.includes(n) || (n.endsWith("y") && hay.includes(n.slice(0, -1) + "ies")) || (n.endsWith("ing") && hay.includes(n.slice(0, -3)));
   });
 }
 
@@ -192,7 +202,6 @@ const nearly = (text, term) => { const list = text.split(/[^\p{L}\p{N}-]+/u), n 
 export function checkPrompt(text, term) {
   return [
     { ok: mentions(text, term) || nearly(text, term), label: `uses "${term.term.replace(/ \(.*\)/, "")}"` },
-    { ok: text.trim().split(/\s+/).length >= 8, label: "has 8 words or more" },
   ];
 }
 
@@ -289,11 +298,13 @@ export function suggest(text, terms, field, taken = new Set(), cases = []) {
   const place = (a) => { const i = field.indexOf(a); return NEARBY[i === 0 ? 0 : field.close.includes(a) ? 1 : i < 4 ? 2 : 3]; }, fits = typeof field === "string" ? (a) => (a === field ? 1 : 0) : place;
   return [...sum].map(([t, s]) => [t.id, taken.has(t.id) ? 0 : s * (1 + 0.2 * t.use) * fits(t.area)]).filter(([, s]) => s).sort((a, b) => b[1] - a[1]).slice(0, Math.min(MOST, Math.max(2, Math.ceil(words(text).length / 2)))).map(([id]) => id); // A short prompt says too little for four.
 }
+/** The line of a heading such as "Professional terms", or -1. */
+const headingAt = (lines) => lines.findLastIndex((l) => l.length < 90 && /\b(terms|vocabulary|glossary)\b/i.test(l) && !/^\s*\|?\s*terms?\s*[|\t]/i.test(l));
 /** Dictionary words that an AI listed, in a list, a table or as headings. Only the beginning of a line counts, because many terms are also everyday words. After a heading such as "Professional terms" only the rest counts, so "Scope:" in the prompt itself does not. */
 export function listed(text, terms) {
   const names = new Map(); for (const t of terms) for (const n of new Set([t.term.replace(/ \([^)]*\)/, ""), ...t.aka].map(norm))) names.set(n, [...(names.get(n) ?? []), t]);
   const find = (n) => names.get(norm(n)) ?? names.get(norm(n).replace(/s$/, "")), lines = text.split(/\r?\n/);
-  const from = lines.findLastIndex((l) => l.length < 90 && /\b(terms|vocabulary|glossary)\b/i.test(l) && !/^\s*\|?\s*terms?\s*[|\t]/i.test(l));
+  const from = headingAt(lines);
   const read = (part) => [...new Set(part.flatMap((line) => {
     const row = line.replace(/^[\s>|#*•–-]*(?:\[[ x]\]\s*|\d+[.)]\s*)?[*_`"“‘]*/i, ""), name = row.match(/^(.{2,60}?)[*_`"”’]*\s*(?:[:|(\t→=]|\s[–—-]\s|–|—|$)/)?.[1] ?? "";
     const same = [name, ...name.split(/\s*[/,]\s*/)].map(find).find(Boolean); if (!same) return [];
@@ -304,7 +315,8 @@ export function listed(text, terms) {
 }
 /** Lines "- Term: meaning" of an AI answer whose term is not in the dictionary. */
 export function unlisted(text, terms) {
-  return text.split(/\r?\n/).flatMap((line) => {
+  const lines = text.split(/\r?\n/);
+  return lines.slice(headingAt(lines) + 1).flatMap((line) => {
     const m = line.match(/^\s*(?:[-*•]|\d+[.)])\s*[*_`"“]*([^:*_`"”]{2,50}?)[*_`"”]*\s*(?::[*_]*|\s[–—-])\s+(.{5,300})$/);
     return m && m[1].split(/\s+/).length <= 4 && !listed(line, terms).length ? [{ term: m[1].trim(), def: m[2].replace(/[*_`]/g, "").trim() }] : [];
   }).slice(0, 12);

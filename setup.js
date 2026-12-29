@@ -10,6 +10,8 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("click", (e) => { if (e.target.closest("[data-go]")) { const l = document.querySelector("#setup legend"); l.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); document.querySelector("#setup input:checked").focus({ preventScroll: true }); } });
 
+const chosenText = (ids) => (ids.length ? `You learn: ${AREAS.filter((a) => ids.includes(a.id)).map((a) => a.name).join(", ")}.` : "");
+document.addEventListener("change", (e) => { if (e.target.name === "area") document.querySelector("#chosen").textContent = chosenText([...e.target.form.querySelectorAll("[name=area]:checked")].map((x) => x.value)); });
 /** The first screen, and the upper part of Settings (`first` is false there). */
 export function setupPage(state, first = true) {
   const groups = [...new Set(AREAS.map((a) => a.group))];
@@ -20,5 +22,5 @@ export function setupPage(state, first = true) {
   <label class="pick"><input type="radio" name="track" value="engineer" ${state.track === "engineer" ? "checked" : ""}><span><strong>I build software already</strong>You answer from memory and write the prompt first. Words you know get skipped quickly.</span></label></fieldset>
   <fieldset><legend>How much time do you have a day?</legend>${MINUTES.map((m) => `<label class="chip"><input type="radio" name="minutes" value="${m}" ${state.minutes === m ? "checked" : ""}><span>${m} minutes</span></label>`).join("")}<p class="note">Words you choose yourself come first, then repeats. New words fill the rest, so you never collect more than you can repeat.</p></fieldset>
   <fieldset><legend>What do you want to build?</legend><p class="note">Open a field and choose. You can change it later in Settings.</p>${groups.map((g) => { const inside = AREAS.filter((a) => a.group === g), on = state.areas.length ? state.areas : ["prompting"]; return `<details class="group" data-tone="${slug(g)}" ${inside.some((a) => on.includes(a.id)) ? "open" : ""}><summary><strong>${g}</strong><small>${inside.map((a) => a.name).join(", ")}</small></summary>${inside.map((a) => `<label class="chip"><input type="checkbox" name="area" value="${a.id}" ${on.includes(a.id) ? "checked" : ""}><span>${a.name}</span></label>`).join("")}</details>`; }).join("")}</fieldset>
-  <p class="error" role="alert" hidden>Choose at least one area.</p><p class="next"><button class="btn">Save and continue</button></p></form>`;
+  <p class="note" id="chosen">${chosenText(state.areas.length ? state.areas : ["prompting"])}</p><p class="error" role="alert" hidden>Choose at least one area.</p><p class="next"><button class="btn">Save and continue</button></p></form>`;
 }

@@ -179,6 +179,19 @@ a 210 30 90 44 Sell for 12
 tr 160 104 plus 2 each round, forever
 t 160 150 The rules allow it, but nobody wanted it
 
+Save point ?
+- 10 120 310 120
+s 100 84 44 34 save
+o 40 108 8
+> 54 108 94 108
+> 150 108 236 108
+tr 256 112 fail
+- 256 60 256 92
+- 256 60 122 60
+> 122 60 122 80
+t 256 150 dies here
+t 122 150 starts again here
+
 Gravity scale ?
 t 80 20 Number 1
 t 240 20 Number 3
