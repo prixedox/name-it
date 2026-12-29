@@ -92,7 +92,7 @@ export function picture(term, note = "") {
 }
 
 /** Words missed at least twice and not known yet, worst first. */
-export const hardWords = (cards) => Object.keys(cards).filter((id) => cards[id].miss >= 2 && cards[id].box < 4).sort((a, b) => cards[b].miss - cards[a].miss);
+export const hardWords = (cards) => Object.keys(cards).filter((id) => cards[id].miss >= 2 && cards[id].box < 3).sort((a, b) => cards[b].miss - cards[a].miss);
 
 /** Adds one answer to the log: d = day, id = word, ok, from = level before (0 for a new word), to = level after. A corrected answer replaces the one of the same day. Older than a week is dropped. */
 export function logAnswer(log, id, ok, before, after, now) {
@@ -323,7 +323,7 @@ export function suggest(text, terms, field, taken = new Set(), cases = []) {
     for (const { d, s } of list) for (const id of d.t.good) { const t = byName.get(id); if (t) alike.set(t, Math.max(alike.get(t) ?? 0, s)); if (t) sum.set(t, (sum.get(t) ?? 0) + weight * top * s / list[0].s / 3); }
   }
   const place = (a) => { const i = field.indexOf(a); return NEARBY[i === 0 ? 0 : field.close.includes(a) ? 1 : i < 4 ? 2 : 3]; }, page = PAGE.test(text) && !["feel", "design"].includes(field[0]), fits = typeof field === "string" ? (a) => (a === field ? 1 : 0) : (a) => (page && ["feel", "design"].includes(a) ? 0 : place(a)); // A page about a game needs no words for the game itself.
-  const found = [...sum].filter(([t]) => typeof field === "string" || (direct.get(t) ?? 0) >= WEAK.direct || (alike.get(t) ?? 0) >= WEAK.alike).map(([t, s]) => [t.id, taken.has(t.id) || (SELLING.test(t.id) && !SELLS.test(text)) || (PAPER.test(t.id) && CODE.test(text)) ? 0 : s * (1 + 0.2 * t.use) * fits(t.area)]).filter(([, s]) => s).sort((a, b) => b[1] - a[1]).filter(([, s], i, all) => s >= all[0][1] / 2).slice(0, Math.min(MOST, Math.max(2, Math.ceil(words(text).length / 2)))).map(([id]) => id); // A short prompt says too little for four.
+  const found = [...sum].filter(([t]) => typeof field === "string" || (direct.get(t) ?? 0) >= WEAK.direct || (alike.get(t) ?? 0) >= WEAK.alike).map(([t, s]) => [t.id, taken.has(t.id) || (SELLING.test(t.id) && !SELLS.test(text)) || (PAPER.test(t.id) && CODE.test(text)) || !(ONLY.get(t.id)?.test(text) ?? true) ? 0 : s * (1 + 0.2 * t.use) * fits(t.area)]).filter(([, s]) => s).sort((a, b) => b[1] - a[1]).filter(([, s], i, all) => s >= all[0][1] / 2).slice(0, Math.min(MOST, Math.max(2, Math.ceil(words(text).length / 2)))).map(([id]) => id); // A short prompt says too little for four.
   // The best word is also sure when three words of the prompt stand in its texts.
   const mine = new Set(words(text).map(stem)), shared = (t) => new Set(words([t.term, t.def, t.plain, t.say ?? "", t.eg ?? "", ...t.aka].join(" ")).map(stem).filter((w) => mine.has(w))).size;
   found.sure = new Set(found.filter((id, i) => { const t = byName.get(id); return (direct.get(t) ?? 0) + 0.7 * (alike.get(t) ?? 0) >= SURE || (!i && shared(t) >= 3); }));
@@ -392,8 +392,11 @@ export function advise(v, field, chosen = false) {
   const [question, ids] = own ?? v.by?.[field] ?? v.by?.[groupId(field)] ?? [v.question, v.ids];
   return { found: v.found, question, ids: SOFT.has(groupId(field)) ? ids : ids.filter((id) => !SOFTWARE.has(id.split("/")[0])) };
 }
+/** Words that are vague only sometimes: [word, what stands before it, what stands after it]. "Two small kids" and "how many orders" need no number. */
+const CLEAR = [[/^(?:small|big|tiny)$/i, null, /^ (?:\w+ )?(?:kids?|child(?:ren)?|boys?|girls?|dogs?|cats?|business|company|shop|team|town|village|platformer|games?|studio|bakery)\b/i], [/^(?:many|long)$/i, /\bhow $/i, null], [/^long$/i, null, /^ (?:reports?|texts?|documents?|lists?|articles?|videos?|e-?mails?)\b/i], [/^boring$/i, /\blooks? (?:\w+ and |\w+, )?$/i, null]];
+const clear = (text, at, word) => CLEAR.some(([w, before, after]) => w.test(word) && (!before || before.test(text.slice(0, at))) && (!after || after.test(text.slice(at + word.length))));
 /** Terms that are everyday words too: an "epic" is planned work only where people plan, and a "warmer" is an exercise only in a class. */
-const ONLY = new Map([["fitness/taper", /\b(?:taper|race|marathon|competition|event|match|tournament)\b/i], ["fitness/personal-best", /\b(?:personal best|run(?:ning)?|race|squat|bench|deadlift|lift(?:ing)?|workout|gym|km|kg|marathon)\b/i], ["office/meeting-minutes", /\bmeetings?\b|\b(?:write|take|the|our) minutes\b/i], ["product/epic", /\b(?:epics|backlog|sprint|jira|user stor(?:y|ies)|stories|tickets?|roadmap)\b/i], ["teaching/warm-up-activity", /\b(?:warm-?up|class|lesson|students?|pupils?|teach\w*)\b/i]]);
+const ONLY = new Map([["product/rice-score", /RICE|\b[Rr]ice score|prioriti[sz]/], ["mobile/cross-platform", /cross.?platform|platforms|android|iphone|ios\b|windows|mac\b|linux|both/i], ["fitness/taper", /\b(?:taper|race|marathon|competition|event|match|tournament)\b/i], ["fitness/personal-best", /\b(?:personal best|run(?:ning)?|race|squat|bench|deadlift|lift(?:ing)?|workout|gym|km|kg|marathon)\b/i], ["office/meeting-minutes", /\bmeetings?\b|\b(?:write|take|the|our) minutes\b/i], ["product/epic", /\b(?:epics|backlog|sprint|jira|user stor(?:y|ies)|stories|tickets?|roadmap)\b/i], ["teaching/warm-up-activity", /\b(?:warm-?up|class|lesson|students?|pupils?|teach\w*)\b/i]]);
 /** "Because of big pictures" and "the menu covers everything" describe a cause or a fault. They need no question about size or scope. */
 const EXACT = /\b(?:big|huge|large) (?:pictures?|images?|photos?|files?|videos?)\b|\b(?:covers?|hides?|breaks?|blocks?|deletes?|loses?|forgets?) (?:everything|the whole|the full)\b/i;
 export const LIMIT = /\d|\b(?:so that|must|should|only|at (?:most|least)|until|without|except|instead|because|never|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w{3,5}teen|twenty|thirty|forty|fifty|sixty|hundred|dozen|up to|(?:no )?(?:longer|more|less|fewer|shorter) than|by (?:\w+day|tomorrow|tonight|noon|the end)|half|max(?:imum)?|min(?:imum)?|do not|don['’]t|done when|under|within)\b/i;
@@ -410,7 +413,7 @@ export function review(text, terms, vagueRows, own = []) {
   const vague = vagueRows.flatMap(([pattern, question, ids, by]) => {
     // "Nicer" for a button and for an email in one prompt are two findings.
     const rows = new Map();
-    for (const m of text.matchAll(new RegExp(`(?<![a-z0-9])(?:${pattern})(?![a-z0-9])`, "gi"))) { if (EXACT.test(text.slice(Math.max(0, m.index - 24), m.index + m[0].length + 24)) && /^(?:big|huge|large|everything|whole|full)$/i.test(m[0])) continue; const thing = by ? thingAt(text, m.index, m[0].length) : null, own = thing?.map((k) => (by[k] ? k : by[groupId(k)] ? groupId(k) : "")).find(Boolean) ?? "", row = rows.get(own) ?? { found: [], question, ids, by, thing: own ? thing : null }; if (!row.found.includes(m[0].toLowerCase())) row.found.push(m[0].toLowerCase()); rows.set(own, row); }
+    for (const m of text.matchAll(new RegExp(`(?<![a-z0-9])(?:${pattern})(?![a-z0-9])`, "gi"))) { if (EXACT.test(text.slice(Math.max(0, m.index - 24), m.index + m[0].length + 24)) && /^(?:big|huge|large|everything|whole|full)$/i.test(m[0])) continue; if (clear(text, m.index, m[0])) continue; const thing = by ? thingAt(text, m.index, m[0].length) : null, own = thing?.map((k) => (by[k] ? k : by[groupId(k)] ? groupId(k) : "")).find(Boolean) ?? "", row = rows.get(own) ?? { found: [], question, ids, by, thing: own ? thing : null }; if (!row.found.includes(m[0].toLowerCase())) row.found.push(m[0].toLowerCase()); rows.set(own, row); }
     return [...rows.values()];
   });
   const used = terms.filter((t) => nameRe(t).test(text) && (ONLY.get(t.id)?.test(text) ?? true)).map((t) => t.id);

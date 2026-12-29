@@ -39,6 +39,9 @@ export const VAGUE = [
 ["bouncy|juicy|satisfying|punchy|weight|heavier|impact", "Which one action should feel that way?", ["prompting/reference", "prompting/acceptance-criteria"], {
   [G]: ["Which one action should feel that way?", ["feel/hitstop", "feel/screen-shake", "feel/squash-and-stretch", "feel/juice", "feel/gravity-scale", "feel/variable-jump-height"]],
   [W]: ["Which one tap or movement should feel that way?", ["look/spring-animation", "look/micro-interaction", "feel/haptics"]] }],
+["looks? (?:(?:very|so|too|a bit) )?(?:flat|dull)(?: and boring)?|looks? (?:\\w+ and )?boring", "What should stand out first, and against what?", ["prompting/reference"], {
+  [G]: ["What should the player see first, and does it differ from the background in light and color?", ["visuals/value-contrast", "visuals/color-palette", "visuals/silhouette", "visuals/focal-point"]],
+  image: ["What should people see first, and where does the light come from?", ["image/key-light", "image/depth-of-field", "image/composition"]] }],
 ["dumb|stupid|brainless", "What does it do now, and what should a clever one do instead?", ["prompting/success-check", "prompting/few-shot-examples"], {
   [G]: ["What should an enemy notice, and how should it react?", ["design/behavior-tree", "design/telegraphing", "design/pathfinding"]] }],
 ["weak|weaker|no (?:power|punch)", "Compared to what, and how should people notice the strength?", ["prompting/reference", "prompting/success-check"], {

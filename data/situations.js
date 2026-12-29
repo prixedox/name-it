@@ -354,6 +354,7 @@ design/dynamic-difficulty-adjustment|When someone dies five times in my ninja ga
 design/output-randomness|My soldier aims from one meter with a 95 percent chance and still misses.|In my farming game, you plant perfect seeds and a dice roll destroys the harvest.
 design/save-scumming|In my casino game, people load the file from before each bet until they win.|My spy game loses all tension because players go back in time after every small mistake.
 design/save-point|When my hero dies in the ice cave, he walks twenty minutes from the village again.|My phone game is played on the bus, and people lose everything when they get off.
+feel/object-pooling|My space shooter stutters when I hold the fire button.|Each coin that appears in my endless runner makes a tiny pause.
 image/atmospheric-perspective|My painted mountains look like paper glued on the sky, all equally dark.|The city in my game looks tiny, although it should reach to the horizon.
 image/background-removal|My candles look nice, but behind them you see my whole kitchen.|I need my dog from this photo for a birthday card, without the garden.
 backend/expand-and-contract|We want to split the address column into street and city, but the app must stay online all day.|Our phone app still sends the old field, and the new one sends a different field.

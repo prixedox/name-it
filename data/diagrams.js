@@ -233,6 +233,19 @@ Atmospheric perspective ?
 t 80 142 near: strong
 t 245 142 far: pale, blue
 
+Object pooling ?
+b 16 50 104 74 pool
+o 40 104 7
+o 68 104 7
+o 96 104 7
+s 204 50 104 74 game
+o 256 104 7
+> 124 70 200 70
+t 162 58 take one
+> 200 108 124 108
+t 162 130 give it back
+t 160 164 nothing is made or deleted
+
 Save point ?
 - 10 120 310 120
 s 100 84 44 34 save

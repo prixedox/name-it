@@ -2,6 +2,7 @@
 const t = (words, area) => [new RegExp(`(?<![a-z0-9])(?:${words})(?![a-z0-9])`, "gi"), area];
 const make = "(?:write|draft|rewrite|create|make|generate|draw|need|want|plan)(?: (?!and |but )[\\w'-]+){0,4}? ";
 export const TASKS = [
+  [...t("rewrite (?:this|it|my)(?! (?:code|function|class|script|app|service))|sounds? (?:so |too |more |less |very |a bit |not |really )*(?:rude|polite|angry|formal|friendly|professional|natural|nice|good|human|stupid|arrogant|like)", "writing"), 3],
   t(`${make}(?:blog post|article|e-?mail|newsletter|post|slogan|headline|product description|press release|caption|advert|ad)`, "writing"),
   t(`${make}(?:image|picture|photo|video|portrait|illustration)|midjourney`, "image"),
   t(`${make}(?:story|novel|chapter|villain|dialogue)|my (?:novel|story)`, "story"),
@@ -40,9 +41,9 @@ export const OBJECTS = [
   o("fights?|fighting|(?<!(?:my|our|your|his|her|their) )boss|boss fight|bosses|combat|battles?", "fight", "design"),
   o("enemy|enemies|levels?|quests?|puzzles?|gameplay", "design"),
   o("jumps?|jumping|swords?|punch|punches|guns?|shots?|shooting|explosions?|hits?|attacks?", "feel"),
-  o("music|songs?|sounds?|soundtrack|melody|beat|voice", "sound"),
+  o("music|songs?|sounds?(?! (?:so |too |more |less |very |a bit |not |really )*(?:rude|polite|angry|formal|friendly|professional|natural|nice|good|human|stupid|arrogant|like)\\b)|soundtrack|melody|beat|voice", "sound"),
   o("blog posts?|articles?|posts?|texts?|paragraphs?|headlines?|slogans?|newsletters?|cover letter", "writing"),
-  o("pictures?|photos?|images?|portraits?|posters?|thumbnails?", "image"),
+  o("(?<!\\bwith (?:the |my |some |big |nice )?)(?:pictures?|photos?|images?)|portraits?|posters?|thumbnails?", "image"),
   o("story|stories|chapters?|scenes?|villains?|dialogues?|novel", "story"),
   o("code|functions?|classes|scripts?|components?", "quality"),
   o("quer(?:y|ies)|apis?|servers?|endpoints?|database", "backend"),
