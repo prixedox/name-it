@@ -57,8 +57,8 @@ export function cues(term) {
   if (gap.includes(BLANK) && !mentions(gap, term)) all.push({ kind: "gap", text: gap });
   // Two examples in a row feel like the same question, so the second one moves forward if nothing stands between them.
   else if (term.eg2 && all.length > 2) all.splice(1, 0, all.pop());
-  all.push({ kind: "example", text: term.eg });
-  if (!mentions(term.def, term)) all.push({ kind: "meaning", text: term.def });
+  if (term.eg) all.push({ kind: "example", text: term.eg });
+  if (term.def !== term.plain && !mentions(term.def, term)) all.push({ kind: "meaning", text: term.def });
   return all;
 }
 /** New word: situation, then its meaning later in the session. The review count, not the level, picks the question, so two reviews in a row never ask the same one. */
@@ -240,6 +240,8 @@ function rank(query, terms) {
 }
 
 const fields = new WeakMap();
+/** After words were added or changed. */
+export const reindex = (terms) => { indexes.delete(terms); fields.delete(terms); };
 /** The fields a text may be about, best first. The first opinion is naive Bayes over everything that the words of each field say. */
 export const OWN = 0.8;
 export function fieldsOf(text, terms, own = []) {
@@ -280,6 +282,19 @@ export function listed(text, terms) {
   }))];
   const after = read(lines.slice(from + 1)); return after.length ? after : read(lines);
 }
+/** Lines "- Term: meaning" of an AI answer whose term is not in the dictionary. */
+export function unlisted(text, terms) {
+  return text.split(/\r?\n/).flatMap((line) => {
+    const m = line.match(/^\s*(?:[-*•]|\d+[.)])\s*[*_`"“]*([^:*_`"”]{2,50}?)[*_`"”]*\s*(?::[*_]*|\s[–—-])\s+(.{5,300})$/);
+    return m && m[1].split(/\s+/).length <= 4 && !listed(line, terms).length ? [{ term: m[1].trim(), def: m[2].replace(/[*_`]/g, "").trim() }] : [];
+  }).slice(0, 12);
+}
+/** Counts words from a real prompt, only those the learner has started or waits for: many terms are everyday words too. */
+export function countUsed(state, ids, now) {
+  const used = { ...state.used }, day = startOfDay(now);
+  for (const id of ids) if (state.cards[id] || state.picked.includes(id)) used[id] = [(used[id]?.[0] ?? 0) + 1, day];
+  return used;
+}
 /** The dictionary is English. A text with few words that it knows is probably in another language. */
 function english(text, terms) { const { places } = indexOf(terms), all = words(text); return all.length < 4 || all.filter((w) => places.has(stem(w))).length / all.length > 0.5; }
 /** Look through a real prompt: vague words, dictionary words already used, and the fields it may be about. */
@@ -311,6 +326,8 @@ export function merge(a, b) {
     // A word that was taken off the list on the last device does not come back from the other one.
     picked: [...new Set([...last.picked, ...other.picked.filter((id) => !last.dropped.includes(id))])].filter((id) => !cards[id]),
     off: Object.fromEntries([...Object.entries(other.off ?? {}), ...Object.entries(last.off ?? {})].sort((p, q) => Math.abs(p[1]) - Math.abs(q[1]))),
+    own: Object.fromEntries([...Object.entries(other.own ?? {}), ...Object.entries(last.own ?? {})].sort((p, q) => p[1].at - q[1].at)),
+    used: Object.fromEntries([...Object.entries(other.used ?? {}), ...Object.entries(last.used ?? {})].sort((p, q) => p[1][0] - q[1][0])),
     notes: { ...other.notes, ...last.notes }, mine: { ...other.mine, ...last.mine }, fixed: [...new Set([...other.fixed, ...last.fixed])],
     log: [...log.values()].sort((p, q) => p.d - q.d),
     day: !x || !y ? x ?? y : x.start !== y.start ? (x.start > y.start ? x : y) : { start: x.start, count: Math.max(x.count, y.count), spent: Math.max(x.spent, y.spent) },

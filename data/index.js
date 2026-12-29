@@ -59,3 +59,12 @@ export const TERMS = AREAS.flatMap((a) => [
 ]);
 
 export const byId = new Map(TERMS.map((t) => [t.id, t]));
+
+/** Words the learner added. They join the dictionary at run time; `own` maps "own/<slug>" to { term, def, plain, precise, area, at } or { gone: true, at }. */
+export function setOwn(own) {
+  for (let i = TERMS.length - 1; i >= 0 && TERMS[i].own; i--) byId.delete(TERMS.pop().id);
+  for (const [id, o] of Object.entries(own)) if (!o.gone) {
+    const t = { id, area: o.area, term: o.term, level: 1, plain: o.plain || o.def, def: o.def, vague: "", precise: o.precise ?? "", trap: "", use: 3, quiz: false, diagram: false, shows: false, photo: null, aka: [], also: [], rel: [], eg: "", why: "", first: -1, own: true };
+    TERMS.push(t); byId.set(id, t);
+  }
+}

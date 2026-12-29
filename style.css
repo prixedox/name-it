@@ -316,3 +316,5 @@ mark { background: var(--redbg); color: var(--red); text-decoration: underline w
 #judged .tag { margin-left: 6px; }
 .next .link { margin-left: 14px; }
 .daily + .row { margin-top: 20px; }
+#own label { margin-top: 16px; }
+.choices li > span { padding: 10px 0; flex: 1; }

@@ -12,6 +12,7 @@ Static site, no build step, no dependencies, no tracking. Progress stays in the 
 - `data/diagrams.js`: the drawings, loaded after the first screen
 - `data/pairs.js`: words that are easy to confuse, with one case for each
 - `data/scenes.js`: vague prompts for "Fix the prompt", with words that help and words that do not
+- Own words live in the progress (`own`) and join `TERMS` at run time through `setOwn`. `used` counts learned words in real prompts
 - Sync is optional: Settings shows it after opening a link `#/sync/<host>/<key>`. The store answers GET and PUT on `/state` with the header `X-Key`
 - `data/synonyms.js`: everyday words that mean the same, for the search
 - `data/tips.js`: `Term|vague prompt|common mistake` for words from the `more-*` files

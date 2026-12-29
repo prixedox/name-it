@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { existsSync, readFileSync } from "node:fs";
 import { apply, current } from "./version.mjs";
-import { AREAS, TERMS, byId } from "./data/index.js";
+import { AREAS, TERMS, byId, setOwn } from "./data/index.js";
 import { PLAYBOOKS } from "./data/playbooks.js";
 import { VAGUE } from "./data/vague.js";
 import second from "./data/second.js";
@@ -16,7 +16,7 @@ import tips from "./data/tips.js";
 import also from "./data/also.js";
 import { DEMOS, kit } from "./demos.js";
 import FIRST from "./data/first.js";
-import { rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
+import { reindex, unlisted, countUsed, rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
 
@@ -280,6 +280,15 @@ test("late success, hints and a bad verdict of the AI", () => {
   assert.equal(grade({ box: 1, due: NOW - 21 * DAY }, true, "beginner", NOW).box, 5, "22 days proved, the next gap is 35");
   assert.equal(grade({ box: 6, due: NOW }, true, "beginner", NOW, true).box, 3);
   const c = rewrite({ box: 5, n: 6, due: NOW }, NOW); assert.deepEqual([c.box, c.n, c.due], [2, 6, startOfDay(NOW + 3 * DAY)]); assert.ok(stepsFor(c, "beginner").includes("write"));
+});
+test("own words join the dictionary, and real use is counted", () => {
+  const n = TERMS.length; setOwn({ "own/god-object": { term: "God object", def: "One class that does everything.", plain: "One file knows about the whole app.", precise: "", area: "backend", at: 1 }, "own/old": { gone: true, at: 2 } }); reindex(TERMS);
+  const t = byId.get("own/god-object"); assert.equal(TERMS.length, n + 1); assert.equal(search("one file knows about the whole app", TERMS, 1)[0], t);
+  assert.deepEqual(cues(t).map((c) => c.kind), ["situation", "meaning"]); assert.ok(secondsFor(t, undefined, "beginner") > 5); assert.ok(matches("god object", t));
+  assert.equal(buildSession(TERMS, { track: "beginner", minutes: 5, areas: ["feel"], cards: {}, picked: [t.id] }, NOW).includes(t.id), true);
+  assert.deepEqual(unlisted("Terms:\n- **Hitstop**: a freeze\n- **Golden path**: the one main way through an app\n- just a line", TERMS), [{ term: "Golden path", def: "the one main way through an app" }]);
+  setOwn({}); reindex(TERMS); assert.equal(TERMS.length, n); assert.equal(byId.has("own/god-object"), false);
+  assert.deepEqual(countUsed({ used: { "ui/modal": [2, 5] }, cards: { "ui/modal": {} }, picked: ["ui/toast"] }, ["ui/modal", "ui/toast", "ui/badge"], NOW), { "ui/modal": [3, startOfDay(NOW)], "ui/toast": [1, startOfDay(NOW)] });
 });
 test("two devices join their progress", () => {
   const base = { track: "engineer", minutes: 10, areas: ["feel"], cards: {}, picked: [], notes: {}, mine: {}, mixed: [], log: [], fixed: [], dropped: [], day: null, at: 1 };
