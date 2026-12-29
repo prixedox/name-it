@@ -17,7 +17,7 @@ import tips from "./data/tips.js";
 import also from "./data/also.js";
 import { DEMOS, kit } from "./demos.js";
 import FIRST from "./data/first.js";
-import { sessionSeconds, writesFor, advise, asCases, reindex, unlisted, countUsed, rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
+import { norm, fieldsOf, writingTask, sessionSeconds, writesFor, advise, asCases, reindex, unlisted, countUsed, rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
 
@@ -134,8 +134,8 @@ test("practice fits the daily time, repeats come before new words, nothing piles
       assert.ok(time(ids, st) <= minutes * 60, `${track} ${minutes}: day ${d} is too long`);
       if (due.some((t) => !ids.includes(t.id))) assert.ok(ids.filter((id) => !st.cards[id]).length <= 1, "at most one new word while repeats wait");
       worst = Math.max(worst, ...due.map((t) => (now - st.cards[t.id].due) / DAY));
-      let writes = writesFor(minutes);
-      ids.forEach((id, i) => { const card = st.cards[id], write = stepsFor(card, track, !writes).includes("write"); if (write) writes--; st.day = countToday(st, byId.get(id), card, now, !write); st.cards[id] = grade(card, (i + d) % 5 !== 0, track, now); });
+      const task = writingTask(ids, st); let writes = writesFor(minutes);
+      ids.forEach((id, i) => { const card = st.cards[id], write = stepsFor(card, track, !writes).includes("write"); if (write) writes--; st.day = countToday(st, byId.get(id), card, now, !write, id === task); st.cards[id] = grade(card, (i + d) % 5 !== 0, track, now); });
       assert.deepEqual(buildSession(TERMS, st, now), [], `${track} ${minutes}: day ${d} is finished after one practice`);
     }
     assert.ok(worst <= 5, `${track} ${minutes}: a word came ${worst} days late`);
@@ -355,4 +355,20 @@ test("every word has two more situations to write a prompt for", async () => {
 test("every situation has a good answer that uses the word, and every word a check question", async () => {
   const { SITUATIONS } = await import("./data/situations.js"), { ANSWERS } = await import("./data/answers.js"); assert.deepEqual([...ANSWERS.keys()].sort(), [...SITUATIONS.keys()].sort());
   for (const [id, [a, b, ask, more]] of ANSWERS) { const t = byId.get(id); assert.ok(a !== b && !more && /^(?:Did you|Does your prompt|Is) .+\?$/.test(ask), id); for (const text of [a, b]) { assert.ok(checkPrompt(text, t)[0].ok, `${id}: ${text}`); assert.ok(text.split(" ").length <= 34, text); } }
+});
+
+test("small rules of round 7: a closing question is no heading, a guessed word stays in practice after a sync", () => {
+  assert.deepEqual(unlisted("Terms:\n- Golden path: the one main way through an app\n\nWant me to explain any of these terms?", TERMS).map((x) => x.term), ["Golden path"]);
+  const base = { track: "beginner", minutes: 10, areas: ["feel"], cards: {}, picked: [], dropped: [], log: [], fixed: [], notes: {}, mine: {}, day: null }, now = Date.now();
+  const joined = merge({ ...base, at: 2, picked: ["feel/juice"] }, { ...base, at: 1, cards: { "feel/juice": knewIt({}, now) } });
+  assert.deepEqual([joined.picked, Object.keys(joined.cards)], [["feel/juice"], []]);
+});
+
+test("two swapped letters and a plural are typing mistakes, another word is not", () => {
+  const is = (text, id) => matches(text, byId.get(id));
+  assert.ok(is("hitbxo", "feel/hitbox") && is("hitboxes", "feel/hitbox") && !is("hurtbox", "feel/hitbox"));
+  for (const a of TERMS) for (const b of TERMS) if (a !== b && ![b.term, ...b.aka, ...b.also].map(norm).includes(norm(a.term)) && norm(a.term).length === norm(b.term).length && norm(a.term) !== norm(b.term) && [...norm(a.term)].sort().join() === [...norm(b.term)].sort().join()) assert.ok(!matches(a.term, b), `${a.term} for ${b.term}`);
+});
+test("a landing page is about design, whatever it is for", () => {
+  for (const text of ["Build a landing page for my game, make it look professional and not like AI made it.", "A landing page for my bakery, warm and simple."]) assert.equal(fieldsOf(text, TERMS)[0], "look", text);
 });

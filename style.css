@@ -326,3 +326,5 @@ mark { background: var(--redbg); color: var(--red); text-decoration: underline w
 html { scroll-padding-bottom: 150px; }
 .verdict, .versus dd, .choices span, .request, .own { overflow-wrap: anywhere; min-width: 0; }
 .versus.one { display: block; }
+
+@media (max-width: 560px) { .versus { display: block; } .versus dd + dt { margin-top: 12px; } }

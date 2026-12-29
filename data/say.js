@@ -50,7 +50,7 @@ agents/skill|teach Claude a procedure it can use later; save my release steps so
 agents/hook|always run the formatter after each edit; automatic script when Claude does something; force it, asking the AI is not reliable
 agents/subagent|send a helper to search and report back; let another Claude do this small thing; keep the mess out of my main chat
 agents/plan-mode|don't code yet, first tell me the approach; Claude starts editing before I agree; look around and propose, touch nothing
-agents/context-window|chat is too long and AI forgets the beginning; how much can it read at one time; my file doesn't fit into the AI
+agents/context-window|chat is too long and AI forgets the beginning; how much can it read at one time; my file doesn't fit into the AI; Claude forgets what we said at the start
 agents/compaction|Claude shortened our chat and lost details; squeeze the old messages to continue; make room by summing up the talk
 agents/mcp-server|connect Claude to Jira; let AI look into my database directly; plug my company system into the AI
 agents/git-worktree|two Claudes fight over the same files; work on two features at once in separate directories; second copy of the project without cloning
@@ -432,7 +432,7 @@ story/subplot|side story about her brother; something else should go on besides 
 story/hero-s-journey|farm boy goes on adventure and comes back wiser; same pattern like Star Wars and Lord of Rings; mentor, trials, reward, return home
 story/breaking-the-fourth-wall|Deadpool talks to us; actor winks at the viewers; he knows he is in a movie
 ui/visual-hierarchy|my eyes don't know where to go; important thing is lost among the rest; make main info pop, rest quieter
-ui/call-to-action|visitors read but nobody signs up; big Buy now thing; make people click and order
+ui/call-to-action|visitors read but nobody signs up; big Buy now thing; make people click and order; landing page for my game; landing page for my bakery; page that sells my product
 ui/empty-state|nothing here yet, what to show; fresh account looks broken with no items; friendly picture and hint when list has zero
 ui/skeleton-screen|gray boxes blinking before the text comes; fake outline of page during loading; like Facebook shows gray bars at first
 ui/toast|little popup says Saved and vanishes; short notice at the bottom, no clicking needed; brief info bubble after I send
@@ -451,7 +451,7 @@ ui/tabs|switch between Photos, Reviews and Info; like paper folders with labels 
 ui/breadcrumbs|I'm deep in the shop and lost; small links showing which category I am in; go back one level up, Home > Shoes
 ui/badge|red dot with number on the icon; show count of unread on the app; little New label on the product
 ui/carousel|slideshow with arrows left and right; banner images that rotate; flip through product photos
-ui/hero-section|huge photo with slogan at the top; first thing visitors see on homepage; big welcome area with title and button
+ui/hero-section|huge photo with slogan at the top; first thing visitors see on homepage; big welcome area with title and button; landing page for my game or shop
 ui/card|show products as tiles; little rectangles with photo, name and price; like Pinterest boxes
 ui/navigation-bar|main links like Home, Shop, Contact; visitors can't find other pages; menu strip across the top
 ui/hamburger-menu|three little stripes in the corner; where did the menu go on mobile; tap the lines and links come out
@@ -506,7 +506,7 @@ look/gradient|from pink to orange like sunset; background fades from blue to whi
 look/dark-mode|black background for night; app is blinding me in bed; switch to light letters on black
 look/border-radius|make button corners softer; boxes look too square and hard; round the edges of the image
 look/minimalism|clean and simple like Apple; too much stuff, remove everything extra; less is more style
-look/above-the-fold|first screen, before I move down; people don't scroll, so put it high; what visitor sees right after opening
+look/above-the-fold|first screen, before I move down; people don't scroll, so put it high; what visitor sees right after opening; landing page for my game or shop
 look/iconography|my little symbols are from different sets; draw all pictograms in same style; need matching symbols for the menu
 look/visual-weight|page tips over to one side; this photo pulls all the attention; big dark block feels too dominant
 look/mood-board|collage of pictures for inspiration; pin photos and colors to show the vibe; client can't explain style, collect examples
@@ -607,7 +607,7 @@ backend/endpoint|which URL do I call to get users; make /orders on the server fo
 backend/idempotency|customer was charged two times; safe to retry without doing it again; double click made two orders
 backend/background-job|don't make user wait, do it later; big export blocks the website; send mails behind the scenes
 backend/rate-limiting|stop bots hammering my server; max 100 calls per minute; I get 429 too many requests
-backend/cache|remember the answer so it's faster; page shows old data after I changed it; don't ask database every time for same thing
+backend/cache|remember the answer so it's faster; page shows old data after I changed it; don't ask database every time for same thing; old data shown because it was not refreshed
 backend/webhook|Stripe should ping my server when paid; let other system call me when done; notify my URL about new order
 backend/pagination|give only 20 results, then next 20; page 1, 2, 3 of results; server sends everything in one go, too much
 backend/race-condition|works sometimes, fails when two click together; same seat sold twice; bug appears only when timing is unlucky
@@ -822,7 +822,7 @@ cloud/on-premises|server in our basement, no cloud; we host everything ourselves
 cloud/multi-tenancy|many client firms in one installation; customer A saw customer B's records; one app shared by all companies, separated
 writing/target-audience|who am I writing this for; make it for young mothers, not everyone; which readers should we aim at
 writing/tone-of-voice|make it sound friendlier, less stiff; text doesn't feel like our brand; should we be funny or serious
-writing/value-proposition|why should anyone choose us; explain our benefit in one sentence; visitors don't understand what we offer
+writing/value-proposition|why should anyone choose us; explain our benefit in one sentence; visitors don't understand what we offer; landing page for my game or shop
 writing/hook-writing|catch attention in first seconds; the beginning is dull, nobody continues; start my post with something grabbing
 writing/executive-summary|shorten the report for management; one page for busy director; put conclusion first, details later
 writing/active-voice|say who did it, not "was done"; sentences sound passive and official; write "we decided" instead of "it was decided"
@@ -835,7 +835,7 @@ writing/plain-language|write it so my grandma understands; too complicated, use 
 writing/jargon|too many expert expressions; I don't understand their professional slang; replace technical words for normal people
 writing/transition|text jumps from topic to topic; connect these two paragraphs smoothly; sections don't flow together
 writing/storytelling|make it like a story, not facts; tell it with hero and problem; presentation is dry, add human experience
-writing/social-proof|show reviews and logos of clients; how to look trustworthy with testimonials; ten thousand people already use it, say that
+writing/social-proof|show reviews and logos of clients; how to look trustworthy with testimonials; ten thousand people already use it, say that; landing page for my game or shop
 writing/unique-selling-point|what makes us different from the others; only we can do this; one reason that rivals can't copy
 writing/buyer-persona|imagine our ideal client, Jana, 35, two kids; invent example customer with hobbies and worries; portrait of who buys from us
 writing/newsletter|monthly mail with news for my fans; collect emails and write them weekly; how to send updates to subscribers
