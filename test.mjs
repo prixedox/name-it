@@ -16,7 +16,7 @@ import tips from "./data/tips.js";
 import also from "./data/also.js";
 import { DEMOS, kit } from "./demos.js";
 import FIRST from "./data/first.js";
-import { merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
+import { rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
 
@@ -268,7 +268,18 @@ test("the word list in an answer of an AI", () => {
   assert.deepEqual(listed(answer, TERMS), ["feel/hitstop", "frontend/layout-shift", "feel/coyote-time", "feel/knockback", "ui/skeleton-screen"]);
   const both = ["frontend/layout-shift", "ui/skeleton-screen"];
   for (const text of ["Term\tMeaning\nLayout shift\tx\nSkeleton screen\ty", "| Term | Meaning |\n|---|---|\n| **Layout shift** | x |\n| Skeleton screen | y |", "### Layout shift\nx\n### Skeleton screen\ny", "- [ ] Layout shift / CLS → x\r\n- [x] Skeleton screens = y", "Scope: one page\nContext: shop\n\n**Professional terms used:**\n- Layout shift\n- Skeleton screen"]) assert.deepEqual(listed(text, TERMS), both, text);
+  assert.deepEqual(listed("- Cooldown: the wait before an ability can be used again\n- Cool-down: slow walking after training", TERMS), ["feel/cooldown", "fitness/cool-down"]);
   assert.deepEqual(listed("The card should have a toast and a good scope.", TERMS), []);
+});
+test("a long list of chosen words does not push the repeats out", () => {
+  const ids = TERMS.slice(0, 131).map((t) => t.id), st = { track: "beginner", minutes: 5, areas: ["feel"], cards: Object.fromEntries(ids.slice(0, 60).map((id) => [id, { box: 1, n: 1, due: NOW - DAY }])), picked: ids.slice(60) }, s = buildSession(TERMS, st, NOW);
+  assert.equal(s.filter((id) => !st.cards[id]).length, 1); assert.ok(s.length >= 4, String(s.length));
+  st.cards = Object.fromEntries(Object.entries(st.cards).slice(0, 2)); assert.equal(buildSession(TERMS, st, NOW).filter((id) => !st.cards[id]).length, newPerDay(5) );
+});
+test("late success, hints and a bad verdict of the AI", () => {
+  assert.equal(grade({ box: 1, due: NOW - 21 * DAY }, true, "beginner", NOW).box, 5, "22 days proved, the next gap is 35");
+  assert.equal(grade({ box: 6, due: NOW }, true, "beginner", NOW, true).box, 3);
+  const c = rewrite({ box: 5, n: 6, due: NOW }, NOW); assert.deepEqual([c.box, c.n, c.due], [2, 6, startOfDay(NOW + 3 * DAY)]); assert.ok(stepsFor(c, "beginner").includes("write"));
 });
 test("two devices join their progress", () => {
   const base = { track: "engineer", minutes: 10, areas: ["feel"], cards: {}, picked: [], notes: {}, mine: {}, mixed: [], log: [], fixed: [], dropped: [], day: null, at: 1 };
@@ -279,6 +290,7 @@ test("two devices join their progress", () => {
   assert.deepEqual([m.cards["feel/hitstop"].n, Object.keys(m.cards).length, m.minutes], [4, 3, 5]);
   assert.deepEqual(m.picked, ["data/join"], "started and dropped words do not come back");
   assert.deepEqual([m.notes["ui/toast"], m.notes["ui/modal"], m.day, m.log.map((e) => e.ok), m.fixed.sort()], ["", "kept", { start: 100, count: 3, spent: 60 }, [false, true], ["a", "b"]]);
+  assert.deepEqual(merge({ ...base, at: 9, off: { a: 5, b: -8 } }, { ...base, off: { a: -7, b: 6 } }).off, { a: -7, b: -8 }, "the later switch wins");
   assert.equal(merge({ ...base, track: null, areas: [], at: 9 }, pc).track, "engineer", "a new device takes over the settings");
 });
 test("prompt check", () => {

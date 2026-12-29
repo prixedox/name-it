@@ -4,13 +4,13 @@ import { VAGUE } from "./data/vague.js";
 import { PAIRS, pairsOf } from "./data/pairs.js";
 import { near } from "./data/near.js";
 import { SETS } from "./data/groups.js";
-import { countToday, logAnswer, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, listed, merge, matches, newPerDay, spelled, startOfDay, picture, review, search, secondsFor, stepsFor, suggest, unsorted } from "./core.js";
+import { countToday, logAnswer, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, listed, merge, rewrite, matches, newPerDay, spelled, startOfDay, picture, review, search, secondsFor, stepsFor, suggest, unsorted } from "./core.js";
 import { MINUTES } from "./data/areas.js";
 import { setupPage } from "./setup.js";
 import { mount } from "./demos.js";
 
 const KEY = "name-it.v1", app = document.querySelector("#app");
-const blank = () => ({ track: null, minutes: 10, areas: [], cards: {}, picked: [], day: null, mine: {}, notes: {}, mixed: [], log: [], fixed: [], dropped: [], at: 0 });
+const blank = () => ({ track: null, minutes: 10, areas: [], cards: {}, picked: [], day: null, mine: {}, notes: {}, mixed: [], log: [], fixed: [], dropped: [], off: {}, at: 0 });
 /** Pairs the learner mixed up are saved by their two words, so that new pairs in the list do not shift them. */
 const pairKey = (p) => `${p.a.id}+${p.b.id}`;
 const valid = (s) => s && typeof s === "object" && [null, "beginner", "engineer"].includes(s.track) && Array.isArray(s.areas) && s.cards && typeof s.cards === "object";
@@ -20,6 +20,7 @@ function clean(s) {
   return { track: s.track, minutes: MINUTES.includes(s.minutes) ? s.minutes : 10, areas: s.areas.filter((a) => AREAS.some((x) => x.id === a)), cards,
     picked: Array.isArray(s.picked) ? s.picked.filter((id) => byId.has(id)) : [],
     mine: texts(s.mine), notes: texts(s.notes), mixed: Array.isArray(s.mixed) ? s.mixed.filter((k) => PAIRS.some((p) => pairKey(p) === k)) : [],
+    off: Object.fromEntries(Object.entries(s.off ?? {}).filter(([id, at]) => byId.has(id) && Number.isFinite(at))),
     dropped: Array.isArray(s.dropped) ? s.dropped.filter((id) => byId.has(id)) : [], at: Number.isFinite(s.at) ? s.at : 0,
     fixed: Array.isArray(s.fixed) ? s.fixed.filter((k) => typeof k === "string") : [],
     log: Array.isArray(s.log) ? s.log.filter((e) => Number.isFinite(e?.d) && byId.has(e.id) && Number.isInteger(e.from) && Number.isInteger(e.to)) : [],
@@ -65,6 +66,9 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 const area = (id) => AREAS.find((a) => a.id === id);
 const areaName = (t) => area(t.area).name;
 const LEVEL = ["", "Basic", "Intermediate", "Advanced"];
+/** `off` keeps the time of the last change, negative when the word was switched on again, so that two devices agree. */
+const isOff = (id) => state.off[id] > 0;
+const active = () => TERMS.filter((t) => !isOff(t.id));
 const known = (id) => (state.cards[id]?.box ?? 0) >= 4;
 
 /** Every field has its own colour. `tone` colours the whole screen, data-tone one part of it. */
@@ -75,6 +79,7 @@ function show(html, { focus = true, tone = "" } = {}) {
   // A practice has its own way out, so on a phone the menu makes room for it.
   document.body.classList.toggle("busy", !!app.querySelector(".progress"));
   app.querySelectorAll("[data-demo]").forEach((el) => stops.push(mount(el, el.dataset.demo, { controls: el.dataset.controls !== "no", label: el.dataset.label })));
+  const p = app.querySelector("progress[data-to]"); if (p) { lastBar = Number(p.dataset.to); requestAnimationFrame(() => requestAnimationFrame(() => { p.value = lastBar; })); }
   if (focus) { window.scrollTo(0, 0); (app.querySelector("[autofocus]") ?? app.querySelector("h1"))?.focus({ preventScroll: true }); }
 }
 /** The drawings are the largest file, so they load after the first screen. Until then an empty picture of the same size keeps the place. */
@@ -98,15 +103,18 @@ const mix = (p) => { unmix(p); state.mixed.push(pairKey(p)); };
 const twins = (t, link = true, shown = null) => { const l = pairsOf(t).filter((p) => p !== shown); return l.length ? `<h2>Easy to confuse</h2><ul class="twins">${l.map((p) => `<li><span>${[p.a, p.b].map((x) => (x === t || !link ? `<strong>${esc(x.term)}</strong>` : wordLink(x))).join(" or ")}</span> <span>${esc(p.diff)}</span></li>`).join("")}</ul>` : ""; };
 const speech = "speechSynthesis" in window;
 const listen = (t, wrap = true) => { const b = speech ? `<button class="link" type="button" data-say="${esc(t.term.replace(/ \(.*\)/, ""))}">Listen</button>` : ""; return wrap && b ? `<p>${b}</p>` : b; };
-const pick = (t) => (state.cards[t.id] ? "" : `<button class="link" type="button" data-pick="${t.id}">${state.picked.includes(t.id) ? "Remove from next practice" : "Add to next practice"}</button>`);
+const offButton = (t) => `<button class="link" type="button" data-off="${t.id}">${isOff(t.id) ? "Practise it again" : "Not useful to me"}</button>`;
+const pick = (t) => (state.cards[t.id] || isOff(t.id) ? "" : `<button class="link" type="button" data-pick="${t.id}">${state.picked.includes(t.id) ? "Remove from next practice" : "Add to next practice"}</button>`);
 const USE = ["", "Rarely said", "Said now and then", "Said regularly", "Said every week", "Said every day"];
 const meter = (t) => `<span class="use" role="img" aria-label="${USE[t.use]}" title="${USE[t.use]}" style="--u:${t.use}"></span>`;
 const wordLink = (t) => `<a class="word" href="#/word/${t.id}">${esc(t.term)}</a>`;
 
 const some = (ids) => `${ids.slice(0, 10).map((id) => wordLink(byId.get(id))).join(" ")}${ids.length > 10 ? ` and ${ids.length - 10} more` : ""}`;
-const weekView = (hard) => {
-  const w = lookBack(state.log, Date.now()), slipping = w.slipping.filter((id) => !hard.includes(id)); if (!w.asked) return "";
-  return `<h2>Your last seven days</h2><p>You practised on ${w.days} ${w.days === 1 ? "day" : "days"}${w.started ? ` and started ${w.started} new ${w.started === 1 ? "word" : "words"}` : ""}. You recalled the word in ${w.right} of ${w.asked} ${w.asked === 1 ? "review" : "reviews"}.</p>${w.known.length ? `<h3>Now known</h3><p class="wordlist">${some(w.known)}</p>` : ""}${slipping.length ? `<h3>Slipping</h3><p class="wordlist">${some(slipping)}</p><p class="note">${slipping.length === 1 ? "You missed this one last time. It comes back by itself." : "You missed these last time. They come back by themselves."}</p>` : ""}`;
+/** Words missed several times, then words missed last time. */
+const weak = () => [...new Set([...hardWords(state.cards), ...lookBack(state.log, Date.now()).slipping])].filter((id) => !isOff(id));
+const weekView = () => {
+  const w = lookBack(state.log, Date.now()); if (!w.asked) return "";
+  return `<h2>Your last seven days</h2><p>You practised on ${w.days} ${w.days === 1 ? "day" : "days"}${w.started ? ` and started ${w.started} new ${w.started === 1 ? "word" : "words"}` : ""}. You recalled the word in ${w.right} of ${w.asked} ${w.asked === 1 ? "review" : "reviews"}.</p>${w.known.length ? `<h3>Now known</h3><p class="wordlist">${some(w.known)}</p>` : ""}`;
 };
 /** One filled dot for each of the last seven days with practice. */
 const sevenDays = (now) => {
@@ -115,7 +123,7 @@ const sevenDays = (now) => {
 };
 /** The same word all day, from the learner's areas, one that people say often and that has a drawing. */
 const wordOfDay = (now) => {
-  const list = TERMS.filter((t) => state.areas.includes(t.area) && t.diagram && t.use >= 3); if (!list.length) return "";
+  const list = active().filter((t) => state.areas.includes(t.area) && t.diagram && t.use >= 3); if (!list.length) return "";
   const t = list[(Math.floor(now / 864e5) * 37) % list.length];
   return `<section class="daily" data-tone="${toneOf(t.area)}"><div><p class="where">Word of the day</p><h2><a href="#/word/${t.id}">${esc(t.term)}</a></h2><p>${esc(t.def)}</p><p class="note">${esc(t.eg)}</p></div>${diagram(t.term, `Diagram: ${t.def}`)}</section>`;
 };
@@ -123,19 +131,19 @@ function home() {
   // start.js may have drawn the first screen already. Drawing it again would lose the choices made meanwhile.
   if (!state.track && app.querySelector("#setup") && !app.querySelector("#msg")) return;
   if (!state.track || !state.areas.length) return setup();
-  const now = Date.now(), due = TERMS.filter((t) => isDue(state.cards[t.id], now)).length, seen = Object.keys(state.cards).length, plan = buildSession(TERMS, state, now), hard = hardWords(state.cards), more = plan.length ? 0 : buildSession(TERMS, state, now, true).length;
+  const now = Date.now(), due = active().filter((t) => isDue(state.cards[t.id], now)).length, seen = Object.keys(state.cards).length, plan = buildSession(active(), state, now), hard = weak(), more = plan.length ? 0 : buildSession(active(), state, now, true).length;
   const back = plan.filter((id) => state.cards[id]).length, wait = due - back, minutes = Math.max(1, Math.round(plan.reduce((s, id) => s + secondsFor(byId.get(id), state.cards[id], state.track), 0) / 60));
   const rest = resumable(), mixed = state.mixed.slice(-3).reverse().map((k) => PAIRS.find((p) => pairKey(p) === k));
   const next = Object.values(state.cards).map((c) => c.due).filter((d) => d > now).sort((a, b) => a - b)[0];
-  show(`<section class="today"><h1 tabindex="-1">${rest ? "Go on with your practice" : plan.length ? "Today’s practice" : wait ? "Done for today" : "Nothing left for today"}</h1>
+  show(`<div class="cols"><div><section class="today"><h1 tabindex="-1">${rest ? "Go on with your practice" : plan.length ? "Today’s practice" : wait ? "Done for today" : "Nothing left for today"}</h1>
   ${rest ? `<p class="lead">You stopped in the middle. ${rest.queue.length} ${rest.queue.length === 1 ? "word" : "words"} to go.</p><p class="row"><button class="btn" data-act="resume">Continue practice</button></p>` : plan.length ? `<p class="lead">${[back && `${back} to repeat`, plan.length - back && `${plan.length - back} new`].filter(Boolean).join(", ")}. About ${minutes} ${minutes === 1 ? "minute" : "minutes"}.</p>${wait ? `<p>${wait} more ${wait === 1 ? "word waits" : "words wait"} for the next days.${plan.length === back ? ` New words start again when the repeats fit into your ${state.minutes} minutes a day.` : ""} <a href="#/settings">Change the time</a></p>` : ""}<p class="row"><button class="btn" data-act="start">Start practice</button> <a class="btn quiet" href="#/speed">Speed round</a></p>`
     : wait ? `<p class="lead">${wait} more ${wait === 1 ? "word waits" : "words wait"} to be repeated. The oldest come first tomorrow.</p><p><button class="btn quiet" data-act="more">Practise ${more} more now</button></p>`
     : `<p class="lead">${next ? `The next words come back on ${new Date(next).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}.` : ""} ${more ? "A short practice every day works better than a long one once a week." : `You have started every word in your areas. <a href="#/settings">Add an area</a>.`}</p>${more ? `<p><button class="btn quiet" data-act="more">Learn ${more} more now</button></p>` : ""}`}
   ${sevenDays(now)}</section>
-  <form id="find"><label for="f">What is it called?</label><div class="row"><input id="f" autocomplete="off" placeholder="the page jumps when the picture loads"><button class="btn quiet">Find the word</button></div></form>
-  ${wordOfDay(now)}
-  ${hard.length ? `<h2>Words you keep missing</h2><p class="wordlist">${hard.slice(0, 10).map((id) => wordLink(byId.get(id))).join(" ")}</p><p><button class="btn quiet" data-act="hard">Practise ${hard.length === 1 ? "it" : "them"} now</button></p><p class="note">Extra practice does not change when a word comes back. A word leaves this list when you know it.</p>` : ""}
-  ${weekView(hard)}
+  <form id="find"><label for="f">What is it called?</label><div class="row"><input id="f" autocomplete="off" placeholder="the page jumps when the picture loads"><button class="btn quiet">Find the word</button></div></form></div>
+  ${wordOfDay(now)}</div>
+  ${hard.length ? `<section class="weak"><h2>Needs work</h2><p class="wordlist">${hard.slice(0, 5).map((id) => wordLink(byId.get(id))).join(" ")}${hard.length > 5 ? ` and ${hard.length - 5} more` : ""}</p><p><button class="btn quiet" data-act="hard">Practise ${hard.length === 1 ? "it" : hard.length > 10 ? "ten of them" : "them"} now</button></p><p class="note">You missed ${hard.length === 1 ? "this word" : "these words"}. Extra practice does not change when a word comes back.</p></section>` : ""}
+  ${weekView()}
   <h2>Your areas</h2><ul class="areas">${state.areas.map((id) => { const all = TERMS.filter((t) => t.area === id), k = all.filter((t) => known(t.id)).length, s = all.filter((t) => state.cards[t.id]).length; return `<li><a href="#/words/${id}" data-tone="${toneOf(id)}"><span>${esc(area(id).name)}</span><span class="count">${s} of ${all.length} started, ${k} known</span><span class="bar" aria-hidden="true"><i style="width:${(s / all.length) * 100}%"></i><b style="width:${(k / all.length) * 100}%"></b></span></a></li>`; }).join("")}</ul>
   <h2>More to do</h2><ul class="guides cards">
     <li><a href="#/speed"><strong>Speed round</strong><span>Twenty quick questions. Practice then skips the words you know and starts with the ones you missed.</span></a></li>
@@ -147,7 +155,7 @@ function home() {
   ${seen ? "" : `<p class="note">A word counts as known after you recall it several times over about two weeks.</p>`}`);
 }
 
-function setup() { show(setupPage(state)); }
+function setup(first = true) { show(setupPage(state, first)); }
 
 /** `drill` holds word ids for extra practice, which leaves the schedule alone. */
 /** The word and three others of its area. `like` puts a similar word among them, so that a rough idea is not enough. */
@@ -158,7 +166,7 @@ function learn(ids) {
   const add = ids.filter((id) => !state.cards[id] && !state.picked.includes(id)), most = newPerDay(state.minutes); state.picked.push(...add); state.dropped = state.dropped.filter((id) => !add.includes(id)); save();
   return !add.length ? "You are already learning these." : state.picked.length > most ? `${add.length} added. You get up to ${most} new words a day, and the words you choose come first.` : `${add.length} added to your next practice.`;
 }
-function startSession(extra = false, drill = null) { const ids = drill ?? buildSession(TERMS, state, Date.now(), extra); if (!ids.length) return home(); paused = null; session = { drill: !!drill, queue: ids, total: ids.length, done: 0, right: 0, missed: [], again: new Set(), boxes: new Map(), drafts: new Map(), i: 0 }; begin(); }
+function startSession(extra = false, drill = null) { const ids = drill ?? buildSession(active(), state, Date.now(), extra); if (!ids.length) return home(); paused = null; session = { drill: !!drill, queue: ids, total: ids.length, done: 0, right: 0, missed: [], again: new Set(), boxes: new Map(), drafts: new Map(), fails: new Map(), i: 0 }; begin(); }
 function begin() {
   const id = session.queue[0]; if (!id) return finish();
   const t = byId.get(id), retry = session.again.has(id);
@@ -167,15 +175,21 @@ function begin() {
   step();
 }
 /** A missed word comes back, so "3 of 5" alone would stand still. It counts half until it is typed correctly. */
-const bar = (done, total, again, end) => `<div class="progress"><span>${done} of ${total} done${again ? `, ${again} to repeat` : ""}</span><progress max="${total}" value="${done + again / 2}"></progress>${end}</div>`;
-const head = () => bar(session.done, session.total, session.again.size, `<button class="link" data-act="quit">End practice</button>`);
+let lastBar = 0;
+const bar = (done, total, again, end) => `<div class="progress"><span>${done} of ${total} done${again ? `, ${again} to repeat` : ""}</span><progress max="${total}" value="${lastBar}" data-to="${done + again / 2}"></progress>${end}</div>`;
+const head = () => {
+  // A typed right answer counts at once, on the same screen that says so.
+  const s = session, won = s.ok && s.typed ? 1 : 0; if (!s.done && !s.again.size && !won) lastBar = 0;
+  return bar(s.done + won, s.total, s.again.size - (won && s.again.has(s.t.id) ? 1 : 0), `<button class="link" data-act="quit">End practice</button>`);
+};
 function step() {
   const { t } = session, kind = session.steps[session.i], tone = toneOf(t.area);
   if (kind === "choose") {
     const opts = fourWords(t);
     show(`${head()}<p class="where">${esc(areaName(t))}</p><h1 tabindex="-1" class="ask">${esc(t.plain)}</h1>${demo(t, false)}<p>What is this called? A guess is fine.</p><div class="opts">${opts.map((o) => `<button class="opt" data-choose="${o.id}">${esc(o.term)}</button>`).join("")}</div>`, { tone });
   } else if (kind === "type") {
-    show(`${head()}<p class="where">${esc(areaName(t))}</p>${ask()}<form id="type"><label for="a">${session.cue.kind === "gap" ? "Which word is missing?" : "What is this called?"}</label><div class="row"><input id="a" autocomplete="off" autocapitalize="off" spellcheck="false" ${session.cue.kind === "demo" ? "" : "autofocus"}><button class="btn">Check</button></div><p id="hint" role="status"></p><button class="link" type="button" data-act="hint">Hint</button> &nbsp; <button class="link" type="submit" name="dunno">I don’t know</button></form>`, { tone });
+    const fails = session.retry ? session.fails.get(t.id) ?? 0 : 0, help = fails >= 3 ? `<span>This one is hard today. Type it once: <strong>${esc(t.term.replace(/ \([^)]*\)/, ""))}</strong>. It comes back tomorrow.</span>` : fails === 2 ? `<span class="letters-hint">Starts like this: ${esc(hint(t))}</span>` : "";
+    show(`${head()}<p class="where">${esc(areaName(t))}</p>${ask()}<form id="type"><label for="a">${session.cue.kind === "gap" ? "Which word is missing?" : "What is this called?"}</label><div class="row"><input id="a" autocomplete="off" autocapitalize="off" spellcheck="false" ${session.cue.kind === "demo" ? "" : "autofocus"}><button class="btn">Check</button></div><p id="hint" role="status">${help}</p>${help ? "" : `<button class="link" type="button" data-act="hint">Hint</button> &nbsp; `}<button class="link" type="submit" name="dunno">I don’t know</button></form>`, { tone });
   } else if (kind === "write") {
     show(`${head()}${verdict()}<h1 tabindex="-1" class="ask">Write a better prompt with <em>${esc(t.term)}</em></h1><p>${esc(t.def)}</p>${t.vague ? `<p class="vague big"><span class="sr">Vague prompt: </span><s>${esc(t.vague)}</s></p>` : `<p class="vague big">${esc(t.plain)}</p>`}<form id="write"><label for="w">Your version</label><textarea id="w" rows="4" autofocus></textarea><button class="btn">Compare</button> <button class="link" type="submit" name="skip">Skip writing</button></form>`, { tone });
   } else reveal();
@@ -184,19 +198,20 @@ const gaps = (text) => esc(text).replace(/_____/g, `<span class="gap"><span clas
 const ask = () => { const { cue, t } = session; return cue.kind === "gap" ? `<h1 tabindex="-1" class="ask">Complete the prompt</h1><p class="precise">${gaps(cue.text)}</p>` : cue.kind === "example" ? `<h1 tabindex="-1" class="ask">What is this an example of?</h1><p class="lead eg">${esc(cue.text)}</p>` : cue.kind === "diagram" ? `<h1 tabindex="-1" class="ask">What does this diagram show?</h1>${diagram(t.term, t.plain)}` : cue.kind === "photo" ? `<h1 tabindex="-1" class="ask">${esc(cue.text)}</h1>${photo(t, true)}` : cue.kind === "demo" ? `<h1 tabindex="-1" class="ask">Move the slider and watch</h1>${demo(t, true, t.plain)}` : `<h1 tabindex="-1" class="ask">${esc(cue.text)}</h1>${cue.kind === "situation" && !t.quiz ? demo(t, false) : ""}`; };
 /** The pair behind a wrong answer: the learner gave the similar word. */
 const mixUp = () => { const { ok, answer, t } = session; return ok === false && answer ? pairsOf(t).find((p) => matches(answer, p.a === t ? p.b : p.a)) ?? null : null; };
-function verdict() {
+function verdict(name = true) {
   const { ok, answer, t, typed } = session; if (ok === null) return "";
   if (ok) return `<p class="verdict good" role="status">Correct${session.hinted ? ", with a hint" : ""}.${typed && !spelled(answer, t) ? ` Mind the spelling: ${esc(t.term)}.` : ""}</p>`;
   const pair = mixUp(), other = pair ? (pair.a === t ? pair.b : pair.a) : answer && TERMS.find((x) => x.id !== t.id && matches(answer, x));
   const note = answer && !other ? near(t, answer) : "";
-  return `<p class="verdict bad" role="status">${answer ? `Not “${esc(answer)}”. ` : ""}The word is ${esc(t.term)}.</p>${pair ? `<p><strong>${esc(pair.a.term)} or ${esc(pair.b.term)}?</strong> ${esc(pair.diff)}</p>` : ""}${note ? `<p><strong>Close, but not the same.</strong> ${esc(note)}</p>` : ""}${other ? `<dl class="versus"><dt>${esc(other.term)}</dt><dd>${esc(other.def)}</dd><dt>${esc(t.term)}</dt><dd>${esc(t.def)}</dd></dl>` : ""}${typed && answer ? `<p><button class="link" type="button" data-act="accept">My answer means the same, count it</button></p>` : ""}`;
+  return `<p class="verdict bad" role="status">${answer ? `Not “${esc(answer)}”.` : ""} The word is${name ? ` ${esc(t.term)}.` : ":"}</p>${pair ? `<p><strong>${esc(pair.a.term)} or ${esc(pair.b.term)}?</strong> ${esc(pair.diff)}</p>` : ""}${note ? `<p><strong>Close, but not the same.</strong> ${esc(note)}</p>` : ""}${other ? `<dl class="versus"><dt>${esc(other.term)}</dt><dd>${esc(other.def)}</dd></dl>` : ""}${typed && answer ? `<p><button class="link" type="button" data-act="accept">My answer means the same, count it</button></p>` : ""}`;
 }
 function reveal() {
   // Recalled words need less help. A new or missed word shows everything, and so does a comparison with the learner's own prompt.
   const { t, draft } = session, short = session.ok && session.typed && (session.prev || session.retry), fold = (html) => (short ? `<details class="more"><summary>${t.demo ? "Demo, prompt" : t.diagram ? "Diagram, prompt" : t.photo ? "Photo, prompt" : "Prompt"} and common mistake</summary>${demo(t, true)}${html}</details>` : html);
-  show(`${head()}${verdict()}<p class="where">${esc(areaName(t))}</p><h1 tabindex="-1">${esc(t.term)}</h1>${listen(t)}<p class="lead">${esc(t.def)}</p>${session.cue.kind !== "situation" || session.retry ? `<p>${esc(t.plain)}</p>` : ""}${remember(t)}${short ? "" : demo(t, true)}
+  const more = `${trap(t)}${twins(t, false, mixUp())}`;
+  show(`${head()}<div class="answer">${verdict(false)}<h1 tabindex="-1" class="pop">${esc(t.term)}</h1><p class="where">${esc(areaName(t))} ${listen(t, false)}</p><p class="lead">${esc(t.def)}</p>${session.cue.kind !== "situation" || session.retry ? `<p>${esc(t.plain)}</p>` : ""}</div>${remember(t)}${short ? "" : demo(t, true)}
   ${draft ? `<h2>Your prompt</h2><p class="mine">${esc(draft)}</p><ul class="checks">${checkPrompt(draft, t).map((c) => `<li class="${c.ok ? "yes" : "no"}">${c.ok ? "Yes" : "Missing"}: ${esc(c.label)}</li>`).join("")}</ul><p>Now judge it yourself: could someone else tell when it is done? Did you say how much, where, and what must not change?</p>${feedback("Copy for feedback from the AI")}` : ""}
-  ${draft ? `<h2>In a prompt</h2>${correction(t)}` : ""}${fold(`${draft ? "" : `<h2>In a prompt</h2>${correction(t)}`}${trap(t)}${twins(t, false, mixUp())}`)}${state.cards[t.id]?.miss >= 2 ? `<h2>Still hard?</h2><p>You have missed this word ${state.cards[t.id].miss} times. Link it to something you know.</p>${noteForm(t)}` : ""}<p class="next"><button class="btn" data-act="next">Continue</button></p>`, { tone: toneOf(t.area) });
+  ${draft ? `<h2>In a prompt</h2>${correction(t)}` : ""}${short ? fold(`${draft ? "" : `<h2>In a prompt</h2>${correction(t)}`}${more}`) : `${draft ? "" : `<h2>In a prompt</h2>${correction(t)}`}${more ? `<details class="more"><summary>${[t.trap && "Common mistake", pairsOf(t).some((p) => p !== mixUp()) && "similar words"].filter(Boolean).join(" and ").replace(/^s/, "S")}</summary>${more}</details>` : ""}`}${state.cards[t.id]?.miss >= 2 ? `<h2>Still hard?</h2><p>You have missed this word ${state.cards[t.id].miss} times. Link it to something you know.</p>${noteForm(t)}` : ""}<p class="next"><button class="btn" data-act="next">Continue</button> ${session.retry ? "" : offButton(t)}</p>`, { tone: toneOf(t.area) });
 }
 function record(ok) {
   const s = session, id = s.t.id, now = Date.now();
@@ -213,15 +228,17 @@ function answer(ok, text, typed = false) {
   s.i++; step();
 }
 function advance() {
-  const s = session, id = s.queue.shift();
+  const s = session, id = s.queue.shift(), fails = s.fails.get(id) ?? 0, last = s.retry && fails >= 3;
+  if (!s.ok) s.fails.set(id, fails + 1);
   if (!s.ok && !s.missed.includes(id)) s.missed.push(id);
   // Every word must be typed correctly once per session. Clicking the right option is not enough.
-  if (s.ok && s.typed) { s.again.delete(id); s.done++; } else { s.again.add(id); s.queue.splice(Math.min(3, s.queue.length), 0, id); }
+  if ((s.ok && s.typed) || last) { s.again.delete(id); s.done++; } else { s.again.add(id); s.queue.splice(Math.min(3, s.queue.length), 0, id); }
   begin();
 }
 function finish() {
   const s = session; session = null; toGrade = [...s.drafts];
-  show(`<section class="today">${s.right * 2 >= s.total ? `<span class="confetti" aria-hidden="true">${"<i></i>".repeat(18)}</span>` : ""}<h1 tabindex="-1">Practice finished</h1><p class="lead">${s.right} of ${s.total} right on the first try.</p>${sevenDays(Date.now())}</section>${s.missed.length ? `<h2>${s.drill ? "Still hard" : "These come back tomorrow"}</h2><p class="wordlist">${s.missed.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}${s.drafts.size ? `<h2>Get feedback on your prompts</h2><p>You wrote ${s.drafts.size === 1 ? "one prompt" : `${s.drafts.size} prompts`}. An AI can tell you if you used the words correctly.</p>${feedback("Copy for the AI")}` : ""}<h2>Use one today</h2><p>Pick one of these words and use it in a real prompt. Practice on your own work matters more than another round here.</p><p><a class="btn" href="#/">Back to today</a></p>`);
+  const best = byId.get([...s.boxes.keys()].sort((a, b) => (state.notes[b] ? 1 : 0) - (state.notes[a] ? 1 : 0) || s.missed.includes(a) - s.missed.includes(b))[0]);
+  show(`<section class="today">${s.right * 2 >= s.total ? `<span class="confetti" aria-hidden="true">${"<i></i>".repeat(18)}</span>` : ""}<h1 tabindex="-1">Practice finished</h1><p class="lead">${s.right} of ${s.total} right on the first try.</p>${sevenDays(Date.now())}</section>${best ? `<section class="daily use-now" data-tone="${toneOf(best.area)}"><div><p class="where">Use one today</p><h2>${esc(best.term)}</h2><p>${esc(best.def)}</p></div>${correction(best)}</section>` : ""}<p class="row"><a class="btn" href="#/improve">Try it in my own prompt</a><a class="btn quiet" href="#/">Back to today</a></p>${s.missed.length ? `<h2>${s.drill ? "Still hard" : "These come back tomorrow"}</h2><p class="wordlist">${s.missed.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}${s.drafts.size ? `<h2>Get feedback on your prompts</h2><p>You wrote ${s.drafts.size === 1 ? "one prompt" : `${s.drafts.size} prompts`}. An AI can tell you if you used the words correctly.</p>${feedback("Copy for the AI")}` : ""}`);
 }
 
 const GROUPS = [...new Set(AREAS.map((a) => a.group))].map((name) => ({ id: slug(name), name, areas: AREAS.filter((a) => a.group === name) }));
@@ -260,7 +277,7 @@ function drawDictionary() {
 }
 function wordView(id) {
   const t = byId.get(id); if (!t) return missing();
-  show(`<section class="today name"><p class="where"><a href="#/words/${t.area}">${esc(areaName(t))}</a>, ${LEVEL[t.level].toLowerCase()}</p><h1 tabindex="-1">${esc(t.term)}</h1><p class="lead">${esc(t.def)}</p><p class="said">${meter(t)} ${USE[t.use]}</p><p class="row">${listen(t, false)} ${pick(t)}</p></section>${demo(t, true)}${nextDemo(t)}<p>${esc(t.plain)}</p>${remember(t)}<h2>In a prompt</h2>${correction(t)}${mine(t)}${trap(t)}${twins(t)}${names(t)}${noteForm(t)}`, { tone: toneOf(t.area) });
+  show(`<section class="today name"><p class="where"><a href="#/words/${t.area}">${esc(areaName(t))}</a>, ${LEVEL[t.level].toLowerCase()}</p><h1 tabindex="-1">${esc(t.term)}</h1><p class="lead">${esc(t.def)}</p><p class="said">${meter(t)} ${USE[t.use]}</p><p class="row">${listen(t, false)} ${pick(t)} ${offButton(t)}</p>${isOff(t.id) ? `<p class="note">You switched this word off. It does not come in practice.</p>` : ""}</section><div class="cols"><div>${demo(t, true)}${nextDemo(t)}<p>${esc(t.plain)}</p>${remember(t)}</div><div class="first-h2"><h2>In a prompt</h2>${correction(t)}${mine(t)}${trap(t)}${twins(t)}${names(t)}${noteForm(t)}</div></div>`, { tone: toneOf(t.area) });
 }
 let draft = "", toGrade = [], chosen = { field: null, ids: [] };
 const feedback = (label) => `<p><button class="btn quiet" type="button" data-act="grade">${label}</button></p><div id="done" role="status"></div>`;
@@ -272,8 +289,9 @@ async function copyFor(text, ok) {
 }
 const choice = (id) => { const t = byId.get(id); return `<li><label><input type="checkbox" name="use" value="${id}"><span><strong>${esc(t.term)}</strong> ${esc(t.def)}</span></label><a href="#/word/${id}" aria-label="More about ${esc(t.term)}">More</a></li>`; };
 function improve() {
+  const sample = byId.get("feel/hitstop");
   show(`<h1 tabindex="-1">Improve my prompt</h1><p class="lead">Paste a prompt you want to send. You see which words are vague and what professionals say instead.</p>
-  <form id="improve"><label for="p">Your prompt</label><textarea id="p" rows="6" placeholder="Make the combat feel better and the page more modern">${esc(draft)}</textarea><button class="btn">Check my prompt</button></form><p class="note">It is checked in your browser and not sent anywhere.</p><div id="review" tabindex="-1"></div>`);
+  <div class="cols"><div><form id="improve"><label for="p">Your prompt</label><textarea id="p" rows="6" placeholder="Make the combat feel better and the page more modern">${esc(draft)}</textarea><button class="btn">Check my prompt</button></form><p class="note">It is checked in your browser and not sent anywhere.</p></div><div id="review" tabindex="-1"><section class="daily sample"><div><p class="where">What one word can do</p>${correction(sample)}</div></section></div></div>`);
   if (draft) drawReview();
 }
 /** Words from one field. Those already ticked stay when the field changes, and after a visit to another page. */
@@ -284,14 +302,24 @@ function drawFit(field, taken = review(draft, TERMS, VAGUE).taken) {
 }
 function drawReview() {
   const r = review(draft, TERMS, VAGUE, state.areas), likely = r.fields.slice(0, 6), field = chosen.field ?? likely[0];
-  document.querySelector("#review").innerHTML = `${!r.english ? `<h2>Is this another language?</h2><p>This page knows only English words. Write the prompt in English, or copy the request below: the AI understands your language and answers with the English terms.</p>` : `${r.vague.length ? `<h2>Vague words</h2>${r.vague.map((v) => `<section class="vague-item"><h3>${v.found.map((w) => `<s>${esc(w)}</s>`).join(" ")}</h3><p>${esc(v.question)}</p><ul class="choices">${v.ids.map(choice).join("")}</ul></section>`).join("")}` : `<h2>No vague words found</h2><p>Check yourself: could someone else tell when it is done?</p>`}
+  // Each word is offered once, at the first vague word it can replace.
+  const offered = new Set(), text = draft.toLowerCase(), all = r.vague.flatMap((v) => v.found.map((w) => w.toLowerCase()));
+  // "easy" is no finding of its own when it stands only inside "easy to use".
+  const alone = (w) => all.filter((x) => x !== w && x.includes(w)).reduce((s, x) => s.replaceAll(x, " "), text).includes(w);
+  const vague = r.vague.map((v) => ({ ...v, found: v.found.filter((w) => alone(w.toLowerCase())) })).filter((v) => v.found.length);
+  const rows = vague.map((v) => ({ ...v, ids: v.ids.filter((id) => !offered.has(id) && offered.add(id)) }));
+  const found = r.vague.flatMap((v) => v.found).sort((a, b) => b.length - a.length).map((w) => escapeRe(esc(w)));
+  const marked = found.length ? esc(draft).replace(new RegExp(`(?<![\\p{L}&#])(?:${found.join("|")})(?![\\p{L};])`, "giu"), "<mark>$&</mark>") : "";
+  document.querySelector("#review").innerHTML = `<div>${!r.english ? `<h2>Is this another language?</h2><p>This page knows only English words. Write the prompt in English, or copy the request below: the AI understands your language and answers with the English terms.</p>` : `${r.vague.length ? `<h2>Vague words</h2><p class="mine marked">${marked}</p>${rows.map((v, i) => `<details class="vague-item" ${i ? "" : "open"}><summary><span>${v.found.map((w) => `<s>${esc(w)}</s>`).join(" ")}</span><span>${esc(v.question)}</span></summary><ul class="choices">${v.ids.map(choice).join("")}</ul></details>`).join("")}` : `<h2>No vague words found</h2><p>Check yourself: could someone else tell when it is done?</p>`}
   <form id="field"><fieldset><legend>What is it about?</legend><p class="note">This is a guess. Tap the right field to get better words.</p>${likely.map((id) => `<label class="chip"><input type="radio" name="field" value="${id}" ${id === field ? "checked" : ""}><span>${esc(area(id).name)}</span></label>`).join("")}<select name="other" aria-label="Another field"><option value="">Another field…</option>${AREAS.filter((x) => !likely.includes(x.id)).map((x) => `<option value="${x.id}" ${x.id === field ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></fieldset></form>
   <h2>Words that may fit</h2><ul class="choices" id="fit"></ul>`}
   ${r.used.length ? `<h2>Precise words you already use</h2><p class="wordlist">${r.used.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}
-  <h2>Next</h2><p>${r.english ? "Tick the words that match what you mean. Then let" : "Let"} the AI ask you for the missing details.</p><p class="row"><button class="btn" type="button" data-act="ask-ai">Copy request for the AI</button>${r.english ? `<button class="btn quiet" type="button" data-act="learn">Practise ticked words</button>` : ""}</p><p id="done" role="status"></p>
+  <p>${r.english ? "Tick the words that match what you mean. Then let" : "Let"} the AI ask you for the missing details.</p><p class="row next"><button class="btn" type="button" data-act="ask-ai">Copy request for the AI</button></p><p id="done" role="status"></p>${r.english ? `<p><button class="link" type="button" data-act="learn">Practise ticked words</button></p>` : ""}</div>
   <form id="reply"><h2>Back from the AI?</h2><label for="r">Paste its last answer, with the list of terms. The terms go to your practice.</label><textarea id="r" rows="4"></textarea><button class="btn quiet">Find the words</button><div id="found" role="status"></div></form>`;
   if (r.english) drawFit(field, r.taken);
+  countTicked();
 }
+const countTicked = () => { const n = ticked().length, b = document.querySelector("[data-act=ask-ai]"); if (b) b.textContent = `Copy request for the AI${n ? ` (${n} ${n === 1 ? "word" : "words"})` : ""}`; };
 const ticked = () => [...document.querySelectorAll("[name=use]:checked")].map((x) => x.value).filter((v, i, a) => a.indexOf(v) === i);
 function aiRequest() {
   const words = ticked().map((id) => byId.get(id));
@@ -320,7 +348,7 @@ function drawPair() {
 /** Speed round: twenty quick questions that sort out what the learner already knows. A guess before learning helps to remember the answer, so a miss shows it at once and goes to practice. */
 function speed() {
   if (!state.track || !state.areas.length) return setup();
-  const words = unsorted(TERMS, state).slice(0, 20);
+  const words = unsorted(active(), state).slice(0, 20);
   if (!words.length) return show(`<h1 tabindex="-1">Every word is sorted</h1><p class="lead">You know them or they wait for practice. <a href="#/settings">Add an area</a> for more.</p><p><a class="btn" href="#/">Back to today</a></p>`);
   sprint = { queue: words, total: words.length, knew: [], learn: [], last: null }; drawSpeed();
 }
@@ -337,7 +365,7 @@ function speedAnswer(id) {
   s.learn.push(t.id); s.last = id ? byId.get(id).term : null; state.picked.push(t.id); save(); drawSpeed(t);
 }
 function speedDone() {
-  const s = sprint, left = unsorted(TERMS, state).length; if (!s.knew.length && !s.learn.length) { sprint = null; return home(); }
+  const s = sprint, left = unsorted(active(), state).length; if (!s.knew.length && !s.learn.length) { sprint = null; return home(); }
   show(`<section class="today">${s.knew.length ? `<span class="confetti" aria-hidden="true">${"<i></i>".repeat(18)}</span>` : ""}<h1 tabindex="-1">Round finished</h1><p class="lead">You knew ${s.knew.length} of ${s.knew.length + s.learn.length} words.</p><p class="row">${left ? `<button class="btn" data-act="speed">Another round</button>` : ""}<a class="btn quiet" href="#/">Back to today</a></p></section>
   ${s.knew.length ? `<h2>You knew these</h2><p>Practice skips them. Each comes back in two weeks or later, to check. Did you only guess one? Tap it to learn it.</p><p class="row">${s.knew.map((id) => `<button class="tag" data-guessed="${id}" data-tone="${toneOf(byId.get(id).area)}">${esc(byId.get(id).term)}</button>`).join("")}</p>` : ""}
   ${s.learn.length ? `<h2>Next in your practice</h2><p class="wordlist">${s.learn.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}
@@ -351,7 +379,7 @@ async function fix() {
   if (!SCENES) return show(`<h1 tabindex="-1">Fix the prompt</h1><p>This exercise did not load. Check the connection and try again.</p><p><a class="btn" href="#/fix">Try again</a></p>`);
   if (SCENES.every((x) => state.fixed.includes(x.key))) state.fixed = [];
   const rank = (x) => (state.fixed.includes(x.key) ? 0 : 2) + state.areas.includes(x.area);
-  desk = { queue: shuffled(SCENES).sort((x, y) => rank(y) - rank(x)).slice(0, 5), done: 0, right: 0, missed: [] };
+  desk = { queue: shuffled(SCENES).map((x) => ({ ...x })).sort((x, y) => rank(y) - rank(x)).slice(0, 5), done: 0, right: 0, missed: [] };
   drawFix();
 }
 function drawFix(picked = null) {
@@ -360,7 +388,8 @@ function drawFix(picked = null) {
   const tone = toneOf(q.area), bar = `<div class="progress"><span>${d.done + 1} of ${total}</span><progress max="${total}" value="${d.done}">${d.done}</progress><a href="#/">End round</a></div><p class="where">${esc(area(q.area).name)}</p>`;
   if (!picked) {
     q.order ??= shuffled([...q.good, ...q.bad]);
-    return show(`${bar}<h1 tabindex="-1" class="ask">Which words make this prompt better?</h1><p class="request">${esc(q.vague)}</p><p>${q.good.length} of these ${q.order.length} words help here.</p><div class="opts many">${q.order.map(([id]) => `<button class="opt" data-word="${id}" aria-pressed="false"><span>${esc(byId.get(id).term)}<small hidden>${esc(byId.get(id).def)}</small></span></button>`).join("")}</div><p><button class="link" data-act="meanings">Show the meanings</button></p><p class="next"><button class="btn" data-act="fix-check" disabled>Check</button></p>`, { tone });
+    if (!q.named) return show(`${bar}<h1 tabindex="-1" class="ask">Which words would you ask for?</h1><p class="request">${esc(q.vague)}</p><form id="recall"><label for="rc">Name what is missing, from memory</label><textarea id="rc" rows="2" placeholder="Two or three words are enough"></textarea><p class="next"><button class="btn">Show the choices</button></p></form>`, { tone });
+    return show(`${bar}<h1 tabindex="-1" class="ask">Which words make this prompt better?</h1><p class="request">${esc(q.vague)}</p><p>${q.named.length ? `You named ${q.named.map((id) => `<strong>${esc(byId.get(id).term)}</strong>`).join(" and ")} yourself. ` : ""}${q.good.length} of these ${q.order.length} words help here.</p><div class="opts many">${q.order.map(([id]) => `<button class="opt" data-word="${id}" aria-pressed="${q.named.includes(id)}"><span>${esc(byId.get(id).term)}<small hidden>${esc(byId.get(id).def)}</small></span></button>`).join("")}</div><p><button class="link" data-act="meanings">Show the meanings</button></p><p class="next"><button class="btn" data-act="fix-check" ${q.named.length ? "" : "disabled"}>Check</button></p>`, { tone });
   }
   const found = q.good.filter(([id]) => picked.includes(id)).length, wrong = q.bad.filter(([id]) => picked.includes(id)).length, all = found === q.good.length && !wrong;
   const line = ([id, why], helps) => { const on = picked.includes(id); return `<li class="${on === helps ? "yes" : "no"}"><strong>${esc(byId.get(id).term)}</strong> <small>${on === helps ? (helps ? "You chose it" : "You left it out") : helps ? "You missed it" : "You chose it, but it does not help"}</small><br>${esc(why)}</li>`; };
@@ -373,22 +402,28 @@ function fixCheck() {
   if (!missed.length && picked.length === q.good.length) d.right++;
   d.missed.push(...missed.filter((id) => !d.missed.includes(id))); state.fixed = [...state.fixed.filter((k) => k !== q.key), q.key]; save(); drawFix(picked);
 }
+/** The picture of a guide: a drawing of a word from its main field that no guide before it uses. */
+const covers = new Map();
+const mainTone = (ids) => { const n = {}; ids.forEach((i) => { const t = toneOf(i.split("/")[0]); n[t] = (n[t] ?? 0) + (t === "ai" ? 0.6 : 1); }); return Object.keys(n).sort((a, b) => n[b] - n[a])[0]; };
+const guideTone = (x) => mainTone(x.steps.flatMap((s) => s[4]));
+const cover = (x) => { if (!covers.has(x.id)) { const ids = x.steps.flatMap((s) => s[4]).map((i) => byId.get(i)).filter((t) => t.diagram), fresh = ids.filter((t) => ![...covers.values()].includes(t)); covers.set(x.id, fresh.find((t) => toneOf(t.area) === guideTone(x)) ?? fresh[0] ?? ids[0]); } return covers.get(x.id); };
 function build(id) {
   const p = PLAYBOOKS.find((x) => x.id === id);
   // Guides with the most words from the learner's areas come first.
   const mine = (x) => { const ids = x.steps.flatMap((step) => step[4]); return ids.filter((i) => state.areas.includes(i.split("/")[0])).length / ids.length; };
-  if (!id) return show(`<h1 tabindex="-1">Build guides</h1><p class="lead">The order of steps that saves the most rework, with a prompt for each step.</p><ul class="guides">${[...PLAYBOOKS].sort((x, y) => mine(y) - mine(x)).map((x) => `<li><a href="#/build/${x.id}"><strong>${esc(x.name)}</strong><span>${esc(x.for)}</span><small>${x.steps.length} steps</small></a></li>`).join("")}</ul>`);
+  if (!id) return show(`<h1 tabindex="-1">Build guides</h1><p class="lead">The order of steps that saves the most rework, with a prompt for each step.</p><ul class="guides cards pictures">${[...PLAYBOOKS].sort((x, y) => mine(y) - mine(x)).map((x) => `<li><a href="#/build/${x.id}" data-tone="${guideTone(x)}">${diagram(cover(x).term, "")}<strong>${esc(x.name)}</strong><span>${esc(x.for)}</span><small>${x.steps.length} steps</small></a></li>`).join("")}</ul>`);
   if (!p) return missing();
-  const eng = (guideTrack ?? state.track) === "engineer";
-  show(`<p class="where"><a href="#/build">Build guides</a></p><h1 tabindex="-1">${esc(p.name)}</h1><p class="lead">${esc(p.for)}</p><div class="seg" role="group" aria-label="Prompt version"><button data-track="beginner" aria-pressed="${!eng}">New to this</button><button data-track="engineer" aria-pressed="${eng}">Engineer</button></div><ol class="steps">${p.steps.map(([title, why, b, e, w]) => `<li><h2>${esc(title)}</h2><p>${esc(why)}</p><div class="fix"><p class="precise">${esc(eng ? e : b)}</p><button class="link" type="button" data-copy="${esc(eng ? e : b)}">Copy prompt</button></div><p class="wordlist">${w.map((x) => wordLink(byId.get(x))).join(" ")}</p></li>`).join("")}</ol>`);
+  const tone = guideTone(p), eng = (guideTrack ?? state.track) === "engineer";
+  show(`<p class="where"><a href="#/build">Build guides</a></p><h1 tabindex="-1">${esc(p.name)}</h1><p class="lead">${esc(p.for)}</p><div class="seg" role="group" aria-label="Prompt version"><button data-track="beginner" aria-pressed="${!eng}">New to this</button><button data-track="engineer" aria-pressed="${eng}">Engineer</button></div><ol class="steps">${p.steps.map(([title, why, b, e, w]) => `<li><h2>${esc(title)}</h2><p>${esc(why)}</p><div class="fix"><p class="precise">${esc(eng ? e : b)}</p><button class="link" type="button" data-copy="${esc(eng ? e : b)}">Copy prompt</button></div><p class="wordlist">${w.map((x) => wordLink(byId.get(x))).join(" ")}</p></li>`).join("")}</ol>`, { tone });
 }
 function setUp(f) {
   const d = new FormData(f), areas = d.getAll("area"); f.querySelector(".error").hidden = !!areas.length; if (!areas.length) return false;
   state.track = d.get("track"); state.minutes = Number(d.get("minutes")); state.areas = areas; save(); return true;
 }
 function settings() {
-  setup(); app.querySelector("h1").outerHTML = `<h1 tabindex="-1">Settings</h1>`; app.querySelector(".lead").outerHTML = `<p class="note">Changes are saved at once.</p>`; app.querySelector("#setup .btn").textContent = "Back to today";
+  setup(false); app.querySelector("h1").outerHTML = `<h1 tabindex="-1">Settings</h1>`; app.querySelector(".lead").outerHTML = `<p class="note">Changes are saved at once.</p>`; app.querySelector("#setup .btn").textContent = "Back to today";
   app.insertAdjacentHTML("beforeend", `<h2>Your progress</h2>${link ? `<p>It is synced with <strong>${esc(link.host)}</strong>. <span id="synced" role="status">${esc(synced)}</span></p><p class="row"><button class="btn quiet" data-act="sync">Sync now</button><button class="btn quiet" data-act="copy-link">Copy link for another device</button><button class="btn quiet" data-act="unlink">Turn off sync here</button></p>` : `<p>It is stored only in this browser. Save a file to move it to another device.</p>`}<p class="row"><button class="btn quiet" data-act="export">Save to file</button><label class="btn quiet">Load from file<input class="sr" type="file" id="import" accept="application/json"></label><button class="btn quiet danger" data-act="reset">Delete progress</button></p><p id="msg" role="status"></p>
+  ${Object.keys(state.off).some(isOff) ? `<h2>Words you switched off</h2><p class="wordlist">${Object.keys(state.off).filter(isOff).map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}
   <h2>Daily reminder</h2><p>A short practice every day only works if you remember it. Put it into your calendar.</p><form id="remind"><label for="at">Time</label><div class="row"><input id="at" type="time" value="19:00" required><button class="btn quiet" name="google">Add to Google Calendar</button><button class="btn quiet" name="file">Calendar file</button></div></form>
   <h2>Use it as an app</h2>${standalone() ? "<p>It is installed. It also works without internet.</p>" : `${installer ? `<p><button class="btn quiet" data-act="install">Install Name It</button></p>` : ""}<p>${installer ? "Or open" : "Open"} this page on your phone, then choose “Add to Home screen” in the browser menu (Android) or in the Share menu (iPhone). After the first visit it also works without internet.</p><p class="note">On iPhone the installed app keeps its own progress. ${link ? "Connect it with your sync link." : "Save yours to a file first, then load it there."}</p>`}
   <h2>Why it works this way</h2><ul class="why"><li><strong>You type each word correctly once per practice, on several days.</strong> This is <a href="https://journals.sagepub.com/doi/full/10.1177/09637214221100484">successive relearning</a>. Recall spread over days also beats recall in one block (<a href="https://link.springer.com/10.1007/s10648-020-09572-8">29 studies</a>).</li>
@@ -449,9 +484,12 @@ document.addEventListener("click", async (e) => {
   else if (b.dataset.guessed) { const id = b.dataset.guessed; delete state.cards[id]; state.picked.push(id); sprint.knew = sprint.knew.filter((x) => x !== id); sprint.learn.push(id); save(); speedDone(); }
   else if (b.dataset.act === "start") startSession();
   else if (b.dataset.act === "more") startSession(true);
-  else if (b.dataset.act === "hard") startSession(false, hardWords(state.cards).slice(0, 10));
+  else if (b.dataset.act === "hard") startSession(false, weak().slice(0, 10));
   else if (b.dataset.act === "ask-ai") await copyFor(aiRequest(), "Copied. Paste it into Claude or another AI.");
-  else if (b.dataset.act === "grade") await copyFor(gradeRequest(session ? [[session.t.id, session.draft]] : toGrade), "Copied. Paste it into Claude or another AI.");
+  else if (b.dataset.act === "grade") {
+    const list = session ? [[session.t.id, session.draft]] : toGrade; await copyFor(gradeRequest(list), "Copied. Paste it into Claude or another AI.");
+    if (!document.querySelector("#judged")) document.querySelector("#done").insertAdjacentHTML("afterend", `<div id="judged"><p><strong>What did the AI say?</strong> Used correctly:</p><ul>${list.map(([id]) => `<li><strong>${esc(byId.get(id).term)}</strong> ${["yes", "partly", "no"].map((x) => `<button class="tag" type="button" data-judge="${id}" data-said="${x}">${x[0].toUpperCase()}${x.slice(1)}</button>`).join(" ")}</li>`).join("")}</ul></div>`);
+  }
   else if (b.dataset.act === "learn") { const ids = ticked(); (b.parentElement.querySelector("[role=status]") ?? document.querySelector("#done")).textContent = ids.length ? learn(ids) : "Tick at least one word first."; }
   else if (b.dataset.act === "hint") { // First the picture, so that the learner still has to find the word. The letters come on the second tap.
     const pic = session.hinted ? "" : picture(session.t, state.notes[session.t.id]);
@@ -461,6 +499,14 @@ document.addEventListener("click", async (e) => {
   else if (b.dataset.act === "accept") { const pair = mixUp(); if (pair) { unmix(pair); save(); } session.ok = true; record(true); step(); }
   else if (b.dataset.say) { const u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = "en-US"; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }
   else if (b.dataset.pick) { const id = b.dataset.pick, on = state.picked.includes(id); state.picked = on ? state.picked.filter((x) => x !== id) : [...state.picked, id]; state.dropped = [...state.dropped.filter((x) => x !== id), ...(on ? [id] : [])]; save(); b.textContent = on ? "Add to next practice" : "Remove from next practice"; }
+  else if (b.dataset.off) {
+    const id = b.dataset.off, on = isOff(id); state.off[id] = on ? -Date.now() : Date.now(); if (!on) state.picked = state.picked.filter((x) => x !== id); save();
+    if (session) { session.ok = session.typed = true; advance(); } else wordView(id);
+  }
+  else if (b.dataset.judge) {
+    const id = b.dataset.judge, good = b.dataset.said === "yes"; if (!good && state.cards[id]) { state.cards[id] = rewrite(state.cards[id], Date.now()); save(); }
+    b.closest("li").innerHTML = `<strong>${esc(byId.get(id).term)}</strong> ${good ? "Good. It keeps its place." : "It comes back in three days, and you write with it again."}`;
+  }
   else if (b.dataset.act === "install") { const i = installer; installer = null; await i.prompt(); await i.userChoice; if (location.hash === "#/settings") settings(); }
   else if (b.dataset.act === "next") advance();
   else if (b.dataset.act === "resume") { session = resumable(); paused = null; if (!session) return home(); step(); if (session.text) document.querySelector("#w").value = session.text; }
@@ -489,6 +535,7 @@ document.addEventListener("submit", (e) => {
     f.querySelector("#found").innerHTML = ids.length ? `<p>${learn(ids)}</p><p class="wordlist">${ids.map((id) => wordLink(byId.get(id))).join(" ")}</p>`
       : inside.length ? `<p>This answer has no list of terms, but these words are in it. Tick those you want to learn.</p><ul class="choices">${inside.map(choice).join("")}</ul><p><button class="btn quiet" type="button" data-act="learn">Practise ticked words</button> <span role="status"></span></p>` : "<p>No words from the dictionary found in this text.</p>"; return;
   }
+  if (f.id === "recall") { const q = desk.queue[0]; q.named = review(f.querySelector("textarea").value, TERMS, []).used.filter((id) => q.order.some(([x]) => x === id)); return drawFix(); }
   if (f.id === "type") { const v = f.querySelector("input").value.trim(); if (e.submitter?.name === "dunno") return answer(false, ""); if (v) answer(matches(v, session.t), v, true); }
   if (f.id === "write") { const v = f.querySelector("textarea").value.trim(); if (e.submitter?.name !== "skip" && !v) return; session.draft = e.submitter?.name === "skip" ? "" : v; if (session.draft) { session.drafts.set(session.t.id, v); state.mine[session.t.id] = v; save(); } session.i++; step(); }
 });
@@ -496,7 +543,7 @@ document.addEventListener("input", (e) => { if (e.target.id === "q") { dict.q = 
 document.addEventListener("change", async (e) => {
   if (e.target.name === "field") { e.target.form.other.value = ""; return drawFit(chosen.field = e.target.value); }
   if (e.target.name === "other" && e.target.value) { e.target.form.querySelectorAll("[name=field]").forEach((x) => { x.checked = false; }); return drawFit(chosen.field = e.target.value); }
-  if (e.target.name === "use") { document.querySelectorAll(`[name=use][value="${e.target.value}"]`).forEach((x) => { x.checked = e.target.checked; }); chosen.ids = ticked(); return; }
+  if (e.target.name === "use") { document.querySelectorAll(`[name=use][value="${e.target.value}"]`).forEach((x) => { x.checked = e.target.checked; }); chosen.ids = ticked(); countTicked(); return; }
   if (e.target.form?.id === "setup" && document.querySelector("#msg")) return setUp(e.target.form);
   if (e.target.id !== "import" || !e.target.files[0]) return;
   let s; try { s = JSON.parse(await e.target.files[0].text()); } catch { /* reported below */ }

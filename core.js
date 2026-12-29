@@ -19,9 +19,14 @@ export function grade(card, ok, track, now, hinted = false) {
   // The first guess at an unknown word is no mistake.
   const miss = (card?.miss ?? 0) + (card && !ok ? 1 : 0);
   if (!ok) return { n, miss, box: Math.max(1, (card?.box ?? 0) - 2), due: addDays(now, 1) };
-  const box = hinted ? card?.box ?? 1 : !card ? (track === "engineer" ? 3 : 1) : Math.min(card.box + 1, last);
+  // A word recalled long after its day has proved the longer gap. A word that needed a hint has not proved a long one.
+  const gap = card && INTERVALS[card.box] + Math.max(0, Math.round((startOfDay(now) - card.due) / DAY));
+  const box = hinted ? Math.min(card?.box ?? 1, 3) : !card ? (track === "engineer" ? 3 : 1) : Math.min(last, Math.max(card.box + 1, INTERVALS.findLastIndex((d) => d <= gap) + 1));
   return { n, miss, box, due: addDays(now, INTERVALS[box]) };
 }
+
+/** The AI judged the learner's prompt as wrong or half right: the word comes back in three days with the writing task. */
+export const rewrite = (card, now) => ({ ...card, box: 2, due: addDays(now, 3) });
 
 /** Exercise steps. Beginners guess and see a worked example first; engineers must produce the answer first. */
 export function stepsFor(card, track) {
@@ -100,7 +105,7 @@ export function countToday(state, term, card, now) {
   return { start: startOfDay(now), count: today.count + (card ? 0 : 1), spent: (today.spent ?? 0) + secondsFor(term, card, state.track) };
 }
 
-/** Fills the daily time: words the learner picked, then repeats, then new words if every repeat fits. `extra` asks for one more round after today's time is used up. */
+/** Fills the daily time: words the learner picked, then repeats, then new words if every repeat fits. While more repeats wait than there are minutes, only one picked word gets in, or a long list would push the repeats out for weeks. `extra` asks for one more round after today's time is used up. */
 export function buildSession(terms, state, now, extra = false) {
   const minutes = state.minutes ?? 10, most = newPerDay(minutes), share = extra ? most : Math.max(0, most - newToday(state, now));
   let left = minutes * 60 - (extra || state.day?.start !== startOfDay(now) ? 0 : state.day.spent ?? 0);
@@ -110,9 +115,9 @@ export function buildSession(terms, state, now, extra = false) {
   const rank = (t) => (state.track === "engineer" ? [0, 300, 100, 200][t.level] + (t.first < 0 ? 99 : t.first) : t.first < 0 ? t.level * 100 : t.first);
   const queues = state.areas.map((a) => inAreas.filter((t) => t.area === a && !state.cards[t.id]).sort((x, y) => rank(x) - rank(y)));
   const learned = state.areas.map((a) => inAreas.filter((t) => t.area === a && state.cards[t.id]).length);
-  // Words the learner picked come first, whatever their area.
-  const fresh = (state.picked ?? []).map((id) => terms.find((t) => t.id === id)).filter((t) => t && !state.cards[t.id]).slice(0, share).filter(fits);
   const waiting = terms.filter((t) => isDue(state.cards[t.id], now)).sort((a, b) => state.cards[a.id].due - state.cards[b.id].due);
+  // Words the learner picked come first, whatever their area.
+  const fresh = (state.picked ?? []).map((id) => terms.find((t) => t.id === id)).filter((t) => t && !state.cards[t.id]).slice(0, waiting.length > minutes ? Math.min(share, 1) : share).filter(fits);
   const stop = waiting.findIndex((t) => !fits(t)), due = stop < 0 ? waiting : waiting.slice(0, stop);
   queues.forEach((q, i) => { queues[i] = q.filter((t) => !fresh.includes(t)); });
   while (stop < 0 && fresh.length < share && queues.some((q) => q.length)) {
@@ -264,12 +269,14 @@ export function suggest(text, terms, field, taken = new Set()) {
 }
 /** Dictionary words that an AI listed, in a list, a table or as headings. Only the beginning of a line counts, because many terms are also everyday words. After a heading such as "Professional terms" only the rest counts, so "Scope:" in the prompt itself does not. */
 export function listed(text, terms) {
-  const names = new Map(terms.flatMap((t) => [t.term.replace(/ \([^)]*\)/, ""), ...t.aka].map((n) => [norm(n), t.id])));
+  const names = new Map(); for (const t of terms) for (const n of new Set([t.term.replace(/ \([^)]*\)/, ""), ...t.aka].map(norm))) names.set(n, [...(names.get(n) ?? []), t]);
   const find = (n) => names.get(norm(n)) ?? names.get(norm(n).replace(/s$/, "")), lines = text.split(/\r?\n/);
   const from = lines.findLastIndex((l) => l.length < 90 && /\b(terms|vocabulary|glossary)\b/i.test(l) && !/^\s*\|?\s*terms?\s*[|\t]/i.test(l));
   const read = (part) => [...new Set(part.flatMap((line) => {
     const row = line.replace(/^[\s>|#*•–-]*(?:\[[ x]\]\s*|\d+[.)]\s*)?[*_`"“‘]*/i, ""), name = row.match(/^(.{2,60}?)[*_`"”’]*\s*(?:[:|(\t→=]|\s[–—-]\s|–|—|$)/)?.[1] ?? "";
-    const ids = [name, ...name.split(/\s*[/,]\s*/)].map(find).filter(Boolean); return ids.slice(0, 1);
+    const same = [name, ...name.split(/\s*[/,]\s*/)].map(find).find(Boolean); if (!same) return [];
+    // Two words share a name, such as Cooldown in games and in sport: the meaning beside it decides.
+    return [(same.length > 1 && search(line, terms, 1, (t) => same.includes(t))[0] || same[0]).id];
   }))];
   const after = read(lines.slice(from + 1)); return after.length ? after : read(lines);
 }
@@ -303,6 +310,7 @@ export function merge(a, b) {
     ...last, track: main.track, minutes: main.minutes, areas: main.areas, cards,
     // A word that was taken off the list on the last device does not come back from the other one.
     picked: [...new Set([...last.picked, ...other.picked.filter((id) => !last.dropped.includes(id))])].filter((id) => !cards[id]),
+    off: Object.fromEntries([...Object.entries(other.off ?? {}), ...Object.entries(last.off ?? {})].sort((p, q) => Math.abs(p[1]) - Math.abs(q[1]))),
     notes: { ...other.notes, ...last.notes }, mine: { ...other.mine, ...last.mine }, fixed: [...new Set([...other.fixed, ...last.fixed])],
     log: [...log.values()].sort((p, q) => p.d - q.d),
     day: !x || !y ? x ?? y : x.start !== y.start ? (x.start > y.start ? x : y) : { start: x.start, count: Math.max(x.count, y.count), spent: Math.max(x.spent, y.spent) },
