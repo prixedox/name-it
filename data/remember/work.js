@@ -10,7 +10,7 @@ Search intent|Somebody who types "tap drips" wants a repair, not the history of 
 A/B test|Half the visitors see a green button, half an orange one.|Two lemonade recipes, A and B, poured to guests at random: which glasses come back empty?
 Objection handling|"Too expensive?" "It pays for itself in four months, here is the sum."|From court: "Objection!" And you answer.
 Headline|"Man bites dog", in big letters at the top of the front page.|The line at the head of the page.
-Outline|1. Problem, 2. What we tried, 3. What works, 4. Cost.|The outer line of a figure, before you colour it.
+Outline|1. Problem, 2. What we tried, 3. What works, 4. Cost.|The outer line of a figure, before you color it.
 Call-out quote|Large letters in the middle of a magazine page repeat the best sentence.|A market seller calls out the best offer, so that people passing by stop and come closer.
 Plain language|"Pay by Friday", instead of "the amount is to be remitted".|Plain like a plain wall: no ornaments.
 Jargon|"The patient has cephalalgia", meaning a headache.|Old French for the chatter of birds.
@@ -36,7 +36,7 @@ Repurposing|Sunday's roast is Monday's sandwich and Tuesday's soup.|An old ladde
 Press release|"The zoo announces the birth of a panda."|The palace door opens, and the same sheet of paper goes to all the waiting reporters.
 Microcopy|The text under the button says: "No card needed. Cancel any time."|In advertising, copy means the text. Micro: as small as the words on a button.
 Ghostwriting|A footballer's autobiography was written by a journalist you have never heard of.|The author is a ghost: working, but not seen.
-Readability score|A children's book gets grade 3, a law grade 18.|Like colours on a ski slope: blue for nearly everybody, black only for experts.
+Readability score|A children's book gets grade 3, a law grade 18.|Like colors on a ski slope: blue for nearly everybody, black only for experts.
 Pivot table|You drag "month" to the left and "city" to the top, and the sums appear.|You pivot, turn, the table to see another side.
 Outlier|In a class of ten-year-olds sits one basketball player of two metres.|One sheep that lies outside the flock.
 Median|Five people by height: it is the third one.|Latin for middle, like a road's median strip.

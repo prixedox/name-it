@@ -97,7 +97,7 @@ Metroidvania|Make a big connected map.|Players forget old doors. Mark them on th
 Idle game|Make a game that plays itself.|There must still be decisions, or nobody returns after two days.
 Playtest|Ask friends if they like it.|Watch what they do. Friends will say that it is great.
 Normal map|Make the rock more detailed.|The outline stays flat, so it does not work on edges seen from the side.
-PBR material|Make it look like real copper.|Do not paint shadows into the colour. Light comes from the engine.
+PBR material|Make it look like real copper.|Do not paint shadows into the color. Light comes from the engine.
 Roughness|Make it less shiny.|One value for the whole surface looks like plastic. Vary it.
 Light baking|Make the lights faster.|Baked light does not react to moving objects or to day and night.
 Fog|Hide the end of the map.|If it starts too near, the scene goes grey and flat.
@@ -106,7 +106,7 @@ Motion blur|Make it feel fast.|It makes some people sick. Always add a switch.
 Anti-aliasing|The edges look ugly.|Some methods blur the picture or leave ghosts behind moving things.
 Cel shading|Make it look like a cartoon.|Flat light alone is not enough. Textures and outlines must fit too.
 Pixel art|Make a retro mushroom.|AI tools often draw uneven pixels. Reduce to the real grid and check.
-Color palette|Use nice colours.|Check that enemies and background differ in brightness too, not only in colour.
+Color palette|Use nice colors.|Check that enemies and background differ in brightness too, not only in color.
 Sprite sheet|Put the pictures together.|Without gaps, a line of the next frame can shine through.
 Tileset|Draw a forest map.|Test edges and corners first. That is where seams appear.
 Particle system|Add some fire.|Big transparent particles over each other slow the game more than many tiny ones.
@@ -152,12 +152,12 @@ Font pairing|Choose nice fonts.|Two that are almost the same look like a mistake
 Font weight|Make it stand out.|If half of the page is bold, nothing is.
 Letter spacing|Make the title elegant.|Do not stretch normal lowercase text much. Very small text can take a little extra space.
 Line length|The article is hard to read.|Set it in characters, not in pixels, so it grows with the font.
-Hue|Change the colour a little.|Equal lightness numbers do not look equally light: yellow looks brighter than blue.
-Saturation|The colours are too much.|Lower it on large areas and keep it on small ones.
-Complementary colors|Use colours that fit together.|In equal amounts they fight. Let one lead.
-Neutral palette|Use some greys.|A slight tint of your main colour makes greys belong to the page.
-Gradient|Make the background less boring.|A purple to blue one is now a cliché of AI-made pages. Choose colours from your own brand.
-Dark mode|Make it black.|Do not only invert. Shadows vanish and strong colours glare.
+Hue|Change the color a little.|Equal lightness numbers do not look equally light: yellow looks brighter than blue.
+Saturation|The colors are too much.|Lower it on large areas and keep it on small ones.
+Complementary colors|Use colors that fit together.|In equal amounts they fight. Let one lead.
+Neutral palette|Use some greys.|A slight tint of your main color makes greys belong to the page.
+Gradient|Make the background less boring.|A purple to blue one is now a cliché of AI-made pages. Choose colors from your own brand.
+Dark mode|Make it black.|Do not only invert. Shadows vanish and strong colors glare.
 Border radius|Make it softer.|The inner corner must be smaller than the outer one, or it looks wrong.
 Skeuomorphism|Make it look real.|Details that look usable but do nothing mislead people.
 Glassmorphism|Make it look like Apple.|Text over a changing background can become unreadable.
@@ -167,7 +167,7 @@ Editorial layout|Make it look like a magazine.|It needs good photos and real tex
 Bento grid|Show our features nicely.|Tiles without real content are the usual AI look. Fill each with something true.
 Above the fold|Put everything on top.|Screens differ, so say the size. And people do scroll.
 Iconography|Add some icons.|Few are understood without a label.
-Visual weight|The page looks lopsided.|Colour and darkness weigh too, not only size.
+Visual weight|The page looks lopsided.|Color and darkness weigh too, not only size.
 Mood board|Give me some inspiration.|Write what to take from each picture, or everyone sees something else.
 Style guide|Keep it consistent.|Rules without examples are read differently by everyone.
 Props|Make the button reusable.|Ten switches on one button mean it should be two buttons.
@@ -302,16 +302,16 @@ Bokeh|Make the background pretty.|It needs small lights far behind the subject. 
 Backlighting|Make the light more dramatic.|The face goes dark. Say if you want that, or ask for some light from the front too.
 Softbox lighting|Make the product photo look professional.|Soft light hides texture. For leather or fabric, let it come from the side.
 Chiaroscuro|Make it dark and artistic.|Dark alone is not enough. Name the one light and what it touches.
-Blue hour|A town in the evening.|It is not night: the sky still has colour. Ask for lit windows, or it looks cold and empty.
-Overcast light|Make the light natural.|Without strong shadows the picture can look flat. Add mist, layers or one strong colour for depth.
+Blue hour|A town in the evening.|It is not night: the sky still has color. Ask for lit windows, or it looks cold and empty.
+Overcast light|Make the light natural.|Without strong shadows the picture can look flat. Add mist, layers or one strong color for depth.
 Volumetric light|Make the library magical.|Beams need dust, smoke or fog to be seen. Name it in the prompt.
 Macro shot|A close picture of a bee.|Only a thin slice can be sharp. Say which part it should be.
 Bird's-eye view|Show it from above.|From straight above you see the tops of heads, not faces. For faces, ask for a high angle instead.
 Dutch angle|Make it feel scary.|In every shot it stops meaning anything and only tires the eye.
 Isometric view|Draw a cute little bakery in 3D.|AI images often mix in normal perspective. Check that parallel edges stay parallel.
-Flat illustration|Draw a simple cyclist.|The generic version looks like every company website. Name colours and one odd detail.
+Flat illustration|Draw a simple cyclist.|The generic version looks like every company website. Name colors and one odd detail.
 Line art|Draw a plant for a tattoo.|Ask for one line thickness and no shading, or grey areas creep in.
-Monochrome|Make it stylish, without many colours.|It does not have to be black and white. Name the colour.
+Monochrome|Make it stylish, without many colors.|It does not have to be black and white. Name the color.
 Film grain|Make the photo look old.|It cannot rescue a picture that looks artificial for other reasons, such as plastic skin.
 Double exposure|Combine a woman and a forest.|It needs one clear outline. With two busy pictures you see neither.
 Composition|Make the picture look better.|"Good" says nothing. Say where the subject is and what stays empty.
@@ -352,7 +352,7 @@ Audio bus|Let the player change the volume.|Every new sound must be sent to the 
 Topology|The arm bends strangely.|Neat faces matter where the model bends. A stone that never moves does not need them.
 Retopology|The model is too heavy.|Automatic tools are often fine for props. A face that should talk needs planned loops around the eyes and mouth.
 Polygon count|Make the model faster.|It is often not the problem. Many materials or huge textures can cost more.
-Low poly|Make a simple fox.|Few faces need a strong outline and good colours, or it only looks unfinished.
+Low poly|Make a simple fox.|Few faces need a strong outline and good colors, or it only looks unfinished.
 UV unwrapping|Put a texture on the crate.|Each seam can show. Hide them on edges and at the back.
 Rigging|Make the robot move.|Fix the shape first. Later changes to the model can break the whole setup.
 Skinning|The shoulder looks broken when it moves.|Test in extreme poses. At rest everything looks fine.
@@ -419,7 +419,7 @@ Pity timer|Players complain about bad luck.|If random drops are sold for money, 
 Power creep|Make the new cards exciting.|Only weakening new things is not the way. Give them other strengths, not bigger ones.
 Diegetic UI|Remove the ugly bars from the screen.|Beautiful but slow to read. In a fast fight, the player needs numbers at once.
 Soft lock|Can the player get stuck?|Test with a player who does silly things: sells the key, saves in a bad place.
-Albedo|Make the colour of the stone.|A photo of a wall already has light in it. Remove it first.
+Albedo|Make the color of the stone.|A photo of a wall already has light in it. Remove it first.
 Shadow acne|There are strange stripes on the floor.|Too much correction, and the shadow floats away from the object.
 Chromatic aberration|Make the poison effect trippy.|Used all the time, it only looks like a bad lens and tires the eyes.
 Tone mapping|The sky is all white.|It cannot fix lights that are set wrong. Check their strength first.
@@ -437,7 +437,7 @@ Service worker|Make it work without internet.|A mistake here can keep people on 
 Tree shaking|The library makes the site too big.|It works only with modern import and export, and not when files do something on loading.
 Largest Contentful Paint|The page feels slow at the start.|Do not load the main image lazily. That makes it worse.
 Error boundary|One error breaks the whole page.|In React it does not catch errors in click handlers or in delayed code.
-Web component|Make it work on any site.|Page styles stay out only if you use Shadow DOM. Even then font and text colour are inherited, so test it on a page with different styles.
+Web component|Make it work on any site.|Page styles stay out only if you use Shadow DOM. Even then font and text color are inherited, so test it on a page with different styles.
 Offline-first|It should work in the warehouse too.|The hard part is not saving. It is two people changing the same thing.
 Background sync|Send the photos later.|The phone decides when it runs. Do not promise a time.
 Conflict resolution|Two people changed the same thing.|"The last one wins" quietly throws away somebody's work.
@@ -546,7 +546,7 @@ Dashboard|Show me all our numbers.|Twenty charts mean that nobody looks. Which d
 Bar chart|Compare our shops.|If it does not start at zero, it lies.
 Line chart|Show how it changes.|It is for time. Joining shops or cities with a line makes no sense.
 Scatter plot|Do visits and sales belong together?|With thousands of points you see one spot. Make them transparent.
-Heatmap|When do people order?|Red and green are the same for some readers. Use one colour, light to dark.
+Heatmap|When do people order?|Red and green are the same for some readers. Use one color, light to dark.
 Causal inference|Did the new price work?|Every method rests on something you must believe. Ask what that is.
 Grain|The totals are too high.|If one order has three item rows, joining them repeats the order total three times. Add up before you join.
 Roadmap|What are we going to do?|An exact date in it becomes a promise, even if you did not mean it.
@@ -562,7 +562,7 @@ Customer interview|Ask people if they would buy it.|People are polite about the 
 Jobs to be done|What do customers want?|"They want an app" is not a job. Ask what they would do without it.
 Pain point|What is wrong with our service?|The loudest complaint is not always the most common one.
 Customer journey|Improve the customer experience.|Drawn in the office, it shows how you wish it were. Check it with real customers.
-Wireframe|Design the booking screen.|If it already has colours, people talk about colours.
+Wireframe|Design the booking screen.|If it already has colors, people talk about colors.
 Prototype|Build the first version.|It is made to be thrown away. Do not let it slip into real use.
 Usability test|Do people like the design?|Do not help and do not explain. Silence is the hardest part.
 Business model|How do we make money?|"Advertising" works only with very many visitors.
@@ -858,10 +858,10 @@ Task lighting|Make the kitchen brighter so I can cook.|Light from behind you mak
 Dimmer|Make the light softer in the evening.|Not every LED bulb works with it. A wrong bulb flickers or hums, so check the package.
 Load-bearing wall|Can I remove this wall?|Never judge it only from a photo or an AI answer. A structural engineer must check it, and usually a permit is needed.
 Drywall|What do I need for a new wall?|A heavy shelf pulls a normal screw out. Use hollow wall anchors or screw into a stud.
-Grout|What colour goes between the bathroom tiles?|Grout is not waterproof: wet areas need a sealing layer behind the tiles. In corners and around the bath use flexible silicone.
+Grout|What color goes between the bathroom tiles?|Grout is not waterproof: wet areas need a sealing layer behind the tiles. In corners and around the bath use flexible silicone.
 Baseboard|Make the edge of the floor look finished.|Measure the walls and add about 10 percent for cuts in the corners.
-Primer|How do I paint over a dark colour?|It is not the final colour. Match it to the surface: bare plaster, metal and glossy tiles need different kinds.
-Accent wall|Add some colour to the bedroom.|Choose the wall you look at first, often behind the bed or sofa. Two or three such walls cancel each other out.
+Primer|How do I paint over a dark color?|It is not the final color. Match it to the surface: bare plaster, metal and glossy tiles need different kinds.
+Accent wall|Add some color to the bedroom.|Choose the wall you look at first, often behind the bed or sofa. Two or three such walls cancel each other out.
 Kitchen island|Put more worktop in the kitchen.|It needs about 1 m of free floor on every side. In a narrow kitchen it only blocks the way.
 Built-in furniture|Find me some storage for the attic.|You cannot take it with you when you move. Measure in three places, because old walls are rarely straight.
 Backsplash|What should I put on the kitchen wall?|Behind a gas flame the material must take heat. Many plastic panels do not.
@@ -874,12 +874,12 @@ Work triangle|Make cooking in this kitchen easier.|It fits one cook. For two coo
 Veneer|Is this table real wood?|You can sand it only very gently, because the wood layer is often thinner than 1 mm.
 MDF|What cheap board can I use for shelves?|Water makes it swell for good. Its fine dust is harmful: use dust extraction and a well fitted FFP3 mask when you cut it.
 Paint sheen|Which paint should I buy for the hallway?|More shine is easier to wash but shows every bump in the wall.
-60-30-10 rule|Pick colours that go together.|It is a starting point, not a law. Nobody measures the area exactly.
+60-30-10 rule|Pick colors that go together.|It is a starting point, not a law. Nobody measures the area exactly.
 Mid-century modern|Make it look retro but classy.|Do not buy everything in this style. One or two pieces are enough, or the room looks like a film set.
 Scandinavian style|Make the bedroom light and cosy.|White walls alone look like a hospital. The warmth comes from wood, wool and several small lamps.
 Punch list|Tell the builders what is still wrong.|Write it during the visit, with photos, and have both sides sign it. Pay the last part after everything is fixed.
 Rough-in|What should I check before they close the walls?|After tiling, moving a socket means breaking the wall. A qualified electrician must plan bathroom sockets and check the cables before the walls are closed.
-Color rendering index|Find a lamp that shows colours well.|It says nothing about warm or cool light. A bulb of 80 is fine for a hallway, but choose 90 or more where colours matter.
+Color rendering index|Find a lamp that shows colors well.|It says nothing about warm or cool light. A bulb of 80 is fine for a hallway, but choose 90 or more where colors matter.
 Thermal bridge|Why is one corner of my flat cold?|Painting over the mould does not help. The cold spot stays and the water comes back.
 Wainscoting|Make the hallway look more classic.|About a third of the wall height looks right. Exactly half cuts the room in two.
 Sets and reps|Give me a workout.|3 x 10 and 10 x 3 are both 30 lifts, but they train differently: few with heavy weight, many with light weight.
@@ -917,7 +917,7 @@ Aperture|Take the portrait with a professional camera.|The numbers go backwards:
 Shutter speed|Make the action photo sharp.|A short time needs a lot of light. In a dark hall the photo gets dark or noisy.
 Time-lapse|Show the city from day to night quickly.|The camera must not move, and the light must not jump between photos. Use a tripod and fixed settings.
 Vector graphic|Make a logo I can use everywhere.|Photos do not work this way. An AI image in the "vector look" is usually still made of pixels.
-White balance|Fix the yellow colour in the photo.|A sunset should stay orange. Do not correct a colour that belongs to the mood.
+White balance|Fix the yellow color in the photo.|A sunset should stay orange. Do not correct a color that belongs to the mood.
 Three-point lighting|Light the interview professionally.|If all three lamps are equally bright, the face looks flat.
 High-key lighting|Make the photo bright and friendly.|Bright does not mean burnt out. The skin and the product still need visible detail.
 Tracking shot|Film the person walking.|A camera that only turns on a tripod is a pan. Here the whole camera must travel.
@@ -925,7 +925,7 @@ Over-the-shoulder shot|Show two people talking.|Stay on the same side of both pe
 Image-to-image|Make my drawing look better.|The strength decides everything: low changes almost nothing, high forgets your picture. Some tools count the other way: high keeps more of your picture.
 Rack focus|First show the ring and then the couple.|It works only when the sharp area is thin, so use a wide open lens and enough distance between the two things.
 Tilt-shift|Make the city look small and cute.|It works from above, with small people and cars. At eye level it only looks like a mistake.
-Crosshair|Show me where I am shooting|One colour gets lost on some backgrounds. Add a thin dark outline.
+Crosshair|Show me where I am shooting|One color gets lost on some backgrounds. Add a thin dark outline.
 Collision detection|The player walks through walls, fix it|A very fast object can jump over a thin wall between two frames. Use continuous checks for bullets.
 Frame rate|Make the game run smoother|A high average can hide short stops. Look at the slowest frames too.
 Parry|Let me stop attacks if I am quick|If the window is too short, players ignore it and only dodge. Test it with new players.
@@ -972,7 +972,7 @@ Concept art|Show me what the castle could look like|A beautiful picture may be i
 Lens flare|Make the sun look dazzling|The human eye does not see it like this. In a first-person game, use little of it.
 Ray tracing|Make the reflections real|It costs a lot of time per frame. Offer a switch and a cheaper fallback.
 Directional light|Light the whole outdoor scene|Moving it changes nothing. Only its rotation matters.
-Alpha channel|Remove the white box around my logo|JPG cannot store it, so the see-through parts become a solid colour.
+Alpha channel|Remove the white box around my logo|JPG cannot store it, so the see-through parts become a solid color.
 Emissive material|Make the sign glow in the dark|In many engines it does not light the things around it. Add a lamp or bake the light.
 Orthographic projection|Turn off the perspective|You cannot see how far a thing is. Show depth with shadows or overlap.
 Screen tearing|The picture breaks when I turn around|The usual cure, waiting for the monitor, can add a little delay to the controls.
@@ -1392,7 +1392,7 @@ Spawn point|They appear in the wrong place.|Check that the place is free first. 
 Behavior tree|Make the enemies smarter.|Start with three branches. A tree with fifty is as hard to understand as the code it replaced.
 Gravity scale|The jump feels floaty, fix it.|Change it only while the character falls. A higher value all the time also makes the jump lower.
 Save point|Do not make players start again.|Never save in the middle of a fall or a fight. The player would load a lost position again and again.
-Atmospheric perspective|Give the landscape more depth.|It fades colour and contrast, not sharpness. A blurred background is depth of field.
+Atmospheric perspective|Give the landscape more depth.|It fades color and contrast, not sharpness. A blurred background is depth of field.
 Background removal|Only the cup, please.|Hair, glass and thin handles get rough edges. Zoom in on them before you use the picture.
 Expand and contract|Rename the column safely.|Many teams never do the last step. Plan a date for removing the old column.
 Distributed lock|Run the job only once.|A server can die with the lock in its hand. Give every lock a time limit.

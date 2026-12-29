@@ -5,12 +5,12 @@ const G = "games", W = "web-and-apps", E = "engineering", J = "other-jobs", H = 
 export const VAGUE = [
 ["better|improve|improved|nicer|nice|good|great|cool|awesome|amazing", "Better in what way, and how would a stranger notice?", ["prompting/acceptance-criteria", "prompting/reference", "prompting/success-check"], {
   email: ["What should the reader feel, and what should they do next?", ["writing/tone-of-voice", "sales/active-listening", "sales/service-recovery", "ui/call-to-action"]],
-  button: ["Is it the shape, the colour or what happens when you press it?", ["look/border-radius", "look/accent-colour", "ui/hover-state", "look/micro-interaction"]],
+  button: ["Is it the shape, the color or what happens when you press it?", ["look/border-radius", "look/accent-colour", "ui/hover-state", "look/micro-interaction"]],
   fight: ["What does the player decide in the fight, and what do they feel when they hit?", ["design/telegraphing", "feel/hitstop", "design/pacing", "design/counterplay"]],
   feel: ["Which moment exactly: the press, the movement or the hit?", ["feel/hitstop", "feel/screen-shake", "feel/anticipation", "feel/follow-through"]],
-  interior: ["Is it the light, the colours or where the furniture stands?", ["interior/ambient-lighting", "interior/60-30-10-rule", "interior/zoning", "look/mood-board"]],
+  interior: ["Is it the light, the colors or where the furniture stands?", ["interior/ambient-lighting", "interior/60-30-10-rule", "interior/zoning", "look/mood-board"]],
   writing: ["For whom, and what should they do after reading?", ["writing/target-audience", "writing/tone-of-voice", "writing/copy-editing"]],
-  image: ["Is it the light, the colours or the place of things in the picture?", ["image/composition", "image/key-light", "image/color-grading", "image/style-reference"]],
+  image: ["Is it the light, the colors or the place of things in the picture?", ["image/composition", "image/key-light", "image/color-grading", "image/style-reference"]],
   sound: ["Which part: the volume, the tone or the melody?", ["sound/mixing", "sound/equalization", "sound/instrumentation"]],
   story: ["What does the character want, and what can they lose?", ["story/stakes", "story/conflict", "story/character-arc"]],
   office: ["Which decision should the reader make, and what can go?", ["writing/executive-summary", "writing/outline", "prompting/acceptance-criteria"]],
@@ -20,7 +20,7 @@ export const VAGUE = [
 ["modern|sleek|stylish|fancy|beautiful|pretty|professional", "Which example looks or sounds like that? What exactly should be copied from it?", ["prompting/reference", "look/style-guide"], {
   [W]: ["Which site or app looks like that? What exactly should be copied from it?", ["prompting/reference", "look/type-scale", "look/white-space", "look/accent-colour"]],
   [G]: ["Which game looks like that? What exactly should be copied from it?", ["visuals/art-direction", "visuals/color-palette", "visuals/silhouette", "prompting/reference"]],
-  image: ["Which picture looks like that? What exactly should be copied from it?", ["image/style-reference", "image/color-grading", "image/key-light", "image/composition"]],
+  image: ["Which picture looks like that? What exactly should be copied from it?", ["image/style-reference", "image/composition", "image/negative-space", "look/mood-board"]],
   writing: ["Which text sounds like that? Paste two sentences of it.", ["writing/tone-of-voice", "writing/target-audience", "prompting/few-shot-examples"]],
   email: ["How should it sound to the reader? Paste one mail that sounds right.", ["writing/tone-of-voice", "writing/subject-line", "prompting/few-shot-examples"]],
   sound: ["Which recording sounds like that, and what in it do you like?", ["sound/mastering", "sound/mixing", "sound/instrumentation"]],
@@ -39,6 +39,15 @@ export const VAGUE = [
 ["bouncy|juicy|satisfying|punchy|weight|heavier|impact", "Which one action should feel that way?", ["prompting/reference", "prompting/acceptance-criteria"], {
   [G]: ["Which one action should feel that way?", ["feel/hitstop", "feel/screen-shake", "feel/squash-and-stretch", "feel/juice", "feel/gravity-scale", "feel/variable-jump-height"]],
   [W]: ["Which one tap or movement should feel that way?", ["look/spring-animation", "look/micro-interaction", "feel/haptics"]] }],
+["dumb|stupid|brainless", "What does it do now, and what should a clever one do instead?", ["prompting/success-check", "prompting/few-shot-examples"], {
+  [G]: ["What should an enemy notice, and how should it react?", ["design/behavior-tree", "design/telegraphing", "design/pathfinding"]] }],
+["weak|weaker|no (?:power|punch)", "Compared to what, and how should people notice the strength?", ["prompting/reference", "prompting/success-check"], {
+  [G]: ["What should the player see, hear and feel at the moment of the hit?", ["feel/hitstop", "feel/screen-shake", "feel/knockback"]] }],
+["(?:less )?fake|artificial|plastic", "Which part gives it away: skin, light, hands or background?", ["prompting/reference"], {
+  image: ["Which part gives it away: skin, light, hands or background?", ["image/photorealism", "image/film-grain", "image/negative-prompt"]],
+  [G]: ["Which part gives it away: light, movement or surfaces?", ["visuals/global-illumination", "visuals/art-direction"]] }],
+["(?:keeps?|always|still) (?:forget(?:s|ting)?|ignor(?:es?|ing))", "What exactly does it forget, and after how long?", ["prompting/context", "prompting/constraint"], {
+  ai: ["What exactly does it forget, and after how long: in one chat, or in every new one?", ["agents/claude-md", "agents/context-window", "agents/compaction"]] }],
 ["fun|funnier|exciting|addictive|engaging|interesting|boring", "Who is it for, and what should they do or feel at the end?", ["writing/target-audience", "prompting/acceptance-criteria"], {
   [G]: ["What does the player do again and again, and what do they decide?", ["design/core-loop", "design/risk-and-reward", "design/meaningful-choice", "design/pacing"]],
   writing: ["Who reads it, and what is the first thing that should catch them?", ["writing/hook-writing", "writing/target-audience", "writing/headline", "writing/tone-of-voice"]],
@@ -90,13 +99,13 @@ export const VAGUE = [
   sound: ["Which sounds, how loud, and what comes after the silence?", ["sound/ambience", "sound/stinger", "sound/reverb"]],
   story: ["What does the reader know that the hero does not?", ["story/foreshadowing", "story/dramatic-irony", "story/stakes"]],
   image: ["Where does the light come from, and what stays hidden?", ["image/key-light", "image/chiaroscuro", "image/color-grading", "image/composition"]] }],
-["warmer|colder|darker|brighter|too dark|too bright|gloomy", "Is it the light or the colours, and how much?", ["prompting/reference"], {
+["warmer|colder|darker|brighter|too dark|too bright|gloomy", "Is it the light or the colors, and how much?", ["prompting/reference"], {
   interior: ["Is it the lamps, the walls or the daylight?", ["interior/color-temperature", "interior/ambient-lighting", "interior/dimmer", "interior/accent-wall"]],
-  image: ["Where does the light come from, and which colours should win?", ["image/color-grading", "image/key-light", "image/golden-hour"]],
+  image: ["Where does the light come from, and which colors should win?", ["image/color-grading", "image/key-light", "image/golden-hour"]],
   sound: ["Is it the key, the instruments or the high tones?", ["sound/major-and-minor", "sound/instrumentation", "sound/equalization", "sound/low-pass-filter"]],
   story: ["What bad thing happens, and how does the reader feel after it?", ["story/stakes", "story/conflict", "story/theme"]],
-  [G]: ["Is it the light, the colours or the fog?", ["visuals/color-palette", "visuals/tone-mapping", "visuals/global-illumination"]],
-  [W]: ["Which colours, and can people still read the text?", ["look/dark-mode", "look/saturation", "look/contrast-ratio"]] }],
+  [G]: ["Is it the light, the colors or the fog?", ["visuals/color-palette", "visuals/tone-mapping", "visuals/global-illumination"]],
+  [W]: ["Which colors, and can people still read the text?", ["look/dark-mode", "look/saturation", "look/contrast-ratio"]] }],
 ["friendly|polite|warm|formal|human|natural|sound like ai|sounds like ai|like a robot", "Can you paste two samples that sound right?", ["writing/tone-of-voice", "prompting/few-shot-examples"]],
 ["fix it|make it work|doesn't work|does not work|not working|broken|bug|works on my computer", "What did you do, what did you expect, and what happened?", ["quality/reproduction-steps", "quality/root-cause", "quality/regression-test"], {
   [J]: ["What exactly is broken, since when, and what should happen now?", ["prompting/context", "sales/service-recovery", "sales/de-escalation"]],
@@ -130,7 +139,7 @@ export const VAGUE = [
   [G]: ["At which place do players get angry, and what do they lose there?", ["design/difficulty-spike", "design/fail-state", "design/quality-of-life-improvement", "design/playtest"]],
   [W]: ["At which step, and what does the person want to do there?", ["product/pain-point", "product/usability-test", "ui/progressive-disclosure"]] }],
 ["weird|strange|ugly|odd|awful|terrible|looks off|feels off|looks wrong", "What do you see, and what should it look like instead?", ["prompting/reference"], {
-  [W]: ["What do you see: wrong places, sizes or colours?", ["look/alignment", "look/white-space", "look/complementary-colors", "look/font-pairing"]],
+  [W]: ["What do you see: wrong places, sizes or colors?", ["look/alignment", "look/white-space", "look/complementary-colors", "look/font-pairing"]],
   [G]: ["What do you see: the shape, the light or the movement?", ["visuals/art-direction", "visuals/color-palette", "feel/easing", "visuals/z-fighting"]],
   image: ["Which part is wrong, and what should it look like?", ["image/negative-prompt", "image/inpainting", "image/style-reference"]],
   story: ["Which scene, and what does not make sense in it?", ["story/plot-hole", "story/exposition", "story/point-of-view"]],
@@ -156,7 +165,7 @@ export const VAGUE = [
 ["basics|the basics|basic knowledge|basic understanding|fundamentals", "What should the person be able to do afterwards, and what do they know already?", ["teaching/learning-objective", "teaching/prior-knowledge", "teaching/curriculum"]],
 ["tasty|tastier|delicious|yummy|flavorful|flavourful", "Which taste should be stronger: salty, sour, sweet, bitter or savoury? Which dish do you like?", ["cooking/flavor-profile", "cooking/seasoning", "cooking/caramelization"]],
 ["until it's done|until it is done|until it's ready|until it is ready|until ready|when it's ready|when it is ready", "Which sign or measurement shows that it is ready?", ["agents/stop-condition", "product/definition-of-done"], { cooking: ["Which sign or temperature shows that it is ready?", ["cooking/internal-temperature", "cooking/resting"]] }],
-["cozy|cosy|cozier|cosier|homely|inviting|welcoming", "What makes it feel that way: light, colour, material or words?", ["look/mood-board", "prompting/reference"], { interior: ["What makes it feel that way: light, colour, material or the way the furniture stands?", ["interior/ambient-lighting", "interior/color-temperature", "interior/dimmer", "look/mood-board"]] }],
+["cozy|cosy|cozier|cosier|homely|inviting|welcoming", "What makes it feel that way: light, color, material or words?", ["look/mood-board", "prompting/reference"], { interior: ["What makes it feel that way: light, color, material or the way the furniture stands?", ["interior/ambient-lighting", "interior/color-temperature", "interior/dimmer", "look/mood-board"]] }],
 ["spacious|roomy|airy|cramped|cluttered|crowded|too much on", "What is there too much of, and what is the one important thing?", ["ui/visual-hierarchy"], {
   interior: ["Where exactly is there too little space, and how many centimetres do you need there?", ["interior/clearance-room", "interior/traffic-flow", "interior/floor-plan"]],
   [W]: ["What is there too much of, and what is the one important thing?", ["look/white-space", "ui/visual-hierarchy", "look/information-density", "ui/progressive-disclosure"]],
@@ -188,7 +197,7 @@ export const VAGUE = [
 ["asap|as soon as possible|soon|urgent|urgently|when you can", "By which day and hour, and what can be left out to make it?", ["product/milestone", "product/prioritization", "product/mvp"]],
 ["latest|up to date|up-to-date|newest", "From which date, and which source should be checked?", ["prompting/knowledge-cutoff", "prompting/grounding", "prompting/fact-checking"]],
 ["blurry|blurred|blurry background", "What must stay sharp, and how soft is the rest?", ["image/depth-of-field", "image/bokeh", "image/aperture"]],
-["old movie|old film|old photo|vintage|film noir", "Which years, black and white or colour, and how much damage in the picture?", ["image/film-grain", "image/monochrome", "image/chiaroscuro", "image/style-reference"]],
+["old movie|old film|old photo|vintage|film noir", "Which years, black and white or color, and how much damage in the picture?", ["image/film-grain", "image/monochrome", "image/chiaroscuro", "image/style-reference"]],
 ];
 
 /** Requests without a vague word that still leave the most important thing open: [verb, question, words]. Asked only when nothing vague was found and the prompt sets no limit. */

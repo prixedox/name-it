@@ -122,10 +122,10 @@ Idle game|It plays on without you.|The bakery earns coins even while the phone l
 
 Bloom|A glow around bright things.|The neon sign should shine into the dark around it.
 Ambient occlusion|Soft dark in corners and cracks.|Where the wall meets the floor, it should be a little darker.
-Global illumination|Light that bounces and carries colour.|The red carpet should make the white wall slightly pink.
+Global illumination|Light that bounces and carries color.|The red carpet should make the white wall slightly pink.
 Rim light|A bright edge from behind.|The dark hero is lost in the dark cave. Draw a thin shining outline around him.
 
-Albedo|The pure colour.|Paint only the colour of the bricks, without any light or shadow.
+Albedo|The pure color.|Paint only the color of the bricks, without any light or shadow.
 Normal map|Fake bumps for the light.|The flat wall should catch the light as if it had grooves, without more geometry.
 Roughness|How blurred the reflections are.|The same metal should be a mirror in one place and matt in another.
 

@@ -28,7 +28,7 @@ Bulk action|2|You want to mark thirty rows and archive them all together.|One ac
 Drag and drop|1|You move the card to another column with the mouse.|Moving items by dragging them.|Add drag and drop between columns, with a visible drop place and a keyboard alternative.|drag-and-drop
 Focus state|2|When moving by Tab, you do not see where you are.|How an element looks when selected by keyboard.|Add a visible focus state to all controls: 3 px outline, contrast 3:1, never removed.|focus ring,focus indicator
 Disabled state|2|The button is grey, and nobody knows why.|How an unavailable control looks.|Give Submit a clear disabled state while the form is sending, and show a text that says why it cannot be clicked.|inactive state|disabled button
-Hover state|1|The row changes colour slightly under the mouse.|How an element looks under the pointer.|Add a subtle hover state to rows, only on devices with a mouse.|hover effect
+Hover state|1|The row changes color slightly under the mouse.|How an element looks under the pointer.|Add a subtle hover state to rows, only on devices with a mouse.|hover effect
 Touch target|2|On the phone, people hit the wrong icon.|The area that reacts to a finger.|Make each touch target at least 44x44 px, with 8 px between them, even if the icon stays small.|tap target,hit area
 `,
 look: `
@@ -43,25 +43,25 @@ Letter spacing|2|Text in capitals looks squeezed.|The gap between letters in a t
 Kerning|3|In the word AVA, the gaps look uneven.|Adjusting the space between two letters.|Fix the kerning in the logo between A and V by eye, and export it as outlines.|
 Line length|2|A line runs across the whole wide screen, and you get lost.|The number of characters in a line.|Limit line length to 60-70 characters in articles, whatever the screen width.|measure,line width
 Widow|3|One lonely word remains on the last line.|A single word left on the last line. In print, also a last line alone at the top of a page.|Remove the widow in headings, the single word alone on the last line, with balanced wrapping and not with manual breaks.|widows|orphan,widows and orphans
-Hue|1|You want the same darkness, but blue instead of green.|The position of a colour on the colour wheel.|Shift the hue from green to blue, and keep saturation and lightness the same.|
-Saturation|1|The colours scream, and you want them calmer.|How strong or grey a colour is.|Lower the saturation of large areas to 20%, and keep the button strong.|
-Complementary colors|2|Orange stands out most on blue.|Colours opposite on the wheel.|Use complementary colors: deep blue base, and orange only for the main button.|complementary colours
+Hue|1|You want the same darkness, but blue instead of green.|The position of a color on the color wheel.|Shift the hue from green to blue, and keep saturation and lightness the same.|
+Saturation|1|The colors scream, and you want them calmer.|How strong or grey a color is.|Lower the saturation of large areas to 20%, and keep the button strong.|
+Complementary colors|2|Orange stands out most on blue.|Colors opposite on the wheel.|Use complementary colors: deep blue base, and orange only for the main button.|complementary colors
 Neutral palette|2|You need several greys that fit your blue.|Greys and near-greys used as the base.|Create a neutral palette of 9 steps with a slight blue tint, and say what each is for.|neutrals,gray scale
-Gradient|1|One colour slowly turns into another.|A smooth change between colours.|Replace the purple gradient with one flat colour. Keep a subtle one only on the photo edge.|
+Gradient|1|One color slowly turns into another.|A smooth change between colors.|Replace the purple gradient with one flat color. Keep a subtle one only on the photo edge.|
 Dark mode|1|In the evening the white page hurts your eyes.|A dark version of the interface.|Add dark mode: dark grey instead of black, softer text, lighter surfaces for higher layers.|dark theme
 Border radius|1|You want corners slightly rounded, not like a pill.|How rounded corners are.|Use a border radius of 4 px for fields, 8 px for cards, and none for tables.|rounded corners,corner radius
 Skeuomorphism|2|The calculator looks like a real one, with plastic buttons.|Digital things that imitate real objects.|Use skeuomorphism only for the synth knobs, and keep the menus plain.|skeuomorphic
-Glassmorphism|2|Panels are half transparent, and the colourful background behind them is blurred.|A frosted-glass look with blur.|Use glassmorphism only on the player bar, blur 20 px, and keep text contrast at 4.5:1.|frosted glass
+Glassmorphism|2|Panels are half transparent, and the colorful background behind them is blurred.|A frosted-glass look with blur.|Use glassmorphism only on the player bar, blur 20 px, and keep text contrast at 4.5:1.|frosted glass
 Brutalism|2|A raw page with thick borders, basic fonts and no decoration.|A raw, deliberately rough style.|Design the festival page in brutalism: system font, black borders, one yellow, visible grid.|brutalist|neobrutalism
-Minimalism|1|Only what is necessary, and nothing more.|A style reduced to the essentials.|Minimalism here means: one font, 2 colours, no icons, no boxes. Structure only through spacing.|minimalist
+Minimalism|1|Only what is necessary, and nothing more.|A style reduced to the essentials.|Minimalism here means: one font, 2 colors, no icons, no boxes. Structure only through spacing.|minimalist
 Editorial layout|2|You want the page to look like a well-made magazine.|A layout inspired by magazines.|Use an editorial layout: large serif title, narrow text column, one full-width photo, small captions.|magazine layout
 Bento grid|2|Boxes of different sizes fit together like a lunch box.|A layout of different sized tiles.|Lay out 6 features as a bento grid, with the largest tile for the main one. One column on phones.|bento
 Above the fold|1|You want the price visible without scrolling.|What is visible before scrolling.|Put name, price and Buy above the fold at 390x700. Move the story below.|
 Iconography|2|Some icons are filled, others thin, and they do not match.|The style and system of icons.|Unify the iconography: one set, 24 px, 1.5 px line, and a text label for less known ones.|icon style|icon set
 Baseline alignment|3|The small unit next to the big number sits too high.|Texts of different size sharing one bottom line.|Use baseline alignment for the price and its unit, not centring.|baseline
 Visual weight|2|The left side feels heavier than the right.|How strongly an element attracts the eye.|Balance the visual weight: smaller photo on the left, or a darker block on the right.||visual balance
-Mood board|1|Before designing, you collect pictures of the feeling you want.|A collection of images that set a direction.|Describe a mood board for a quiet tea brand: 8 images, 5 colours, 2 fonts, 3 things to avoid.|moodboard
-Style guide|2|Three people design, each differently, so you want one document with the rules and examples.|Written rules for how things look and read.|Write a one-page style guide from this site: colours, type, spacing, buttons, with a do and a don't.|brand guidelines|design system
+Mood board|1|Before designing, you collect pictures of the feeling you want.|A collection of images that set a direction.|Describe a mood board for a quiet tea brand: 8 images, 5 colors, 2 fonts, 3 things to avoid.|moodboard
+Style guide|2|Three people design, each differently, so you want one document with the rules and examples.|Written rules for how things look and read.|Write a one-page style guide from this site: colors, type, spacing, buttons, with a do and a don't.|brand guidelines|design system
 `,
 frontend: `
 Props|1|The same button should have different text each time it is used.|Inputs passed into a component.|Give the button 3 props: label, variant and onClick. Do not add more until needed.|properties
@@ -117,7 +117,7 @@ Beta testing|1|Twenty people should try it before the public release.|Trying an 
 Crash report|1|The app closes by itself, and you need to know where.|Data about where and why an app failed.|Read this crash report, find the first line from our code, and give the likely cause.|crash log,crash reporting
 Battery drain|2|People complain that the phone is empty by noon.|Using too much energy.|Find the cause of the battery drain: location, timers, network. Measure one hour in the background.|power consumption
 Biometric login|2|You sign in with a finger or a face.|Sign-in by fingerprint or face.|Add biometric login as an option after the first sign-in, with the PIN as a backup.|biometrics,biometric authentication|face id,fingerprint login
-Adaptive icon|3|The app picture is cut badly on some Android phones.|An Android icon in layers that fits different shapes.|Prepare an adaptive icon: 108x108 dp layers, logo inside the central 66x66 dp, solid background, one-colour variant.||app icon
+Adaptive icon|3|The app picture is cut badly on some Android phones.|An Android icon in layers that fits different shapes.|Prepare an adaptive icon: 108x108 dp layers, logo inside the central 66x66 dp, solid background, one-color variant.||app icon
 Universal link|3|An ordinary web address in an email should open the installed app, or the website if the app is missing.|A web address that opens the installed app. Android calls it an app link.|Set up a universal link for /order/*: the same web address opens our app, or the website when the app is missing.|app link,app links,universal links
 Staged rollout|2|The update goes first to one percent of users.|Releasing an update gradually.|Use a staged rollout on Google Play: 1%, 10%, 50%, 100%, a day each. Stop if crashes rise above 0.5%.|phased release,gradual rollout
 `,

@@ -1159,7 +1159,7 @@ analysis/dashboard|Our cafe owner opens six reports every morning, put the key f
 analysis/bar-chart|Show which of our eight ice cream flavours sold most, so the ranking is clear.|I want a picture of how many medals each country won, side by side.
 analysis/line-chart|Draw how my baby's weight went up from week to week.|Put the daily price of petrol since January in a picture for my article.
 analysis/scatter-plot|I have the height and shoe size of 200 people, draw every person as a dot.|Show the size and price of each flat in one picture so I see any pattern.
-analysis/heatmap|Colour a week of hours to show when our swimming pool is most crowded.|Show which parts of our web page people click most by using warm and cold colours.
+analysis/heatmap|Color a week of hours to show when our swimming pool is most crowded.|Show which parts of our web page people click most by using warm and cold colors.
 analysis/causal-inference|Pupils with tutors get better grades, find out if the tutors are really the reason.|The city lowered the speed limit and accidents fell, prove that the limit did it.
 analysis/grain|Each line in this sales file could be an order, a product or a day.|After I joined orders with their items, every delivery fee was counted several times.
 analysis/mean|Add up my ten bowling scores and tell me what I get per game.|Our class read 184 books and has 23 pupils, give me one figure for each child.
@@ -1201,7 +1201,7 @@ product/customer-interview|I will meet five cafe owners to learn how they order 
 product/jobs-to-be-done|People buy our drill, but they really just want a shelf on the wall.|Commuters buy our milkshake at 8 in the morning, find out what it does for them.
 product/pain-point|Find out what annoys truck drivers most when they park at night.|Read these 200 reviews of our washing machine and list what drives owners crazy.
 product/customer-journey|Follow a guest from the first Google search to checkout and show where our hotel fails.|A patient sees our ad, calls, visits, gets a bill, so show all those moments together.
-product/wireframe|Draw only boxes and lines for our pet adoption app, no colours or pictures yet.|The client argues about fonts, but first we must agree what goes where on the page.
+product/wireframe|Draw only boxes and lines for our pet adoption app, no colors or pictures yet.|The client argues about fonts, but first we must agree what goes where on the page.
 product/prototype|Make something clickable for our museum guide app so that visitors can try it on Monday.|I have an idea for a folding chair, help me make a rough one from cardboard.
 product/usability-test|I want to watch five older people try to buy a ticket on our machine.|Our designers say the new thermostat is simple, but nobody has seen a stranger use it.
 product/business-model|We have a popular free map for hikers, but no idea who should pay for what.|Our toy company could sell toys, rent them, or charge parents every month, help me choose.

@@ -59,7 +59,7 @@ Likert scale|My boss listens to me: the staff tick one of five boxes, from fully
 Statistical power|With 20 patients, a trial had only a 3 in 10 chance to notice that the pill works.|A weak torch in a dark cellar: you see no cat, but the cat may still be there.
 Publication bias|Five teams test a herbal tea. Four find nothing and stay silent, one finds an effect and gets into the journal.|People show photos of big fish. Nobody frames a photo of an empty net.
 Preregistration|On 3 March the team puts its question, group size and test online. The first person is tested on 10 March.|Billiard players name the pocket before the shot, so a lucky ball does not count.
-P-hacking|In a well known xkcd comic, twenty colours of jelly beans are tested for acne, and only green makes the news.|First shoot at the barn wall, then paint the target around the holes.
+P-hacking|In a well known xkcd comic, twenty colors of jelly beans are tested for acne, and only green makes the news.|First shoot at the barn wall, then paint the target around the holes.
 Semantic search|You ask the help page why is my bill so high, and it opens the article on extra data fees.|Semantics is about meaning: it looks at what you mean, not at the letters.
 Multimodal model|You photograph the inside of your fridge, ask what can I cook, and get three recipes.|Multi means many, and a mode is a way to say something: picture, sound or text.
 Open-weight model|A hospital downloads the model once and runs it in its own building, and no patient data go out.|The weights are the numbers the model has learned, and here the drawer with them is open.
@@ -76,7 +76,7 @@ Quantization|A model with 7 billion numbers needs about 14 GB at 16 bits each, a
 Knowledge graph|Google shows a box with a person's birth date, films and family, taken from billions of linked facts.|A graph here is not a chart: it is points joined by lines, like a metro map.
 Microcontroller|The Arduino Uno board is built around one, the ATmega328P.|Micro means small, and it controls things: a very small boss for lights and motors.
 Breadboard|Eva plugs in an LED, sees that it is the wrong way round, and turns it in two seconds.|Early radio hobbyists really built their circuits on wooden boards for cutting bread.
-Resistor|The small part with coloured rings next to an LED on a hobby circuit is one.|It resists the current, like a narrow piece in a water pipe.
+Resistor|The small part with colored rings next to an LED on a hobby circuit is one.|It resists the current, like a narrow piece in a water pipe.
 Sensor|A shop door that opens by itself uses one to notice you.|It senses, like your skin or your eyes, but for a machine.
 Soldering|Petr fixes headphones by joining the broken wire back to the plug with a hot iron.|Think of a tiny shiny volcano around each pin. That is how a good joint looks.
 Schematic|The page in a repair manual with zigzag lines and battery symbols is one.|Like a metro map: it shows what is connected, not the true distances.
@@ -121,7 +121,7 @@ Mise en place|In cooking shows, everything waits in small bowls before the pan g
 Blanching|Broccoli gets two minutes in boiling water, then a cold bath, and stays bright green.|Hot bath, cold bath, like after a sauna.
 Deglazing|After the pork chops, a splash of wine goes into the hot pan and picks up all the taste.|The liquid cleans the pan and turns the dirt into dinner.
 Reduction|Balsamic vinegar boiled down to a dark syrup for strawberries.|Water flies away, the taste stays in the pot.
-Roux|White sauce for lasagne starts with butter and flour in a pot.|French for reddish brown, the colour it takes when you cook it longer.
+Roux|White sauce for lasagne starts with butter and flour in a pot.|French for reddish brown, the color it takes when you cook it longer.
 Folding|Chocolate mousse stays airy because the egg whites go in with slow turns of a spatula.|Cut down the middle, go under, lift over, as if you turn a page.
 Braising|Beef bourguignon cooks for hours with red wine under a lid until a fork is enough.|First fire, then a long warm bath up to the knees.
 Sous vide|Restaurants keep steaks at 54 degrees for hours and brown them only when a guest orders.|French for "under vacuum": the air is sucked out of the bag before it goes into the water.
@@ -131,7 +131,7 @@ Julienne|The thin carrot sticks in a Vietnamese banh mi sandwich.|Picture a box 
 Brine|Feta cheese and olives are sold in it.|Think of the sea in a bowl: only water and salt.
 Caramelization|The hard brown top of a creme brulee is sugar melted under a flame.|White sugar alone in a pan becomes brown caramel. The same happens to the sugar in food.
 Flavor profile|Thai food is known for its balance of sour, salty, sweet and hot.|Like a portrait of the dish, drawn with taste instead of lines.
-Maillard reaction|Bread crust, roasted coffee and grilled meat all get their brown colour and smell from it.|Named after the French chemist Louis-Camille Maillard, who described it in the 1910s.
+Maillard reaction|Bread crust, roasted coffee and grilled meat all get their brown color and smell from it.|Named after the French chemist Louis-Camille Maillard, who described it in the 1910s.
 Emulsion|Mayonnaise is oil in tiny drops, held together with egg yolk.|Oil and water do not talk. The egg yolk holds hands with both.
 Baker's percentage|500 g flour, 350 g water and 10 g salt are written as 100, 70 and 2.|Flour is the boss with 100. Everybody else is measured against it.
 Tempering|A good chocolate bar breaks with a loud snap and shines.|Heat, cool, warm a little: the fat gets in line, like soldiers.
@@ -159,7 +159,7 @@ Load-bearing wall|Before opening the kitchen, the builders put in a steel beam, 
 Drywall|You knock on an office wall and it sounds hollow, because behind the white board there is only air and a metal frame.|Brick walls need wet mortar and plaster. This one goes up dry.
 Grout|In an old shower the tiles still look new, but the thin lines between them have turned grey.|Picture a white chocolate bar: the squares are tiles and this fills the lines between them.
 Baseboard|After the laminate is down, a white wooden strip, 8 cm high, goes around the whole room at floor level.|A board at the base of the wall, like a sock between the floor and the leg.
-Primer|Before the blue paint, the painter rolls a white coat on the new plaster so that it does not drink the colour.|Prime means first: this coat goes on first.
+Primer|Before the blue paint, the painter rolls a white coat on the new plaster so that it does not drink the color.|Prime means first: this coat goes on first.
 Accent wall|Three walls of the living room are white, and the one behind the sofa has wallpaper with big leaves.|In speech one part of a word is louder. In this room one wall is louder.
 Kitchen island|In a cooking show, the cook stands behind a block in the middle of the room and the guests sit on stools in front.|Land with water all around is an island. This is a worktop with floor all around.
 Built-in furniture|The wardrobe reaches from wall to wall and up to the ceiling, with no gap for dust.|It is built into the room, like a drawer into a desk.
@@ -172,13 +172,13 @@ Zoning|In a one-room flat, a rug and a lamp mark the sitting corner, and an open
 Work triangle|From the sink it is 1.5 m to the cooker, 2 m to the fridge, and 2 m between those two.|Three corners: cold, wet and hot. The cook walks the lines between them.
 Veneer|The wardrobe door has real walnut on the outside, thinner than a coin, and pressed board inside.|A thin coat of good manners over a rough person is called a veneer too.
 MDF|The white kitchen door is perfectly smooth, but where water got in at the bottom, it has swollen like bread.|The M is for medium, the D for density and the F for fibreboard.
-Paint sheen|The same white is sold as matte for the ceiling, satin for the hallway and gloss for the doors.|Think of a tennis ball and a billiard ball in the same colour: one is dull, the other shines.
+Paint sheen|The same white is sold as matte for the ceiling, satin for the hallway and gloss for the doors.|Think of a tennis ball and a billiard ball in the same color: one is dull, the other shines.
 60-30-10 rule|White walls and ceiling, a grey sofa with grey curtains, and only the cushions and one vase in orange.|Think of a suit: mostly jacket and trousers, some shirt, and a small bright tie.
 Mid-century modern|The Eames lounge chair from 1956, with bent wood and black leather, is still sold today.|The name says when: the middle of the 20th century.
 Scandinavian style|White walls, a pale birch table, a sheepskin on the chair and candles in the window.|Winters in the north are long and dark, so the rooms collect every bit of light.
 Punch list|On the last visit Eva writes down: paint spots on the window, a missing handle, a loose socket. The builder signs the paper.|One popular story, not proven: a hole was punched next to each repaired fault.
 Rough-in|Pipes and cables hang out of bare walls. There is no sink and no socket yet, only their future places.|It is the rough version of the bathroom: ugly, but everything is in its place.
-Color rendering index|Under a cheap LED tube the meat and tomatoes look grey, and under a lamp marked 95 they look fresh and red.|Render means to show again: how well does the lamp show the colours again?
+Color rendering index|Under a cheap LED tube the meat and tomatoes look grey, and under a lamp marked 95 they look fresh and red.|Render means to show again: how well does the lamp show the colors again?
 Thermal bridge|A concrete balcony goes through the insulated wall like a metal spoon through a warm cup, and the floor next to it is cold.|A bridge for heat: warmth walks over it from inside to outside.
 Wainscoting|In a classic dining room, white wooden frames run around the walls up to the height of the chair backs.|The wall wears trousers: panels below, paint above.
 Sets and reps|The trainer writes "squat 3 x 10": ten squats, a break, ten more, a break, and the last ten.|Climb the same stairs ten times, sit down, and do it again: the climbs are one number, the rounds the other.
@@ -216,7 +216,7 @@ Aperture|At f/2 only the flower is sharp, at f/16 also the mountains behind it.|
 Shutter speed|At 1/1000 of a second the water drops hang in the air, at one second the waterfall looks like silk.|A door that opens and closes: the longer it is open, the more movement comes in.
 Time-lapse|A flower opens in five seconds, although it took a whole morning.|A lapse is a gap: the camera sleeps between two photos.
 Vector graphic|The same SVG file prints sharp on a pen and on the side of a truck.|A recipe instead of a photo of a cake: you can bake it in any size.
-White balance|The camera has little pictures of a sun, a cloud and a light bulb, and with the wrong one the snow turns blue.|The camera asks: what is white here? Then it moves all the other colours with it.
+White balance|The camera has little pictures of a sun, a cloud and a light bulb, and with the wrong one the snow turns blue.|The camera asks: what is white here? Then it moves all the other colors with it.
 Three-point lighting|A TV studio has one strong lamp on the left, a soft one on the right, and one behind the guest.|Three lamps, three jobs: show the face, soften the shadow, cut the person out of the background.
 High-key lighting|Adverts for toothpaste and baby products: white background, bright faces, hardly any shadow.|Major key music sounds happy, and this light looks happy.
 Tracking shot|The camera glides beside the runner, and the houses behind fly past.|Early film crews laid tracks like a small railway and pushed the camera along them.
@@ -224,7 +224,7 @@ Over-the-shoulder shot|In a film dialogue you see the detective's face, and at t
 Image-to-image|A child's drawing of a dragon goes in, and a realistic dragon in the same pose comes out.|Do not describe the picture. Hand it over and say what to change.
 Rack focus|The phone on the table is sharp, it rings, and then the frightened face behind it becomes sharp.|Your eye does it too: look at your finger, then at the wall behind it.
 Tilt-shift|A real train station from a tower, blurred at the top and bottom, looks like a model railway.|The lens can tilt and it can shift, so the name is simply its two movements.
-Crosshair|In Counter-Strike players choose the size, gap and colour of the small cross they aim with.|Old telescopes had two fine threads crossed in the eyepiece, thin as hairs.
+Crosshair|In Counter-Strike players choose the size, gap and color of the small cross they aim with.|Old telescopes had two fine threads crossed in the eyepiece, thin as hairs.
 Collision detection|In Pong the game must notice the moment when the ball meets the paddle.|Two cars collide, and a detective checks if they really touched.
 Frame rate|Most films show 24 pictures a second, while many games aim for 60.|Flip a paper flip book: the faster the pages pass, the smoother the figure runs.
 Parry|In Sekiro you press block just as the enemy's sword arrives, and the enemy loses balance.|Fencers use this word when they push the other blade aside with their own.
@@ -269,7 +269,7 @@ Skybox|In Half-Life 2 the far sky is a picture that you can never reach.|You sit
 Post-processing|It is like a photo filter that runs 60 times a second over the whole game.|Post means after: the cook adds herbs when the soup is already done.
 Concept art|Before the first Star Wars film, paintings showed the studio what the world could look like.|The concept is the idea. This is the idea with a pencil in its hand.
 Lens flare|The 2009 film Star Trek is known for its many blue light streaks.|The light flares up between the pieces of glass and leaves a row of ghosts.
-Ray tracing|In one version of Minecraft, light is computed this way, and a coloured window paints the floor.|To trace is to follow a trail: here the trail of a light ray, back from the eye to the lamp.
+Ray tracing|In one version of Minecraft, light is computed this way, and a colored window paints the floor.|To trace is to follow a trail: here the trail of a light ray, back from the eye to the lamp.
 Directional light|In a 3D garden scene, the shadows of the tree, the fence and the house all fall to the left.|It has only a direction and no place, like wind that blows everywhere at once.
 Alpha channel|A PNG sticker shows the wall between its letters, while a JPG shows a white box.|Red, green, blue, and a fourth one, named after the Greek letter used in the formula for blending.
 Emissive material|The bright lines on the suits in the film Tron: Legacy look like this in games.|To emit is to send out. This paint sends out light by itself.
@@ -476,7 +476,7 @@ Usage limit|After a morning with four agents at once, the next answer is possibl
 Boilerplate|Each HTML page begins with the same doctype, head and body lines.|Newspapers once received ready texts on metal plates and printed them without any change.
 Context engineering|Instead of the whole manual, the agent gets two pages, one example and the exact error.|You pack a rucksack for a trip: each thing you take makes the others harder to find.
 Context rot|In message 5 you said "no new libraries". In message 90 the model installs one.|Like fruit in a full bowl: what lies at the bottom goes bad first.
-Atomic commit|The colour change turns out ugly, so Jan takes back that one and the bug fix stays.|Atom comes from the Greek word for "cannot be cut".
+Atomic commit|The color change turns out ugly, so Jan takes back that one and the bug fix stays.|Atom comes from the Greek word for "cannot be cut".
 Rebase|Your three commits stood on Monday's main. Now the same three stand on Friday's.|You lift the top of a tower of bricks and put it on a new, taller tower.
 Auto-accept mode|In Claude Code you press Shift+Tab until you see "accept edits on", and the next 30 file changes run without a question.|You give the painter the key and look at the walls in the evening.
 Computer use|The model gets a picture of the desktop, answers "click at 412, 230", and gets the next picture.|A ghost sits on your chair, and the mouse moves by itself.
@@ -508,7 +508,7 @@ Mean|Three children have 2, 4 and 9 sweets. Shared equally, each would get 5.|Po
 Weighted average|The exam counts 70 % and homework 30 %: with 80 and 60 points the final result is 74.|Picture a seesaw: the heavier child moves the balance point closer.
 Percentage point|Turnout went from 60 % to 63 %: in this unit the rise is 3, although relative growth is 5 %.|Picture a ruler from 0 to 100: you count the marks between the two values.
 Pie chart|Half of the circle is rent, a quarter is food, and a quarter is everything else.|It looks like a cake seen from above, cut for guests who are not equally hungry.
-Stacked bar chart|Each column is one year of electricity, with coal at the bottom, then nuclear, then solar on top.|Picture towers of toy bricks: the height is the total, the colours are the parts.
+Stacked bar chart|Each column is one year of electricity, with coal at the bottom, then nuclear, then solar on top.|Picture towers of toy bricks: the height is the total, the colors are the parts.
 Data visualization|A weather map in the news turns thousands of temperatures into areas from blue to red.|Numbers speak to the calculator, pictures speak to the eye.
 Drill-down|In a banking app you tap "Food 6,000", see the shops, tap one, and see each payment.|Think of a drill: each turn takes you one layer deeper into the ground.
 Per capita|India has a much larger economy than Switzerland, but divided among its people, Switzerland is far richer.|It is Latin and literally says "by heads": count the heads, then divide.
@@ -613,7 +613,7 @@ Statute of limitations|You find an unpaid bill from fifteen years ago, but if th
 Indemnity|A moving company agrees to pay the house owner if its people break the lift and the owner is asked for money.|From the Latin for unhurt: the other side promises that you come out without a wound.
 Data processing agreement|An online shop signs one with the company that stores its orders in the cloud.|You lend your guest list to a helper, and this paper says what the helper may do with it.
 Span of control|A ship's captain gives orders to 5 officers, not to all 200 sailors.|Spread your fingers: how many people can one hand hold?
-Classroom management|The teacher raises one hand, all pupils raise theirs, and in five seconds it is quiet.|The teacher is like a traffic light: everybody knows the colours before the cars come.
+Classroom management|The teacher raises one hand, all pupils raise theirs, and in five seconds it is quiet.|The teacher is like a traffic light: everybody knows the colors before the cars come.
 Warm-up activity|Each pupil says three words they remember from Monday, and then the new topic begins.|Runners move their legs before the race, and pupils move their heads before the lesson.
 Gap-fill exercise|She ___ to school by bus every day.|The text has holes like Swiss cheese, and the learner puts the pieces back.
 Multiple-choice question|The driving theory test: may you turn left here, A, B or C?|Four doors, and only one of them leads out.
@@ -691,7 +691,7 @@ Spawn point|The arrival gate where all passengers come out.|To spawn is what fis
 Behavior tree|In Halo, small enemies shoot, take cover, and run away in panic when their leader dies.|Drawn on paper, the decisions spread out like the branches of a tree, from one trunk to many small actions.
 Gravity scale|In Super Mario, Mario goes up slowly and drops down fast, because his pull downwards is stronger on the way back.|A kitchen scale shows a bigger number for heavier things. Here you turn the number up, and the body falls as if it were heavier.
 Save point|In Resident Evil you save at a typewriter in a quiet room.|Like a bookmark: close the book, and next time open it at the same page.
-Atmospheric perspective|In the Mona Lisa, the hills behind her fade into blue mist.|Atmosphere is the air: more air in between, less colour.
+Atmospheric perspective|In the Mona Lisa, the hills behind her fade into blue mist.|Atmosphere is the air: more air in between, less color.
 Background removal|Every shoe in an online shop stands on pure white, although it was photographed on a carpet.|The name says it: remove the back, keep the front.
 Expand and contract|For one week the table has both name and full_name. When nothing reads name any more, it is deleted.|First the table grows (expand), later it shrinks (contract).
 Distributed lock|Five servers wake up at midnight. The first one takes the lock in Redis and sends the invoices, the other four go back to sleep.|Distributed means over many machines: one lock that all of them can see.

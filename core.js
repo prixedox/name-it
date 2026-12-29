@@ -187,7 +187,7 @@ const opposite = (a, b) => { const [short, long] = a.length < b.length ? [a, b] 
 const swapped = (a, b) => { if (a.length !== b.length || b.length < 5) return false; const i = [...a].findIndex((c, k) => c !== b[k]); return i >= 0 && a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2); };
 const same = (a, b) => a === b || a === b + "s" || a + "s" === b || (/(?:x|ch|sh|ss)$/.test(b) && a === b + "es") || (/[^aeiou]y$/.test(b) && a === b.slice(0, -1) + "ies");
 /** Real words one letter away from a term. They are another answer, not a typo. */
-const OTHER = new Set(["mindmap", "denounce", "framing", "boots", "singing", "trail"]);
+const OTHER = new Set(["mindmap", "denounce", "framing", "boots", "singing", "trail", "content", "contest", "spring", "print"]);
 /** Accept the term, an alias or another right answer, with or without an article, plural s, and small typos in longer words. */
 export function matches(input, term) {
   const a = norm(input.trim().replace(/^(?:an?|the)\s+/i, ""));
@@ -212,9 +212,9 @@ export function mentions(text, term) {
 const nearly = (text, term) => { const name = term.term.replace(/ \([^)]*\)/, ""), list = text.split(/[^\p{L}\p{N}-]+/u), n = name.split(" ").length; return list.some((_, i) => { const part = list.slice(i, i + n).join(" "); return part[0]?.toLowerCase() === name[0].toLowerCase() && matches(part, term); }); };
 /** The word itself in a text. A name on -ing or -ion counts in its other verb forms too: ease for Easing, decompose for Decomposition. */
 const stands = (text, term) => [term.term.replace(/ \([^)]*\)/, ""), ...term.aka].some((name) => {
-  const root = name.replace(/(?:ing|(?:it|at)?ion)$/i, ""), form = (s, end) => new RegExp(`(?<![a-z0-9])${escapeRe(s).replace(/[ -]/g, "[ -]?")}${end}(?![a-z0-9])`, "i").test(text);
-  if (root !== name && root.length > 2) return form(name, "s?") || form(root, "(?:e|es|ed|s|ing|ate|ates|ated|ating)?");
-  return name.length < 6 ? form(name, "(?:s|es)?") : norm(text).includes(norm(name)) || (/y$/.test(name) && form(name.slice(0, -1), "ies"));
+  const root = name.replace(/(?:ing|(?:it|at)?ion)$/i, ""), single = root.replace(/([bdgklmnprt])\1$/i, "$1"), form = (s, end) => new RegExp(`(?<![a-z0-9])${escapeRe(s).replace(/[ -]/g, "[ -]?")}${end}(?![a-z0-9])`, "i").test(text);
+  if (root !== name && root.length > 2) return form(name, "s?") || form(root, "(?:e|es|ed|s|ing|ate|ates|ated|ating)?") || (single !== root && single.length > 2 && form(single, "s?"));
+  return form(name, name.length < 6 ? "(?:s|es)?" : "(?:s|es|d|ed)?") || (/y$/.test(name) && form(name.slice(0, -1), "ies"));
 });
 /** Forms that professionals say instead of the general name. */
 const SPOKEN = new Map([["image/shot-size", /\b(?:close-?up|(?:medium|wide|long|full|establishing) shot)\b/i]]);
@@ -334,7 +334,7 @@ const headingAt = (lines) => lines.findLastIndex((l, i) => lines.slice(i + 1).so
 /** Dictionary words that an AI listed, in a list, a table or as headings. Only the beginning of a line counts, because many terms are also everyday words. After a heading such as "Professional terms" only the rest counts, so "Scope:" in the prompt itself does not. */
 /** The lines of an AI answer, without code. A table row becomes "- term: meaning", without the header and the row number. */
 const linesOf = (text) => {
-  const plain = text.replace(/```[\s\S]*?(?:```|$)/g, ""), lines = (plain.trim() ? plain : text).replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").split(/\r?\n/);
+  const plain = text.replace(/(?<=\b(?:terms|vocabulary|glossary)\b[^\n]{0,40}\n\s*)```\w*\n([\s\S]*?)(?:```|$)/gi, "$1").replace(/```[\s\S]*?(?:```|$)/g, (code) => (headingAt(code.split("\n")) >= 0 ? code.replace(/```\w*/g, "") : "")), lines = (plain.trim() ? plain : text).replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").split(/\r?\n/);
   const rule = (l) => /^[\s|:-]*-{2,}[\s|:-]*$/.test(l ?? "") && l.includes("|"), split = (l) => l.trim().replace(/^\||\|$/g, "").split(l.includes("\t") ? "\t" : "|").map((c) => c.trim());
   let head = null; // The cells of the header while the lines belong to one table.
   return lines.flatMap((line, i) => {
@@ -342,7 +342,7 @@ const linesOf = (text) => {
     if (rule(line)) return [];
     if (!line.includes("|") && !line.includes("\t")) { head = null; return [line]; }
     if (!head && !/^\s*\|/.test(line) && !line.includes("\t")) return [line];
-    const cells = split(line), named = (head ?? []).findIndex((c) => /\b(?:terms?|words?|names?|concepts?)\b/i.test(c)), at = named >= 0 ? named : /^(?:#|\d+\.?)$/.test(cells[0]) ? 1 : 0, rest = cells.slice(at + 1).find(Boolean);
+    const cells = split(line), column = (re) => (head ?? []).findIndex((c) => re.test(c)), named = [/\bterms?\b/i, /\bconcepts?\b/i, /^(?!.*\byour\b).*\b(?:words?|names?)\b/i].map(column).find((n) => n >= 0) ?? -1, at = named >= 0 ? named : /^(?:#|\d+\.?)$/.test(cells[0]) ? 1 : 0, rest = cells.slice(at + 1).find(Boolean);
     return !cells[at] || !rest || /^[*_`]*(?:terms?|words?|name)[*_`]*$/i.test(cells[at]) ? [] : [`- ${cells[at]}: ${rest}`];
   });
 };
@@ -393,14 +393,14 @@ export function advise(v, field, chosen = false) {
   return { found: v.found, question, ids: SOFT.has(groupId(field)) ? ids : ids.filter((id) => !SOFTWARE.has(id.split("/")[0])) };
 }
 /** Terms that are everyday words too: an "epic" is planned work only where people plan, and a "warmer" is an exercise only in a class. */
-const ONLY = new Map([["fitness/personal-best", /\b(?:personal best|run(?:ning)?|race|squat|bench|deadlift|lift(?:ing)?|workout|gym|km|kg|marathon)\b/i], ["office/meeting-minutes", /\bmeetings?\b|\b(?:write|take|the|our) minutes\b/i], ["product/epic", /\b(?:epics|backlog|sprint|jira|user stor(?:y|ies)|stories|tickets?|roadmap)\b/i], ["teaching/warm-up-activity", /\b(?:warm-?up|class|lesson|students?|pupils?|teach\w*)\b/i]]);
+const ONLY = new Map([["fitness/taper", /\b(?:taper|race|marathon|competition|event|match|tournament)\b/i], ["fitness/personal-best", /\b(?:personal best|run(?:ning)?|race|squat|bench|deadlift|lift(?:ing)?|workout|gym|km|kg|marathon)\b/i], ["office/meeting-minutes", /\bmeetings?\b|\b(?:write|take|the|our) minutes\b/i], ["product/epic", /\b(?:epics|backlog|sprint|jira|user stor(?:y|ies)|stories|tickets?|roadmap)\b/i], ["teaching/warm-up-activity", /\b(?:warm-?up|class|lesson|students?|pupils?|teach\w*)\b/i]]);
 /** "Because of big pictures" and "the menu covers everything" describe a cause or a fault. They need no question about size or scope. */
 const EXACT = /\b(?:big|huge|large) (?:pictures?|images?|photos?|files?|videos?)\b|\b(?:covers?|hides?|breaks?|blocks?|deletes?|loses?|forgets?) (?:everything|the whole|the full)\b/i;
-export const LIMIT = /\d|\b(?:so that|must|should|only|at (?:most|least)|until|without|except|instead|because|never|two|three|four|five|six|seven|eight|nine|ten|twelve|twenty|thirty|hundred|half|max(?:imum)?|min(?:imum)?|do not|don['’]t|done when|under|within)\b/i;
+export const LIMIT = /\d|\b(?:so that|must|should|only|at (?:most|least)|until|without|except|instead|because|never|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w{3,5}teen|twenty|thirty|forty|fifty|sixty|hundred|dozen|up to|(?:no )?(?:longer|more|less|fewer|shorter) than|by (?:\w+day|tomorrow|tonight|noon|the end)|half|max(?:imum)?|min(?:imum)?|do not|don['’]t|done when|under|within)\b/i;
 /** The open question of a prompt that has no vague word and sets no limit, or null. */
 export function openAsk(text, rows, start = null, field = "") {
   if (LIMIT.test(text.replace(/\b\d+ (?:lines|files)\b/g, "")) || text.split(/\s+/).length > 25 || /^\s*(?:why|what|how|when|where|which|who|does|do|did|is|are|was)\b/i.test(text)) return null;
-  const hits = rows.filter((x) => !x[3] || !field || SOFT.has(groupId(field))).map(([verb, question, ids]) => ({ at: text.search(new RegExp(`(?<![a-z0-9])(?:${verb})(?![a-z0-9])`, "i")), question, ids })).filter((x) => x.at >= 0).sort((a, b) => a.at - b.at);
+  const hits = rows.filter((x) => !x[3] || !field || (SOFT.has(groupId(field)) && !["image", "sound", "story"].includes(field))).map(([verb, question, ids]) => ({ at: text.search(new RegExp(`(?<![a-z0-9])(?:${verb})(?![a-z0-9])`, "i")), question, ids })).filter((x) => x.at >= 0).sort((a, b) => a.at - b.at);
   if (hits[0] || !start || text.trim().split(/\s+/).length > 12) return hits[0] ?? null;
   const [question, ids] = start[field] ?? start[groupId(field)] ?? start[""];
   return { question, ids };

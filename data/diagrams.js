@@ -5330,7 +5330,7 @@ z 164 78 50 5
 b 164 88 60 18 button
 z 72 112 176 5
 z 72 124 176 5
-t 160 170 Only boxes and lines: what goes where, no colours
+t 160 170 Only boxes and lines: what goes where, no colors
 
 Prototype ?
 b 10 6 82 116
@@ -5764,7 +5764,7 @@ f 194 8 118 112 You can copy it
 l 206 50 Bread 45
 l 206 72 Cheese 200
 a 202 82 102 24 Total 245
-t 160 158 The photo is only coloured dots.
+t 160 158 The photo is only colored dots.
 t 160 174 Now the computer knows the words
 
 Premise ?
@@ -6672,7 +6672,7 @@ f 218 8 96 120 after
 r 242 52 48 52
 o 257 70 5
 o 275 70 5
-t 160 152 The whole enemy blinks in one bright colour,
+t 160 152 The whole enemy blinks in one bright color,
 t 160 169 so you see that you did damage
 
 Hit reaction ?
@@ -7151,7 +7151,7 @@ Game bible ?
 f 8 6 164 132 Everything we agreed
 l 20 48 Hero: Eva, red coat
 l 20 68 Magic: costs blood
-l 20 88 Art: flat, 4 colours
+l 20 88 Art: flat, 4 colors
 l 20 108 Never: guns, jokes
 l 20 128 Page 1 of 80
 >a 176 48 218 26
@@ -7797,7 +7797,7 @@ o 247 57 4
 -r 242 99 290 99
 -r 248 102 294 102
 tr 258 120 shadow
-t 160 152 Simple shapes, each in one solid colour.
+t 160 152 Simple shapes, each in one solid color.
 t 160 170 Nothing looks round or deep
 
 Composition ?
@@ -8062,7 +8062,7 @@ t 239 116 is simply there
 t 160 152 Flying things make some people dizzy.
 t 160 170 The app reads this setting and keeps calm
 
-Accent colour ?
+Accent color ?
 b 60 6 200 122
 z 72 16 60 10
 z 212 16 36 10
@@ -8071,7 +8071,7 @@ z 154 40 94 8
 z 154 54 80 8
 z 154 68 88 8
 s 154 92 94 26 Buy
-t 160 152 One strong colour, kept for one thing.
+t 160 152 One strong color, kept for one thing.
 t 160 170 Use it everywhere, and it helps nowhere
 
 Information density ?
@@ -8219,7 +8219,7 @@ t 22 108 blue
 t 20 48 violet
 s 216 14 86 104
 o 259 62 27 orange^face
-t 160 156 Two colours from opposite sides
+t 160 156 Two colors from opposite sides
 t 160 174 of the wheel make each other stronger
 
 Neutral palette
@@ -8332,7 +8332,7 @@ t 286 82 blue
 b 90 96 70 26
 s 160 96 70 26
 t 262 114 not this
-t 160 148 One colour slowly becomes another.
+t 160 148 One color slowly becomes another.
 t 160 166 You cannot say where it changes
 
 Dark mode
@@ -8493,7 +8493,7 @@ b 162 6 50 36 2x
 b 218 6 52 36 18 h
 b 162 48 108 36 New camera
 b 50 90 50 36 5G
-b 106 90 106 36 Colours
+b 106 90 106 36 Colors
 b 218 90 52 36 Price
 t 160 152 Boxes of different sizes fill one
 t 160 170 rectangle, like food in a lunch box
@@ -8589,7 +8589,7 @@ Visual weight ?
 - 148 112 172 112
 O 84 74 12
 b 192 18 66 67
-t 84 112 small, but^strong colour
+t 84 112 small, but^strong color
 t 238 112 large,^but pale
 t 160 154 Both pull your eye equally,
 t 160 172 so the page does not lean to one side
@@ -9320,7 +9320,7 @@ b 184 14 128 104
 -a 298 101.4 303 103.1
 -a 303 103.1 308 105.6
 t 160 144 Nobody drew this water. A tiny program
-t 160 162 colours each pixel, again in every frame
+t 160 162 colors each pixel, again in every frame
 
 Art direction ?
 a 8 14 122 112 Rules for all:^thin blue lines,^round corners,^one dot of blue,^no shadows
@@ -9343,7 +9343,7 @@ PBR material ?
 f 8 10 106 106 One gold
 l 20 48 metal: 100 %
 l 20 70 polish: 80 %
-l 20 92 colour: gold
+l 20 92 color: gold
 >a 118 64 136 64
 o 168 64 28
 -a 186 42.6 186 85.4
@@ -9476,7 +9476,7 @@ o 56 44 8
 O 240 60 42
 t 74 122 in the game:^shine and shadow
 t 240 122 only the paint,^the same everywhere
-t 160 166 What colour is it, whatever the light?
+t 160 166 What color is it, whatever the light?
 
 Light baking ?
 f 6 10 98 108 Once, for 2 h
@@ -9774,7 +9774,7 @@ s 114 100 16 24
 r 180 82 26 42
 O 232 86 9
 z 190 100 8 24
-t 160 166 Chosen first. No sixth colour gets in
+t 160 166 Chosen first. No sixth color gets in
 
 Billboard ?
 -a 37.1 32.7 74.9 55.3
@@ -15307,7 +15307,7 @@ b 220 34 18 84 1
 b 238 34 18 84 2
 t 284 66 clean
 t 284 81 white
-t 160 154 The blue coat goes on before the colour:
+t 160 154 The blue coat goes on before the color:
 t 160 171 it covers the old wall and helps paint to stick
 
 Accent wall ?
@@ -15566,7 +15566,7 @@ t 224 111 of that
 t 290 96 green:
 t 290 111 a little
 t 266 132 cushions, vase
-t 160 158 Three colours, three shares: a big, a middle
+t 160 158 Three colors, three shares: a big, a middle
 t 160 174 and a tiny one. The tiny one is the star
 
 Mid-century modern ?
@@ -15673,7 +15673,7 @@ a 244 78 46 28 blue
 t 81 124 same two shirts
 t 239 124 same two shirts
 t 160 154 Both lamps are bright and white, but only one
-t 160 171 shows true colours. Daylight would be 100
+t 160 171 shows true colors. Daylight would be 100
 
 Thermal bridge ?
 b 130 4 20 52
@@ -19927,7 +19927,7 @@ CSS selector ?
 a 14 18 56 28 .price
 b 74 18 110 28 { color: red }
 >a 42 50 42 76
-t 116 68 who gets the colour?
+t 116 68 who gets the color?
 b 14 82 88 52
 t 58 102 Tea
 r 32 108 52 20 40
@@ -21231,7 +21231,7 @@ b 22 92 106 24 style.css
 f 160 6 150 124 every change
 l 172 46 Mon: first page
 l 172 70 Tue: login added
-l 172 94 Wed: new colour
+l 172 94 Wed: new color
 l 172 118 Thu: bug fixed
 -a 166 34 166 122
 t 160 154 All files in one place,
@@ -21367,14 +21367,14 @@ t 160 166 The fuller the memory, the worse the answers
 
 Atomic commit ?
 f 8 6 134 122 hard to undo
-r 22 34 106 82 "various"^bug fix^+ new colour^+ rename
+r 22 34 106 82 "various"^bug fix^+ new color^+ rename
 f 178 6 134 122 easy to undo
 a 190 32 110 26 bug fix
-a 190 64 110 26 new colour
+a 190 64 110 26 new color
 a 190 96 110 26 rename
 > 144 74 176 74
 t 160 150 Each save holds one whole change,
-t 160 167 so you can take back only the colour
+t 160 167 so you can take back only the color
 
 Rebase ?
 t 28 20 before
@@ -22676,7 +22676,7 @@ t 160 142 Every next contact is planned before you start:
 t 160 160 which day, and by phone or in writing
 
 Buying signal ?
-b 10 6 130 26 Nice colour.
+b 10 6 130 26 Nice color.
 b 10 40 130 26 Who made it?
 a 10 74 190 30 Can it arrive by Friday?
 t 40 122 customer

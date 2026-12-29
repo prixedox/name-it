@@ -271,7 +271,7 @@ progress::-webkit-progress-value { transition: width .45s ease-out; }
 .more h2:first-of-type { margin-top: 10px; }
 .more summary, .group summary, .vague-item summary { display: block; }
 .more summary::before, .group summary::before, .vague-item summary::before { content: "+"; float: right; font: 600 24px/1 "Bricolage Grotesque", sans-serif; color: var(--tone); }
-[open] > summary::before { content: "–"; }
+:is(.more, .group, .vague-item)[open] > summary::before { content: "–"; }
 #try h2 { margin: 0 0 16px; font-size: clamp(22px, 5vw, 28px); line-height: 1.2; }
 #try h2:focus { outline: none; }
 #try .opt { border-color: transparent; }

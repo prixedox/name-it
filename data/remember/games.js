@@ -83,7 +83,7 @@ Field of view|A horse sees almost all the way around itself, and you see only ab
 Camera dead zone|Mario takes two steps left, and the picture does not move at all.|A dog on a long lead sniffs around. Its owner moves only when the lead goes tight.
 Parallax|From a train, the fence rushes by and the hills hardly move.|Greek "change of position": near things shift more when you move.
 Silhouette|You recognise Pikachu or Batman from a black shadow alone.|Named after Étienne de Silhouette, a French minister when cut-paper portraits were popular.
-Value contrast|You take a black and white photo of the painting, and the hero disappears.|In painting, value means how light or dark a colour is.
+Value contrast|You take a black and white photo of the painting, and the hero disappears.|In painting, value means how light or dark a color is.
 Texel density|A poster in the game is razor sharp, and the wall beside it is a blur.|Texel = texture + pixel. Stretch a small holiday photo over a whole bus, and you can count the squares.
 Level of detail|The castle on the hill is a simple block, until you ride closer.|A friend far down the street is only a shape. Near you, he has eyes, buttons and shoelaces.
 Draw call|A waiter goes to the kitchen a thousand times with one plate each.|The processor calls the graphics card: "draw this!"
@@ -97,14 +97,14 @@ Light baking|Sunlight on the floor is painted into the picture, and it stays whe
 Shadow acne|A smooth floor is suddenly covered with zebra stripes.|Ugly spots on the skin of the object.
 Fog|In Silent Hill you see a few metres, and the rest is grey.|On a misty morning, the nearest tree is dark, the next one pale, and the third one gone.
 Vignette|Old photos are darker towards the corners.|French "little vine": a decoration around the edges of a page.
-Chromatic aberration|Around a white window frame there is a thin red and blue edge.|Chroma is colour, aberration is going off the path: colours wander apart.
+Chromatic aberration|Around a white window frame there is a thin red and blue edge.|Chroma is color, aberration is going off the path: colors wander apart.
 Motion blur|You photograph a passing train, and the carriages are smeared into one long stripe.|Wave your hand fast before your eyes: five fingers become one pale fan.
 Tone mapping|A photo from a cave shows both the dark rock and the bright exit.|A map fits high mountains onto a flat sheet of paper. This fits the blazing sun onto a screen.
 Anti-aliasing|The sloping roof line is smooth, not a staircase.|Aliasing is the false jagged pattern, and this is against it.
 Cel shading|Zelda: The Wind Waker looks like a cartoon, though it is 3D.|From celluloid, the clear sheets on which cartoons were painted.
 Pixel art|Stardew Valley characters are made of visible little squares.|Pixel = picture element. Art placed one by one.
-Dithering|Return of the Obra Dinn makes greys from only black and white dots.|To dither is to hesitate: the dots cannot decide between two colours.
-Color palette|A painter puts eight paints on the board and mixes nothing else.|A football club uses the same two or three colours on everything: shirts, scarves, flags, even the bus.
+Dithering|Return of the Obra Dinn makes greys from only black and white dots.|To dither is to hesitate: the dots cannot decide between two colors.
+Color palette|A painter puts eight paints on the board and mixes nothing else.|A football club uses the same two or three colors on everything: shirts, scarves, flags, even the bus.
 Billboard|In old Doom, a medkit on the floor looks the same from whichever side you walk up to it.|Like an advertising board: flat, and turned to the viewer.
 Sprite sheet|Twelve poses of a running dog in one picture file.|A sprite is a small fairy floating over the background, and a sheet holds many.
 Tileset|Bathroom floor: a few kinds of squares, and any pattern you want.|Rubber stamps with a tree, a house and a road: with ten of them, a child prints a whole town.

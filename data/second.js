@@ -17,7 +17,7 @@ Orchestrator|One AI splits the research into five questions, sends out five help
 Spec-driven development|You change the sentence "a guest may order without an account" in the document, and the code is changed to match.
 Focal length|You photograph a flat for sale. At 16 mm the whole room fits in, at 50 mm only the sofa.
 Chiaroscuro|In a film noir, only half of the detective's face comes out of the black.
-Seed|You like picture 7, so you keep its number and change only the colour of the coat in the prompt.
+Seed|You like picture 7, so you keep its number and change only the color of the coat in the prompt.
 Match cut|A child throws a white ball into the air, and in the next shot a full moon hangs in the same place.
 Reranking|The search returns 50 paragraphs in a moment, and a slower model puts the five best at the top.
 Hybrid search|A customer types "error E-4012 when printing": the code must fit exactly, the rest by sense.
@@ -45,7 +45,7 @@ Albedo|The brick texture holds only the red of the bricks, with no shadows and n
 Shadow acne|The wall in your new level has thin dark lines all over it, and they move with the sun.
 Chromatic aberration|In a horror game, red and blue drift apart at the borders of the picture when you are hurt.
 Tone mapping|The sky in the game was a white hole. After one setting, you see clouds and still the dark street.
-Dithering|A GIF has only 256 colours, so its sunset is built from little speckles.
+Dithering|A GIF has only 256 colors, so its sunset is built from little speckles.
 Billboard|Trees on a far hill are flat pictures that turn as you walk, so you never see their edge.
 Z-fighting|A poster placed exactly on the wall twinkles, until you move it a millimetre forward.
 Occlusion culling|You stand in a closed room, so the game does not draw the city outside.
@@ -324,7 +324,7 @@ View|Accountants open "unpaid_invoices" like a table, but behind it is a long SE
 Unique constraint|Somebody signs up with an email that is already there, and the database itself refuses it.
 Enum|An order may be "new", "paid" or "shipped", and the database does not accept "piad".
 Many-to-many relationship|A student has many courses, a course has many students, and between them is a table of pairs.
-Document database|In MongoDB, one product has a colour and a size and another a number of pages, and nobody minds.
+Document database|In MongoDB, one product has a color and a size and another a number of pages, and nobody minds.
 Key-value store|In Redis you ask for "session:8f3a" and get back what was put there.
 Full-text search|A lawyer types "notice period" and gets every contract that contains it, in half a second.
 Seed data|After one command, the new programmer's empty database has three users and twenty orders.
@@ -419,7 +419,7 @@ Level of detail|Fly low over the city and you see window frames. Fly higher, and
 Shader|One short piece of code on the graphics card makes a flat blue plane rise in waves like the sea.
 Normal map|The wall looks as if it had deep joints, but from the side you see that it is completely flat.
 PBR material|You tell the engine "this is metal, a bit scratched", and the pot looks right in the kitchen and under the moon.
-Roughness|You raise one slider, and the wet floor becomes a dry one, without changing its colour.
+Roughness|You raise one slider, and the wet floor becomes a dry one, without changing its color.
 Light baking|For a phone game, the computer works all night on the shadows in the room, and the phone then only shows them.
 Anti-aliasing|The power lines in the game looked like broken dots, and after one setting they are thin clean lines.
 Decal|You put the same oil stain on three different garage floors in the game, without changing the texture of any floor.
@@ -501,7 +501,7 @@ Decision log|In a year somebody asks "why do we use this database?", and you fin
 OKR|"Customers love our support", and under it three numbers that should show it by the end of March.
 Data validation|The cell for the month offers a list of twelve options and does not accept "Febuary".
 Named range|The formula says =Price*VAT_rate, so you do not need to look up what is in cell F2.
-Macro|Each Monday you delete three columns, sort and colour the sheet. You recorded it once, and now it is Ctrl+Shift+M.
+Macro|Each Monday you delete three columns, sort and color the sheet. You recorded it once, and now it is Ctrl+Shift+M.
 Data import|The bank gives you a CSV file, and you get its 800 rows into the spreadsheet, with dates as dates.
 Approval workflow|An invoice over 50,000 goes first to the head of the department and then to the director, and only then is paid.
 Knowledge base|Support no longer answers "how do I change my password" forty times a day, because there is an article on it.
@@ -573,7 +573,7 @@ Systematic review|Cochrane publishes such reports for health care: all suitable 
 Meta-analysis|Does homework help? The numbers from 30 school studies are put together into one average answer.
 Effect size|With 10 million users, a new button wins by 0.1 percentage points. It is almost surely better, but by very little.
 Null hypothesis|A court starts from not guilty, and only strong evidence can change that.
-Independent variable|A website team shows the button in red, green or blue, and counts the clicks for each colour.
+Independent variable|A website team shows the button in red, green or blue, and counts the clicks for each color.
 Primary outcome|A school tests a reading app and says beforehand that only the reading score in June will decide.
 Longitudinal study|A school measures the same 30 pupils every September from the first class to the ninth.
 Observational study|Somebody sits in a cafe and counts who says thank you, without asking anybody to do anything.
@@ -591,7 +591,7 @@ Metadata filter|In a photo archive you first tick the year 2019 and the place Os
 Cosine similarity|A music app turns songs into arrows and suggests those that point in almost the same direction.
 Time to first token|In a restaurant the bread comes after two minutes and the main course after forty, and nobody is angry.
 Batch processing|A laundry does not start the big machine for one towel. It waits until the drum is full.
-Quantization|A picture saved with 256 colours instead of millions is much smaller, and often you hardly see it.
+Quantization|A picture saved with 256 colors instead of millions is much smaller, and often you hardly see it.
 Knowledge graph|The police board with photos and red strings: who knows whom, and who was where.
 Support structure|Jan turns a letter T upside down before printing, so no columns are needed.
 Overhang|A cup handle that leaves the cup at a right angle droops at its start.
@@ -615,7 +615,7 @@ Mise en place|A pizza cook fills the boxes with cheese, ham and olives at five, 
 Blanching|A minute in boiling water, then a cold one, and the skin of a tomato slips off.
 Deglazing|For onion soup, a little white wine frees the brown layer from the bottom of the pot.
 Reduction|A cook boils one litre of stock down to 300 ml and gets a strong, shiny sauce.
-Roux|Gumbo from Louisiana gets its deep colour from flour and fat stirred until dark brown.
+Roux|Gumbo from Louisiana gets its deep color from flour and fat stirred until dark brown.
 Folding|Blueberries go into muffin batter with a few slow turns, so they do not break.
 Braising|Red cabbage cooked slowly under a lid with a little vinegar and apple.
 Sous vide|Eggs lie in water of exactly 63 degrees for 45 minutes, and the yolk becomes soft like cream.
@@ -991,7 +991,7 @@ Blue hour|The sun set twenty minutes ago. The bridge lamps shine, and the sky be
 Overcast light|The photographer is glad that clouds cover the whole sky, because no guest will have hard shadows under the eyes.
 Macro shot|One drop of water on a leaf fills the whole picture, and you can see the tiny veins under it.
 Bird's-eye view|The cook photographs the table from straight above, so all the plates look like perfect circles.
-Flat illustration|The safety card shows a passenger as simple shapes in three solid colours, without shadows or depth.
+Flat illustration|The safety card shows a passenger as simple shapes in three solid colors, without shadows or depth.
 Line art|The tattoo is a rose made of one thin black outline, with nothing filled in.
 Monochrome|The invitation uses only pink: a pale background, a darker frame and very dark letters.
 Composition|Before he takes the picture, Marek moves the vase left and the apples closer, until the whole view feels balanced.
@@ -1077,12 +1077,12 @@ Bloom|The magic sword is so bright that its light softly spills over its edges i
 Field of view|In the settings you change 60 degrees to 100, and suddenly you see the enemies at your sides too.
 Parallax|You swipe the phone's home screen, and the wallpaper moves less than the icons, so it seems to lie deeper.
 Silhouette|The toilet doors have two solid black shapes, one of a man and one of a woman, without any details.
-Art direction|All artists get the same two pages: round shapes, warm colours, thick outlines, nothing realistic. Now everything fits together.
+Art direction|All artists get the same two pages: round shapes, warm colors, thick outlines, nothing realistic. Now everything fits together.
 Fog|The racing game draws only 200 metres of road. Everything further away melts into pale grey.
 Vignette|When the hero is almost dead, the edges of the picture go dark, and only the middle stays clear.
 Motion blur|When the racing car goes over 200, the trees beside the road turn into long soft stripes.
 Cel shading|The 3D robot has only one light and one dark tone of blue, with a hard border between them.
-Pixel art|The artist draws a cat on a grid of 16 x 16 squares and colours them one by one.
+Pixel art|The artist draws a cat on a grid of 16 x 16 squares and colors them one by one.
 Color palette|The brand uses dark blue, cream, coral and grey, and no poster may use anything else.
 Sprite sheet|One file has a grid of 24 small pictures of a knight: walking, jumping and fighting, step by step.
 Tileset|From 40 small squares with grass, water, path and wall, Bára puts together the whole village map.
@@ -1094,7 +1094,7 @@ Heads-up display|While you explore the cave, hearts sit in one corner, your arro
 Skybox|The game world stands inside a huge cube, and its inner walls are painted with stars and distant planets.
 Post-processing|Each frame is already drawn. Then the game makes it warmer, darkens the corners and adds film grain on top.
 Concept art|The team has no 3D dragon yet, only ten painted versions, and they choose the one with the broken horn.
-Lens flare|You film your friend against the low sun, and a chain of pale coloured circles runs across the shot.
+Lens flare|You film your friend against the low sun, and a chain of pale colored circles runs across the shot.
 Ambience|In the harbour scene you hear gulls, waves and far engines the whole time, even when nothing happens.
 Sound cue|Two rising notes tell the train passengers that the doors are about to close, so nobody needs to look.
 Reverb|The singer recorded in a small dry room, so the engineer makes the voice sound as if in a cathedral.
@@ -1118,7 +1118,7 @@ Walk cycle|The animator draws left step and right step once, repeats them, and t
 Tweening|The circle is small at second 0, big at second 2. The software makes all sizes on the way.
 Bevel|The carpenter takes the sharp 90 degree edge off the table top, so a narrow sloping strip runs around it.
 Pivot point|The clock hand must turn around its end in the centre of the clock, not around its own middle.
-Mesh|You switch off colours in the 3D program, and the car becomes a net of points, lines and small surfaces.
+Mesh|You switch off colors in the 3D program, and the car becomes a net of points, lines and small surfaces.
 Extrusion|You draw a flat star, pull it up by two centimetres, and you have a thick solid star.
 Digital sculpting|On a tablet, Nela pushes and smooths a soft 3D lump until it has cheeks, wrinkles and ears.
 Rendering|The architect's 3D house is finished. The computer now works all night to make one realistic picture of it.
@@ -1182,13 +1182,13 @@ White space|An invitation has only two names and a date in the middle, and the r
 Contrast ratio|A tester measures the yellow letters on a white ticket: about 1.1 to 1, while 4.5 to 1 is needed.
 Line height|Grandma cannot follow the printed recipe, so Eva leaves more room between one row of text and the next.
 Grid|A photo book divides every page into 12 equal invisible columns, and all pictures start and end on them.
-Accent colour|A bank app is all grey and white, and only the Pay button is orange.
+Accent color|A bank app is all grey and white, and only the Pay button is orange.
 Alignment|On a restaurant menu, all dish names begin at one invisible vertical line, and all prices end at another.
 Serif|The novel is printed in Garamond, where the letter l stands on a tiny foot.
 Sans-serif|A hospital door sign uses Helvetica: every stroke of the letter T ends plainly, with no little feet.
 Monospace|On a printed shop receipt, every digit takes the same width, so the numbers form straight columns.
 Font weight|On a poster, the band name and the city have the same size, but the name uses much fatter strokes.
-Hue|Two shirts are equally bright and equally strong in colour, but one is red and the other is blue.
+Hue|Two shirts are equally bright and equally strong in color, but one is red and the other is blue.
 Saturation|An old T-shirt was bright red, and after fifty washes it is still red, but dull and greyish.
 Gradient|A cocktail is red at the bottom and slowly becomes orange and then yellow at the top.
 Dark mode|At night a map app changes to a black background with pale streets, so it does not blind the driver.
@@ -1377,7 +1377,7 @@ Mean|Four friends drove 100, 200, 300 and 400 km. Add it up, divide by four, and
 Weighted average|You buy 3 kg of apples at 20 and 1 kg at 40, so one kilo cost 25, not 30.
 Percentage point|A party had 20 % of the votes and now has 25 %. It gained 5 of these.
 Pie chart|The survey about pets is drawn as a round cake: the biggest piece is dogs, the thinnest is fish.
-Stacked bar chart|One column per hospital shows all patients, and its coloured layers show children, adults and seniors.
+Stacked bar chart|One column per hospital shows all patients, and its colored layers show children, adults and seniors.
 Data visualization|A doctor in London drew cholera deaths as marks on a street map, and most stood around one water pump.
 Drill-down|The headmaster clicks on the school's absence total, then on class 7B, then on one pupil's missed days.
 Per capita|A village of 500 people makes 200 tonnes of waste a year. The report says: 400 kg for every inhabitant.
@@ -1424,7 +1424,7 @@ Naming convention|In the hospital, every room is called by floor, wing and numbe
 Filter|From the list of 900 library books, Eva shows only German ones printed after 2020, and the rest stay hidden.
 Freeze panes|In the wide timetable you move right to December, but the column with teachers' surnames stays at the left edge.
 Keyboard shortcut|In a video call, Jan holds Ctrl and presses D to switch off his microphone without touching the mouse.
-Track changes|The teacher returns the essay file with every correction in colour, and the pupil clicks yes or no each time.
+Track changes|The teacher returns the essay file with every correction in color, and the pupil clicks yes or no each time.
 Table of contents|You open the manual of a washing machine, and the first page sends you to "Cleaning, 14" and "Faults, 31".
 Number format|You type 1234.5 in the sheet, and it appears as 1,234.50 Kč, but the sheet still calculates with 1234.5.
 Autofill|You enter 1 January in the shift plan, drag down with the mouse, and all dates of the month appear.
@@ -1540,7 +1540,7 @@ Load-bearing wall|The architect marks one wall in red: this one must stay, becau
 Drywall|Petr wants to hang a small shelf, but the wall is only a thin gypsum panel, so a plain screw will not hold.
 Grout|A day after the bathroom tiles are glued, the worker presses a grey paste into the lines between them.
 Baseboard|When you mop the hall, the mop hits a painted wooden strip at the bottom and not the wall itself.
-Primer|Before painting the shiny old door, Jana puts on a special first coat, so that the colour holds well.
+Primer|Before painting the shiny old door, Jana puts on a special first coat, so that the color holds well.
 Accent wall|In the small office, Eva paints only the side behind the desk orange and leaves the other three light grey.
 Kitchen island|Four children sit around a block with a sink in the middle of the room while Dad cooks there.
 Built-in furniture|The joiner measures the space under the stairs and makes drawers that fit only there and cannot be moved.

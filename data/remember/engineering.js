@@ -117,7 +117,7 @@ Code smell|Something in the fridge smells. Maybe it is still good, but look.|The
 Dead code|A light switch that is connected to nothing.|Like a dead language: it is still in the books, but nobody speaks it.
 Duplication|The same phone number is written on three papers at home. When it changes, you always forget one.|Like duplicate keys: change the lock, and every copy must be made again.
 Bisecting|The film is fine at the start and broken at the end. You check the middle, then the middle of the bad half, until you find the first bad minute.|Bi, two + sect, cut: cut in two halves.
-Blue-green deployment|Two identical stages: a band plays on one, while the other is prepared.|Two colours only to tell the twins apart.
+Blue-green deployment|Two identical stages: a band plays on one, while the other is prepared.|Two colors only to tell the twins apart.
 Canary release|One table gets the new soup first, and the cook watches their faces.|Miners took a canary down: the bird felt the gas first.
 Semantic versioning|From 2.4 to 3.0: careful, something old will stop working.|First number: you moved house. Second: you added a room. Third: you repaired a dripping tap.
 Changelog|"Version 5.1: added dark theme, fixed crash when printing."|Your flatmate's note after your holiday: "New bulb in the hall, sofa moved, bell works again."

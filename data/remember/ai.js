@@ -37,7 +37,7 @@ Second-order effect|A new road removes jams, so more people drive, and the jams 
 Confidence level|A weather forecast says 80% rain, not simply "rain".|Level like a thermometer: how high is your trust in this claim?
 Structured output|A tax form has a box for each number, and nobody writes an essay in it.|Structure means building: every piece of data has its own room.
 Distillation|A three-hour meeting becomes four sentences.|Like making spirits: a lot of liquid goes in, a small strong glass comes out.
-Step-back question|Before choosing a tile colour, you ask what a bathroom should feel like.|You step back from a painting to see the whole.
+Step-back question|Before choosing a tile color, you ask what a bathroom should feel like.|You step back from a painting to see the whole.
 Tie-breaker|Equal on points? The team with more goals goes through.|Two friends want different films, so they toss a coin.
 Agent|You tell a travel office "get me to Rome by Friday", and they search, book and fix problems.|Latin "agere", to act. It acts for you, it does not only talk.
 CLAUDE.md|A note on the fridge for every new babysitter: allergies, bedtime, wifi.|A plain text (.md) file with the reader's name on it.
@@ -100,9 +100,9 @@ Macro shot|The eye of a fly fills the whole poster.|Greek "makros", large: the s
 Bird's-eye view|A drone photo of a beach with tiny umbrellas.|A pigeon flying over the square sees hats, but no faces.
 Dutch angle|In a thriller the room leans to one side as the killer enters.|Probably not from Holland: the usual explanation is a mix-up with "Deutsch", German, because German films used it.
 Isometric view|SimCity 2000 and Monument Valley show buildings from a corner, and far ones are drawn as large as near ones.|Greek "equal measure": lengths do not shrink with distance.
-Flat illustration|A picture of an office for a website: people in plain colours, with no shadows, texture or depth.|Flat as paper: no light, no shadow.
-Line art|A colouring book before the child starts.|A cat bent from one piece of wire: you recognise it, though it has no fur and no shading.
-Monochrome|A room where the walls, sofa and carpet are all green, only lighter and darker.|Greek: "monos" is one, "chroma" is colour.
+Flat illustration|A picture of an office for a website: people in plain colors, with no shadows, texture or depth.|Flat as paper: no light, no shadow.
+Line art|A coloring book before the child starts.|A cat bent from one piece of wire: you recognise it, though it has no fur and no shading.
+Monochrome|A room where the walls, sofa and carpet are all green, only lighter and darker.|Greek: "monos" is one, "chroma" is color.
 Film grain|An old family photo looks as if sprinkled with fine sand.|Real grains of silver in the film made it.
 Double exposure|A poster shows a city growing inside a man's head.|The same film was exposed to light twice.
 Composition|Where will you put the tree, the house and the person in the frame, so that the photo holds together?|To compose is to put together, in music as in pictures.

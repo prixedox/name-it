@@ -34,7 +34,7 @@ Toggle switch|Wi-Fi on, Wi-Fi off, in the phone settings.|Like a light switch on
 Radio button|Card, cash or transfer: choose one.|On old car radios, pressing one station button popped the others out.
 Placeholder text|"Search flights, hotels..." in pale letters.|A coat on a cinema seat holds the place until the real person comes.
 Confirmation dialog|"Really empty the bin? This cannot be undone."|The hairdresser lifts the scissors to your long hair and asks: "Really all of it?"
-Command palette|In VS Code, Ctrl+Shift+P opens a box where you type what you want.|A painter's palette: all colours at hand in one place.
+Command palette|In VS Code, Ctrl+Shift+P opens a box where you type what you want.|A painter's palette: all colors at hand in one place.
 Infinite scroll|On Instagram you never reach the end.|Old books were scrolls, long rolls of paper. Imagine one that you unroll and never reach the end.
 Data table|A bank statement you can sort by amount.|Like a card player's table: you sort your cards, pick some out and turn over the next ones.
 Bulk action|You tick 40 emails and delete them with one click.|In bulk: in large amounts, as goods without packing.
@@ -53,7 +53,7 @@ Staggered animation|Dancers start one after another, and a wave runs through the
 Spring animation|A pulled list jumps back past its place and settles.|After a speed bump, a car bounces on its springs and then settles. No clock decides when.
 Micro-interaction|The thumb jumps up slightly when you like a post.|Micro, tiny: one click, one small answer.
 Reduced motion|With one phone setting, windows fade instead of flying.|The driver takes the bends slowly, because a child in the back gets sick.
-Accent colour|A black and white room with one yellow chair.|As in speech: the accent falls on one syllable.
+Accent color|A black and white room with one yellow chair.|As in speech: the accent falls on one syllable.
 Information density|A stock trader's screen against a perfume advert.|A dense forest against a field with one tree: the same area, but much more in it.
 Alignment|Books on a shelf, all pushed to the front edge.|Soldiers on parade: every toe stands on the same line.
 Proximity|On a menu, the price stands beside its dish, not in the middle.|Latin "nearest": near things feel related.
@@ -74,7 +74,7 @@ Gradient|The evening sky, from orange to dark blue.|Latin "gradus", step: it goe
 Dark mode|A cinema app with white letters on nearly black.|Somebody switched off the light in the room, and only the letters shine.
 Border radius|A bank card has no sharp points that could tear your wallet.|The radius of the circle that would fit in the corner.
 Skeuomorphism|The old iPhone notes app looked like yellow paper with torn edges.|Greek "skeuos" (tool) + "morphe" (shape).
-Glassmorphism|Windows and the iPhone have panels through which you see blurred colours.|A frosted bathroom door: you see that somebody is there, but not who.
+Glassmorphism|Windows and the iPhone have panels through which you see blurred colors.|A frosted bathroom door: you see that somebody is there, but not who.
 Brutalism|A website like a printed form: black lines, no decoration.|French "béton brut", raw concrete, from architecture.
 Minimalism|One chair in a white room.|A hiker lays out all their things and packs only what they cannot walk without.
 Editorial layout|A fashion report with a huge title and a wide photo.|Editors make magazines, and it looks like one.

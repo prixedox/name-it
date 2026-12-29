@@ -23,7 +23,7 @@ prompting/decomposition|break this huge job into smaller parts; too much at once
 prompting/edge-case|crashes when user types something weird; what if the name has 300 letters; rare situation nobody thought about
 prompting/trade-off|faster but more expensive, what do I lose; pros and cons of each way; I can't have both, cheap and good
 prompting/grounding|use just the files I gave you; don't answer from your head, quote my PDF; every sentence must be backed by my material
-prompting/hallucination|ChatGPT makes things up; it gave me a book that isn't real; AI lies and sounds very sure; the AI invents facts and sources
+prompting/hallucination|ChatGPT makes things up; it gave me a book that isn't real; AI lies and sounds very sure; the AI invents facts and sources; AI says things that are not true
 prompting/rubric|how many points for what, like at school; grade all essays in the same fair way; describe what is a 5 and what a 1
 prompting/system-prompt|hidden text that tells the bot how to behave; where do I set permanent rules for my chatbot; main orders the AI gets before users write
 prompting/role-prompting|pretend you are a lawyer; act like a senior developer; tell the AI who it should be
@@ -498,7 +498,7 @@ look/line-height|rows of text are glued together; more space between rows in par
 look/type-scale|headings and text sizes are random; which sizes for h1, h2, body; too many different letter sizes, make system
 look/grid|nothing is lined up, make it tidy; 12 column thing designers use; divide the page into equal columns
 look/micro-interaction|little animation when I press like; button feels dead, give tiny feedback; small delight like the tick bouncing
-look/accent-colour|one color that pops for buttons; everything grey and just orange for important; which highlight color fits my brand
+look/accent-colour|one color that pops for buttons; everything grey and just orange for important; which highlight color fits my brand; accent colour
 look/alignment|things are crooked, not in one line; text starts here, button starts there; make left edges match
 look/proximity|I can't see which label belongs to which; put related things nearer; price sits far from its product
 look/serif|classic newspaper letters like Times; elegant old-style font with little tails; letters with tiny lines at the ends
@@ -617,8 +617,8 @@ backend/background-job|don't make user wait, do it later; big export blocks the 
 backend/rate-limiting|stop bots hammering my server; max 100 calls per minute; I get 429 too many requests
 backend/cache|remember the answer so it's faster; page shows old data after I changed it; don't ask database every time for same thing; old data shown because it was not refreshed
 backend/webhook|Stripe should ping my server when paid; let other system call me when done; notify my URL about new order
-backend/pagination|give only 20 results, then next 20; page 1, 2, 3 of results; server sends everything in one go, too much; the page with many rows is slow; only 50 orders on one page
-backend/race-condition|works sometimes, fails when two click together; same seat sold twice; bug appears only when timing is unlucky
+backend/pagination|give only 20 results, then next 20; page 1, 2, 3 of results; server sends everything in one go, too much; the page with many rows is slow; only 50 orders on one page; load the list in parts, not all at once
+backend/race-condition|works sometimes, fails when two click together; same seat sold twice; bug appears only when timing is unlucky; two requests change the same data at once and one is lost; two players pick up the same item at the same time and both get it
 backend/dependency-injection|how to swap real email sender for fake one; don't write new inside the class; hand over the database through constructor
 backend/api-contract|they send userName, we expect user_name; agree what the JSON looks like beforehand; frontend broke because backend changed a field
 backend/monolith|everything in one big program; one codebase, one deploy, keep it simple; huge old app where all is together
@@ -778,7 +778,7 @@ security/attack-surface|too many open ways into our system; close everything we 
 security/penetration-test|hire good hacker to check our site; simulate real hack with permission; can somebody get inside, try it for us
 security/vulnerability|there is a security hole in the program; weak spot hackers can use; is this version dangerous, I read CVE
 security/key-rotation|swap old tokens for new ones periodically; same API secret for five years, bad; replace credentials every 90 days
-security/personal-data|info that says who somebody is; GDPR stuff like address and phone; can we store people's private details
+security/personal-data|info that says who somebody is; GDPR stuff like address and phone; can we store people's private details; privacy policy: which emails and logs we save about people
 security/incident-response|we were hacked, what do we do; plan who to call after a break-in; first steps when data leaked
 security/api-key|token I paste to use OpenAI; code for my program to access service; where do I get the sk-something string
 security/firewall|close all ports but 443; wall between our network and internet; connection is blocked by company network rules
@@ -800,7 +800,7 @@ cloud/docker-image|what I get after docker build; frozen package I can start man
 cloud/docker-compose|yaml file which launches all my services; start whole local setup at once; web, redis and postgres with one up command
 cloud/kubernetes|the thing with pods and clusters; k8s manages our many services; restart crashed containers over many machines
 cloud/serverless-function|code sleeps and wakes on request; like AWS Lambda, pay per run; I don't want server for one tiny script
-cloud/virtual-machine|run Linux inside my Windows; pretend computer in a window; second operating system without second PC
+cloud/virtual-machine|run Linux inside my Windows; pretend computer in a window; second operating system without second PC; a cheap server for my small app
 cloud/object-storage|bucket for uploads like S3; where to put user videos in cloud; server disk is full of photos
 cloud/cdn|site is slow for people overseas; serve images from nearest city; put Cloudflare before my static files
 cloud/load-balancer|share visitors between more machines; one server is overloaded, others are bored; split traffic evenly

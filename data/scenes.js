@@ -69,17 +69,17 @@ visuals|My 3D forest has 5000 trees. When I stand on the hill and look over the 
 +visuals/draw-call|5000 separate trees mean thousands of orders to the graphics card. Group them.
 -visuals/bloom|A glow around bright places adds work and does not make trees cheaper.
 -visuals/ray-tracing|This is one of the most expensive ways to light 5000 trees.
--visuals/chromatic-aberration|Coloured edges are only a lens effect. The forest would stay slow.
+-visuals/chromatic-aberration|Colored edges are only a lens effect. The forest would stay slow.
 =My forest has 5000 trees and runs at 18 fps from the hill. Set up level of detail with 3 models: full up to 20 m, half up to 60 m, simple up to 150 m. Behind that use a billboard. Group the same trees to stay under 300 draw calls per picture. Goal: 60 fps from the hill, and no visible change within 20 m.
 
 visuals|I am making a small retro game about a gardener. I draw everything by hand in tiny 16 x 16 pictures. The drawings do not fit together, the ground has ugly borders and I do not know how to store the walking pictures.
-+visuals/color-palette|One small set of colours makes separate drawings look like one game.
++visuals/color-palette|One small set of colors makes separate drawings look like one game.
 +visuals/tileset|Ground pieces drawn to fit each other remove the ugly borders.
 +visuals/sprite-sheet|All walking pictures sit in one file, in equal boxes and the right order.
 -visuals/subsurface-scattering|Light inside skin or wax belongs to realistic 3D, not to tiny flat drawings.
 -visuals/light-baking|There are no 3D lights here. Shadows are drawn by hand.
 -visuals/ambient-occlusion|Soft shadows in 3D corners do not exist in flat 16 x 16 drawings.
-=Help me plan the art for a retro gardener game at 16 x 16 pixels. Suggest one color palette of 16 colours with codes. List the pieces of a grass and soil tileset, including edges and corners, 20 at most. Describe a sprite sheet for walking: 4 directions, 4 frames each. Then tell me how to check that the pieces join without visible borders.
+=Help me plan the art for a retro gardener game at 16 x 16 pixels. Suggest one color palette of 16 colors with codes. List the pieces of a grass and soil tileset, including edges and corners, 20 at most. Describe a sprite sheet for walking: 4 directions, 4 frames each. Then tell me how to check that the pieces join without visible borders.
 
 sound|In my adventure game the old wizard explains the way, but the background music is so loud that nobody understands him. Then a door slams and it is louder than everything. Please fix the volume.
 +sound/ducking|The music goes down by itself while the wizard speaks, then comes back.
@@ -169,21 +169,21 @@ look|The page of my yoga studio looks messy. Every text has another size and eve
 -look/skeuomorphism|Buttons that look like real wood or leather add more mess.
 -look/glassmorphism|Blurry glass panels make text harder to read and solve none of this.
 -look/monospace|Letters of equal width are for code. This page sells yoga classes.
-=Clean up the page of my yoga studio. Keep the texts and the colours. Use a type scale with only 4 sizes: 14, 18, 24 and 40 px. Double the white space between sections to 80 px. Use proximity: each price sits 8 px from its class and 32 px from the next one. Test: a new visitor finds the price of the Monday class within 5 seconds.
+=Clean up the page of my yoga studio. Keep the texts and the colors. Use a type scale with only 4 sizes: 14, 18, 24 and 40 px. Double the white space between sections to 80 px. Use proximity: each price sits 8 px from its class and 32 px from the next one. Test: a new visitor finds the price of the Monday class within 5 seconds.
 
 look|Make a night version of my reading app. I tried a black background with pure white text and it hurts my eyes. The strong blue buttons seem to shine, and the grey notes cannot be read.
-+look/dark-mode|The night version needs its own set of colours, not only a black background.
++look/dark-mode|The night version needs its own set of colors, not only a black background.
 +look/contrast-ratio|A number shows if text is too strong or the grey notes are too weak.
 +look/saturation|The strong blue shines on a dark background, so it needs a calmer version.
 -look/kerning|The space between two letters does not make white text softer.
 -look/masonry-layout|Boxes of different heights are for photo walls, not for reading at night.
 -look/full-bleed-image|A photo over the whole screen would only disturb the reader.
-=Design a dark mode for my reading app. Use a very dark grey background, not pure black, and soft white text. Every text, also the grey notes, needs a contrast ratio of at least 4.5 to 1. Lower the saturation of the blue buttons by about 30 percent. Give me a table: day colour, night colour, ratio. I will check it in a dark room for 10 minutes.
+=Design a dark mode for my reading app. Use a very dark grey background, not pure black, and soft white text. Every text, also the grey notes, needs a contrast ratio of at least 4.5 to 1. Lower the saturation of the blue buttons by about 30 percent. Give me a table: day color, night color, ratio. I will check it in a dark room for 10 minutes.
 
-look|My monthly report has a table with 12 prices in a column. The digits do not stand under each other, every line is thick and each row has another colour. My boss cannot compare anything.
+look|My monthly report has a table with 12 prices in a column. The digits do not stand under each other, every line is thick and each row has another color. My boss cannot compare anything.
 +look/tabular-figures|Every digit gets the same width, so the prices stand exactly under each other.
 +look/font-weight|If only the total is thick, the boss sees it first.
-+look/neutral-palette|Quiet greys replace 12 row colours that mean nothing.
++look/neutral-palette|Quiet greys replace 12 row colors that mean nothing.
 -look/scroll-triggered-animation|Moving rows make 12 prices harder to compare.
 -look/display-font|Decorative letters are for big titles, not for small prices.
 -look/bento-grid|Boxes of different sizes would break the column that the boss must compare.
@@ -423,7 +423,7 @@ image|Make a picture of our honey jar for the online shop. It should look expens
 +image/aspect-ratio|The shop shows square pictures, so a wide one would be cut.
 +image/camera-angle|Eye level shows the label straight. From above you would mostly see the lid.
 -image/tracking-shot|The shop needs one still picture. No camera moves and nobody walks.
--image/monochrome|The warm gold colour sells the honey. In grey it could be anything.
+-image/monochrome|The warm gold color sells the honey. In grey it could be anything.
 -image/blue-hour|The jar stands in a studio. Cold evening sky light would make honey look dull.
 =Create a product photo of our 500 g honey jar on dark wood. Aspect ratio 1:1, at least 2000 pixels wide. Camera angle: eye level, label straight to the viewer. Softbox lighting from the left, so that the honey glows and the glass has no hard white spots. Keep negative space on the right third for a price. Make 3 versions. Check that the label text matches the attached photo.
 
@@ -698,7 +698,7 @@ interior|We are redoing our kitchen, it has only 9 square metres. We always bump
 +interior/clearance-room|You bump into each other because too little free space is left between the cupboards.
 -interior/kitchen-island|In 9 square metres, a block in the middle takes the last walking space.
 -interior/veneer|A thin sheet of real wood changes the look of doors, not the crowded space.
--interior/accent-wall|One wall in a strong colour does not stop two people from colliding.
+-interior/accent-wall|One wall in a strong color does not stop two people from colliding.
 =Suggest 2 layouts for our kitchen, 3 x 3 m, photos attached. Draw each floor plan to scale. Keep the work triangle under 6 m. Leave a clearance of at least 120 cm where two people work. We may open the living room side, but it could be a load-bearing wall, so a structural engineer decides first. An expert also checks it for pipes and cables. List all widths, so I can check them with tape on the floor.
 
 cooking|My beef stew is always tough and the sauce is like water. I have 1 kg of beef shoulder and a free Sunday afternoon.
@@ -835,11 +835,11 @@ look|My blog about bees is tiring to read. On a big monitor the text goes from o
 +look/line-length|Text across the whole monitor is too wide. The eye loses the next row.
 +look/line-height|The rows almost touch, so they need more space between them.
 +look/accent-colour|Orange stays only for the most important thing, so it is noticed again.
-+look/semantic-colors|Warnings need their own fixed colour, so nobody takes them for a link.
++look/semantic-colors|Warnings need their own fixed color, so nobody takes them for a link.
 -look/bento-grid|Boxes of different sizes break up a long article about bees.
 -look/glassmorphism|Blurry glass behind long text makes reading even more tiring.
 -look/display-font|Letters made for big titles are hard to read in long articles.
-=Make my blog about bees easy to read. Limit the line length to 65 characters, also on a wide monitor. Set the line height to 1.6 for 18 px text. Keep orange as the accent colour, only for the main button on each page. Make links dark blue and underlined. Define semantic colors for warning, error and success, each with an icon, so the colour is not the only sign. All text needs contrast of at least 4.5 to 1. Test: 5 readers finish a 1,000 word article and point to the warning at once.
+=Make my blog about bees easy to read. Limit the line length to 65 characters, also on a wide monitor. Set the line height to 1.6 for 18 px text. Keep orange as the accent color, only for the main button on each page. Make links dark blue and underlined. Define semantic colors for warning, error and success, each with an icon, so the color is not the only sign. All text needs contrast of at least 4.5 to 1. Test: 5 readers finish a 1,000 word article and point to the warning at once.
 
 frontend|I wrote a shopping list page in React. When I close the browser, the list is gone. When I remove the second item, the note from it jumps to the next one. The number of items at the top is often wrong.
 +frontend/local-storage|The list is saved in the browser, so it is still there tomorrow.
@@ -1143,12 +1143,12 @@ agents|An AI should go through our online shop each night and repair dead links.
 
 image|I am writing a children's book about a hedgehog called Bodlinka. I need 12 pictures. She looks different in each one, sometimes with a red scarf, sometimes without, and once she was like a photo.
 +image/character-sheet|One page with Bodlinka from all sides shows how she must always look.
-+image/style-reference|The same sample picture for all 12 pages keeps the colours and lines together.
++image/style-reference|The same sample picture for all 12 pages keeps the colors and lines together.
 +image/flat-illustration|Naming one simple drawn style stops the sudden photo look.
 -image/shutter-speed|This is a setting of a real camera. Nobody takes a photo of Bodlinka.
 -image/jump-cut|This skips time in a video. A book has still pages.
 -image/rack-focus|Moving the sharp area works only in film, not on a printed page.
-=First make a character sheet of Bodlinka the hedgehog: front, side, back and 3 faces. She always wears a red scarf and has a white belly. Style: flat illustration with 6 solid colours and no shadows. Wait until I approve it. Then use the sheet and my attached drawing as the style reference for all 12 pages, one page at a time. After each page check 4 things: scarf, belly, body size and colours. Make the page again if one of them is wrong.
+=First make a character sheet of Bodlinka the hedgehog: front, side, back and 3 faces. She always wears a red scarf and has a white belly. Style: flat illustration with 6 solid colors and no shadows. Wait until I approve it. Then use the sheet and my attached drawing as the style reference for all 12 pages, one page at a time. After each page check 4 things: scarf, belly, body size and colors. Make the page again if one of them is wrong.
 
 image|My photos of tiny earrings for my online shop are yellow, and only half of each earring is sharp. I take them with a phone on the kitchen table.
 +image/white-balance|The kitchen lamp makes silver look yellow. This setting makes white look white again.
@@ -1309,7 +1309,7 @@ office|Our shared folder is chaos. There is contract_final, contract_final2 and 
 
 office|Every month I add up by hand what each department spent. The table has 3,000 rows. I want to see at once everything over 5,000 crowns. When I scroll down, I do not know which column is which.
 +analysis/pivot-table|It adds up 3,000 rows by department in a few clicks.
-+office/conditional-formatting|Every amount over 5,000 gets a colour by itself, also next month.
++office/conditional-formatting|Every amount over 5,000 gets a color by itself, also next month.
 +office/freeze-panes|The top row stays in place, so you always see the column names.
 -office/mail-merge|It makes many letters from one table. You need totals, not letters.
 -office/text-recognition|Your numbers are already in cells, not in a photo or a scan.
@@ -1490,7 +1490,7 @@ interior|Our narrow hall has dark red walls and I want them light. Last time the
 -interior/rough-in|Pipes and cables in open walls are not part of a painting job.
 -interior/work-triangle|This plans the sink, cooker and fridge. Your hall has none of them.
 -interior/thermal-bridge|A cold spot in the wall is not why the red shines through.
-=Plan the painting of our hall: 6 m long, 1.2 m wide, walls 2.6 m high, now dark red. First tell me how to find out if the old paint contains lead, and to call a specialist if it does. Then choose a primer that blocks strong colours. Name a paint sheen that I can wipe with a wet cloth. Add wainscoting up to 1 m, at most 15 mm thick, because the hall is narrow. Give litres, prices and drying times. Check: after a test square of 50 x 50 cm no red is visible in daylight.
+=Plan the painting of our hall: 6 m long, 1.2 m wide, walls 2.6 m high, now dark red. First tell me how to find out if the old paint contains lead, and to call a specialist if it does. Then choose a primer that blocks strong colors. Name a paint sheen that I can wipe with a wet cloth. Add wainscoting up to 1 m, at most 15 mm thick, because the hall is narrow. Give litres, prices and drying times. Check: after a test square of 50 x 50 cm no red is visible in daylight.
 
 interior|We live in one room of 32 square metres. I work there, my son sleeps there and we all eat there. To get to the balcony everybody walks behind my chair. Things lie everywhere.
 +interior/zoning|Work, sleep and food each need their own part of the room.
@@ -1505,9 +1505,9 @@ interior|The builder finishes our bathroom on Friday and wants the last 40,000 c
 +interior/punch-list|Write down every fault with a date before the last money goes out.
 +interior/grout|This is the filling that crumbles, and water can get behind the tiles.
 +interior/color-rendering-index|A low number can make skin look green. Ask for 90 or more.
--interior/accent-wall|One wall in another colour does not repair faults in a new bathroom.
+-interior/accent-wall|One wall in another color does not repair faults in a new bathroom.
 -interior/scandinavian-style|White walls and light wood do not stop the filling from crumbling.
--interior/60-30-10-rule|Sharing out colours does not help. The lamp shows them wrongly.
+-interior/60-30-10-rule|Sharing out colors does not help. The lamp shows them wrongly.
 =Help me check our new bathroom before Friday. Make a punch list as a table: place, fault, photo number, who repairs it, date. Start with three: crumbling grout, the door that scratches the floor, and the green light. Ask for a lamp with a color rendering index of at least 90 that is made for bathrooms and is fitted by an electrician. Add 15 more points to check. Write a polite message to the builder: we want the repairs before we pay the last 40,000 CZK. A lawyer checks first if our contract allows this.
 
 cooking|My chicken breast is always dry. I am afraid of raw meat, so I leave it in the pan for half an hour. When I cut it, a lake runs out on the board.
@@ -1517,7 +1517,7 @@ cooking|My chicken breast is always dry. I am afraid of raw meat, so I leave it 
 -cooking/al-dente|Firm in the middle is for pasta. Chicken must be cooked through.
 -cooking/proofing|Only yeast dough has to rise. There is no dough in this pan.
 -cooking/roux|Flour and fat make a sauce thick. The meat stays just as dry.
-=Give me a recipe for 2 chicken breasts of 180 g for 2 people. Start with a brine: 500 ml cold water and 25 g salt, 30 minutes in the fridge, then dry the meat and throw the water away. Give the heat and minutes for each side in a pan. The internal temperature must reach 74 C in the thickest part, measured with a thermometer. If it is lower, I cook on. Then 5 minutes of resting on a clean plate. Remind me to wash hands, knife and board. Check: both pieces reach 74 C, because colour alone does not show if chicken is safe.
+=Give me a recipe for 2 chicken breasts of 180 g for 2 people. Start with a brine: 500 ml cold water and 25 g salt, 30 minutes in the fridge, then dry the meat and throw the water away. Give the heat and minutes for each side in a pan. The internal temperature must reach 74 C in the thickest part, measured with a thermometer. If it is lower, I cook on. Then 5 minutes of resting on a clean plate. Remind me to wash hands, knife and board. Check: both pieces reach 74 C, because color alone does not show if chicken is safe.
 
 cooking|My bread is flat and hard like a brick. I take 500 g of flour, some water and some yeast, always by feeling. I mix it for a minute and put it straight into the oven.
 +cooking/kneading|One minute is too short. Ten minutes make the dough smooth and stretchy.

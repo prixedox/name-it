@@ -54,7 +54,7 @@ Dashboard|1|You want the main numbers on one screen each morning.|One screen wit
 Bar chart|1|You compare sales of eight shops.|A chart that compares categories by length.|Make a bar chart of the 8 shops, sorted by value, from zero, with numbers at the ends.|column chart
 Line chart|1|You want to show development in time.|A chart of change over time.|Use a line chart with at most 4 lines, named directly at the end, without a legend.|
 Scatter plot|2|You want to see if two values are related, with one point for each customer.|Points showing two values at once.|Draw a scatter plot of visits and purchases, and name the 5 points that stand out most.|scatterplot
-Heatmap|2|A table where darker cells mean more orders.|A grid with values shown by colour.|Make a heatmap of orders by weekday and hour, one colour from light to dark.|heat map
+Heatmap|2|A table where darker cells mean more orders.|A grid with values shown by color.|Make a heatmap of orders by weekday and hour, one color from light to dark.|heat map
 Causal inference|3|You want to find out if it really caused it, without an experiment.|Methods for finding causes in data.|Which causal inference method fits a price change in only 3 cities? Explain what must hold.||difference in differences
 Grain|3|Is one row an order, a customer or a day?|What one row of a table represents.|State the grain of each table, and check that joining them does not multiply rows.|granularity|unit of analysis
 `,
@@ -72,7 +72,7 @@ Customer interview|1|You talk with people about their problem before you build.|
 Jobs to be done|2|People do not want a drill. They want a hole in the wall.|What the customer is really trying to achieve.|Describe the jobs to be done for a meal kit: situation, motivation, result, and what they use today.|jtbd
 Pain point|1|What annoys people the most about it?|A specific problem that bothers people.|Rank each pain point from these 50 reviews by frequency and strength, with one quote each.|pain points
 Customer journey|2|You want to see all the steps from the first ad to the repeated purchase.|All contacts of a customer with a company.|Map the customer journey in 6 steps: what they do, feel, ask, and where we lose them.|customer journey map|user journey
-Wireframe|1|A rough drawing of the screen without colours.|A simple sketch of a screen.|Make a text wireframe of the booking screen: blocks from top to bottom, and the main action.|wireframes
+Wireframe|1|A rough drawing of the screen without colors.|A simple sketch of a screen.|Make a text wireframe of the booking screen: blocks from top to bottom, and the main action.|wireframes
 Prototype|1|You want to try the idea before it is really built.|A trial version to test an idea.|Build a clickable prototype of only the booking path, with fake data, for 5 tests on Friday.|prototyping
 Usability test|2|You give people a task and watch where they get lost.|Watching people try to use something.|Prepare a usability test: 5 people, 3 tasks without hints, and a table for problems.|usability testing,user testing
 Business model|1|Who are the customers, what do they get, how does it reach them, and how does the company earn from it?|How a company creates value and earns.|Compare 3 business models for this app: who pays, for what, how often, and the main risk.||revenue model

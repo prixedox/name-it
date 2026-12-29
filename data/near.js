@@ -28,13 +28,13 @@ Flat illustration|pictogram|A pictogram is a very simple sign that stands for on
 Chiaroscuro|low-key lighting|Low-key lighting is a dark scene with few lamps. Chiaroscuro is the strong contrast of light and dark, a word from painting.
 B-roll|cutaway|A cutaway is one short shot away from the main scene. B-roll is all the extra material you cut from.
 Style reference|style transfer|Style transfer repaints a finished picture. A style reference shows the look before a new one is made.
-Monochrome|sepia tone|Sepia is one colour, brown. Monochrome is any single colour in light and dark shades.
+Monochrome|sepia tone|Sepia is one color, brown. Monochrome is any single color in light and dark shades.
 Anti-aliasing|aliasing|Aliasing is the problem, the stairs on the edges. Anti-aliasing is the cure.
 Light baking|lightmap|The lightmap is the finished picture of the light. Light baking is the work that makes it.
 Normal map|bump map|A bump map stores only height. A normal map stores the direction of the surface, so the light looks more exact.
 Tone mapping|hdr|HDR is the wide range of light in the scene. Tone mapping squeezes it onto a normal screen.
 Tone mapping|overexposure|Overexposure is a problem: bright areas turn pure white and lose detail. Tone mapping helps to keep that detail on a normal screen.
-Global illumination|color bleeding,colour bleeding|Colour bleeding is one effect of it: a red carpet makes the wall pink. Global illumination is all the light that bounces.
+Global illumination|color bleeding,color bleeding|Color bleeding is one effect of it: a red carpet makes the wall pink. Global illumination is all the light that bounces.
 Billboard|impostor|An impostor is a picture taken from the real model. A billboard is any flat picture that always turns to the camera.
 Tileset|tilemap|The tileset is the box of pieces. The tilemap is the level built from them.
 Juice|game feel|Game feel is how the controls feel as a whole. Juice is the extra reaction on top: sparks, shakes and sounds.
@@ -107,7 +107,7 @@ Fallback|graceful degradation|Graceful degradation is the goal: worse, but still
 Change data capture|event sourcing|In event sourcing, the events are the main record. Change data capture watches an ordinary database and reports its changes.
 Migration|zero-downtime migration|That is a migration done while the site runs. Any planned change of the database structure is a migration.
 Meaningful choice|moral dilemma,dilemma|A dilemma is one kind, where both options hurt. A choice has meaning when each option changes what follows.
-Keyframe|key pose|In drawn animation it is nearly the same. In software, a keyframe can hold any value, such as size or colour.
+Keyframe|key pose|In drawn animation it is nearly the same. In software, a keyframe can hold any value, such as size or color.
 Readability|character silhouette|A clear silhouette is one way to get it. Readability is the result for the player.
 Underfitting|undertraining|Too little training is only one possible cause. A model that is too simple stays weak however long it learns.
 Class imbalance|biased data, bias|Bias means that the data show the world wrongly. Here the data can be right, but one group is much bigger than the other.

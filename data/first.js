@@ -12,7 +12,7 @@ const LISTS = {
   threed: "Polygon count|Keyframe|Topology|Low poly|Rigging|Pivot point|UV unwrapping|Walk cycle|Modular kit|Bevel|Animation state machine|Tweening",
   story: "Stakes|Premise|Show, don't tell|Foreshadowing|Character arc|Inciting incident|Conflict|Pacing (story)|Point of view|Exposition|Voice (character)|World-building|Plot hole|Branching dialogue",
   ui: "Visual hierarchy|Empty state|Progressive disclosure|Modal|Call to action|Inline validation|Affordance|Toast|Skeleton screen|Responsive layout|Focus state|Dropdown|Side panel|Command palette|Tooltip|Touch target",
-  look: "White space|Contrast ratio|Type scale|Accent colour|Grid|Micro-interaction|Alignment|Line height|Elevation|Neutral palette|Visual weight|Font pairing|Mood board|Proximity|Staggered animation|Dark mode",
+  look: "White space|Contrast ratio|Type scale|Accent color|Grid|Micro-interaction|Alignment|Line height|Elevation|Neutral palette|Visual weight|Font pairing|Mood board|Proximity|Staggered animation|Dark mode",
   frontend: "Component|State|Semantic HTML|Props|Debounce|Flexbox|Layout shift|Lazy loading|Side effect|Local storage|Re-render|Optimistic update|Deep link|Overflow|Client-side routing|Code splitting",
   mobile: "Native app|Safe area|Push notification|Permission prompt|Cross-platform|Cold start|Tab bar (mobile)|App lifecycle|Beta testing|Swipe gesture|Staged rollout|Crash report",
   backend: "Endpoint|Cache|Background job|REST API|Rate limiting|Pagination|API contract|Status code|Webhook|Separation of concerns|Exponential backoff|Session|Concurrency|Timeout|Middleware|Backward compatibility",
