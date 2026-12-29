@@ -319,3 +319,6 @@ mark { background: var(--redbg); color: var(--red); text-decoration: underline w
 .daily + .row { margin-top: 20px; }
 #own label { margin-top: 16px; }
 .choices li > span { padding: 10px 0; flex: 1; }
+/* Keeps a focused control above the sticky buttons and the menu. */
+html { scroll-padding-bottom: 150px; }
+.verdict, .versus dd, .choices span, .request, .own { overflow-wrap: anywhere; min-width: 0; }

@@ -190,7 +190,7 @@ function begin() {
 }
 /** A missed word comes back, so "3 of 5" alone would stand still. It counts half until it is typed correctly. */
 let lastBar = 0;
-const bar = (done, total, again, end) => `<div class="progress"><span>${done} of ${total} done${again ? `, ${again} to repeat` : ""}</span><progress max="${total}" value="${lastBar}" data-to="${done + again / 2}"></progress>${end}</div>`;
+const bar = (done, total, again, end) => `<div class="progress"><span>${done} of ${total} done${again ? `, ${again} to repeat` : ""}</span><progress aria-label="Words done" max="${total}" value="${lastBar}" data-to="${done + again / 2}"></progress>${end}</div>`;
 const head = () => {
   // A typed right answer counts at once, on the same screen that says so.
   const s = session, won = s.ok && s.typed ? 1 : 0; if (!s.done && !s.again.size && !won) lastBar = 0;
@@ -203,9 +203,9 @@ function step() {
     show(`${head()}<p class="where">${esc(areaName(t))}</p><h1 tabindex="-1" class="ask">${esc(t.plain)}</h1>${demo(t, false)}<p>What is this called? A guess is fine.</p><div class="opts">${opts.map((o) => `<button class="opt" data-choose="${o.id}">${esc(o.term)}</button>`).join("")}</div>`, { tone });
   } else if (kind === "type") {
     const fails = session.retry ? session.fails.get(t.id) ?? 0 : 0, help = fails >= 3 ? `<span>This one is hard today. Type it once: <strong>${esc(t.term.replace(/ \([^)]*\)/, ""))}</strong>. ${session.drill ? "" : "It comes back tomorrow."}</span>` : fails === 2 ? `<span class="letters-hint">Starts like this: ${esc(hint(t))}</span>` : "";
-    show(`${head()}<p class="where">${esc(areaName(t))}</p>${ask()}<form id="type"><label for="a">${session.cue.kind === "gap" ? "Which word is missing?" : "What is this called?"}</label><div class="row"><input id="a" autocomplete="off" autocapitalize="off" spellcheck="false" ${session.cue.kind === "demo" ? "" : "autofocus"}><button class="btn">Check</button></div><p id="hint" role="status">${help}</p>${help ? "" : `<button class="link" type="button" data-act="hint">Hint</button> &nbsp; `}<button class="link" type="submit" name="dunno">I don’t know</button></form>`, { tone });
+    show(`${head()}<p class="where">${esc(areaName(t))}</p><div id="question">${ask()}</div><form id="type"><label for="a">${session.cue.kind === "gap" ? "Which word is missing?" : "What is this called?"}</label><div class="row"><input id="a" aria-describedby="question" autocomplete="off" autocapitalize="off" spellcheck="false" ${session.cue.kind === "demo" ? "" : "autofocus"}><button class="btn">Check</button></div><p id="hint" role="status">${help}</p>${help ? "" : `<button class="link" type="button" data-act="hint">Hint</button> &nbsp; `}<button class="link" type="submit" name="dunno">I don’t know</button></form>`, { tone });
   } else if (kind === "write") {
-    show(`${head()}${verdict()}<h1 tabindex="-1" class="ask">Write a better prompt with <em>${esc(t.term)}</em></h1><p>${esc(t.def)}</p>${t.vague ? `<p class="vague big"><span class="sr">Vague prompt: </span><s>${esc(t.vague)}</s></p>` : `<p class="vague big">${esc(t.plain)}</p>`}<form id="write"><label for="w">Your version</label><textarea id="w" rows="4" autofocus></textarea><button class="btn">Compare</button> <button class="link" type="submit" name="skip">Skip writing</button></form>`, { tone });
+    show(`${head()}<div id="told">${verdict()}</div><h1 tabindex="-1" class="ask">Write a better prompt with <em>${esc(t.term)}</em></h1><p>${esc(t.def)}</p>${t.vague ? `<p class="vague big"><span class="sr">Vague prompt: </span><s>${esc(t.vague)}</s></p>` : `<p class="vague big">${esc(t.plain)}</p>`}<form id="write"><label for="w">Your version</label><textarea id="w" rows="4" aria-describedby="told" autofocus></textarea><button class="btn">Compare</button> <button class="link" type="submit" name="skip">Skip writing</button></form>`, { tone });
   } else reveal();
 }
 const gaps = (text) => esc(text).replace(/_____/g, `<span class="gap"><span class="sr">missing word</span></span>`);
@@ -227,11 +227,11 @@ function reveal() {
   ${draft ? `<h2>Your prompt</h2><p class="mine">${esc(draft)}</p><ul class="checks">${checkPrompt(draft, t).map((c) => `<li class="${c.ok ? "yes" : "no"}">${c.ok ? "Yes" : "Missing"}: ${esc(c.label)}</li>`).join("")}</ul><p>Now judge it yourself: could someone else tell when it is done? Did you say how much, where, and what must not change?</p>${feedback("Copy for feedback from the AI")}` : ""}
   ${draft ? inPrompt(t) : ""}${short ? fold(`${draft ? "" : inPrompt(t)}${more}`) : `${draft ? "" : inPrompt(t)}${more ? `<details class="more"><summary>${[t.trap && "Common mistake", pairsOf(t).some((p) => p !== mixUp()) && "similar words"].filter(Boolean).join(" and ").replace(/^s/, "S")}</summary>${more}</details>` : ""}`}${state.cards[t.id]?.miss >= 2 ? `<h2>Still hard?</h2><p>You have missed this word ${state.cards[t.id].miss} times. Link it to something you know.</p>${noteForm(t)}` : ""}<p class="next"><button class="btn" data-act="next">Continue</button> ${session.retry ? "" : offButton(t)}</p>`, { tone: toneOf(t.area) });
 }
-function record(ok) {
+function record(ok, again = false) {
   const s = session, id = s.t.id, now = Date.now();
   if (s.retry) return;
   if (s.drill) { if (ok) s.right++; return; }
-  state.day = countToday(state, s.t, s.prev, now, s.quick); state.picked = state.picked.filter((x) => x !== id);
+  if (!again) state.day = countToday(state, s.t, s.prev, now, s.quick); state.picked = state.picked.filter((x) => x !== id);
   state.cards[id] = grade(s.prev, ok, state.track, now, s.hinted); state.log = logAnswer(state.log, id, ok, s.prev, state.cards[id], now); if (ok) { s.right++; if (s.prev) s.recalled++; } save();
 }
 function answer(ok, text, typed = false) {
@@ -270,7 +270,7 @@ function dictionary(arg) {
   dict = { filter: groupOf(filter) ? filter : "all", level: [1, 2, 3].includes(parseInt(level)) ? parseInt(level) : 0, demo: level.includes("d"), az: level.includes("a"), q: q.join("/") };
   show(`<h1 tabindex="-1">Dictionary</h1><p class="lead">${TERMS.length} words in ${AREAS.length} areas. Type a word, or describe what you mean. <a href="#/own">Add your own word</a></p>
   <label for="q">Search</label><input id="q" type="search" value="${esc(dict.q)}" placeholder="the page jumps when the picture loads" autocomplete="off"><div id="filters"></div><div id="results"></div>`);
-  drawDictionary(); helpers().then(() => { if (dict.q && document.querySelector("#results")) drawDictionary(); });
+  drawDictionary(); helpers().then(() => { const list = document.querySelector("#results"); if (dict.q && list && !list.querySelector("details[open]") && !list.contains(document.activeElement)) drawDictionary(); });
 }
 function drawDictionary() {
   const g = groupOf(dict.filter), q = dict.q.trim(), base = inFilter(dict.filter).filter((t) => (!dict.level || t.level === dict.level) && (!dict.demo || t.demo));
@@ -288,7 +288,7 @@ function drawDictionary() {
   const elsewhere = best && !list.includes(best) ? `<p>The best match is outside this filter: ${wordLink(best)}. ${wide}</p>` : "";
   const start = q || dict.level || dict.demo ? [] : base.filter((t) => t.first >= 0 && t.area === dict.filter).sort((a, b) => a.first - b.first);
   document.querySelector("#results").innerHTML = `${start.length ? `<h2>Learn these first</h2><p class="wordlist">${start.map(wordLink).join(" ")}</p><p class="note">The most useful words here, in the order you get them in practice.${state.track === "engineer" ? " Basic words come last for you." : ""}</p>` : ""}<div class="count-row"><p class="note" role="status">${list.length} ${list.length === 1 ? "word" : "words"}${q ? list.length === 40 ? ", best matches" : "" : dict.az ? "" : ". The order is our estimate of how often people in the field say them."}</p>${q || !list.length ? "" : `<div class="seg" role="group" aria-label="Order"><button type="button" data-sort="use" aria-pressed="${!dict.az}">Most used</button><button type="button" data-sort="az" aria-pressed="${dict.az}">A to Z</button></div>`}</div>${!list.length ? none : q ? `${elsewhere}${list.map(row).join("")}<p class="note">Not what you mean? ${askAi}</p>` : dict.az ? `<div class="letters" role="group" aria-label="Jump to letter">${letters.map((l) => `<button type="button" data-letter="${l}">${l}</button>`).join("")}</div>${letters.map((l) => `<section><h2 id="letter-${l}" tabindex="-1">${l}</h2>${list.filter((t) => letter(t) === l).map(row).join("")}</section>`).join("")}` : [5, 4, 3, 2, 1].filter((u) => list.some((t) => t.use === u)).map((u) => `<section><h2>${USE[u]}</h2>${list.filter((t) => t.use === u).map(row).join("")}</section>`).join("")}`;
-  history.replaceState(null, "", `#/words/${dict.filter}/${dict.level}${dict.demo ? "d" : ""}${dict.az ? "a" : ""}${q ? `/${encodeURIComponent(q)}` : ""}`);
+  history.replaceState(history.state, "", `#/words/${dict.filter}/${dict.level}${dict.demo ? "d" : ""}${dict.az ? "a" : ""}${q ? `/${encodeURIComponent(q)}` : ""}`);
 }
 function wordView(id) {
   const t = byId.get(id); if (!t) return missing();
@@ -333,7 +333,8 @@ function improve() {
   const sample = byId.get("feel/hitstop");
   show(`<h1 tabindex="-1">Improve my prompt</h1><p class="lead">Paste a prompt you want to send. You see which words are vague and what professionals say instead.</p>
   <div class="cols"><div><form id="improve"><label for="p">Your prompt</label><textarea id="p" rows="6" placeholder="Make the combat feel better and the page more modern">${esc(draft)}</textarea><button class="btn">Check my prompt</button></form><p class="note">It is checked in your browser and not sent anywhere.</p></div><div id="review" tabindex="-1"><section class="daily sample"><div><p class="where">What one word can do</p>${correction(sample)}</div></section></div></div>`);
-  helpers().then(() => { if (draft && document.querySelector("#improve")) drawReview(); });
+  // Better words may arrive late. Then only the lists change, never the text that somebody is typing below.
+  helpers().then(() => { if (document.querySelector("#fit") && !document.activeElement?.closest("#fit, #vague")) { const r = review(draft, TERMS, VAGUE, state.areas); drawFit(chosen.field ?? r.fields.close, r.taken); countTicked(); } });
   if (draft) drawReview();
 }
 /** Words from one field. Those already ticked stay when the field changes, and after a visit to another page. */
@@ -554,7 +555,7 @@ document.addEventListener("click", async (e) => {
     document.querySelector("#hint").insertAdjacentHTML("beforeend", pic ? `<span>Think of this: ${gaps(pic)}</span>` : `<span class="letters-hint">Starts like this: ${esc(hint(session.t))}</span>`);
     session.hinted = true; if (pic) b.textContent = "Show the first letters"; else b.hidden = true;
     document.querySelector("#a").focus(); }
-  else if (b.dataset.act === "accept") { const pair = mixUp(); if (pair) { unmix(pair); save(); } session.ok = true; record(true); step(); }
+  else if (b.dataset.act === "accept") { const pair = mixUp(); if (pair) { unmix(pair); save(); } session.ok = true; record(true, true); step(); }
   else if (b.dataset.say) { const u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = "en-US"; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }
   else if (b.dataset.pick) { const id = b.dataset.pick, on = state.picked.includes(id); state.picked = on ? state.picked.filter((x) => x !== id) : [...state.picked, id]; state.dropped = [...state.dropped.filter((x) => x !== id), ...(on ? [id] : [])]; save(); b.textContent = on ? "Add to next practice" : "Remove from next practice"; }
   else if (b.dataset.addOwn) { const id = addOwn({ ...JSON.parse(b.dataset.addOwn), area: chosen.field ?? "" }); if (id) b.outerHTML = `<a href="#/own/${id}">Added. Edit</a>`; }
@@ -623,7 +624,14 @@ document.addEventListener("toggle", (e) => {
   const d = e.target, t = d.dataset?.id && byId.get(d.dataset.id), box = d.querySelector?.(".entry");
   if (t && d.open && !box.innerHTML) box.innerHTML = `<p>${esc(t.plain)}</p>${t.diagram ? diagram(t.term, `Diagram: ${t.def}`) : photo(t)}${remember(t)}${correction(t)}${t.trap ? `<p><strong>Watch out:</strong> ${esc(t.trap)}</p>` : ""}${names(t)}<p class="row"><a class="link" href="#/word/${t.id}">${t.demo ? "Try the live demo" : "Open its page"}</a> ${pick(t)}</p>`;
 }, true);
-addEventListener("hashchange", route);
+// Back and Forward return to the same place on the page. Every address in the history gets a number, a known number means that the learner was here before.
+const places = new Map(); let place = 0, steps = Date.now();
+const number = () => { const been = history.state?.place; place = been ?? ++steps; if (!been) history.replaceState({ place }, ""); return been; };
+number(); addEventListener("scroll", () => { places.set(place, scrollY); }, { passive: true });
+history.scrollRestoration = "manual";
+addEventListener("hashchange", () => { const been = number(), y = places.get(been) ?? 0; route(); if (y) scrollTo(0, y); });
+// Another tab saved progress: take it over, or the next save here would erase it.
+addEventListener("storage", (e) => { if (e.key === KEY && e.newValue) { state = load(); withOwn(); } });
 // Enter moves on from an answer. A held key does not, so the Enter that sent the answer cannot skip it.
 addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.repeat && !e.target.closest("a, button, input, textarea, summary")) app.querySelector("[data-act=next], [data-act=pair-next], [data-act=speed-next], [data-act=fix-next]")?.click(); });
 // With a live demo the heading has the focus. The first typed letter moves to the answer field, and the browser puts it there.
@@ -633,6 +641,9 @@ addEventListener("keydown", (e) => { if (/^[1-9]$/.test(e.key) && !e.repeat && !
 // Practice does not change the address, so a link to the current address would do nothing.
 document.addEventListener("click", (e) => { const a = e.target.closest("a[href^='#/']"); if (a && a.getAttribute("href") === location.hash && !e.ctrlKey && !e.metaKey && !e.shiftKey) route(); });
 document.addEventListener("visibilitychange", () => { if (document.hidden ? waiting : true) sync(); });
+// Today left open overnight shows the new day.
+let today = startOfDay(Date.now());
+document.addEventListener("visibilitychange", () => { const now = startOfDay(Date.now()); if (document.hidden || now === today) return; today = now; if (app.querySelector("#find") && !session && !app.querySelector("#f").value) home(); });
 route(); sync();
 
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installer = e; if (location.hash === "#/settings") settings(); });

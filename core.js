@@ -284,7 +284,7 @@ export function suggest(text, terms, field, taken = new Set(), cases = null) {
     for (const [id, n] of lent) { const t = byName.get(id); if (t) sum.set(t, (sum.get(t) ?? 0) + FIT.lend * n * top / 3); }
   }
   const list = [...sum].filter(([t]) => fields.includes(t.area) && !taken.has(t.id)).map(([t, s]) => [t.id, s * (1 + 0.2 * t.use) * (t.area === fields[0] ? 1 : FIT.next)]).sort((a, b) => b[1] - a[1]);
-  return list.filter(([, s]) => s >= Math.max(FIT.least * list[0][1], FIT.min * text.length ** 0.5)).slice(0, FIT.most).map(([id]) => id);
+  return list.filter(([, s]) => s >= Math.max(FIT.least * list[0][1], FIT.min * Math.min(text.length, 250) ** 0.5)).slice(0, FIT.most).map(([id]) => id);
 }
 /** Dictionary words that an AI listed, in a list, a table or as headings. Only the beginning of a line counts, because many terms are also everyday words. After a heading such as "Professional terms" only the rest counts, so "Scope:" in the prompt itself does not. */
 export function listed(text, terms) {
