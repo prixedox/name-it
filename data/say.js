@@ -1,6 +1,9 @@
 // How people describe a word when they do not know it: "id|phrase; phrase; phrase". Loaded after the start, only the search and "Improve my prompt" use it.
 export default `
 design/save-point|the game saves where you were; continue from the same place after I die; players lose their progress
+backend/expand-and-contract|old and new column exist together for a while; change the database without stopping the app; rename a column and nothing breaks
+backend/distributed-lock|only one server should run the job; same task runs on every instance at once; two workers take the same order
+backend/cache-invalidation|clear the saved copy when the data changes; empty the cache after an update; page still shows the old price after I edited it
 cooking/sous-vide|cook meat slowly in a water bath; meat in a plastic bag in warm water; steak at exact temperature
 making/stringing|plastic strings between parts of my 3d print; print looks hairy; spider web on the print
 look/tabular-figures|numbers in a table jump when they change; digits have different widths; prices do not line up in the column
@@ -65,7 +68,7 @@ agents/tool-use|AI should search the web instead of guessing; let the model call
 agents/checkpoint|go back to how it was before; save the game before AI breaks it; rewind Claude to an earlier moment
 agents/commit|save my changes in git with a message; make a snapshot of the code now; record what I did today in history
 agents/branch|make a side copy to experiment in git; don't work on main, do it separately; own line for the new feature
-agents/pull-request|ask colleague to check my code before joining; send my changes on GitHub for approval; please look at it and let it in
+agents/pull-request|ask colleague to check my code before joining; send my changes on GitHub for approval; please look at it and let it in; review my PR and tell me if something is wrong
 agents/merge-conflict|git shows <<<<<<< and I am lost; we both edited the same place; git can't join our versions
 agents/gitignore|don't upload node_modules to git; keep my .env out of the repo; git keeps showing junk files I don't want
 agents/dry-run|show me what would happen, but don't do it; test the delete script without real deleting; simulate it first, just print

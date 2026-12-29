@@ -97,7 +97,7 @@ export const hardWords = (cards) => Object.keys(cards).filter((id) => cards[id].
 /** Adds one answer to the log: d = day, id = word, ok, from = level before (0 for a new word), to = level after. A corrected answer replaces the one of the same day. Older than a week is dropped. */
 export function logAnswer(log, id, ok, before, after, now) {
   const d = startOfDay(now);
-  return [...log.filter((e) => e.d >= addDays(now, -6) && !(e.d === d && e.id === id)), { d, id, ok, from: before?.box ?? 0, to: after.box }];
+  return [...log.filter((e) => e.d >= addDays(now, -6) && !(e.d === d && e.id === id)), { d, id, ok, from: before?.box === 3 && before.n === 1 ? 4 : before?.box ?? 0, to: after.box }];
 }
 /** The last seven days. The latest answer decides if a word is slipping. */
 export function lookBack(log, now) {
@@ -231,7 +231,7 @@ const NEAR = new Map();
 for (const line of SAME) { const g = [...new Set(line.map(stem))]; for (const w of g) NEAR.set(w, [...new Set([...(NEAR.get(w) ?? []), ...g.filter((x) => x !== w)])]); }
 
 /** Whole-word pattern for the term and its other names, longest first. */
-const nameRe = (term) => new RegExp(`(?<![a-z0-9])(?:${[term.term.replace(/ \([^)]*\)/, ""), ...term.aka].sort((a, b) => b.length - a.length).map((n) => escapeRe(n).replace(/[ -]/g, "[ -]")).join("|")})s?(?![a-z0-9])`, "i");
+const nameRe = (term) => new RegExp(`(?<![a-z0-9])(?:${[term.term.replace(/ \([^)]*\)/, ""), ...term.aka].sort((a, b) => b.length - a.length).map((n) => escapeRe(n).replace(/[ -]/g, "[ -]").replace(/([^aeiou])y$/i, "$1(?:y|ie)")).join("|")})s?(?![a-z0-9])`, "i");
 
 /** What each text of a word says about its meaning. The weights were tuned on 132 described words and checked on 132 others. */
 const WEIGHT = { say: 1, plain: 3, def: 2.5, eg: 0.7, eg2: 0.7, why: 0.7, vague: 0.5, precise: 0.4, trap: 0.4 };
@@ -270,7 +270,7 @@ export const reindex = (terms) => { indexes.delete(terms); fields.delete(terms);
 /** The fields a text may be about, best first. The first opinion is naive Bayes over everything that the words of each field say. */
 /** A page to build says more about the field than the game, the shop or the AI it is for. */
 const PAGE = /\b(?:landing|web|home) ?(?:page|site)s?\b/i;
-export const OWN = 0.8, TASK = 2.5, CLOSE = 1.2;
+export const OWN = 3, TASK = 2.5, CLOSE = 1.2;
 export function fieldsOf(text, terms, own = []) {
   const { docs, places } = indexOf(terms);
   if (!fields.has(terms)) {
@@ -285,7 +285,7 @@ export function fieldsOf(text, terms, own = []) {
   const even = (m) => { const mean = sum(m) / m.size, wide = Math.sqrt([...m.values()].reduce((s, x) => s + (x - mean) ** 2, 0) / m.size) || 1; return (a) => (m.get(a) - mean) / wide; };
   const one = even(score), two = even(fit);
   // People mostly write about their own areas, so these win when it is close.
-  const task = new Map(); for (const [re, a, weight = 1] of TASKS) { const hits = new Set([...text.matchAll(re)].map((m) => m[0].toLowerCase())).size; if (hits) task.set(a, Math.max(task.get(a) ?? 0, a === "look" && !task.size && PAGE.test(text) ? 3 * TASK : weight * TASK)); }
+  const task = new Map(); for (const [re, a, weight = 1] of TASKS) { const hits = new Set([...text.matchAll(re)].map((m) => m[0].toLowerCase())).size; if (hits) task.set(a, Math.max(task.get(a) ?? 0, a === "look" && !task.has("writing") && !task.has("quality") && PAGE.test(text) ? 3 * TASK : weight * TASK)); }
   const total = (a) => one(a) + two(a) + (task.get(a) ?? 0) + (own.includes(a) ? OWN : 0);
   const list = [...size.keys()].sort((a, b) => total(b) - total(a));
   // `close` holds the first field and those nearly as likely.
@@ -301,7 +301,9 @@ export const asCases = (scenes, situations) => {
 };
 /** Words that may fit a prompt: its best part counts, the whole text, and the words of similar cases. `field` is one area that the learner chose, or the ranked guess of `fieldsOf`. */
 /** Words for selling by email. An email to one person needs none of them. */
-const SELLING = /^(?:sales\/(?:cold-email|sales-cadence)|(?:writing|sales)\/drip-campaign)$/, SELLS = /\b(?:sales?|sell(?:ing)?|customers?|clients?|leads?|subscribers?|campaigns?|marketing|newsletter|offer|cold|strangers?|companies)\b/i;
+/** Words of science for a review of code. */
+const PAPER = /^research\/(?:preprint|peer-review)$/, CODE = /\b(?:prs?|pull requests?|code|commit|branch)\b/i;
+const SELLING = /^(?:sales\/(?:cold-email|sales-cadence)|(?:writing|sales)\/drip-campaign)$/, SELLS = /\b(?:sales?|sell(?:ing)?|customers?|clients?|leads?|prospects?|buyers?|company|users|signed up|subscribers?|campaigns?|marketing|newsletter|offer|cold|strangers?|companies)\b/i;
 export function suggest(text, terms, field, taken = new Set(), cases = []) {
   const sum = new Map(), best = new Map(), byName = new Map(terms.map((t) => [t.id, t]));
   for (const { d, s } of rank(text, terms)) sum.set(d.t, s);
@@ -313,7 +315,7 @@ export function suggest(text, terms, field, taken = new Set(), cases = []) {
     for (const { d, s } of list) for (const id of d.t.good) { const t = byName.get(id); if (t) sum.set(t, (sum.get(t) ?? 0) + weight * top * s / list[0].s / 3); }
   }
   const place = (a) => { const i = field.indexOf(a); return NEARBY[i === 0 ? 0 : field.close.includes(a) ? 1 : i < 4 ? 2 : 3]; }, page = PAGE.test(text) && !["feel", "design"].includes(field[0]), fits = typeof field === "string" ? (a) => (a === field ? 1 : 0) : (a) => (page && ["feel", "design"].includes(a) ? 0 : place(a)); // A page about a game needs no words for the game itself.
-  return [...sum].map(([t, s]) => [t.id, taken.has(t.id) || (SELLING.test(t.id) && !SELLS.test(text)) ? 0 : s * (1 + 0.2 * t.use) * fits(t.area)]).filter(([, s]) => s).sort((a, b) => b[1] - a[1]).slice(0, Math.min(MOST, Math.max(2, Math.ceil(words(text).length / 2)))).map(([id]) => id); // A short prompt says too little for four.
+  return [...sum].map(([t, s]) => [t.id, taken.has(t.id) || (SELLING.test(t.id) && !SELLS.test(text)) || (PAPER.test(t.id) && CODE.test(text)) ? 0 : s * (1 + 0.2 * t.use) * fits(t.area)]).filter(([, s]) => s).sort((a, b) => b[1] - a[1]).filter(([, s], i, all) => s >= all[0][1] / 2).slice(0, Math.min(MOST, Math.max(2, Math.ceil(words(text).length / 2)))).map(([id]) => id); // A short prompt says too little for four.
 }
 /** The line of a heading such as "Professional terms", or -1. */
 const headingAt = (lines) => lines.findLastIndex((l, i) => lines.slice(i + 1).some((x) => /^\s*(?:[-*•|]|\d+[.)]|[^:.?!]{2,40}: \S)/.test(x)) && l.length < 90 && /\b(terms|vocabulary|glossary)\b/i.test(l) && !/^\s*\|?\s*terms?\s*[|\t]/i.test(l));
@@ -334,6 +336,9 @@ export function listed(text, terms) {
 export function unlisted(text, terms) {
   const lines = text.split(/\r?\n/);
   return lines.slice(headingAt(lines) + 1).flatMap((line) => {
+    const cells = /^\s*\|.*\|\s*$/.test(line) && !/^[\s|:-]+$/.test(line) ? line.split("|").slice(1, 3).map((c) => c.trim()) : null;
+    if (cells && /^(?:terms?|words?|name)$/i.test(cells[0].replace(/[*_`]/g, ""))) return [];
+    if (cells?.[1]) line = `- ${cells[0]}: ${cells[1]}`;
     const m = line.match(/^\s*(?:[-*•]|\d+[.)])\s*[*_`"“]*([^:*_`"”]{2,50}?)[*_`"”]*\s*(?::[*_]*|\s[–—-])\s+(.{5,300})$/);
     return m && m[1].split(/\s+/).length <= 4 && !listed(line, terms).length ? [{ term: m[1].trim(), def: m[2].replace(/[*_`]/g, "").trim() }] : [];
   }).slice(0, 12);
@@ -362,13 +367,22 @@ export function advise(v, field, chosen = false) {
   return { found: v.found, question, ids };
 }
 /** Terms that are everyday words too: an "epic" is planned work only where people plan, and a "warmer" is an exercise only in a class. */
-const ONLY = new Map([["office/meeting-minutes", /\bmeetings?\b|\b(?:write|take|the|our) minutes\b/i], ["product/epic", /\b(?:epics|backlog|sprint|jira|user stor(?:y|ies)|stories|tickets?|roadmap)\b/i], ["teaching/warm-up-activity", /\b(?:warm-?up|class|lesson|students?|pupils?|teach\w*)\b/i]]);
+const ONLY = new Map([["fitness/personal-best", /\b(?:personal best|run(?:ning)?|race|squat|bench|deadlift|lift(?:ing)?|workout|gym|km|kg|marathon)\b/i], ["office/meeting-minutes", /\bmeetings?\b|\b(?:write|take|the|our) minutes\b/i], ["product/epic", /\b(?:epics|backlog|sprint|jira|user stor(?:y|ies)|stories|tickets?|roadmap)\b/i], ["teaching/warm-up-activity", /\b(?:warm-?up|class|lesson|students?|pupils?|teach\w*)\b/i]]);
+/** "Because of big pictures" and "the menu covers everything" describe a cause or a fault. They need no question about size or scope. */
+const EXACT = /\b(?:big|huge|large) (?:pictures?|images?|photos?|files?|videos?)\b|\b(?:covers?|hides?|breaks?|blocks?|deletes?|loses?|forgets?) (?:everything|the whole|the full)\b/i;
+const LIMIT = /\d|\b(?:so that|must|should|only|at (?:most|least)|until|without|except|instead|because|done when|under|within)\b/i;
+/** The open question of a prompt that has no vague word and sets no limit, or null. */
+export function openAsk(text, rows) {
+  if (LIMIT.test(text.replace(/\b\d+ (?:lines|files)\b/g, "")) || text.split(/\s+/).length > 25) return null;
+  const hits = rows.map(([verb, question, ids]) => ({ at: text.search(new RegExp(`(?<![a-z0-9])(?:${verb})(?![a-z0-9])`, "i")), question, ids })).filter((x) => x.at >= 0).sort((a, b) => a.at - b.at);
+  return hits[0] ?? null;
+}
 /** Look through a real prompt: vague words, dictionary words already used, and the fields it may be about. */
 export function review(text, terms, vagueRows, own = []) {
   const vague = vagueRows.flatMap(([pattern, question, ids, by]) => {
     // "Nicer" for a button and for an email in one prompt are two findings.
     const rows = new Map();
-    for (const m of text.matchAll(new RegExp(`(?<![a-z0-9])(?:${pattern})(?![a-z0-9])`, "gi"))) { const thing = by ? thingAt(text, m.index, m[0].length) : null, own = thing?.map((k) => (by[k] ? k : by[groupId(k)] ? groupId(k) : "")).find(Boolean) ?? "", row = rows.get(own) ?? { found: [], question, ids, by, thing: own ? thing : null }; if (!row.found.includes(m[0].toLowerCase())) row.found.push(m[0].toLowerCase()); rows.set(own, row); }
+    for (const m of text.matchAll(new RegExp(`(?<![a-z0-9])(?:${pattern})(?![a-z0-9])`, "gi"))) { if (EXACT.test(text.slice(Math.max(0, m.index - 24), m.index + m[0].length + 24)) && /^(?:big|huge|large|everything|whole|full)$/i.test(m[0])) continue; const thing = by ? thingAt(text, m.index, m[0].length) : null, own = thing?.map((k) => (by[k] ? k : by[groupId(k)] ? groupId(k) : "")).find(Boolean) ?? "", row = rows.get(own) ?? { found: [], question, ids, by, thing: own ? thing : null }; if (!row.found.includes(m[0].toLowerCase())) row.found.push(m[0].toLowerCase()); rows.set(own, row); }
     return [...rows.values()];
   });
   const used = terms.filter((t) => nameRe(t).test(text) && (ONLY.get(t.id)?.test(text) ?? true)).map((t) => t.id);

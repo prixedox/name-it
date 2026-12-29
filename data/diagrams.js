@@ -179,6 +179,37 @@ a 210 30 90 44 Sell for 12
 tr 160 104 plus 2 each round, forever
 t 160 150 The rules allow it, but nobody wanted it
 
+Cache invalidation ?
+s 20 50 90 36 new price
+> 114 68 176 68
+a 180 50 110 36 old copy
+- 180 46 290 90
+- 180 90 290 46
+t 65 112 data changes
+t 235 112 copy is deleted
+t 160 150 Next time it is loaded fresh
+
+Distributed lock ?
+g 20 20 80 30 server 1
+b 20 65 80 30 server 2
+b 20 110 80 30 server 3
+> 104 35 196 70
+~ 104 80 196 80
+~ 104 125 196 90
+s 200 62 90 36 lock
+t 245 125 one gets it
+
+Expand and contract ?
+b 15 55 60 34 old
+> 79 72 111 72
+b 115 35 70 34 old
+s 115 75 70 34 new
+> 189 72 226 72
+s 230 55 70 34 new
+t 45 135 before
+t 150 135 both
+t 265 135 after
+
 Save point ?
 - 10 120 310 120
 s 100 84 44 34 save

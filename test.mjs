@@ -17,7 +17,7 @@ import tips from "./data/tips.js";
 import also from "./data/also.js";
 import { DEMOS, kit } from "./demos.js";
 import FIRST from "./data/first.js";
-import { spelled, norm, fieldsOf, writingTask, sessionSeconds, writesFor, advise, asCases, reindex, unlisted, countUsed, rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
+import { openAsk, spelled, norm, fieldsOf, writingTask, sessionSeconds, writesFor, advise, asCases, reindex, unlisted, countUsed, rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
 
@@ -393,4 +393,21 @@ test("every name that the app imports exists", async () => {
     if (from === "./app.js" || from === "./setup.js") continue; // They need a browser.
     const module = await import(from); for (const name of names.split(",").map((n) => n.trim().split(" ")[0]).filter(Boolean)) assert.ok(name in module, `${file}: ${name} from ${from}`);
   }
+});
+
+test("small rules of round 9", () => {
+  for (const text of ["Make a landing page for my workout app", "Build a landing page for our chatbot"]) assert.equal(fieldsOf(text, TERMS)[0], "look", text);
+  assert.ok(suggest("Write an email to prospects who never heard of us", TERMS, fieldsOf("Write an email to prospects who never heard of us", TERMS)).includes("sales/cold-email"));
+  assert.ok(review("Write three user stories for the login page of our app.", TERMS, []).used.some((id) => byId.get(id).term === "User story"));
+  const now = Date.now(); assert.deepEqual(lookBack(logAnswer([], "x", true, { n: 1, box: 3 }, { box: 4 }, now), now).known, [], "known before, so not new");
+});
+
+test("a request without a limit gets one question, PR is a pull request, table answers are read", async () => {
+  const { OPEN } = await import("./data/vague.js");
+  for (const [, , ids] of OPEN) for (const id of ids) assert.ok(byId.has(id), id);
+  assert.match(openAsk("fix the failing test", OPEN).question, /error text/); assert.match(openAsk("refactor OrderService, its 2000 lines and nobody understands it", OPEN)?.question ?? "", /^$|stay the same/);
+  assert.match(openAsk("review my PR and tell me if something is wrong", OPEN).question, /^Review for what/); assert.equal(openAsk("Add a sound of at most 200 ms when the player lands", OPEN), null);
+  const pr = review("review my PR and tell me if something is wrong", TERMS, VAGUE, ["prompting", "backend"]); assert.ok(!pr.used.includes("fitness/personal-best")); assert.ok(["quality", "agents", "backend"].includes(pr.fields[0]), pr.fields[0]);
+  assert.deepEqual(unlisted("| Term | Meaning |\n|---|---|\n| Advisory lock | a lock that programs agree to respect |", TERMS), [{ term: "Advisory lock", def: "a lock that programs agree to respect" }]);
+  assert.deepEqual(review("The page is slow because of big pictures and the menu covers everything", TERMS, VAGUE).vague.flatMap((v) => v.found), ["slow"]);
 });

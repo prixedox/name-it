@@ -691,6 +691,9 @@ Spawn point|The arrival gate where all passengers come out.|To spawn is what fis
 Behavior tree|In Halo, small enemies shoot, take cover, and run away in panic when their leader dies.|Drawn on paper, the decisions spread out like the branches of a tree, from one trunk to many small actions.
 Gravity scale|In Super Mario, Mario goes up slowly and drops down fast, because his pull downwards is stronger on the way back.|A kitchen scale shows a bigger number for heavier things. Here you turn the number up, and the body falls as if it were heavier.
 Save point|In Resident Evil you save at a typewriter in a quiet room.|Like a bookmark: close the book, and next time open it at the same page.
+Expand and contract|For one week the table has both name and full_name. When nothing reads name any more, it is deleted.|First the table grows (expand), later it shrinks (contract).
+Distributed lock|Five servers wake up at midnight. The first one takes the lock in Redis and sends the invoices, the other four go back to sleep.|Distributed means over many machines: one lock that all of them can see.
+Cache invalidation|A shop raises a price, deletes the saved copy at once, and the next visitor sees the new number.|Invalid means no longer good: the old copy loses its value.
 Replay value|A card game is different every evening. A puzzle you solve once.|The value that is left when you play again.
 Heightmap|A chocolate relief made from a photo: the brighter the spot, the thicker the chocolate.|A map of heights.
 Pathfinding|Navigation finds a way around the closed bridge.|Find a path.

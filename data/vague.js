@@ -184,3 +184,12 @@ export const VAGUE = [
 ["blurry|blurred|blurry background", "What must stay sharp, and how soft is the rest?", ["image/depth-of-field", "image/bokeh", "image/aperture"]],
 ["old movie|old film|old photo|vintage|film noir", "Which years, black and white or colour, and how much damage in the picture?", ["image/film-grain", "image/monochrome", "image/chiaroscuro", "image/style-reference"]],
 ];
+
+/** Requests without a vague word that still leave the most important thing open: [verb, question, words]. Asked only when nothing vague was found and the prompt sets no limit. */
+export const OPEN = [
+  ["review|check|look (?:at|over|through)", "Review for what: mistakes, safety, speed or style? And what should the answer look like?", ["prompting/scope", "prompting/output-format", "prompting/acceptance-criteria"]],
+  ["fix|repair|solve|debug", "What happens now, what should happen, and what is the exact error text?", ["quality/root-cause", "quality/reproduction-steps", "prompting/context"]],
+  ["refactor|clean up|rewrite|restructure", "What must stay the same, and what should be easier afterwards?", ["quality/refactoring", "quality/regression-test", "prompting/scope"]],
+  ["add|build|create|make|implement|write|generate", "Which parts, for whom, and how will you know that it is done?", ["prompting/acceptance-criteria", "prompting/scope", "prompting/constraint"]],
+  ["summari[sz]e|explain|describe|translate", "For whom, how long, and in which form?", ["prompting/output-format", "writing/target-audience", "prompting/constraint"]],
+];

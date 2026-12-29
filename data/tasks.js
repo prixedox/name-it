@@ -11,6 +11,7 @@ export const TASKS = [
   t("refactor|(?:make|keep) the code|unit tests?|codebase|(?:slow|down|crash(?:es)?) when (?:many|a lot of|too many) (?:users|people|visitors)|many users(?: \\w+){0,2} at (?:once|the same time)", "quality"),
   // A message to a person is about writing, whatever it asks for.
   [...t("(?:e-?mail|message|letter|note|reply|answer|text)(?: \\w+){0,3}? to (?:my|our|the|a|an|his|her) (?:\\w+ )?(?:boss|manager|colleagues?|co-?workers?|team|teacher|landlord|neighbou?rs?|friends?|parents|doctor|customers?|clients?|guests?)", "writing"), 2],
+  [...t("(?:my|our|this|the|a|an|open|review|merge) prs?|pull requests?|merge conflicts?|(?:failing|flaky) tests?", "quality"), 3],
   t("chat ?bot|from our (?:documents|docs)", "aiapps"),
   t("react|css|html|javascript", "frontend"),
   t("sql|database", "data"),

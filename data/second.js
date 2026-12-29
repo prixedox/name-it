@@ -969,7 +969,7 @@ CLAUDE.md|Tomáš writes "always run the tests, never touch the old folder" once
 Diff|The screen shows line 12 with a minus in red and the new line 12 with a plus in green.
 Slash command|In the coding assistant, Filip types /clear and a new, empty conversation starts.
 Checkpoint|Before the AI rewrites ten files, the tool remembers how they looked, so one click brings them all back.
-Commit|Petra finishes the contact form and saves this step in Git with the message "Add contact form".
+Commit|You finish the login form, save the change with a short message, and tomorrow you can return to exactly this state.
 Branch|The shop's code is in Git. One programmer builds the new cart in a separate line of commits, and the main line stays untouched.
 Gitignore|One small text file says ".env" and "node_modules/", so passwords and downloaded packages stay out of the project's history.
 Vibe coding|Alena asks the AI for a recipe app, clicks around, says "make it nicer" and never looks at the code.
@@ -1590,6 +1590,9 @@ Spawn point|After losing, you always start again next to the blue flag.
 Behavior tree|The shop owner serves a customer if there is one, otherwise cleans, and at eight in the evening closes the door.
 Gravity scale|A balloon in the game gets 0.1 and sinks slowly, a stone gets 3 and drops at once.
 Save point|The knight sits down at a campfire, and from now on the game always continues there.
+Expand and contract|The town builds the new bridge next to the old one, moves the traffic, and only then tears the old one down.
+Distributed lock|An office has one key for the archive. Whoever holds it works inside, and the others wait at the door.
+Cache invalidation|The school changes the timetable, and somebody walks through the building to take down every old printout.
 Replay value|A detective case is over when you know the murderer, so it needs other secrets for the second evening.
 Heightmap|Real hills around a town come into the game from a grey satellite file.
 Pathfinding|The robot vacuum returns to its station around the table legs.

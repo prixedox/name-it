@@ -1,10 +1,10 @@
 import { AREAS, TERMS, addPhrases, byId, setOwn, slug } from "./data/index.js";
 import { PLAYBOOKS } from "./data/playbooks.js";
-import { VAGUE } from "./data/vague.js";
+import { OPEN, VAGUE } from "./data/vague.js";
 import { PAIRS, pairsOf } from "./data/pairs.js";
 import { near } from "./data/near.js";
 import { SETS } from "./data/groups.js";
-import { writingTask, sessionSeconds, writesFor, countToday, logAnswer, addDays, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, listed, unlisted, countUsed, reindex, merge, rewrite, matches, newPerDay, spelled, startOfDay, picture, review, search, stepsFor, suggest, unsorted, advise, asCases } from "./core.js";
+import { openAsk, writingTask, sessionSeconds, writesFor, countToday, logAnswer, addDays, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, listed, unlisted, countUsed, reindex, merge, rewrite, matches, newPerDay, spelled, startOfDay, picture, review, search, stepsFor, suggest, unsorted, advise, asCases } from "./core.js";
 import { MINUTES } from "./data/areas.js";
 import { setupPage } from "./setup.js";
 import { mount } from "./demos.js";
@@ -122,7 +122,7 @@ const some = (ids) => `${ids.slice(0, 10).map((id) => wordLink(byId.get(id))).jo
 /** Words missed several times, then words missed last time. */
 const weak = () => [...new Set([...hardWords(state.cards), ...lookBack(state.log, Date.now()).slipping])].filter((id) => !isOff(id));
 const weekView = () => {
-  const w = lookBack(state.log, Date.now()); if (!w.asked) return "";
+  const w = lookBack(state.log, Date.now()); if (!w.asked) return ""; w.known = w.known.filter((id) => known(id) && !isOff(id));
   return `<h2>Your last seven days</h2><p>You practised on ${w.days} ${w.days === 1 ? "day" : "days"}${w.started ? ` and started ${w.started} new ${w.started === 1 ? "word" : "words"}` : ""}. You recalled the word in ${w.right} of ${w.asked} ${w.asked === 1 ? "review" : "reviews"}.</p>${w.known.length ? `<h3>Now known</h3><p class="wordlist">${some(w.known)}</p>` : ""}`;
 };
 /** One filled dot for each of the last seven days with practice. */
@@ -143,7 +143,7 @@ function home() {
   const now = Date.now(), due = active().filter((t) => isDue(state.cards[t.id], now)).length, seen = Object.keys(state.cards).length, plan = buildSession(active(), state, now), hard = weak(), more = plan.length ? 0 : buildSession(active(), state, now, true).length;
   const back = plan.filter((id) => state.cards[id]).length, wait = due - back, minutes = Math.max(1, Math.round(sessionSeconds(plan.map((id) => byId.get(id)), state) / 60));
   const rest = resumable(), left = rest && rest.queue.length - (rest.ok && rest.typed && rest.steps[rest.i] === "reveal" ? 1 : 0), mixed = state.mixed.slice(-3).reverse().map((k) => PAIRS.find((p) => pairKey(p) === k));
-  const mastered = active().filter((t) => known(t.id)).length, gained = lookBack(state.log, now).known.filter((id) => !isOff(id)).length, soon = active().filter((t) => state.cards[t.id]?.box === 3 && !known(t.id)).length;
+  const mastered = active().filter((t) => known(t.id)).length, gained = lookBack(state.log, now).known.filter((id) => !isOff(id) && known(id)).length, soon = active().filter((t) => state.cards[t.id]?.box === 3 && !known(t.id)).length;
   const total = mastered ? `${mastered} ${mastered === 1 ? "word" : "words"} known${gained ? `, ${gained} of them new this week` : soon ? `, ${soon} nearly` : ""}` : soon ? `${soon} ${soon === 1 ? "word is" : "words are"} nearly known` : seen ? `${seen} ${seen === 1 ? "word" : "words"} started` : "";
   const away = state.log.length > 0 && Math.max(...state.log.map((e) => e.d)) < addDays(startOfDay(now), -4);
   const next = Object.entries(state.cards).filter(([id]) => !isOff(id)).map(([, c]) => c.due).filter((d) => d > now).sort((a, b) => a - b)[0];
@@ -157,7 +157,7 @@ function home() {
   ${hard.length ? `<section class="weak"><h2>Needs work</h2><p class="wordlist">${hard.slice(0, 5).map((id) => wordLink(byId.get(id))).join(" ")}${hard.length > 5 ? ` and ${hard.length - 5} more` : ""}</p><p><button class="btn quiet" data-act="hard">Practise ${hard.length === 1 ? "it" : hard.length > 10 ? "ten of them" : "them"} now</button></p><p class="note">You missed ${hard.length === 1 ? "this word" : "these words"}. Extra practice does not change when a word comes back.</p></section>` : ""}
   ${realUse(now)}
   ${weekView()}
-  <h2>Your areas</h2><ul class="areas">${state.areas.map((id) => { const all = TERMS.filter((t) => t.area === id), k = all.filter((t) => known(t.id)).length, s = all.filter((t) => state.cards[t.id]).length, m = all.filter((t) => state.cards[t.id]?.box === 3 && !known(t.id)).length; return `<li><a href="#/words/${id}" data-tone="${toneOf(id)}"><span>${esc(area(id).name)}</span><span class="count">${s} of ${all.length} started${m ? `, ${m} nearly known` : ""}, ${k} known</span><span class="bar" aria-hidden="true"><i style="width:${(s / all.length) * 100}%"></i><b style="width:${(k / all.length) * 100}%"></b></span></a></li>`; }).join("")}</ul>
+  <h2>Your areas</h2><ul class="areas">${state.areas.map((id) => { const all = active().filter((t) => t.area === id), k = all.filter((t) => known(t.id)).length, s = all.filter((t) => state.cards[t.id]).length, m = all.filter((t) => state.cards[t.id]?.box === 3 && !known(t.id)).length; return `<li><a href="#/words/${id}" data-tone="${toneOf(id)}"><span>${esc(area(id).name)}</span><span class="count">${s} of ${all.length} started${m ? `, ${m} nearly known` : ""}, ${k} known</span><span class="bar" aria-hidden="true"><i style="width:${(s / all.length) * 100}%"></i><b style="width:${(k / all.length) * 100}%"></b></span></a></li>`; }).join("")}</ul>
   <h2>More to do</h2><ul class="guides cards">
     <li><a href="#/fix"><strong>Fix the prompt</strong><span>Five vague prompts. Choose the words that make each one precise, then see the better version.</span></a></li>
     <li><a href="#/pairs"><strong>Tell them apart</strong><span>${mixed.length ? `You mixed up ${mixed.map((p) => `${esc(p.a.term)} and ${esc(p.b.term)}`).join(", ")}. The next round includes ${state.mixed.length === 1 ? "this pair" : "the pairs you mixed up"}.` : "Hitstop or slow motion? Ten short cases, two to four similar words each."}</span></a></li>
@@ -236,7 +236,7 @@ function compared() {
   const { t, draft, scene, before } = session, ask = answers?.get(t.id)?.[2], [used] = checkPrompt(draft, t), good = scene?.answer;
   return `${scene?.task ? `<h2>The task</h2><p class="vague big"><s>${esc(scene.task)}</s></p>` : ""}<h2>Your prompt</h2><p class="mine">${esc(draft)}</p>${used.ok ? "" : `<ul class="checks"><li class="no">Missing: ${esc(used.label)}</li></ul>`}${draft.trim().split(/\s+/).length < 5 ? "<p>This is very short. Add what it is for, and a number, a place or a limit.</p>" : ""}
   ${good || t.precise ? `<h2>${good ? "A good answer to this task" : "A good prompt for another task"}</h2><div class="fix"><p class="precise">${esc(good || t.precise)}</p></div>` : ""}
-  <div class="judge"><p><strong>Check yourself:</strong> ${esc(ask ?? "Could someone else tell when it is done?")}</p></div>${before && before !== draft ? `<h3>What you wrote last time</h3><p class="mine">${esc(before)}</p>` : ""}${feedback("Copy for feedback from the AI")}`;
+  <div class="judge"><p><strong>Check yourself:</strong> ${esc(ask ?? "Could someone else tell when it is done?")}</p><p><button class="link" type="button" data-act="again">Not yet, change my prompt</button></p></div>${before && before !== draft ? `<h3>What you wrote last time</h3><p class="mine">${esc(before)}</p>` : ""}${feedback("Copy for feedback from the AI")}`;
 }
 function reveal() {
   // Recalled words need less help. A new or missed word shows everything, and so does a comparison with the learner's own prompt.
@@ -271,7 +271,7 @@ function advance() {
 function finish() {
   const s = session, here = (id) => byId.has(id); session = null; s.missed = s.missed.filter(here); toGrade = [...s.drafts].filter(([id]) => here(id));
   const met = [...s.boxes.values()].filter((c) => !c).length, back = s.boxes.size - met;
-  const now = [...s.boxes].filter(([id, card]) => card && card.box < 4 && !(card.box === 3 && card.n === 1) && here(id) && known(id)).map(([id]) => id), sum = active().filter((t) => known(t.id)).length;
+  const now = [...s.boxes].filter(([id, card]) => card && card.box < 4 && !(card.box === 3 && card.n === 1) && here(id) && !isOff(id) && known(id)).map(([id]) => id), sum = active().filter((t) => known(t.id)).length;
   const close = now.length || s.drill ? null : [...s.boxes.keys()].filter((id) => here(id) && !isOff(id) && !known(id) && state.cards[id]?.box === 3)[0];
   const best = byId.get([...s.boxes.keys()].filter((id) => here(id) && !isOff(id)).sort((a, b) => (state.cards[a]?.n ?? 0) - (state.cards[b]?.n ?? 0) || s.missed.includes(a) - s.missed.includes(b))[0]);
   show(`<section class="today finished">${s.right * 2 >= s.total || (!s.drill && s.recalled * 2 >= back) ? `<span class="confetti" aria-hidden="true">${"<i></i>".repeat(18)}</span>` : ""}<h1 tabindex="-1">Practice finished</h1><p class="lead">${s.drill ? `${s.right} of ${s.total} recalled on the first try.` : [back && `${s.recalled} of ${back} ${back === 1 ? "repeat" : "repeats"} recalled`, met && `${met} new ${met === 1 ? "word" : "words"} met`].filter(Boolean).join(", ") + "."}</p>${now.length ? `<p><strong>Now known: ${now.map((id) => esc(byId.get(id).term)).join(", ")}.</strong> ${sum} in total.</p>` : close ? `<p><strong>Nearly known: ${esc(byId.get(close).term)}.</strong> One more right answer on ${new Date(state.cards[close].due).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}.</p>` : ""}${sevenDays(Date.now())}</section>${best ? `<section class="daily use-now" data-tone="${toneOf(best.area)}"><div><p class="where">Use one today</p><h2>${esc(best.term)}</h2><p>${esc(best.def)}</p></div>${correction(best)}</section>` : ""}<p class="row"><a class="btn" href="#/improve">Try it in my own prompt</a><a class="btn quiet" href="#/">Back to today</a></p>${s.missed.length ? `<h2>${s.drill ? "Still hard" : "These come back tomorrow"}</h2><p class="wordlist">${s.missed.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}${s.drafts.size ? `<h2>Get feedback on your prompts</h2><p>You wrote ${s.drafts.size === 1 ? "one prompt" : `${s.drafts.size} prompts`}. An AI can tell you if you used the words correctly.</p>${feedback("Copy for the AI")}` : ""}`);
@@ -375,7 +375,7 @@ let vagueNow = [];
 /** `field` is one chosen area, or all of them, ranked, while it is only a guess. */
 function drawFit(field, taken = review(draft, TERMS, VAGUE).taken) {
   drawVague(vagueNow, [field].flat()[0]);
-  const above = new Set([...document.querySelectorAll(".vague-item [name=use]")].map((x) => x.value)), keep = chosen.ids.filter((id) => byId.has(id) && !above.has(id));
+  const above = new Set([...document.querySelectorAll(".vague-item [name=use], #open [name=use]")].map((x) => x.value)), keep = chosen.ids.filter((id) => byId.has(id) && !above.has(id));
   document.querySelector("#fit").innerHTML = [...keep, ...suggest(draft, TERMS, field, new Set([...taken, ...keep, ...above]), cases)].map(choice).join("") || "<li>No word of this field fits well. Try another field.</li>";
   document.querySelectorAll("#review [name=use]").forEach((x) => { x.checked = chosen.ids.includes(x.value); });
 }
@@ -386,9 +386,10 @@ function drawReview() {
   const alone = (w) => all.filter((x) => x !== w && x.includes(w)).reduce((s, x) => s.replaceAll(x, " "), text).includes(w);
   const vague = r.vague.map((v) => ({ ...v, found: v.found.filter((w) => alone(w.toLowerCase())) })).filter((v) => v.found.length);
   vagueNow = vague;
+  const ask = r.vague.length ? null : openAsk(draft, OPEN);
   const found = r.vague.flatMap((v) => v.found).sort((a, b) => b.length - a.length).map((w) => escapeRe(esc(w)));
   const marked = found.length ? esc(draft).replace(new RegExp(`(?<![\\p{L}&#])(?:${found.join("|")})(?![\\p{L};])`, "giu"), "<mark>$&</mark>") : "";
-  document.querySelector("#review").innerHTML = `<div>${!r.english ? `<h2>Is this another language?</h2><p>This page knows only English words. Write the prompt in English, or copy the request below: the AI understands your language and answers with the English terms.</p>` : `${r.vague.length ? `<h2>Vague words</h2><p class="mine marked">${marked}</p><div id="vague"></div>` : `<h2>No vague words found</h2><p>Check yourself: could someone else tell when it is done?</p>`}
+  document.querySelector("#review").innerHTML = `<div>${!r.english ? `<h2>Is this another language?</h2><p>This page knows only English words. Write the prompt in English, or copy the request below: the AI understands your language and answers with the English terms.</p>` : `${r.vague.length ? `<h2>Vague words</h2><p class="mine marked">${marked}</p><div id="vague"></div>` : ask ? `<h2>Not vague, but something is missing</h2><p class="lead">${esc(ask.question)}</p><ul class="choices" id="open">${ask.ids.map(choice).join("")}</ul>` : `<h2>No vague words found</h2><p>Check yourself: could someone else tell when it is done?</p>`}
   <form id="field"><fieldset><legend>What is it about?</legend><p class="note">This is a guess. Tap the right field to get better words.</p>${likely.map((id) => `<label class="chip"><input type="radio" name="field" value="${id}" ${id === field ? "checked" : ""}><span>${esc(area(id).name)}</span></label>`).join("")}<select name="other" aria-label="Another field"><option value="">Another field…</option>${AREAS.filter((x) => !likely.includes(x.id)).map((x) => `<option value="${x.id}" ${x.id === field ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></fieldset></form>
   <h2>Words that may fit</h2><ul class="choices" id="fit"></ul>`}
   ${r.used.length ? `<h2>Precise words you already use</h2><p class="wordlist">${r.used.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}
@@ -463,7 +464,7 @@ async function fix() {
   const here = location.hash, { SCENES } = await import("./data/scenes.js").catch(() => ({}));
   if (location.hash !== here) return;
   if (!SCENES) return show(`<h1 tabindex="-1">Fix the prompt</h1><p>This exercise did not load. Check the connection and try again.</p><p><a class="btn" href="#/fix">Try again</a></p>`);
-  const met = (x) => x.good.filter((id) => state.cards[id]).length, rank = (x) => (state.fixed.includes(x.key) ? 0 : 2) + state.areas.includes(x.area), turn = new Map();
+  const met = (x) => x.good.filter(([id]) => state.cards[id]).length, rank = (x) => (state.fixed.includes(x.key) ? 0 : 2 + state.areas.includes(x.area)), turn = new Map();
   desk = { queue: shuffled(SCENES).sort((x, y) => state.fixed.indexOf(x.key) - state.fixed.indexOf(y.key) || met(y) - met(x)).map((x) => { const k = `${rank(x)} ${x.area}`, n = turn.get(k) ?? 0; turn.set(k, n + 1); return { ...x, n }; }).sort((x, y) => rank(y) - rank(x) || x.n - y.n).slice(0, 5), done: 0, right: 0, found: 0, of: 0, missed: [] };
   drawFix();
 }
@@ -600,6 +601,7 @@ document.addEventListener("click", async (e) => {
     b.closest("li").innerHTML = `<strong>${esc(byId.get(id).term)}</strong> ${good ? "Good. It keeps its place." : "It comes back in three days, and you write with it again."}`;
   }
   else if (b.dataset.act === "install") { const i = installer; installer = null; await i.prompt(); await i.userChoice; if (location.hash === "#/settings") settings(); }
+  else if (b.dataset.act === "again" && session?.draft) { const text = session.draft; session.i = session.steps.indexOf("write"); step(); const w = document.querySelector("#w"); if (w) { w.value = text; w.focus(); } }
   else if (b.dataset.act === "next") advance();
   else if (b.dataset.act === "resume") { session = resumable(); paused = null; if (!session) return home(); if (!byId.has(session.t.id) || isOff(session.t.id)) return begin(); session.t = byId.get(session.t.id); step(); if (session.text) document.querySelector("#w").value = session.text; }
   else if (b.dataset.act === "quit") { pause(); home(); }

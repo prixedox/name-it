@@ -354,6 +354,9 @@ design/dynamic-difficulty-adjustment|When someone dies five times in my ninja ga
 design/output-randomness|My soldier aims from one meter with a 95 percent chance and still misses.|In my farming game, you plant perfect seeds and a dice roll destroys the harvest.
 design/save-scumming|In my casino game, people load the file from before each bet until they win.|My spy game loses all tension because players go back in time after every small mistake.
 design/save-point|When my hero dies in the ice cave, he walks twenty minutes from the village again.|My phone game is played on the bus, and people lose everything when they get off.
+backend/expand-and-contract|We want to split the address column into street and city, but the app must stay online all day.|Our phone app still sends the old field, and the new one sends a different field.
+backend/distributed-lock|We added a second server, and now every customer gets the reminder twice.|Two copies of our import program work on the same file and mix up the rows.
+backend/cache-invalidation|I fixed a typo on our menu page, but guests still see the old text for hours.|After I change my profile picture, half of the app shows the new one and half the old one.
 design/level-design|My skateboard park in the game is only a flat field with three ramps.|The bank in my heist game is one long corridor with guards and no other routes.
 design/landmark|In my desert game, every dune looks the same and people walk in circles.|My theme park game needs something tall that visitors can always use to orient themselves.
 design/point-of-interest|My ocean map is huge, but sailors find nothing worth stopping for.|There are twenty minutes of empty forest between two towns in my bear game.
