@@ -1,7 +1,7 @@
 // The words to learn first in each area, most useful first. A word is early if it often changes what an AI returns, comes up in most projects,
 // and is hard to describe without its name. Similar words do not follow each other. Only basic and intermediate words.
 const LISTS = {
-  prompting: "Acceptance criteria|Context|Constraint|Few-shot examples|Output format|Decomposition|Edge case|Scope|Success check|Reference|Hallucination|Interview prompt|Trade-off|System prompt|Assumption|Prompt chaining",
+  prompting: "Context|Acceptance criteria|Few-shot examples|Constraint|Output format|Decomposition|Edge case|Scope|Success check|Reference|Hallucination|Interview prompt|Trade-off|System prompt|Assumption|Prompt chaining",
   agents: "CLAUDE.md|Plan mode|Diff|Context window|Checkpoint|Agent|Skill|Commit|Subagent|Overengineering|Permission rule|Branch|Slash command|MCP server|Pull request|Human in the loop",
   image: "Aspect ratio|Depth of field|Shot size|Golden hour|Inpainting|Negative space|Camera angle|Key light|Composition|Style reference|Rule of thirds|Camera movement|Flat illustration|Negative prompt|Character sheet|Isometric view",
   aiapps: "RAG|Streaming|Evals|Guardrails|Chunking|Citation|Embedding|Fallback|Classification|Conversation memory|Escalation|Entity extraction",

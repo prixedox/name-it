@@ -10,7 +10,7 @@ export const INTERVALS = [0, 1, 3, 7, 16, 35, 90];
 export const newPerDay = (minutes) => Math.round(minutes / 2);
 
 export const startOfDay = (ms) => { const d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); };
-const addDays = (ms, n) => { const d = new Date(startOfDay(ms)); d.setDate(d.getDate() + n); return d.getTime(); };
+export const addDays = (ms, n) => { const d = new Date(startOfDay(ms)); d.setDate(d.getDate() + n); return d.getTime(); };
 
 /** How many times the word was reviewed. Progress saved before this was counted falls back to the level. */
 const asked = (card) => card?.n ?? card?.box ?? 0;
@@ -119,8 +119,9 @@ export function countToday(state, term, card, now, quick = false, task = false) 
 
 /** Estimated seconds of a whole practice, with its limit of prompts to write. */
 export function sessionSeconds(list, state) {
-  let writes = writesFor(state.minutes ?? 10);
-  return list.reduce((sum, t) => { const card = state.cards[t.id], s = secondsFor(t, card, state.track, !writes); if (stepsFor(card, state.track, !writes).includes("write")) writes--; return sum + s; }, writingTask(list.map((t) => t.id), state) ? WRITE : 0);
+  const task = writingTask(list.map((t) => t.id), state);
+  let writes = writesFor(state.minutes ?? 10) - (task ? 1 : 0);
+  return list.reduce((sum, t) => { const card = state.cards[t.id], s = secondsFor(t, card, state.track, !writes); if (stepsFor(card, state.track, !writes).includes("write")) writes--; return sum + s; }, task ? WRITE : 0);
 }
 /** Fills the daily time: words the learner picked, then repeats, then new words if every repeat fits. While more repeats wait than there are minutes, only one picked word gets in, or a long list would push the repeats out for weeks. `extra` asks for one more round after today's time is used up. */
 export function buildSession(terms, state, now, extra = false) {
@@ -134,7 +135,7 @@ export function buildSession(terms, state, now, extra = false) {
   const queues = state.areas.map((a) => inAreas.filter((t) => t.area === a && !state.cards[t.id]).sort((x, y) => rank(x) - rank(y)));
   const learned = state.areas.map((a) => inAreas.filter((t) => t.area === a && state.cards[t.id]).length);
   const waiting = terms.filter((t) => isDue(state.cards[t.id], now)).sort((a, b) => state.cards[a.id].due - state.cards[b.id].due);
-  if (writingTask(waiting.map((t) => t.id), state)) left -= WRITE;
+  if (writingTask(waiting.map((t) => t.id), state)) { left -= WRITE; writes--; }
   // Words the learner picked come first, whatever their area.
   const fresh = (state.picked ?? []).map((id) => terms.find((t) => t.id === id)).filter((t) => t && !state.cards[t.id]).slice(0, waiting.length > minutes ? Math.min(share, 1) : share).filter(fits);
   const next = () => { let best = -1; queues.forEach((q, i) => { if (q.length && (best < 0 || learned[i] < learned[best])) best = i; }); return best; };
@@ -184,7 +185,7 @@ function distance(a, b) {
 const opposite = (a, b) => { const [short, long] = a.length < b.length ? [a, b] : [b, a]; return long.endsWith(short) && /^(?:un|in|im|ir|il|non|dis|de|re|a)$/.test(long.slice(0, long.length - short.length)); };
 /** Two neighbouring letters in the wrong order: hitbxo. */
 const swapped = (a, b) => { if (a.length !== b.length || b.length < 5) return false; const i = [...a].findIndex((c, k) => c !== b[k]); return i >= 0 && a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2); };
-const same = (a, b) => a === b || a === b + "s" || a + "s" === b || (/(?:x|ch|sh|ss)$/.test(b) && a === b + "es");
+const same = (a, b) => a === b || a === b + "s" || a + "s" === b || (/(?:x|ch|sh|ss)$/.test(b) && a === b + "es") || (/[^aeiou]y$/.test(b) && a === b.slice(0, -1) + "ies");
 /** Real words one letter away from a term. They are another answer, not a typo. */
 const OTHER = new Set(["mindmap", "denounce", "framing", "boots", "singing", "trail"]);
 /** Accept the term, an alias or another right answer, with or without an article, plural s, and small typos in longer words. */
@@ -209,9 +210,11 @@ export function mentions(text, term) {
 /** Only what plain code can judge reliably. The rest is left to the learner as questions. */
 /** The word with a small typing mistake somewhere in a text, by the same rule as a typed answer. */
 const nearly = (text, term) => { const list = text.split(/[^\p{L}\p{N}-]+/u), n = term.term.replace(/ \([^)]*\)/, "").split(" ").length; return list.some((_, i) => matches(list.slice(i, i + n).join(" "), term)); };
+/** Forms that professionals say instead of the general name. */
+const SPOKEN = new Map([["image/shot-size", /\b(?:close-?up|(?:medium|wide|long|full|establishing) shot)\b/i]]);
 export function checkPrompt(text, term) {
   return [
-    { ok: mentions(text, term) || nearly(text, term), label: `uses "${term.term.replace(/ \(.*\)/, "")}"` },
+    { ok: !!SPOKEN.get(term.id)?.test(text) || mentions(text, term) || nearly(text, term), label: `uses "${term.term.replace(/ \(.*\)/, "")}"` },
   ];
 }
 
@@ -282,7 +285,7 @@ export function fieldsOf(text, terms, own = []) {
   const even = (m) => { const mean = sum(m) / m.size, wide = Math.sqrt([...m.values()].reduce((s, x) => s + (x - mean) ** 2, 0) / m.size) || 1; return (a) => (m.get(a) - mean) / wide; };
   const one = even(score), two = even(fit);
   // People mostly write about their own areas, so these win when it is close.
-  const task = new Map(); for (const [re, a] of TASKS) { const hits = new Set([...text.matchAll(re)].map((m) => m[0].toLowerCase())).size; if (hits) task.set(a, Math.max(task.get(a) ?? 0, a === "look" && PAGE.test(text) ? 3 * TASK : TASK)); }
+  const task = new Map(); for (const [re, a, weight = 1] of TASKS) { const hits = new Set([...text.matchAll(re)].map((m) => m[0].toLowerCase())).size; if (hits) task.set(a, Math.max(task.get(a) ?? 0, a === "look" && !task.size && PAGE.test(text) ? 3 * TASK : weight * TASK)); }
   const total = (a) => one(a) + two(a) + (task.get(a) ?? 0) + (own.includes(a) ? OWN : 0);
   const list = [...size.keys()].sort((a, b) => total(b) - total(a));
   // `close` holds the first field and those nearly as likely.
@@ -297,6 +300,8 @@ export const asCases = (scenes, situations) => {
   return [{ near: 5, weight: 1, docs: scenes.map((x) => doc(x.vague, x.better, x.area, x.good.map(([id]) => id))) }, { near: 8, weight: 2, docs: [...situations].flatMap(([id, list]) => list.map((text) => doc(text, "", id.split("/")[0], [id]))) }];
 };
 /** Words that may fit a prompt: its best part counts, the whole text, and the words of similar cases. `field` is one area that the learner chose, or the ranked guess of `fieldsOf`. */
+/** Words for selling by email. An email to one person needs none of them. */
+const SELLING = /^(?:sales\/(?:cold-email|sales-cadence)|(?:writing|sales)\/drip-campaign)$/, SELLS = /\b(?:sales?|sell(?:ing)?|customers?|clients?|leads?|subscribers?|campaigns?|marketing|newsletter|offer|cold|strangers?|companies)\b/i;
 export function suggest(text, terms, field, taken = new Set(), cases = []) {
   const sum = new Map(), best = new Map(), byName = new Map(terms.map((t) => [t.id, t]));
   for (const { d, s } of rank(text, terms)) sum.set(d.t, s);
@@ -307,11 +312,11 @@ export function suggest(text, terms, field, taken = new Set(), cases = []) {
     const list = rank(text, docs).sort((a, b) => b.s - a.s).slice(0, near);
     for (const { d, s } of list) for (const id of d.t.good) { const t = byName.get(id); if (t) sum.set(t, (sum.get(t) ?? 0) + weight * top * s / list[0].s / 3); }
   }
-  const place = (a) => { const i = field.indexOf(a); return NEARBY[i === 0 ? 0 : field.close.includes(a) ? 1 : i < 4 ? 2 : 3]; }, page = PAGE.test(text), fits = typeof field === "string" ? (a) => (a === field ? 1 : 0) : (a) => (page && ["feel", "design"].includes(a) ? 0 : place(a)); // A page about a game needs no words for the game itself.
-  return [...sum].map(([t, s]) => [t.id, taken.has(t.id) ? 0 : s * (1 + 0.2 * t.use) * fits(t.area)]).filter(([, s]) => s).sort((a, b) => b[1] - a[1]).slice(0, Math.min(MOST, Math.max(2, Math.ceil(words(text).length / 2)))).map(([id]) => id); // A short prompt says too little for four.
+  const place = (a) => { const i = field.indexOf(a); return NEARBY[i === 0 ? 0 : field.close.includes(a) ? 1 : i < 4 ? 2 : 3]; }, page = PAGE.test(text) && !["feel", "design"].includes(field[0]), fits = typeof field === "string" ? (a) => (a === field ? 1 : 0) : (a) => (page && ["feel", "design"].includes(a) ? 0 : place(a)); // A page about a game needs no words for the game itself.
+  return [...sum].map(([t, s]) => [t.id, taken.has(t.id) || (SELLING.test(t.id) && !SELLS.test(text)) ? 0 : s * (1 + 0.2 * t.use) * fits(t.area)]).filter(([, s]) => s).sort((a, b) => b[1] - a[1]).slice(0, Math.min(MOST, Math.max(2, Math.ceil(words(text).length / 2)))).map(([id]) => id); // A short prompt says too little for four.
 }
 /** The line of a heading such as "Professional terms", or -1. */
-const headingAt = (lines) => lines.findLastIndex((l, i) => lines.slice(i + 1).some((x) => /^\s*(?:[-*•|]|\d+[.)])/.test(x)) && l.length < 90 && /\b(terms|vocabulary|glossary)\b/i.test(l) && !/^\s*\|?\s*terms?\s*[|\t]/i.test(l));
+const headingAt = (lines) => lines.findLastIndex((l, i) => lines.slice(i + 1).some((x) => /^\s*(?:[-*•|]|\d+[.)]|[^:.?!]{2,40}: \S)/.test(x)) && l.length < 90 && /\b(terms|vocabulary|glossary)\b/i.test(l) && !/^\s*\|?\s*terms?\s*[|\t]/i.test(l));
 /** Dictionary words that an AI listed, in a list, a table or as headings. Only the beginning of a line counts, because many terms are also everyday words. After a heading such as "Professional terms" only the rest counts, so "Scope:" in the prompt itself does not. */
 export function listed(text, terms) {
   const names = new Map(); for (const t of terms) for (const n of new Set([t.term.replace(/ \([^)]*\)/, ""), ...t.aka].map(norm))) names.set(n, [...(names.get(n) ?? []), t]);
@@ -386,7 +391,7 @@ export function merge(a, b) {
   const [last, other] = (a.at ?? 0) >= (b.at ?? 0) ? [a, b] : [b, a], main = last.track ? last : other, cards = { ...other.cards };
   for (const [id, c] of Object.entries(last.cards)) if (!cards[id] || (c.n ?? 0) >= (cards[id].n ?? 0)) cards[id] = c;
   // "Did you only guess it?" on the last device: the word waits for practice again, so the card of the skip round on the other one is out of date.
-  for (const id of last.picked) if (!last.cards[id] && cards[id]?.n === 1 && cards[id].box === 3) delete cards[id];
+  for (const id of last.picked) if (!last.cards[id] && cards[id]?.n === 1 && cards[id].box === 3 && !other.log.some((e) => e.id === id)) delete cards[id];
   const log = new Map([...other.log, ...last.log].map((e) => [`${e.d} ${e.id}`, e])), [x, y] = [last.day, other.day];
   return {
     ...last, track: main.track, minutes: main.minutes, areas: main.areas, cards,
@@ -395,7 +400,7 @@ export function merge(a, b) {
     off: Object.fromEntries([...Object.entries(other.off ?? {}), ...Object.entries(last.off ?? {})].sort((p, q) => Math.abs(p[1]) - Math.abs(q[1]))),
     own: Object.fromEntries([...Object.entries(other.own ?? {}), ...Object.entries(last.own ?? {})].sort((p, q) => p[1].at - q[1].at)),
     used: Object.fromEntries([...Object.entries(other.used ?? {}), ...Object.entries(last.used ?? {})].sort((p, q) => p[1][0] - q[1][0])),
-    notes: { ...other.notes, ...last.notes }, mine: { ...other.mine, ...last.mine }, fixed: [...new Set([...other.fixed, ...last.fixed])],
+    notes: { ...other.notes, ...last.notes }, mine: { ...other.mine, ...last.mine }, fixed: [...other.fixed.filter((k) => !last.fixed.includes(k)), ...last.fixed],
     log: [...log.values()].sort((p, q) => p.d - q.d),
     day: !x || !y ? x ?? y : x.start !== y.start ? (x.start > y.start ? x : y) : { start: x.start, count: Math.max(x.count, y.count), spent: Math.max(x.spent, y.spent) },
   };

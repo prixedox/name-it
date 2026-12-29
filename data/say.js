@@ -821,7 +821,7 @@ cloud/rolling-update|upgrade servers gradually without downtime; swap instances 
 cloud/on-premises|server in our basement, no cloud; we host everything ourselves; data can't leave our company building
 cloud/multi-tenancy|many client firms in one installation; customer A saw customer B's records; one app shared by all companies, separated
 writing/target-audience|who am I writing this for; make it for young mothers, not everyone; which readers should we aim at
-writing/tone-of-voice|make it sound friendlier, less stiff; text doesn't feel like our brand; should we be funny or serious
+writing/tone-of-voice|make it sound friendlier, less stiff; text doesn't feel like our brand; should we be funny or serious; email to my boss, polite and nice
 writing/value-proposition|why should anyone choose us; explain our benefit in one sentence; visitors don't understand what we offer; landing page for my game or shop
 writing/hook-writing|catch attention in first seconds; the beginning is dull, nobody continues; start my post with something grabbing
 writing/executive-summary|shorten the report for management; one page for busy director; put conclusion first, details later
@@ -839,7 +839,7 @@ writing/social-proof|show reviews and logos of clients; how to look trustworthy 
 writing/unique-selling-point|what makes us different from the others; only we can do this; one reason that rivals can't copy
 writing/buyer-persona|imagine our ideal client, Jana, 35, two kids; invent example customer with hobbies and worries; portrait of who buys from us
 writing/newsletter|monthly mail with news for my fans; collect emails and write them weekly; how to send updates to subscribers
-writing/subject-line|nobody opens my mails; what to write in the first row of email; short mail title that gets opened
+writing/subject-line|nobody opens my mails; what to write in the first row of email; short mail title that gets opened; write an email to my boss or a colleague
 writing/landing-page|single website screen for my campaign; where should people arrive after clicking the ad; simple page with one button to sign up
 writing/meta-description|grey text below title in Google results; Google shows wrong text about my site; write 155 characters for search result
 writing/keyword|which words do people google; what phrase should my article target; find terms with many searches
@@ -964,8 +964,8 @@ office/csv-file|export with commas or semicolons; Excel opens everything in one 
 office/workflow-automation|I do the same clicks every day; when mail arrives, do things automatically; Zapier or Power Automate for boring work
 office/approval-workflow|manager must say yes before payment; request goes to boss, then finance; who has to sign off my vacation
 office/meeting-agenda|what will we talk about tomorrow; list of points before the call; meeting without plan, wasted hour
-office/meeting-minutes|write down what we decided; summary from the call for absent people; notes with decisions after the session
-office/action-item|who does what after the meeting; we talked but nobody did anything; to-do with name and deadline
+office/meeting-minutes|write down what we decided; summary from the call for absent people; notes with decisions after the session; summarize the meeting and send it to everybody
+office/action-item|who does what after the meeting; we talked but nobody did anything; to-do with name and deadline; summarize the meeting and send it to everybody
 office/checklist|boxes to tick before trip; make sure nothing gets forgotten; list where I cross off finished things
 office/knowledge-base|company wiki with how-tos; people ask same questions all the time; where do we write internal guides
 office/slide-deck|make me PowerPoint for the pitch; pictures and bullets to project at meeting; presentation file for investors

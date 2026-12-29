@@ -17,7 +17,7 @@ import tips from "./data/tips.js";
 import also from "./data/also.js";
 import { DEMOS, kit } from "./demos.js";
 import FIRST from "./data/first.js";
-import { norm, fieldsOf, writingTask, sessionSeconds, writesFor, advise, asCases, reindex, unlisted, countUsed, rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
+import { spelled, norm, fieldsOf, writingTask, sessionSeconds, writesFor, advise, asCases, reindex, unlisted, countUsed, rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
 
@@ -371,4 +371,26 @@ test("two swapped letters and a plural are typing mistakes, another word is not"
 });
 test("a landing page is about design, whatever it is for", () => {
   for (const text of ["Build a landing page for my game, make it look professional and not like AI made it.", "A landing page for my bakery, warm and simple."]) assert.equal(fieldsOf(text, TERMS)[0], "look", text);
+});
+
+test("small rules of round 8", () => {
+  assert.ok(matches("user stories", TERMS.find((t) => t.term === "User story")) && spelled("user stories", TERMS.find((t) => t.term === "User story")));
+  assert.notEqual(fieldsOf("Write a newsletter about my web site", TERMS)[0], "look");
+  const base = { track: "engineer", minutes: 10, areas: ["feel"], cards: {}, picked: ["feel/juice"], dropped: [], log: [], fixed: [], notes: {}, mine: {}, day: null }, now = Date.now(), card = { n: 1, box: 3, due: now };
+  assert.ok(merge({ ...base, at: 2 }, { ...base, at: 1, picked: [], cards: { "feel/juice": card }, log: [{ d: now, id: "feel/juice", ok: 1 }] }).cards["feel/juice"], "a real review stays");
+  assert.deepEqual(merge({ ...base, at: 2, fixed: ["b", "a"] }, { ...base, at: 1, fixed: ["a", "b", "c"] }).fixed, ["c", "b", "a"]);
+});
+
+test("a message to the boss is no fight and no sales campaign", () => {
+  const text = "Write an email to my boss that I need two days off next week, make it polite and nice", r = review(text, TERMS, VAGUE), asked = r.vague.map((v) => advise(v, r.fields[0]).question).join(" ");
+  assert.equal(r.fields[0], "writing"); assert.doesNotMatch(asked, /fight|player/);
+  assert.ok(!suggest(text, TERMS, r.fields).some((id) => /cold-email|cadence|drip/.test(id)));
+  assert.match(review("Make the boss better", TERMS, VAGUE).vague.map((v) => advise(v, "design").question).join(" "), /fight/);
+});
+test("every name that the app imports exists", async () => {
+  const { readFileSync } = await import("node:fs");
+  for (const file of ["app.js", "setup.js", "start.js"]) for (const [, names, from] of readFileSync(new URL(file, import.meta.url), "utf8").matchAll(/^import \{([^}]+)\} from "(\.[^"]+)"/gm)) {
+    if (from === "./app.js" || from === "./setup.js") continue; // They need a browser.
+    const module = await import(from); for (const name of names.split(",").map((n) => n.trim().split(" ")[0]).filter(Boolean)) assert.ok(name in module, `${file}: ${name} from ${from}`);
+  }
 });

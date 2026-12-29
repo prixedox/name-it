@@ -9,6 +9,8 @@ export const TASKS = [
   t(`${make}(?:training|training plan|workout|workout plan)|workouts?`, "fitness"),
   t(`${make}(?:lesson|course|worksheet)|my (?:students|pupils|class)`, "teaching"),
   t("refactor|(?:make|keep) the code|unit tests?|codebase|(?:slow|down|crash(?:es)?) when (?:many|a lot of|too many) (?:users|people|visitors)|many users(?: \\w+){0,2} at (?:once|the same time)", "quality"),
+  // A message to a person is about writing, whatever it asks for.
+  [...t("(?:e-?mail|message|letter|note|reply|answer|text)(?: \\w+){0,3}? to (?:my|our|the|a|an|his|her) (?:\\w+ )?(?:boss|manager|colleagues?|co-?workers?|team|teacher|landlord|neighbou?rs?|friends?|parents|doctor|customers?|clients?|guests?)", "writing"), 2],
   t("chat ?bot|from our (?:documents|docs)", "aiapps"),
   t("react|css|html|javascript", "frontend"),
   t("sql|database", "data"),
@@ -31,7 +33,7 @@ export const OBJECTS = [
   o("landing pages?|web ?pages?|web ?sites?|home ?pages?|pages?|layout|header|footer", "look"),
   o("menus?|forms?|pop-?ups?|sidebar|dropdown|settings screen|dashboard", "ui"),
   o("rooms?|living room|bedroom|kitchen|bathroom|hallway|(?:my|our|the|a) (?:\\w+ )?flat(?! \\w)|apartment", "interior"),
-  o("fights?|fighting|boss|boss fight|bosses|combat|battles?", "fight", "design"),
+  o("fights?|fighting|(?<!(?:my|our|your|his|her|their) )boss|boss fight|bosses|combat|battles?", "fight", "design"),
   o("enemy|enemies|levels?|quests?|puzzles?|gameplay", "design"),
   o("jumps?|jumping|swords?|punch|punches|guns?|shots?|shooting|explosions?|hits?|attacks?", "feel"),
   o("music|songs?|sounds?|soundtrack|melody|beat|voice", "sound"),
