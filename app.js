@@ -234,7 +234,7 @@ function contrast() {
 /** The learner's prompt between its task and a good answer to the same task. Only the learner or an AI can judge the meaning, so the page asks instead of approving. */
 function compared() {
   const { t, draft, scene, before } = session, ask = answers?.get(t.id)?.[2], [used] = checkPrompt(draft, t), good = scene?.answer;
-  return `${scene?.task ? `<h2>The task</h2><p class="vague big"><s>${esc(scene.task)}</s></p>` : ""}<h2>Your prompt</h2><p class="mine">${esc(draft)}</p>${used.ok ? "" : `<ul class="checks"><li class="no">Missing: ${esc(used.label)}</li></ul>`}${draft.trim().split(/\s+/).length < 5 ? "<p>This is very short. Add what it is for, and a number, a place or a limit.</p>" : draft.trim().split(/\s+/).length < 13 && !LIMIT.test(draft) ? "<p>There is no number or limit in it yet. How much, how long, or until when?</p>" : ""}
+  return `${scene?.task ? `<h2>The task</h2><p class="vague big"><s>${esc(scene.task)}</s></p>` : ""}<h2>Your prompt</h2><p class="mine">${esc(draft)}</p>${used.ok ? "" : `<ul class="checks"><li class="no">Missing: ${esc(used.label)}</li></ul>`}${draft.trim().split(/\s+/).length < 5 ? "<p>This is very short. Add what it is for, and a number, a place or a limit.</p>" : draft.trim().split(/\s+/).length < 13 && !LIMIT.test(draft) && /\d/.test(good || t.precise) ? "<p>There is no number or limit in it yet. How much, how long, or until when?</p>" : ""}
   ${good || t.precise ? `<h2>${good ? "A good answer to this task" : "A good prompt for another task"}</h2><div class="fix"><p class="precise">${esc(good || t.precise)}</p></div>` : ""}
   <div class="judge"><p><strong>Check yourself:</strong> ${esc(ask ?? "Could someone else tell when it is done?")}</p><p><button class="link" type="button" data-act="again">Not yet, change my prompt</button></p></div>${before && before !== draft ? `<h3>What you wrote last time</h3><p class="mine">${esc(before)}</p>` : ""}${feedback("Copy for feedback from the AI")}`;
 }
@@ -353,7 +353,7 @@ const choice = (id) => { const t = byId.get(id); return `<li><label><input type=
 function improve() {
   const sample = byId.get("feel/hitstop");
   show(`<h1 tabindex="-1">Improve my prompt</h1><p class="lead">Paste a prompt you want to send. You see which words are vague and what professionals say instead.</p>
-  <div class="cols"><div><form id="improve"><label for="p">Your prompt</label><textarea id="p" rows="6" placeholder="Make the combat feel better and the page more modern">${esc(draft)}</textarea><button class="btn">Check my prompt</button></form><p class="note">It is checked in your browser and not sent anywhere.</p></div><div id="review" tabindex="-1"><section class="daily sample"><div><p class="where">What one word can do</p>${correction(sample)}</div></section></div></div>`);
+  <div class="cols"><div><form id="improve"><label for="p">Your prompt</label><textarea id="p" rows="6" placeholder="Make the combat feel better and the page more modern">${esc(draft)}</textarea><button class="btn">Check my prompt</button> <small class="keys">or Ctrl + Enter</small></form><p class="note">It is checked in your browser and not sent anywhere.</p></div><div id="review" tabindex="-1"><section class="daily sample"><div><p class="where">What one word can do</p>${correction(sample)}</div></section></div></div>`);
   // Better words may arrive late. Then only the lists change, never the text that somebody is typing below.
   helpers().then(() => { if (document.querySelector("#fit") && !document.activeElement?.closest("#fit, #vague")) { const r = review(draft, TERMS, VAGUE, state.areas); drawFit(chosen.field ?? r.fields, r.taken); countTicked(); } });
   if (draft) drawReview();
@@ -366,17 +366,20 @@ const helpers = (() => { let p; return () => (p ??= Promise.all([addPhrases().th
   (window.requestIdleCallback ?? setTimeout)(() => { reindex(TERMS); search("a", TERMS, 1); done(); }, { timeout: 1500 });
 })), Promise.all([import("./data/scenes.js"), import("./data/situations.js")]).then(([a, b]) => { cases = asCases(a.SCENES, b.SITUATIONS); })]).catch(() => { p = null; })); })();
 /** The advice for the vague words depends on the field. */
-function drawVague(found, field) {
-  const offered = new Set(), rows = [...found.map((v) => advise(v, field, !!chosen.field)).reduce((m, v) => m.set(v.question, { ...v, found: [...new Set([...(m.get(v.question)?.found ?? []), ...v.found])] }), new Map()).values()].map((v) => ({ ...v, ids: v.ids.filter((id) => !offered.has(id) && offered.add(id)) })), box = document.querySelector("#vague"); if (!box) return;
+function drawVague(found, field, taken = new Set()) {
+  const offered = new Set(taken), rows = [...found.map((v) => advise(v, field, !!chosen.field)).reduce((m, v) => m.set(v.question, { ...v, found: [...new Set([...(m.get(v.question)?.found ?? []), ...v.found])] }), new Map()).values()].map((v) => ({ ...v, ids: v.ids.filter((id) => !offered.has(id) && offered.add(id)) })), box = document.querySelector("#vague"); if (!box) return;
   const open = [...box.querySelectorAll("details")].map((d) => d.open);
   box.innerHTML = rows.map((v, i) => `<details class="vague-item" ${open[i] ?? !i ? "open" : ""}><summary><span>${v.found.map((w) => `<s>${esc(w)}</s>`).join(" ")}</span><span>${esc(v.question)}</span></summary>${v.ids.length ? `<ul class="choices">${v.ids.map(choice).join("")}</ul>` : `<p class="note">Answer this question in your prompt.</p>`}</details>`).join("");
 }
 let vagueNow = [];
 /** `field` is one chosen area, or all of them, ranked, while it is only a guess. */
 function drawFit(field, taken = review(draft, TERMS, VAGUE).taken) {
-  drawVague(vagueNow, [field].flat()[0]);
+  const first = [field].flat()[0], box = document.querySelector("#open"); drawVague(vagueNow, first, taken);
+  if (box) { const ask = openAsk(draft, OPEN, START, first); box.innerHTML = ask ? `<h2>Not vague, but something is missing</h2><p class="lead">${esc(ask.question)}</p><ul class="choices">${ask.ids.filter((id) => !taken.has(id)).map(choice).join("")}</ul>` : `<h2>No vague words found</h2><p>Check yourself: could someone else tell when it is done?</p>`; }
   const above = new Set([...document.querySelectorAll(".vague-item [name=use], #open [name=use]")].map((x) => x.value)), keep = chosen.ids.filter((id) => byId.has(id) && !above.has(id));
-  document.querySelector("#fit").innerHTML = [...keep, ...suggest(draft, TERMS, field, new Set([...taken, ...keep, ...above]), cases)].map(choice).join("") || "<li>No word of this field fits well. Try another field.</li>";
+  const guesses = suggest(draft, TERMS, field, new Set([...taken, ...keep, ...above]), cases), sure = [...keep, ...guesses.filter((id) => guesses.sure.has(id))], rest = guesses.filter((id) => !guesses.sure.has(id));
+  const fit = document.querySelector("#fit"), wide = fit.querySelector("details")?.open;
+  fit.innerHTML = `${sure.length ? `<ul class="choices">${sure.map(choice).join("")}</ul>` : `<p>No word fits surely. Copy the request below, and the AI finds the right ones.</p>`}${rest.length ? `<details class="more" ${wide ? "open" : ""}><summary>More guesses, less sure</summary><ul class="choices">${rest.map(choice).join("")}</ul></details>` : ""}`;
   document.querySelectorAll("#review [name=use]").forEach((x) => { x.checked = chosen.ids.includes(x.value); });
 }
 function drawReview() {
@@ -386,12 +389,11 @@ function drawReview() {
   const alone = (w) => all.filter((x) => x !== w && x.includes(w)).reduce((s, x) => s.replaceAll(x, " "), text).includes(w);
   const vague = r.vague.map((v) => ({ ...v, found: v.found.filter((w) => alone(w.toLowerCase())) })).filter((v) => v.found.length);
   vagueNow = vague;
-  const ask = r.vague.length ? null : openAsk(draft, OPEN, START, field);
-  const found = r.vague.flatMap((v) => v.found).sort((a, b) => b.length - a.length).map((w) => escapeRe(esc(w)));
+    const found = r.vague.flatMap((v) => v.found).sort((a, b) => b.length - a.length).map((w) => escapeRe(esc(w)));
   const marked = found.length ? esc(draft).replace(new RegExp(`(?<![\\p{L}&#])(?:${found.join("|")})(?![\\p{L};])`, "giu"), "<mark>$&</mark>") : "";
-  document.querySelector("#review").innerHTML = `<div>${!r.english ? `<h2>Is this another language?</h2><p>This page knows only English words. Write the prompt in English, or copy the request below: the AI understands your language and answers with the English terms.</p>` : `${r.vague.length ? `<h2>Vague words</h2><p class="mine marked">${marked}</p><div id="vague"></div>` : ask ? `<h2>Not vague, but something is missing</h2><p class="lead">${esc(ask.question)}</p><ul class="choices" id="open">${ask.ids.filter((id) => !r.taken.has(id)).map(choice).join("")}</ul>` : `<h2>No vague words found</h2><p>Check yourself: could someone else tell when it is done?</p>`}
+  document.querySelector("#review").innerHTML = `<div>${!r.english ? `<h2>Is this another language?</h2><p>This page knows only English words. Write the prompt in English, or copy the request below: the AI understands your language and answers with the English terms.</p>` : `${r.vague.length ? `<h2>Vague words</h2><p class="mine marked">${marked}</p><div id="vague"></div>` : `<div id="open"></div>`}
   <form id="field"><fieldset><legend>What is it about?</legend><p class="note">This is a guess. Tap the right field to get better words.</p>${likely.map((id) => `<label class="chip"><input type="radio" name="field" value="${id}" ${id === field ? "checked" : ""}><span>${esc(area(id).name)}</span></label>`).join("")}<select name="other" aria-label="Another field"><option value="">Another field…</option>${AREAS.filter((x) => !likely.includes(x.id)).map((x) => `<option value="${x.id}" ${x.id === field ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></fieldset></form>
-  <h2>Words that may fit</h2><p class="note">Guessed from single words of your prompt. Tick only what you mean. The AI finds the rest.</p><ul class="choices" id="fit"></ul>`}
+  <h2>Words that may fit</h2><p class="note">Guessed from single words of your prompt. Tick only what you mean. The AI finds the rest.</p><div id="fit"></div>`}
   ${r.used.length ? `<h2>Precise words you already use</h2><p class="wordlist">${r.used.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}
   <p>${r.english ? "Tick the words that match what you mean. Then let" : "Let"} the AI ask you for the missing details.</p><p class="row next"><button class="btn" type="button" data-act="ask-ai">Copy request for the AI</button><span id="done" role="status"></span></p>${r.english ? `<p><button class="link" type="button" data-act="learn">Practise ticked words</button></p>` : ""}</div>
   <form id="reply"><h2>Back from the AI?</h2><label for="r">Paste its last answer, with the list of terms. The terms go to your practice.</label><textarea id="r" rows="4"></textarea><button class="btn quiet">Find the words</button><div id="found" role="status"></div></form>`;
@@ -416,8 +418,8 @@ let duel = null, sprint = null, desk = null;
 const shuffled = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
 /** Two to four similar words, one case: which is it? Half pairs, half groups. The learner's areas come first, a missed case returns at the end. */
 function pairs() {
-  const mine = (words) => words.some((t) => state.areas.includes(t.area));
-  const rank = (p) => (state.mixed.includes(pairKey(p)) ? 2 : mine([p.a, p.b]) ? 1 : 0);
+  const mine = (words) => (words.every((t) => state.areas.includes(t.area)) ? 2 : words.some((t) => state.areas.includes(t.area)) ? 1 : 0) + (words.some((t) => state.cards[t.id]) ? 0.5 : 0);
+  const rank = (p) => (state.mixed.includes(pairKey(p)) ? 3 : mine([p.a, p.b]));
   const groups = shuffled(SETS).sort((x, y) => mine(y.words) - mine(x.words)).slice(0, 10 - Math.min(10, Math.max(5, state.mixed.length)));
   const list = shuffled(PAIRS).sort((x, y) => rank(y) - rank(x)).slice(0, 10 - groups.length).map((p) => ({ p, words: [p.a, p.b], cases: p.cases, notes: [p.a.def, p.b.def] }));
   duel = { queue: shuffled([...list, ...groups]).map((x) => ({ ...x, i: Math.floor(Math.random() * x.words.length) })), total: 10, right: 0, picked: null, missed: [] };
@@ -659,11 +661,13 @@ number(); addEventListener("scroll", () => { if (!app.querySelector(".progress, 
 history.scrollRestoration = "manual";
 addEventListener("hashchange", () => { const been = number(), y = places.get(been) ?? 0; route(); if (y) scrollTo(0, y); });
 // Another tab saved progress: take it over, or the next save here would erase it.
-addEventListener("storage", (e) => { if (e.key === KEY && e.newValue) { state = load(); withOwn(); } });
+addEventListener("storage", (e) => { if (e.key === KEY && e.newValue) { state = load(); withOwn(); if (location.hash === "#/settings") settings(); } });
 // Enter moves on from an answer. A held key does not, so the Enter that sent the answer cannot skip it.
 addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.repeat && !e.target.closest("a, button, input, textarea, summary")) app.querySelector("[data-act=next], [data-act=pair-next], [data-act=speed-next], [data-act=fix-next]")?.click(); });
 // With a live demo the heading has the focus. The first typed letter moves to the answer field, and the browser puts it there.
 addEventListener("keydown", (e) => { if (e.key.length === 1 && e.key !== " " && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest("input, textarea, select")) app.querySelector("#a")?.focus(); });
+// Ctrl+Enter sends a long text, as in most chats.
+addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !e.repeat && e.target.matches("textarea")) e.target.form?.requestSubmit(); });
 // Number keys pick an answer.
 addEventListener("keydown", (e) => { if (/^[1-9]$/.test(e.key) && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest("input, textarea")) app.querySelectorAll(".opt")[e.key - 1]?.click(); });
 // Practice does not change the address, so a link to the current address would do nothing.

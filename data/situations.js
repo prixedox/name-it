@@ -59,7 +59,7 @@ agents/claude-md|Every morning I must explain to the coding assistant again that
 agents/skill|I explain our invoice layout to Claude each month, it should know it when needed.|Teach Claude our way to write release notes, but do not load it every time.
 agents/hook|Claude keeps forgetting to format the code after it changes a file.|Play a sound every time Claude finishes, it must happen without asking.
 agents/subagent|Reading all those log files fills up our chat, do it somewhere else.|Let someone else search the 200 docs pages and bring me only the answer.
-agents/plan-mode|Do not change my payment code yet, first show me what you would do.|Last time Claude rewrote half the game before I could say no.
+agents/plan-mode|Add refunds to my payment code, but carefully.|Last time Claude rewrote half the game before I could say no.
 agents/context-window|I pasted three whole books, and the AI says that is too much.|Tell me how many of our log files Claude can read at the same time.
 agents/compaction|Our chat about the travel app is very long and almost full, but keep going.|After six hours on this bug, make room but keep the important decisions.
 agents/mcp-server|I want Claude to read our company calendar directly, without me pasting it.|Claude should look into our customer database by itself during a chat.

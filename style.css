@@ -332,3 +332,5 @@ html { scroll-padding-bottom: 150px; }
 .today .later summary { display: block; padding: 0; text-decoration: underline; }
 .today .later { margin-bottom: 14px; border: 0; }
 .today .later p { margin: 8px 0 0; }
+.keys { margin-left: 8px; color: var(--mute); }
+@media (hover: none) { .keys { display: none; } }

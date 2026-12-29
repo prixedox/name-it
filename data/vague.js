@@ -102,6 +102,7 @@ export const VAGUE = [
   [J]: ["What exactly is broken, since when, and what should happen now?", ["prompting/context", "sales/service-recovery", "sales/de-escalation"]],
   [H]: ["What exactly is broken, since when, and what did you already try?", ["prompting/context", "prompting/constraint"]] }],
 ["don't break|do not break|without breaking|don't change anything else|keep everything", "How will you know that nothing broke?", ["quality/regression-test", "prompting/scope", "prompting/success-check"]],
+["do something(?: with (?:it|this|that))?", "Which result do you want to see at the end?", ["prompting/acceptance-criteria", "prompting/success-check"]],
 ["everything|whole|all of it|complete|completely|full", "What is in, and what is out?", ["prompting/scope", "product/non-goal", "prompting/decomposition"]],
 ["sometimes|from time to time|randomly", "When exactly? What is the same each time it happens?", [], {
   [E]: ["When exactly? What is the same each time it happens?", ["quality/reproduction-steps", "backend/race-condition", "quality/structured-logging", "quality/root-cause"]],
@@ -150,7 +151,7 @@ export const VAGUE = [
 ["insights|key takeaways|interesting patterns|deep dive", "Which decision depends on the answer, and which groups or periods should be compared?", ["analysis/segmentation", "analysis/trend", "analysis/outlier", "analysis/key-performance-indicator"]],
 ["significantly|substantially|considerably|dramatically|drastically", "By how much, and compared with what?", ["analysis/baseline", "analysis/statistical-significance", "analysis/percentage-point", "research/effect-size"]],
 ["profitable|worth it|pay off|pays off|make money|save money", "How much goes in, how much comes back, and after how many months?", ["finance/return-on-investment", "finance/payback-period", "finance/break-even-point", "finance/profit-margin"]],
-["cheap|cheaply|cheaper|affordable|inexpensive|low cost|low-cost|cost effective|cost-effective", "What is the highest price, and does it include running costs?", ["finance/budget", "finance/fixed-costs", "finance/variable-costs", "prompting/constraint"]],
+["cheap|cheaply|not (?:too )?expensive|cheaper|affordable|inexpensive|low cost|low-cost|cost effective|cost-effective", "What is the highest price, and does it include running costs?", ["finance/budget", "finance/fixed-costs", "finance/variable-costs", "prompting/constraint"]],
 ["team player|right person|right candidate|strong candidate|culture fit|cultural fit|self-starter", "What did this person do in a past job that would prove it?", ["people/job-description", "people/structured-interview", "people/star-method"]],
 ["basics|the basics|basic knowledge|basic understanding|fundamentals", "What should the person be able to do afterwards, and what do they know already?", ["teaching/learning-objective", "teaching/prior-knowledge", "teaching/curriculum"]],
 ["tasty|tastier|delicious|yummy|flavorful|flavourful", "Which taste should be stronger: salty, sour, sweet, bitter or savoury? Which dish do you like?", ["cooking/flavor-profile", "cooking/seasoning", "cooking/caramelization"]],
@@ -192,10 +193,11 @@ export const VAGUE = [
 
 /** Requests without a vague word that still leave the most important thing open: [verb, question, words]. Asked only when nothing vague was found and the prompt sets no limit. */
 export const OPEN = [
+  ["help me (?:to )?(?:learn|study|understand)|learn for|study for|prepare me", "What do you know already, which topics do you need, and how many days are left?", ["teaching/prior-knowledge", "teaching/retrieval-practice", "teaching/spaced-repetition"]],
   ["review|check|look (?:at|over|through)", "Review for what: mistakes, safety, speed or style? And what should the answer look like?", ["prompting/scope", "prompting/output-format", "prompting/acceptance-criteria"]],
-  ["fix|repair|solve|debug", "What happens now, what should happen, and what is the exact error text?", ["quality/root-cause", "quality/reproduction-steps", "prompting/context"]],
-  ["deploy|publish|release|host|install|migrate", "To which place, what may it cost, and how do you go back when it fails?", ["quality/rollback", "cloud/cost-alert", "prompting/constraint"]],
-  ["refactor|clean up|rewrite|restructure", "What must stay the same, and what should be easier afterwards?", ["quality/refactoring", "quality/regression-test", "prompting/scope"]],
+  ["fix|repair|solve|debug", "What happens now, what should happen, and what is the exact error text?", ["quality/root-cause", "quality/reproduction-steps", "prompting/context"], "software"],
+  ["deploy|publish|release|host|install|migrate", "To which place, what may it cost, and how do you go back when it fails?", ["quality/rollback", "cloud/cost-alert", "prompting/constraint"], "software"],
+  ["refactor|clean up|rewrite|restructure", "What must stay the same, and what should be easier afterwards?", ["quality/refactoring", "quality/regression-test", "prompting/scope"], "software"],
   ["add|build|create|make|implement|write|generate", "Which parts, for whom, and how will you know that it is done?", ["prompting/acceptance-criteria", "prompting/scope", "prompting/constraint"]],
   ["summari[sz]e|explain|describe|translate", "For whom, how long, and in which form?", ["prompting/output-format", "writing/target-audience", "prompting/constraint"]],
 ];
@@ -206,6 +208,7 @@ export const START = {
   sound: ["Where does it play, how long is it, and which mood should it have?", ["prompting/reference", "prompting/constraint", "prompting/context"]],
   look: ["What is it for, what should a visitor do there, and which page do you like?", ["ui/call-to-action", "prompting/reference", "ui/visual-hierarchy"]],
   sales: ["What happened, what does the customer want, and what do you offer?", ["prompting/context", "writing/tone-of-voice", "sales/de-escalation"]],
+  "home-and-hobbies": ["What do you have there, what may it cost, and what should the result look like?", ["prompting/context", "prompting/constraint", "prompting/success-check"]],
   "other-jobs": ["Who gets it, how long may it be, and what should they do afterwards?", ["writing/target-audience", "writing/tone-of-voice", "prompting/output-format"]],
   "": ["What should be there at the end, for whom, and how will you know that it is done?", ["prompting/context", "prompting/constraint", "prompting/acceptance-criteria"]],
 };

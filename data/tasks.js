@@ -14,7 +14,7 @@ export const TASKS = [
   [...t("(?:my|our|this|the|a|an|open|review|merge) prs?|pull requests?|merge conflicts?|(?:failing|flaky) tests?", "quality"), 3],
   [...t("(?:angry|unhappy|upset) (?:customer|client|guest)s?|money back|(?:package|parcel|order) (?:came|arrived)|refunds?|complain(?:s|ed|ts?)?", "sales"), 3],
   [...t("job (?:ad|post|offer|description)s?|(?:applicants?|candidates?)", "people"), 2],
-  [...t("logos?|flyers?", "image"), 3],
+  [...t("logos?|flyers?|(?:remove|change|blur|cut out|replace) (?:the|my) background|(?:from|in|on|of) (?:this|my|the) (?:photo|picture)", "image"), 3],
   t("chat ?bot|from our (?:documents|docs)", "aiapps"),
   t("react|css|html|javascript", "frontend"),
   t("sql|database", "data"),

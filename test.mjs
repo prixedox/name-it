@@ -17,7 +17,7 @@ import tips from "./data/tips.js";
 import also from "./data/also.js";
 import { DEMOS, kit } from "./demos.js";
 import FIRST from "./data/first.js";
-import { openAsk, spelled, norm, fieldsOf, writingTask, sessionSeconds, writesFor, advise, asCases, reindex, unlisted, countUsed, rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
+import { LIMIT, openAsk, spelled, norm, fieldsOf, writingTask, sessionSeconds, writesFor, advise, asCases, reindex, unlisted, countUsed, rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
 
@@ -430,4 +430,19 @@ test("software advice stays with software, and a bare wish gets a question of it
   const logo = review("logo for flower shop", TERMS, VAGUE, ["prompting", "writing"]); assert.match(openAsk("logo for flower shop", OPEN, START, logo.fields[0]).question, /show, in which style/);
   assert.match(openAsk("deploy it to azure and tell me when it goes down", OPEN, START, "cloud").question, /go back/);
   assert.ok(checkPrompt("Decompose moving the company into ten steps", TERMS.find((t) => t.term === "Decomposition"))[0].ok);
+});
+
+test("small rules of round 11", async () => {
+  const { OPEN, START } = await import("./data/vague.js"), ask = (text, field) => openAsk(text, OPEN, START, field).question;
+  assert.doesNotMatch(ask("fix the hole in my living room wall", "interior"), /error text/); assert.doesNotMatch(ask("publish my poem in the school newspaper", "writing"), /go back/); assert.match(ask("fix the login page", "frontend"), /error text/);
+  assert.notEqual(ask("logo for flower shop", "sound"), ask("logo for flower shop", "image"));
+  assert.ok(LIMIT.test("Add coyote time of ten frames after leaving a ledge"));
+  const has = (text, name) => checkPrompt(text, TERMS.find((t) => t.term === name))[0].ok;
+  for (const [text, name] of [["Make the door open more nicely in 300 ms, please", "Easing"], ["Give the text more space", "Pacing"], ["I am fixing the song", "Mixing"], ["Ask the composer for a song", "Composition"]]) assert.ok(!has(text, name), name);
+  for (const [text, name] of [["Ease the door open in 300 ms", "Easing"], ["Decompose the move into ten steps", "Decomposition"], ["Add hit stop of 80 ms", "Hitstop"], ["Shrink the hitbxo", "Hitbox"]]) assert.ok(has(text, name), name);
+  const names = (text) => unlisted(text, TERMS).map((x) => x.term);
+  assert.deepEqual(names("type State = string | null;\nif (a || b) return;\nHome | About us"), []);
+  assert.deepEqual(names("Category | Term | Meaning\n---|---|---\nBackend | Idempotency | same result\nBackend | [Advisory lock](https://example.org) | programs agree to respect it"), ["Advisory lock"]);
+  assert.deepEqual(listed("Category | Term | Meaning\n---|---|---\nBackend | Idempotency | same result", TERMS), ["backend/idempotency"]);
+  assert.equal(fieldsOf("remove the background from this photo", TERMS, ["prompting"])[0], "image");
 });

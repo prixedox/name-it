@@ -208,15 +208,19 @@ export function mentions(text, term) {
 }
 
 /** Only what plain code can judge reliably. The rest is left to the learner as questions. */
-/** The word with a small typing mistake somewhere in a text, by the same rule as a typed answer. */
-const nearly = (text, term) => { const list = text.split(/[^\p{L}\p{N}-]+/u), n = term.term.replace(/ \([^)]*\)/, "").split(" ").length; return list.some((_, i) => matches(list.slice(i, i + n).join(" "), term)); };
+/** The word with a small typing mistake somewhere in a text, by the same rule as a typed answer. The first letter must be right: "fixing" is not Mixing. */
+const nearly = (text, term) => { const name = term.term.replace(/ \([^)]*\)/, ""), list = text.split(/[^\p{L}\p{N}-]+/u), n = name.split(" ").length; return list.some((_, i) => { const part = list.slice(i, i + n).join(" "); return part[0]?.toLowerCase() === name[0].toLowerCase() && matches(part, term); }); };
+/** The word itself in a text. A name on -ing or -ion counts in its other verb forms too: ease for Easing, decompose for Decomposition. */
+const stands = (text, term) => [term.term.replace(/ \([^)]*\)/, ""), ...term.aka].some((name) => {
+  const root = name.replace(/(?:ing|(?:it|at)?ion)$/i, ""), form = (s, end) => new RegExp(`(?<![a-z0-9])${escapeRe(s).replace(/[ -]/g, "[ -]?")}${end}(?![a-z0-9])`, "i").test(text);
+  if (root !== name && root.length > 2) return form(name, "s?") || form(root, "(?:e|es|ed|s|ing|ate|ates|ated|ating)?");
+  return name.length < 6 ? form(name, "(?:s|es)?") : norm(text).includes(norm(name)) || (/y$/.test(name) && form(name.slice(0, -1), "ies"));
+});
 /** Forms that professionals say instead of the general name. */
 const SPOKEN = new Map([["image/shot-size", /\b(?:close-?up|(?:medium|wide|long|full|establishing) shot)\b/i]]);
-/** "Decompose the move" uses Decomposition. */
-const verbForm = (text, term) => { const n = norm(term.term), root = n.replace(/(?:it|at)?ion$/, ""); return root !== n && root.length > 5 && norm(text).includes(root); };
 export function checkPrompt(text, term) {
   return [
-    { ok: !!SPOKEN.get(term.id)?.test(text) || mentions(text, term) || nearly(text, term) || verbForm(text, term), label: `uses "${term.term.replace(/ \(.*\)/, "")}"` },
+    { ok: !!SPOKEN.get(term.id)?.test(text) || stands(text, term) || nearly(text, term), label: `uses "${term.term.replace(/ \(.*\)/, "")}"` },
   ];
 }
 
@@ -302,34 +306,44 @@ export const asCases = (scenes, situations) => {
   return [{ near: 5, weight: 1, docs: scenes.map((x) => doc(x.vague, x.better, x.area, x.good.map(([id]) => id))) }, { near: 8, weight: 2, docs: [...situations].flatMap(([id, list]) => list.map((text) => doc(text, "", id.split("/")[0], [id]))) }];
 };
 /** Words that may fit a prompt: its best part counts, the whole text, and the words of similar cases. `field` is one area that the learner chose, or the ranked guess of `fieldsOf`. */
+/** How well a word must fit the text itself or a known case like it, to be a guess at all, and to be a sure one. Fitted on 282 suggestions for 60 prompts, judged by a reader: as sure words 62 % were useful and 18 % misleading, before 43 % and 39 %. */
+const WEAK = { direct: 6, alike: 9 }, SURE = 11;
 /** Words for selling by email. An email to one person needs none of them. */
 /** Words of science for a review of code. */
 const PAPER = /^research\/(?:preprint|peer-review)$/, CODE = /\b(?:prs?|pull requests?|code|commit|branch)\b/i;
-const SELLING = /^(?:sales\/(?:cold-email|sales-cadence)|(?:writing|sales)\/drip-campaign)$/, SELLS = /\b(?:sales?|sell(?:ing)?|customers?|clients?|leads?|prospects?|buyers?|company|users|signed up|subscribers?|campaigns?|marketing|newsletter|offer|cold|strangers?|companies)\b/i;
+const SELLING = /^(?:sales\/(?:cold-email|sales-cadence)|(?:writing|sales)\/(?:drip-campaign|newsletter))$/, SELLS = /\b(?:sales?|sell(?:ing)?|customers|clients|leads?|prospects?|buyers?|company|users|signed up|subscribers?|campaigns?|marketing|newsletter|offer|cold|strangers?|companies)\b/i;
 export function suggest(text, terms, field, taken = new Set(), cases = []) {
-  const sum = new Map(), best = new Map(), byName = new Map(terms.map((t) => [t.id, t]));
-  for (const { d, s } of rank(text, terms)) sum.set(d.t, s);
+  const direct = new Map(), alike = new Map(), sum = new Map(), best = new Map(), byName = new Map(terms.map((t) => [t.id, t]));
+  for (const { d, s } of rank(text, terms)) { sum.set(d.t, s); direct.set(d.t, s); }
   for (const part of text.split(/[.!?;:,\n]+| and | but | so | when | because /i)) if (words(part).length > 1) for (const { d, s } of rank(part, terms)) if (s > (best.get(d.t) ?? 0)) best.set(d.t, s);
   for (const [t, s] of best) sum.set(t, (sum.get(t) ?? 0) + s);
   const top = Math.max(...sum.values(), 1);
   for (const { docs, near, weight } of cases) {
     const list = rank(text, docs).sort((a, b) => b.s - a.s).slice(0, near);
-    for (const { d, s } of list) for (const id of d.t.good) { const t = byName.get(id); if (t) sum.set(t, (sum.get(t) ?? 0) + weight * top * s / list[0].s / 3); }
+    for (const { d, s } of list) for (const id of d.t.good) { const t = byName.get(id); if (t) alike.set(t, Math.max(alike.get(t) ?? 0, s)); if (t) sum.set(t, (sum.get(t) ?? 0) + weight * top * s / list[0].s / 3); }
   }
   const place = (a) => { const i = field.indexOf(a); return NEARBY[i === 0 ? 0 : field.close.includes(a) ? 1 : i < 4 ? 2 : 3]; }, page = PAGE.test(text) && !["feel", "design"].includes(field[0]), fits = typeof field === "string" ? (a) => (a === field ? 1 : 0) : (a) => (page && ["feel", "design"].includes(a) ? 0 : place(a)); // A page about a game needs no words for the game itself.
-  return [...sum].map(([t, s]) => [t.id, taken.has(t.id) || (SELLING.test(t.id) && !SELLS.test(text)) || (PAPER.test(t.id) && CODE.test(text)) ? 0 : s * (1 + 0.2 * t.use) * fits(t.area)]).filter(([, s]) => s).sort((a, b) => b[1] - a[1]).filter(([, s], i, all) => s >= all[0][1] / 2).slice(0, Math.min(MOST, Math.max(2, Math.ceil(words(text).length / 2)))).map(([id]) => id); // A short prompt says too little for four.
+  const found = [...sum].filter(([t]) => typeof field === "string" || (direct.get(t) ?? 0) >= WEAK.direct || (alike.get(t) ?? 0) >= WEAK.alike).map(([t, s]) => [t.id, taken.has(t.id) || (SELLING.test(t.id) && !SELLS.test(text)) || (PAPER.test(t.id) && CODE.test(text)) ? 0 : s * (1 + 0.2 * t.use) * fits(t.area)]).filter(([, s]) => s).sort((a, b) => b[1] - a[1]).filter(([, s], i, all) => s >= all[0][1] / 2).slice(0, Math.min(MOST, Math.max(2, Math.ceil(words(text).length / 2)))).map(([id]) => id); // A short prompt says too little for four.
+  // The best word is also sure when three words of the prompt stand in its texts.
+  const mine = new Set(words(text).map(stem)), shared = (t) => new Set(words([t.term, t.def, t.plain, t.say ?? "", t.eg ?? "", ...t.aka].join(" ")).map(stem).filter((w) => mine.has(w))).size;
+  found.sure = new Set(found.filter((id, i) => { const t = byName.get(id); return (direct.get(t) ?? 0) + 0.7 * (alike.get(t) ?? 0) >= SURE || (!i && shared(t) >= 3); }));
+  return found;
 }
 /** The line of a heading such as "Professional terms", or -1. */
 const headingAt = (lines) => lines.findLastIndex((l, i) => lines.slice(i + 1).some((x) => /^\s*(?:[-*•|]|\d+[.)]|[^:.?!]{2,40}: \S)/.test(x)) && l.length < 90 && /\b(terms|vocabulary|glossary)\b/i.test(l) && !/^\s*\|?\s*terms?\s*[|\t]/i.test(l));
 /** Dictionary words that an AI listed, in a list, a table or as headings. Only the beginning of a line counts, because many terms are also everyday words. After a heading such as "Professional terms" only the rest counts, so "Scope:" in the prompt itself does not. */
-/** The lines of an AI answer. A table row becomes "- term: meaning", without the header and the row number. */
+/** The lines of an AI answer, without code. A table row becomes "- term: meaning", without the header and the row number. */
 const linesOf = (text) => {
-  const rule = (l) => /^[\s|:-]*-{2,}[\s|:-]*$/.test(l ?? "") && l.includes("|"), lines = text.split(/\r?\n/);
+  const plain = text.replace(/```[\s\S]*?(?:```|$)/g, ""), lines = (plain.trim() ? plain : text).replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").split(/\r?\n/);
+  const rule = (l) => /^[\s|:-]*-{2,}[\s|:-]*$/.test(l ?? "") && l.includes("|"), split = (l) => l.trim().replace(/^\||\|$/g, "").split(l.includes("\t") ? "\t" : "|").map((c) => c.trim());
+  let head = null; // The cells of the header while the lines belong to one table.
   return lines.flatMap((line, i) => {
-    if (rule(line) || rule(lines[i + 1])) return [];
-    const cells = line.split(line.includes("\t") ? "\t" : "|").map((c) => c.trim()).filter(Boolean); if (cells.length < 2) return [line];
-    if (/^(?:#|\d+\.?)$/.test(cells[0])) cells.shift();
-    return /^[*_`]*(?:terms?|words?|name)[*_`]*$/i.test(cells[0]) || cells.length < 2 ? [] : [`- ${cells[0]}: ${cells[1]}`];
+    if (rule(lines[i + 1])) { head = split(line); return []; }
+    if (rule(line)) return [];
+    if (!line.includes("|") && !line.includes("\t")) { head = null; return [line]; }
+    if (!head && !/^\s*\|/.test(line) && !line.includes("\t")) return [line];
+    const cells = split(line), named = (head ?? []).findIndex((c) => /\b(?:terms?|words?|names?|concepts?)\b/i.test(c)), at = named >= 0 ? named : /^(?:#|\d+\.?)$/.test(cells[0]) ? 1 : 0, rest = cells.slice(at + 1).find(Boolean);
+    return !cells[at] || !rest || /^[*_`]*(?:terms?|words?|name)[*_`]*$/i.test(cells[at]) ? [] : [`- ${cells[at]}: ${rest}`];
   });
 };
 export function listed(text, terms) {
@@ -382,11 +396,11 @@ export function advise(v, field, chosen = false) {
 const ONLY = new Map([["fitness/personal-best", /\b(?:personal best|run(?:ning)?|race|squat|bench|deadlift|lift(?:ing)?|workout|gym|km|kg|marathon)\b/i], ["office/meeting-minutes", /\bmeetings?\b|\b(?:write|take|the|our) minutes\b/i], ["product/epic", /\b(?:epics|backlog|sprint|jira|user stor(?:y|ies)|stories|tickets?|roadmap)\b/i], ["teaching/warm-up-activity", /\b(?:warm-?up|class|lesson|students?|pupils?|teach\w*)\b/i]]);
 /** "Because of big pictures" and "the menu covers everything" describe a cause or a fault. They need no question about size or scope. */
 const EXACT = /\b(?:big|huge|large) (?:pictures?|images?|photos?|files?|videos?)\b|\b(?:covers?|hides?|breaks?|blocks?|deletes?|loses?|forgets?) (?:everything|the whole|the full)\b/i;
-export const LIMIT = /\d|\b(?:so that|must|should|only|at (?:most|least)|until|without|except|instead|because|never|do not|don['’]t|done when|under|within)\b/i;
+export const LIMIT = /\d|\b(?:so that|must|should|only|at (?:most|least)|until|without|except|instead|because|never|two|three|four|five|six|seven|eight|nine|ten|twelve|twenty|thirty|hundred|half|max(?:imum)?|min(?:imum)?|do not|don['’]t|done when|under|within)\b/i;
 /** The open question of a prompt that has no vague word and sets no limit, or null. */
 export function openAsk(text, rows, start = null, field = "") {
   if (LIMIT.test(text.replace(/\b\d+ (?:lines|files)\b/g, "")) || text.split(/\s+/).length > 25 || /^\s*(?:why|what|how|when|where|which|who|does|do|did|is|are|was)\b/i.test(text)) return null;
-  const hits = rows.map(([verb, question, ids]) => ({ at: text.search(new RegExp(`(?<![a-z0-9])(?:${verb})(?![a-z0-9])`, "i")), question, ids })).filter((x) => x.at >= 0).sort((a, b) => a.at - b.at);
+  const hits = rows.filter((x) => !x[3] || !field || SOFT.has(groupId(field))).map(([verb, question, ids]) => ({ at: text.search(new RegExp(`(?<![a-z0-9])(?:${verb})(?![a-z0-9])`, "i")), question, ids })).filter((x) => x.at >= 0).sort((a, b) => a.at - b.at);
   if (hits[0] || !start || text.trim().split(/\s+/).length > 12) return hits[0] ?? null;
   const [question, ids] = start[field] ?? start[groupId(field)] ?? start[""];
   return { question, ids };
