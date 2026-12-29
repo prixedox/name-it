@@ -686,6 +686,8 @@ Fast travel|A lift takes you to floor 20 instead of the stairs.|Travel, but fast
 Quality-of-life improvement|A hook by the door, so you stop looking for your keys.|Life in the app gets better, the app stays the same.
 Exploit|A coupon that can be used twice for the same order.|To exploit means to use something fully for yourself.
 Spawn point|The arrival gate where all passengers come out.|To spawn is what fish do: many small ones suddenly appear.
+Behavior tree|In Halo, small enemies shoot, take cover, and run away in panic when their leader dies.|Drawn on paper, the decisions spread out like the branches of a tree, from one trunk to many small actions.
+Gravity scale|In Super Mario, Mario goes up slowly and drops down fast, because his pull downwards is stronger on the way back.|A kitchen scale shows a bigger number for heavier things. Here you turn the number up, and the body falls as if it were heavier.
 Replay value|A card game is different every evening. A puzzle you solve once.|The value that is left when you play again.
 Heightmap|A chocolate relief made from a photo: the brighter the spot, the thicker the chocolate.|A map of heights.
 Pathfinding|Navigation finds a way around the closed bridge.|Find a path.

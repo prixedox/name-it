@@ -1,5 +1,7 @@
 // Pure learning logic, no DOM. Tested in test.mjs.
 import { FORMS, SAME } from "./data/synonyms.js";
+import { AREAS, slug } from "./data/areas.js";
+import { TASKS } from "./data/tasks.js";
 export { MINUTES } from "./data/areas.js";
 export const DAY = 86400000;
 // Growing gaps keep the daily workload small; research finds them no better than equal gaps for memory.
@@ -26,21 +28,22 @@ export function grade(card, ok, track, now, hinted = false) {
 }
 
 /** The AI judged the learner's prompt as wrong or half right: the word comes back in three days with the writing task. */
-export const rewrite = (card, now) => ({ ...card, box: 2, due: addDays(now, 3) });
+export const rewrite = (card, now) => ({ ...card, box: 2, due: Math.min(card.due, addDays(now, 3)) });
 
 /** Exercise steps. Beginners guess and see a worked example first; engineers must produce the answer first. */
-export function stepsFor(card, track) {
+export function stepsFor(card, track, quick = false) {
+  if (quick) return ["type", "reveal"];
   if (!card) return track === "engineer" ? ["type", "write", "reveal"] : ["choose", "reveal"];
   return card.box % 2 === 0 ? ["type", "write", "reveal"] : ["type", "reveal"];
 }
 
 const wordCount = (...texts) => texts.join(" ").split(/\s+/).length;
 /** Estimated seconds for one word: reading at 180 words a minute, 12 s to recall and type, 6 s to choose, 60 s to write a prompt, 3 s for each screen. One review in five is missed and comes back in the same session, as every new word does for beginners. */
-export function secondsFor(term, card, track) {
+export function secondsFor(term, card, track, quick = false) {
   const read = (...texts) => wordCount(...texts) / 3, brief = read(term.def, term.eg, term.eg2 ?? "", term.why);
   const type = read(term.plain) + 15, reveal = 3 + brief + (card ? 0 : read(term.vague ?? "", term.precise, term.trap ?? ""));
   const step = { type, reveal, choose: read(term.plain) + 9, write: 63 };
-  return Math.round(stepsFor(card, track).reduce((s, k) => s + step[k], 0) + (!card && track !== "engineer" ? 1 : 0.2) * (type + 3 + brief));
+  return Math.round(stepsFor(card, track, quick).reduce((s, k) => s + step[k], 0) + (!card && track !== "engineer" ? 1 : 0.2) * (type + 3 + brief));
 }
 
 const BLANK = "_____";
@@ -67,7 +70,7 @@ export function cueFor(term, card, again) {
   return all[(asked(card) + (again ? all.length - 1 : 0)) % all.length];
 }
 
-export const hint = (term) => term.term.replace(/ \([^)]*\)/, "").split(" ").map((w) => w[0] + "·".repeat(w.length - 1)).join(" ");
+export const hint = (term) => term.term.replace(/ \([^)]*\)/, "").trim().split(/\s+/).map((w) => w[0] + "·".repeat(w.length - 1)).join(" ");
 
 const SMALL = new Set("a an the and or of to in on at for with as by is it one you not no".split(" "));
 /** First hint: the learner's own note, or the picture from "Remember it", with every word of the name taken out, also when it is split as in "fall back". Empty if too little is left to help. */
@@ -100,16 +103,16 @@ export function isDue(card, now) { return !!card && card.due <= now; }
 export const newToday = (state, now) => (state.day?.start === startOfDay(now) ? state.day.count : 0);
 
 /** Counts one answered word towards today's new words and today's time. */
-export function countToday(state, term, card, now) {
+export function countToday(state, term, card, now, quick = false) {
   const today = state.day?.start === startOfDay(now) ? state.day : { count: 0, spent: 0 };
-  return { start: startOfDay(now), count: today.count + (card ? 0 : 1), spent: (today.spent ?? 0) + secondsFor(term, card, state.track) };
+  return { start: startOfDay(now), count: today.count + (card ? 0 : 1), spent: (today.spent ?? 0) + secondsFor(term, card, state.track, quick) };
 }
 
 /** Fills the daily time: words the learner picked, then repeats, then new words if every repeat fits. While more repeats wait than there are minutes, only one picked word gets in, or a long list would push the repeats out for weeks. `extra` asks for one more round after today's time is used up. */
 export function buildSession(terms, state, now, extra = false) {
   const minutes = state.minutes ?? 10, most = newPerDay(minutes), share = extra ? most : Math.max(0, most - newToday(state, now));
   let left = minutes * 60 - (extra || state.day?.start !== startOfDay(now) ? 0 : state.day.spent ?? 0);
-  const fits = (t) => { const s = secondsFor(t, state.cards[t.id], state.track); if (s > left) return false; left -= s; return true; };
+  const fits = (t) => { const s = secondsFor(t, state.cards[t.id], state.track, state.quick); if (s > left) return false; left -= s; return true; };
   const inAreas = terms.filter((t) => state.areas.includes(t.area));
   // Take one word from each chosen area in turn, the most useful first, then by level. Engineers start at level 2 and get basic words last.
   const rank = (t) => (state.track === "engineer" ? [0, 300, 100, 200][t.level] + (t.first < 0 ? 99 : t.first) : t.first < 0 ? t.level * 100 : t.first);
@@ -209,7 +212,7 @@ for (const line of SAME) { const g = [...new Set(line.map(stem))]; for (const w 
 const nameRe = (term) => new RegExp(`(?<![a-z0-9])(?:${[term.term.replace(/ \([^)]*\)/, ""), ...term.aka].sort((a, b) => b.length - a.length).map((n) => escapeRe(n).replace(/[ -]/g, "[ -]")).join("|")})s?(?![a-z0-9])`, "i");
 
 /** What each text of a word says about its meaning. The weights were tuned on 132 described words and checked on 132 others. */
-const WEIGHT = { plain: 3, def: 2.5, eg: 0.7, eg2: 0.7, why: 0.7, vague: 0.5, precise: 0.4, trap: 0.4 };
+const WEIGHT = { say: 1, plain: 3, def: 2.5, eg: 0.7, eg2: 0.7, why: 0.7, vague: 0.5, precise: 0.4, trap: 0.4 };
 const indexes = new WeakMap();
 function indexOf(terms) {
   if (indexes.has(terms)) return indexes.get(terms);
@@ -243,7 +246,7 @@ const fields = new WeakMap();
 /** After words were added or changed. */
 export const reindex = (terms) => { indexes.delete(terms); fields.delete(terms); };
 /** The fields a text may be about, best first. The first opinion is naive Bayes over everything that the words of each field say. */
-export const OWN = 0.8;
+export const OWN = 0.8, TASK = 2.5, CLOSE = 1.2;
 export function fieldsOf(text, terms, own = []) {
   const { docs, places } = indexOf(terms);
   if (!fields.has(terms)) {
@@ -258,16 +261,30 @@ export function fieldsOf(text, terms, own = []) {
   const even = (m) => { const mean = sum(m) / m.size, wide = Math.sqrt([...m.values()].reduce((s, x) => s + (x - mean) ** 2, 0) / m.size) || 1; return (a) => (m.get(a) - mean) / wide; };
   const one = even(score), two = even(fit);
   // People mostly write about their own areas, so these win when it is close.
-  const total = (a) => one(a) + two(a) + (own.includes(a) ? OWN : 0);
-  return [...size.keys()].sort((a, b) => total(b) - total(a));
+  const task = new Map(); for (const [re, a] of TASKS) { const hits = new Set([...text.matchAll(re)].map((m) => m[0].toLowerCase())).size; if (hits) task.set(a, TASK); }
+  const total = (a) => one(a) + two(a) + (task.get(a) ?? 0) + (own.includes(a) ? OWN : 0);
+  const list = [...size.keys()].sort((a, b) => total(b) - total(a));
+  // `close` holds the first field and those nearly as likely.
+  list.close = list.slice(0, 3).filter((a) => total(a) > total(list[0]) - CLOSE);
+  return list;
 }
-/** Words of one field that may fit a prompt: its best part counts, and the whole text. */
-export function suggest(text, terms, field, taken = new Set()) {
-  const sum = new Map(), best = new Map();
+/** Words that may fit a prompt: its best part counts, and the whole text. `field` is one area, or several when the field is only a guess: Weak matches are left out, so there can be fewer than six. */
+export const FIT = { most: 6, least: 0.45, next: 1, lend: 4, min: 2.5 };
+/** Worked examples (scenes) as documents, so that a prompt can borrow the right words of the most similar ones. */
+export const asCases = (scenes) => scenes.map((x) => ({ term: "", aka: [], also: [], rel: [], plain: x.vague, precise: x.better, use: 0, area: x.area, good: x.good.map(([id]) => id) }));
+export function suggest(text, terms, field, taken = new Set(), cases = null) {
+  const sum = new Map(), best = new Map(), fields = [field].flat();
   for (const { d, s } of rank(text, terms)) sum.set(d.t, s);
   for (const part of text.split(/[.!?;:,\n]+| and | but | so | when | because /i)) if (words(part).length > 1) for (const { d, s } of rank(part, terms)) if (s > (best.get(d.t) ?? 0)) best.set(d.t, s);
   for (const [t, s] of best) sum.set(t, (sum.get(t) ?? 0) + s);
-  return [...sum].filter(([t]) => t.area === field && !taken.has(t.id)).map(([t, s]) => [t.id, s * (1 + 0.2 * t.use)]).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([id]) => id);
+  if (cases) {
+    const near = rank(text, cases).sort((a, b) => b.s - a.s).slice(0, 5), top = Math.max(...sum.values(), 1), byName = new Map(terms.map((t) => [t.id, t])), lent = new Map();
+    // How close an example is counts against the best possible one: the prompt itself.
+    for (const { d, s } of near) { const close = s / near[0].s * (fields.includes(d.t.area) ? 1 : 0.5); for (const id of d.t.good) lent.set(id, (lent.get(id) ?? 0) + close); }
+    for (const [id, n] of lent) { const t = byName.get(id); if (t) sum.set(t, (sum.get(t) ?? 0) + FIT.lend * n * top / 3); }
+  }
+  const list = [...sum].filter(([t]) => fields.includes(t.area) && !taken.has(t.id)).map(([t, s]) => [t.id, s * (1 + 0.2 * t.use) * (t.area === fields[0] ? 1 : FIT.next)]).sort((a, b) => b[1] - a[1]);
+  return list.filter(([, s]) => s >= Math.max(FIT.least * list[0][1], FIT.min * text.length ** 0.5)).slice(0, FIT.most).map(([id]) => id);
 }
 /** Dictionary words that an AI listed, in a list, a table or as headings. Only the beginning of a line counts, because many terms are also everyday words. After a heading such as "Professional terms" only the rest counts, so "Scope:" in the prompt itself does not. */
 export function listed(text, terms) {
@@ -297,14 +314,19 @@ export function countUsed(state, ids, now) {
 }
 /** The dictionary is English. A text with few words that it knows is probably in another language. */
 function english(text, terms) { const { places } = indexOf(terms), all = words(text); return all.length < 4 || all.filter((w) => places.has(stem(w))).length / all.length > 0.5; }
+/** Question and words for one vague word in one field: its own entry, then the one of its group, then the neutral one. */
+export function advise(v, field) {
+  const [question, ids] = v.by?.[field] ?? v.by?.[slug(AREAS.find((a) => a.id === field)?.group ?? "")] ?? [v.question, v.ids];
+  return { found: v.found, question, ids };
+}
 /** Look through a real prompt: vague words, dictionary words already used, and the fields it may be about. */
 export function review(text, terms, vagueRows, own = []) {
-  const vague = vagueRows.flatMap(([pattern, question, ids]) => {
+  const vague = vagueRows.flatMap(([pattern, question, ids, by]) => {
     const found = [...new Set([...text.matchAll(new RegExp(`(?<![a-z0-9])(?:${pattern})(?![a-z0-9])`, "gi"))].map((m) => m[0].toLowerCase()))];
-    return found.length ? [{ found, question, ids }] : [];
+    return found.length ? [{ found, question, ids, by }] : [];
   });
   const used = terms.filter((t) => nameRe(t).test(text)).map((t) => t.id);
-  return { vague, used, taken: new Set([...used, ...vague.flatMap((v) => v.ids)]), fields: fieldsOf(text, terms, own), english: english(text, terms) };
+  return { vague, used, taken: new Set(used), fields: fieldsOf(text, terms, own), english: english(text, terms) };
 }
 
 /** Find the proper word from a plain-language description. `only` limits the answers to some of the words. */

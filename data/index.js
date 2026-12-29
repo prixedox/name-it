@@ -68,3 +68,8 @@ export function setOwn(own) {
     TERMS.push(t); byId.set(id, t);
   }
 }
+
+/** Adds the everyday phrasings to the words. The caller must rebuild the search afterwards. */
+export async function addPhrases() {
+  for (const line of (await import("./say.js")).default.trim().split("\n")) { const [id, say] = line.split("|"), t = byId.get(id); if (t) t.say = say; }
+}

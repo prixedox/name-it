@@ -1387,6 +1387,8 @@ Fast travel|Walking takes too long.|If it is free and everywhere, players never 
 Quality-of-life improvement|Make the game less annoying.|Some work is the fun part. Remove the boring clicks, not the challenge.
 Exploit|People are cheating.|Fun tricks can stay. Fix those that make the rest of the game useless.
 Spawn point|They appear in the wrong place.|Check that the place is free first. Otherwise two of them stand inside each other.
+Behavior tree|Make the enemies smarter.|Start with three branches. A tree with fifty is as hard to understand as the code it replaced.
+Gravity scale|The jump feels floaty, fix it.|Change it only while the character falls. A higher value all the time also makes the jump lower.
 Replay value|Make the game longer.|Higher numbers alone are not a new experience. Change decisions, not only difficulty.
 Heightmap|Make some hills.|A picture with only 256 greys makes steps on the slopes. Use 16 bits.
 Pathfinding|The workers are stupid.|Hundreds of searches in one frame slow the game down. Spread them over time.

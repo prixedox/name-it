@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { existsSync, readFileSync } from "node:fs";
 import { apply, current } from "./version.mjs";
-import { AREAS, TERMS, byId, setOwn } from "./data/index.js";
+import { AREAS, TERMS, addPhrases, byId, setOwn, slug } from "./data/index.js";
 import { PLAYBOOKS } from "./data/playbooks.js";
 import { VAGUE } from "./data/vague.js";
 import second from "./data/second.js";
@@ -16,7 +16,7 @@ import tips from "./data/tips.js";
 import also from "./data/also.js";
 import { DEMOS, kit } from "./demos.js";
 import FIRST from "./data/first.js";
-import { reindex, unlisted, countUsed, rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
+import { advise, asCases, reindex, unlisted, countUsed, rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
 
@@ -251,9 +251,9 @@ test("photos exist, are free to use, credited, and their question does not name 
   }
 });
 test("prompt review", () => {
-  for (const [p, q, ids] of VAGUE) { assert.doesNotThrow(() => new RegExp(p)); assert.ok(q.endsWith("?") || q.endsWith(".")); for (const id of ids) assert.ok(byId.has(id), id); }
+  for (const [p, q, base, by = {}] of VAGUE) { const ids = [...base, ...Object.values(by).flatMap(([ask, list]) => { assert.ok(ask.endsWith("?") || ask.endsWith(".")); return list; })]; for (const k of Object.keys(by)) assert.ok(AREAS.some((a) => a.id === k || slug(a.group) === k), k); assert.doesNotThrow(() => new RegExp(p)); assert.ok(q.endsWith("?") || q.endsWith(".")); for (const id of ids) assert.ok(byId.has(id), id); }
   const r = review("Make the combat more satisfying. The page jumps when the image loads.", TERMS, VAGUE);
-  assert.ok(r.vague.some((v) => v.found.includes("satisfying") && v.ids.includes("feel/hitstop")));
+  assert.ok(r.vague.some((v) => v.found.includes("satisfying") && advise(v, "feel").ids.includes("feel/hitstop")));
   assert.ok(r.fields.length === AREAS.length && r.fields.slice(0, 4).includes("frontend"), r.fields.slice(0, 4).join());
   const fit = suggest("Make the combat more satisfying. The page jumps when the image loads.", TERMS, "frontend", r.taken);
   assert.ok(fit.includes("frontend/layout-shift") && fit.length <= 6 && fit.every((id) => id.startsWith("frontend/")), fit.join());
@@ -279,7 +279,8 @@ test("a long list of chosen words does not push the repeats out", () => {
 test("late success, hints and a bad verdict of the AI", () => {
   assert.equal(grade({ box: 1, due: NOW - 21 * DAY }, true, "beginner", NOW).box, 5, "22 days proved, the next gap is 35");
   assert.equal(grade({ box: 6, due: NOW }, true, "beginner", NOW, true).box, 3);
-  const c = rewrite({ box: 5, n: 6, due: NOW }, NOW); assert.deepEqual([c.box, c.n, c.due], [2, 6, startOfDay(NOW + 3 * DAY)]); assert.ok(stepsFor(c, "beginner").includes("write"));
+  assert.equal(rewrite({ box: 1, due: NOW + DAY }, NOW).due, NOW + DAY, "never later than planned"); assert.equal(hint({ term: "Alpha  bravo" }), "A···· b····");
+  const c = rewrite({ box: 5, n: 6, due: NOW + 9 * DAY }, NOW); assert.deepEqual([c.box, c.n, c.due], [2, 6, startOfDay(NOW + 3 * DAY)]); assert.ok(stepsFor(c, "beginner").includes("write"));
 });
 test("own words join the dictionary, and real use is counted", () => {
   const n = TERMS.length; setOwn({ "own/god-object": { term: "God object", def: "One class that does everything.", plain: "One file knows about the whole app.", precise: "", area: "backend", at: 1 }, "own/old": { gone: true, at: 2 } }); reindex(TERMS);
@@ -319,4 +320,13 @@ test("plain-language search finds the word", () => {
   assert.equal(search("i18n", TERMS)[0].id, "frontend/internationalization");
   assert.deepEqual(search("  ", TERMS), []);
   for (const t of TERMS) assert.equal(search(t.term, TERMS)[0].term.replace(/ \(.*/, ""), t.term.replace(/ \(.*/, ""), t.id);
+});
+
+test("advice for a vague word depends on the field, and phrasings and examples help", async () => {
+  const { SCENES } = await import("./data/scenes.js"), [clean] = review("make the code cleaner", TERMS, VAGUE).vague;
+  assert.ok(advise(clean, "quality").ids.includes("quality/refactoring")); assert.ok(advise(clean, "look").ids.includes("look/minimalism")); assert.ok(!advise(clean, "sound").ids.some((id) => id.startsWith("look/")));
+  await addPhrases(); reindex(TERMS); const top = (q, n) => search(q, TERMS, n).map((t) => t.id);
+  assert.ok(TERMS.filter((t) => t.say).length > 1200);
+  for (const [q, id] of [["jump feels floaty", "feel/gravity-scale"], ["when I resize the window everything breaks", "ui/responsive-layout"], ["the same order is saved twice", "backend/idempotency"], ["money customers pay every month", "finance/monthly-recurring-revenue"]]) if (byId.has(id)) assert.ok(top(q, 5).includes(id), `${q}: ${top(q, 5)}`);
+  const words = suggest("The sword fight in my game feels weak. Make the hits better.", TERMS, ["feel", "design"], new Set(), asCases(SCENES)); assert.ok(words.includes("feel/hitstop"), String(words)); assert.ok(words.length <= 6);
 });

@@ -1585,6 +1585,8 @@ Fast travel|You click on the harbour sign and the screen shows the ship arriving
 Quality-of-life improvement|A button Take all replaces twenty separate clicks.
 Exploit|A quest gives its reward again each time you leave the house and return.
 Spawn point|After losing, you always start again next to the blue flag.
+Behavior tree|The shop owner serves a customer if there is one, otherwise cleans, and at eight in the evening closes the door.
+Gravity scale|A balloon in the game gets 0.1 and sinks slowly, a stone gets 3 and drops at once.
 Replay value|A detective case is over when you know the murderer, so it needs other secrets for the second evening.
 Heightmap|Real hills around a town come into the game from a grey satellite file.
 Pathfinding|The robot vacuum returns to its station around the table legs.

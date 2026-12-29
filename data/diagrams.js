@@ -179,6 +179,37 @@ a 210 30 90 44 Sell for 12
 tr 160 104 plus 2 each round, forever
 t 160 150 The rules allow it, but nobody wanted it
 
+Gravity scale ?
+t 80 20 Number 1
+t 240 20 Number 3
+~ 20 130 50 60
+~ 50 60 90 60
+~ 90 60 140 130
+~ 190 130 220 60
+~ 220 60 240 60
+- 240 60 252 130
+O 70 58 7
+O 230 58 7
+- 14 138 150 138
+- 176 138 306 138
+t 80 156 floats down
+t 240 156 drops fast
+
+Behavior tree ?
+s 120 8 80 28 Guard
+> 135 40 62 66
+> 160 40 160 66
+> 185 40 258 66
+b 16 70 92 28 Health low?
+b 116 70 88 28 Player near?
+b 214 70 92 28 Otherwise
+> 62 102 62 120
+> 160 102 160 120
+> 260 102 260 120
+a 22 124 80 28 run away
+a 120 124 80 28 attack
+a 220 124 80 28 walk around
+
 Spawn point ?
 f 10 16 300 116 Workshop
 g 40 60 50 50
