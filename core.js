@@ -1,7 +1,7 @@
 // Pure learning logic, no DOM. Tested in test.mjs.
 import { FORMS, SAME } from "./data/synonyms.js";
 import { AREAS, slug } from "./data/areas.js";
-import { TASKS } from "./data/tasks.js";
+import { OBJECTS, TASKS } from "./data/tasks.js";
 export { MINUTES } from "./data/areas.js";
 export const DAY = 86400000;
 // Growing gaps keep the daily workload small; research finds them no better than equal gaps for memory.
@@ -268,8 +268,8 @@ export function fieldsOf(text, terms, own = []) {
   list.close = list.slice(0, 3).filter((a) => total(a) > total(list[0]) - CLOSE);
   return list;
 }
-/** Words that may fit a prompt: its best part counts, and the whole text. `field` is one area, or several when the field is only a guess: Weak matches are left out, so there can be fewer than six. */
-export const FIT = { most: 6, least: 0.45, next: 1, lend: 4, min: 2.5 };
+/** Words that may fit a prompt: its best part counts, and the whole text. `field` is one area, or several when the field is only a guess: Weak matches are left out, so there can be fewer than four. */
+export const FIT = { most: 4, least: 0.45, next: 1, lend: 4, min: 2.5 };
 /** Worked examples (scenes) as documents, so that a prompt can borrow the right words of the most similar ones. */
 export const asCases = (scenes) => scenes.map((x) => ({ term: "", aka: [], also: [], rel: [], plain: x.vague, precise: x.better, use: 0, area: x.area, good: x.good.map(([id]) => id) }));
 export function suggest(text, terms, field, taken = new Set(), cases = null) {
@@ -314,19 +314,31 @@ export function countUsed(state, ids, now) {
 }
 /** The dictionary is English. A text with few words that it knows is probably in another language. */
 function english(text, terms) { const { places } = indexOf(terms), all = words(text); return all.length < 4 || all.filter((w) => places.has(stem(w))).length / all.length > 0.5; }
-/** Question and words for one vague word in one field: its own entry, then the one of its group, then the neutral one. */
-export function advise(v, field) {
-  const [question, ids] = v.by?.[field] ?? v.by?.[slug(AREAS.find((a) => a.id === field)?.group ?? "")] ?? [v.question, v.ids];
+/** The thing that a vague word at `at` describes: the nearest one in its sentence, and the one behind it when two are equally near. */
+function thingAt(text, at, length) {
+  const from = Math.max(...[".", "!", "?", "\n"].map((c) => text.lastIndexOf(c, at - 1))) + 1, rest = text.slice(at).search(/[.!?\n]/), sentence = text.slice(from, rest < 0 ? undefined : at + rest);
+  let best = null, near = Infinity;
+  for (const [re, keys] of OBJECTS) for (const m of sentence.matchAll(re)) { const start = from + m.index, far = start >= at ? start - at - length : at - start - m[0].length + 0.5; if (far >= 0 && far < near) { near = far; best = keys; } }
+  return best;
+}
+const groupId = (id) => slug(AREAS.find((a) => a.id === id)?.group ?? "");
+/** Question and words for one vague word: by the thing it describes, unless the learner chose the field, then by the field, its group, or neutral. */
+export function advise(v, field, chosen = false) {
+  const own = !chosen && v.thing ? v.thing.map((k) => v.by?.[k] ?? v.by?.[groupId(k)]).find(Boolean) : null;
+  const [question, ids] = own ?? v.by?.[field] ?? v.by?.[groupId(field)] ?? [v.question, v.ids];
   return { found: v.found, question, ids };
 }
 /** Look through a real prompt: vague words, dictionary words already used, and the fields it may be about. */
 export function review(text, terms, vagueRows, own = []) {
   const vague = vagueRows.flatMap(([pattern, question, ids, by]) => {
-    const found = [...new Set([...text.matchAll(new RegExp(`(?<![a-z0-9])(?:${pattern})(?![a-z0-9])`, "gi"))].map((m) => m[0].toLowerCase()))];
-    return found.length ? [{ found, question, ids, by }] : [];
+    // "Nicer" for a button and for an email in one prompt are two findings.
+    const rows = new Map();
+    for (const m of text.matchAll(new RegExp(`(?<![a-z0-9])(?:${pattern})(?![a-z0-9])`, "gi"))) { const thing = by ? thingAt(text, m.index, m[0].length) : null, own = thing?.map((k) => (by[k] ? k : by[groupId(k)] ? groupId(k) : "")).find(Boolean) ?? "", row = rows.get(own) ?? { found: [], question, ids, by, thing: own ? thing : null }; if (!row.found.includes(m[0].toLowerCase())) row.found.push(m[0].toLowerCase()); rows.set(own, row); }
+    return [...rows.values()];
   });
-  const used = terms.filter((t) => nameRe(t).test(text)).map((t) => t.id);
-  return { vague, used, taken: new Set(used), fields: fieldsOf(text, terms, own), english: english(text, terms) };
+  // An "epic" is a big piece of planned work only where people plan.
+  const used = terms.filter((t) => nameRe(t).test(text) && (t.id !== "product/epic" || /\b(?:epics|backlog|sprint|jira|stor(?:y|ies)|tickets?|roadmap)\b/i.test(text))).map((t) => t.id);
+  return { vague: vague.map((v) => (used.includes("product/epic") ? { ...v, found: v.found.filter((w) => w !== "epic") } : v)).filter((v) => v.found.length), used, taken: new Set(used), fields: fieldsOf(text, terms, own), english: english(text, terms) };
 }
 
 /** Find the proper word from a plain-language description. `only` limits the answers to some of the words. */

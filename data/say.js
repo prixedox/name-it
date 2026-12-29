@@ -11,7 +11,7 @@ prompting/decomposition|break this huge job into smaller parts; too much at once
 prompting/edge-case|crashes when user types something weird; what if the name has 300 letters; rare situation nobody thought about
 prompting/trade-off|faster but more expensive, what do I lose; pros and cons of each way; I can't have both, cheap and good
 prompting/grounding|use just the files I gave you; don't answer from your head, quote my PDF; every sentence must be backed by my material
-prompting/hallucination|ChatGPT makes things up; it gave me a book that isn't real; AI lies and sounds very sure
+prompting/hallucination|ChatGPT makes things up; it gave me a book that isn't real; AI lies and sounds very sure; the AI invents facts and sources
 prompting/rubric|how many points for what, like at school; grade all essays in the same fair way; describe what is a 5 and what a 1
 prompting/system-prompt|hidden text that tells the bot how to behave; where do I set permanent rules for my chatbot; main orders the AI gets before users write
 prompting/role-prompting|pretend you are a lawyer; act like a senior developer; tell the AI who it should be
@@ -231,7 +231,7 @@ feel/lock-on|camera should stay on the enemy I pick; keep looking at the boss li
 feel/friction|character slides like on soap; he doesn't stop when I release the key; ice slippery, carpet not
 feel/fixed-timestep|physics behaves differently on every PC; calculate movement 50 times per second always; jump height changes with FPS
 design/core-loop|what does the player do over and over; fight, collect, upgrade, and again; the heart of the game in one circle
-design/telegraphing|let me see the attack is coming; red circle on floor before explosion; I died and couldn't know it
+design/telegraphing|let me see the attack is coming; red circle on floor before explosion; I died and couldn't know it; enemy shows what he will do before the attack
 design/difficulty-curve|game should get harder little by little; how hard is each level, draw it; first too easy, later too hard
 design/progression|I play for hours and nothing improves; give players something new to earn; getting better and opening new stuff
 design/risk-and-reward|dangerous way has better treasure; do I dare to go for more gold; double or nothing feeling
@@ -481,7 +481,7 @@ ui/alert-banner|tell everyone about maintenance on top of site; yellow bar acros
 ui/list-detail-view|like Outlook, messages left, content right; click item and see it beside the list; two panes so I don't go back and forth
 ui/autosave|I lost my text when browser closed; like Google Docs, no Save needed; keep my draft while I am typing
 look/white-space|let the design breathe; too crowded, I feel claustrophobic; add more air around the text
-look/contrast-ratio|pale letters are hard to see in sun; does my text pass accessibility check; colors of text and background too similar
+look/contrast-ratio|pale letters are hard to see in sun; does my text pass accessibility check; colors of text and background too similar; white text on a photo is hard to read
 look/line-height|rows of text are glued together; more space between rows in paragraph; I lose the row when reading
 look/type-scale|headings and text sizes are random; which sizes for h1, h2, body; too many different letter sizes, make system
 look/grid|nothing is lined up, make it tidy; 12 column thing designers use; divide the page into equal columns
@@ -908,7 +908,7 @@ product/mvp|launch simple version first and see; what is the minimum we must bui
 product/user-story|as a customer I want something so that; write requirement from user's eyes; short card who wants what and why
 product/specification|exact description of what to program; developers built something else than I wanted; write detailed requirements before coding
 product/prioritization|everything is important, what first; too many ideas, help me choose; sort the tasks by importance
-product/churn|customers are leaving us; how many people cancelled subscription; we lose users faster than expected
+product/churn|customers are leaving us; how many people cancelled subscription; we lose users faster than expected; customers who stop paying
 product/stakeholder|who has to be asked about this; everyone who has a say in it; people we should keep informed
 product/roadmap|plan of features for next year; when will which feature come; show customers where product is heading
 product/backlog|pile of things to do someday; where to write all future tasks; endless to-do list of the dev team

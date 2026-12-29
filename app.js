@@ -155,12 +155,9 @@ function home() {
   ${weekView()}
   <h2>Your areas</h2><ul class="areas">${state.areas.map((id) => { const all = TERMS.filter((t) => t.area === id), k = all.filter((t) => known(t.id)).length, s = all.filter((t) => state.cards[t.id]).length; return `<li><a href="#/words/${id}" data-tone="${toneOf(id)}"><span>${esc(area(id).name)}</span><span class="count">${s} of ${all.length} started, ${k} known</span><span class="bar" aria-hidden="true"><i style="width:${(s / all.length) * 100}%"></i><b style="width:${(k / all.length) * 100}%"></b></span></a></li>`; }).join("")}</ul>
   <h2>More to do</h2><ul class="guides cards">
-    <li><a href="#/speed"><strong>Speed round</strong><span>Twenty quick questions. Practice then skips the words you know and starts with the ones you missed.</span></a></li>
     <li><a href="#/fix"><strong>Fix the prompt</strong><span>Five vague prompts. Choose the words that make each one precise, then see the better version.</span></a></li>
     <li><a href="#/pairs"><strong>Tell them apart</strong><span>${mixed.length ? `You mixed up ${mixed.map((p) => `${esc(p.a.term)} and ${esc(p.b.term)}`).join(", ")}. The next round includes ${state.mixed.length === 1 ? "this pair" : "the pairs you mixed up"}.` : "Hitstop or slow motion? Ten short cases, two to four similar words each."}</span></a></li>
-    <li><a href="#/words/all/0d"><strong>Browse the demos</strong><span>Move a slider and see what a word changes. ${DEMO_WORDS.length} words have one.</span></a></li>
-    <li><a href="#/improve"><strong>Improve a prompt</strong><span>Paste what you want to send and find the vague words.</span></a></li>
-    <li><a href="#/build"><strong>Follow a build guide</strong><span>The order of steps, with a prompt for each.</span></a></li></ul>
+    <li><a href="#/words/all/0d"><strong>Browse the demos</strong><span>Move a slider and see what a word changes. ${DEMO_WORDS.length} words have one.</span></a></li></ul>
   ${seen ? "" : `<p class="note">A word counts as known after you recall it several times over about two weeks.</p>`}`);
 }
 
@@ -175,17 +172,21 @@ function learn(ids) {
   const add = ids.filter((id) => !state.cards[id] && !state.picked.includes(id)), most = newPerDay(state.minutes); state.picked.push(...add); state.dropped = state.dropped.filter((id) => !add.includes(id)); save();
   return !add.length ? "You are already learning these." : state.picked.length > most ? `${add.length} added. You get up to ${most} new words a day, and the words you choose come first.` : `${add.length} added to your next practice.`;
 }
+let situations = null;
+/** Vague prompts for the writing steps. They are large, so they load with the first practice. */
+const loadSituations = () => (situations ? null : import("./data/situations.js").then((m) => { situations = m.SITUATIONS; }, () => {}));
 function startSession(extra = false, drill = null, quick = false) { const ids = drill ?? buildSession(active(), quick ? { ...state, quick } : state, Date.now(), extra || quick); if (!ids.length) return home(); paused = null;
   // Every practice from ten minutes up has at least one prompt to write, with the best known of its words.
   const seen = ids.filter((id) => state.cards[id]), task = drill || quick || state.minutes < 10 || seen.length < 3 || seen.some((id) => stepsFor(state.cards[id], state.track).includes("write")) ? null : seen.sort((a, b) => state.cards[b].box - state.cards[a].box)[0];
   session = { quick, task, drill: !!drill, queue: ids, total: ids.length, done: 0, right: 0, missed: [], again: new Set(), boxes: new Map(), drafts: new Map(), fails: new Map(), recalled: 0, i: 0 }; begin(); }
 function begin() {
+  loadSituations();
   // A word may have been removed or switched off meanwhile, here or on another device.
   const ready = (x) => byId.has(x) && !isOff(x); while (session.queue.length && !ready(session.queue[0])) { session.again.delete(session.queue.shift()); session.total--; }
   const id = session.queue[0]; if (!id) return finish();
   const t = byId.get(id), retry = session.again.has(id);
   if (!retry) session.boxes.set(id, state.cards[id]);
-  Object.assign(session, { t, retry, steps: retry || session.drill ? ["type", "reveal"] : id === session.task ? ["type", "write", "reveal"] : stepsFor(state.cards[id], state.track, session.quick && !!state.cards[id]), i: 0, ok: null, answer: "", draft: "", hinted: false, prev: session.boxes.get(id), cue: cueFor(t, session.boxes.get(id), retry) });
+  Object.assign(session, { t, retry, steps: retry || session.drill ? ["type", "reveal"] : id === session.task ? ["type", "write", "reveal"] : stepsFor(state.cards[id], state.track, session.quick && !!state.cards[id]), i: 0, ok: null, answer: "", draft: "", hinted: false, before: "", prev: session.boxes.get(id), cue: cueFor(t, session.boxes.get(id), retry) });
   step();
 }
 /** A missed word comes back, so "3 of 5" alone would stand still. It counts half until it is typed correctly. */
@@ -205,7 +206,9 @@ function step() {
     const fails = session.retry ? session.fails.get(t.id) ?? 0 : 0, help = fails >= 3 ? `<span>This one is hard today. Type it once: <strong>${esc(t.term.replace(/ \([^)]*\)/, ""))}</strong>. ${session.drill ? "" : "It comes back tomorrow."}</span>` : fails === 2 ? `<span class="letters-hint">Starts like this: ${esc(hint(t))}</span>` : "";
     show(`${head()}<p class="where">${esc(areaName(t))}</p><div id="question">${ask()}</div><form id="type"><label for="a">${session.cue.kind === "gap" ? "Which word is missing?" : "What is this called?"}</label><div class="row"><input id="a" aria-describedby="question" autocomplete="off" autocapitalize="off" spellcheck="false" ${session.cue.kind === "demo" ? "" : "autofocus"}><button class="btn">Check</button></div><p id="hint" role="status">${help}</p>${help ? "" : `<button class="link" type="button" data-act="hint">Hint</button> &nbsp; `}<button class="link" type="submit" name="dunno">I don’t know</button></form>`, { tone });
   } else if (kind === "write") {
-    show(`${head()}<div id="told">${verdict()}</div><h1 tabindex="-1" class="ask">Write a better prompt with <em>${esc(t.term)}</em></h1><p>${esc(t.def)}</p>${t.vague ? `<p class="vague big"><span class="sr">Vague prompt: </span><s>${esc(t.vague)}</s></p>` : `<p class="vague big">${esc(t.plain)}</p>`}<form id="write"><label for="w">Your version</label><textarea id="w" rows="4" aria-describedby="told" autofocus></textarea><button class="btn">Compare</button> <button class="link" type="submit" name="skip">Skip writing</button></form>`, { tone });
+    // Another situation each time, and never the one whose answer the word's page shows. After those from the file comes the learner's own work.
+    const list = situations?.get(t.id) ?? [], task = list[(session.prev?.n ?? 0) % (list.length + 1)];
+    show(`${head()}<div id="told">${verdict()}</div><h1 tabindex="-1" class="ask">Write a better prompt with <em>${esc(t.term)}</em></h1><p>${esc(t.def)}</p>${task ? `<p class="vague big"><span class="sr">Vague prompt: </span><s>${esc(task)}</s></p>` : `<p class="lead">Now for your own work. Think of something you make or want to make, and ask the AI for it with this word.</p>`}<form id="write"><label for="w">Your version</label><textarea id="w" rows="4" aria-describedby="told" autofocus></textarea><button class="btn">Compare</button> <button class="link" type="submit" name="skip">Skip writing</button></form>`, { tone });
   } else reveal();
 }
 const gaps = (text) => esc(text).replace(/_____/g, `<span class="gap"><span class="sr">missing word</span></span>`);
@@ -215,16 +218,20 @@ const mixUp = () => { const { ok, answer, t } = session; return ok === false && 
 function verdict(name = true) {
   const { ok, answer, t, typed } = session; if (ok === null) return "";
   if (ok) return `<p class="verdict good" role="status">Correct${session.hinted ? ", with a hint" : ""}.${typed && !spelled(answer, t) ? ` Mind the spelling: ${esc(t.term)}.` : ""}</p>`;
-  const pair = mixUp(), other = pair ? (pair.a === t ? pair.b : pair.a) : answer && TERMS.find((x) => x.id !== t.id && matches(answer, x));
-  const note = answer && !other ? near(t, answer) : "";
-  return `<p class="verdict bad" role="status">${answer ? `Not “${esc(answer)}”.` : ""} The word is${name ? ` ${esc(t.term)}.` : ":"}</p>${pair ? `<p><strong>${esc(pair.a.term)} or ${esc(pair.b.term)}?</strong> ${esc(pair.diff)}</p>` : ""}${note ? `<p><strong>Close, but not the same.</strong> ${esc(note)}</p>` : ""}${other ? `<dl class="versus"><dt>${esc(other.term)}</dt><dd>${esc(other.def)}</dd></dl>` : ""}${typed && answer ? `<p><button class="link" type="button" data-act="accept">My answer means the same, count it</button></p>` : ""}`;
+  return `<p class="verdict bad" role="status">${answer ? `Not “${esc(answer)}”.` : ""} The word is${name ? ` ${esc(t.term)}.` : ":"}</p>${name ? contrast() : ""}`;
+}
+/** What the learner answered instead. It stands below the right word, so that the right one is read first. */
+function contrast() {
+  const { ok, answer, t, typed } = session; if (ok || ok === null) return "";
+  const pair = mixUp(), other = pair ? (pair.a === t ? pair.b : pair.a) : answer && TERMS.find((x) => x.id !== t.id && matches(answer, x)), note = answer && !other ? near(t, answer) : "";
+  return `${pair ? `<p><strong>${esc(pair.a.term)} or ${esc(pair.b.term)}?</strong> ${esc(pair.diff)}</p>` : ""}${note ? `<p><strong>Close, but not the same.</strong> ${esc(note)}</p>` : ""}${other ? `<dl class="versus one"><dt>You ${typed ? "wrote" : "chose"} ${esc(other.term)}. It means:</dt><dd>${esc(other.def)}</dd></dl>` : ""}${typed && answer ? `<p><button class="link" type="button" data-act="accept">My answer means the same, count it</button></p>` : ""}`;
 }
 function reveal() {
   // Recalled words need less help. A new or missed word shows everything, and so does a comparison with the learner's own prompt.
   const { t, draft } = session, short = session.ok && session.typed && (session.prev || session.retry), fold = (html) => (short ? `<details class="more"><summary>${t.demo ? "Demo, prompt" : t.diagram ? "Diagram, prompt" : t.photo ? "Photo, prompt" : "Prompt"} and common mistake</summary>${demo(t, true)}${html}</details>` : html);
   const more = `${trap(t)}${twins(t, false, mixUp())}`;
-  show(`${head()}<div class="answer">${verdict(false)}<h1 tabindex="-1" class="pop">${esc(t.term)}</h1><p class="where">${esc(areaName(t))} ${listen(t, false)}</p><p class="lead">${esc(t.def)}</p>${session.cue.kind !== "situation" || session.retry ? (t.plain === t.def ? "" : `<p>${esc(t.plain)}</p>`) : ""}</div>${remember(t)}${short ? "" : demo(t, true)}
-  ${draft ? `<h2>Your prompt</h2><p class="mine">${esc(draft)}</p><ul class="checks">${checkPrompt(draft, t).map((c) => `<li class="${c.ok ? "yes" : "no"}">${c.ok ? "Yes" : "Missing"}: ${esc(c.label)}</li>`).join("")}</ul><p>Now judge it yourself: could someone else tell when it is done? Did you say how much, where, and what must not change?</p>${feedback("Copy for feedback from the AI")}` : ""}
+  show(`${head()}<div class="answer">${verdict(false)}<h1 tabindex="-1" class="pop">${esc(t.term)}</h1><p class="where">${esc(areaName(t))} ${listen(t, false)}</p><p class="lead">${esc(t.def)}</p>${session.cue.kind !== "situation" || session.retry ? (t.plain === t.def ? "" : `<p>${esc(t.plain)}</p>`) : ""}</div>${contrast()}${remember(t)}${short ? "" : demo(t, true)}
+  ${draft ? `<h2>Your prompt</h2><p class="mine">${esc(draft)}</p>${session.before && session.before !== draft ? `<h3>What you wrote last time</h3><p class="mine">${esc(session.before)}</p>` : ""}<ul class="checks">${checkPrompt(draft, t).map((c) => `<li class="${c.ok ? "yes" : "no"}">${c.ok ? "Yes" : "Missing"}: ${esc(c.label)}</li>`).join("")}</ul><p>Now judge it yourself: could someone else tell when it is done? Did you say how much, where, and what must not change?</p>${feedback("Copy for feedback from the AI")}` : ""}
   ${draft ? inPrompt(t) : ""}${short ? fold(`${draft ? "" : inPrompt(t)}${more}`) : `${draft ? "" : inPrompt(t)}${more ? `<details class="more"><summary>${[t.trap && "Common mistake", pairsOf(t).some((p) => p !== mixUp()) && "similar words"].filter(Boolean).join(" and ").replace(/^s/, "S")}</summary>${more}</details>` : ""}`}${state.cards[t.id]?.miss >= 2 ? `<h2>Still hard?</h2><p>You have missed this word ${state.cards[t.id].miss} times. Link it to something you know.</p>${noteForm(t)}` : ""}<p class="next"><button class="btn" data-act="next">Continue</button> ${session.retry ? "" : offButton(t)}</p>`, { tone: toneOf(t.area) });
 }
 function record(ok, again = false) {
@@ -252,7 +259,7 @@ function advance() {
 function finish() {
   const s = session, here = (id) => byId.has(id); session = null; s.missed = s.missed.filter(here); toGrade = [...s.drafts].filter(([id]) => here(id));
   const met = [...s.boxes.values()].filter((c) => !c).length, back = s.boxes.size - met;
-  const best = byId.get([...s.boxes.keys()].filter((id) => here(id) && !isOff(id)).sort((a, b) => (state.notes[b] ? 1 : 0) - (state.notes[a] ? 1 : 0) || s.missed.includes(a) - s.missed.includes(b))[0]);
+  const best = byId.get([...s.boxes.keys()].filter((id) => here(id) && !isOff(id)).sort((a, b) => s.missed.includes(a) - s.missed.includes(b) || (state.cards[a]?.n ?? 0) - (state.cards[b]?.n ?? 0))[0]);
   show(`<section class="today finished">${s.right * 2 >= s.total || (!s.drill && s.recalled * 2 >= back) ? `<span class="confetti" aria-hidden="true">${"<i></i>".repeat(18)}</span>` : ""}<h1 tabindex="-1">Practice finished</h1><p class="lead">${s.drill ? `${s.right} of ${s.total} recalled on the first try.` : [back && `${s.recalled} of ${back} ${back === 1 ? "repeat" : "repeats"} recalled`, met && `${met} new ${met === 1 ? "word" : "words"} met`].filter(Boolean).join(", ") + "."}</p>${sevenDays(Date.now())}</section>${best ? `<section class="daily use-now" data-tone="${toneOf(best.area)}"><div><p class="where">Use one today</p><h2>${esc(best.term)}</h2><p>${esc(best.def)}</p></div>${correction(best)}</section>` : ""}<p class="row"><a class="btn" href="#/improve">Try it in my own prompt</a><a class="btn quiet" href="#/">Back to today</a></p>${s.missed.length ? `<h2>${s.drill ? "Still hard" : "These come back tomorrow"}</h2><p class="wordlist">${s.missed.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}${s.drafts.size ? `<h2>Get feedback on your prompts</h2><p>You wrote ${s.drafts.size === 1 ? "one prompt" : `${s.drafts.size} prompts`}. An AI can tell you if you used the words correctly.</p>${feedback("Copy for the AI")}` : ""}`);
 }
 
@@ -346,7 +353,7 @@ const helpers = (() => { let p; return () => (p ??= Promise.all([addPhrases().th
 })), import("./data/scenes.js").then((m) => { cases = asCases(m.SCENES); })]).catch(() => { p = null; })); })();
 /** The advice for the vague words depends on the field. */
 function drawVague(found, field) {
-  const offered = new Set(), rows = found.map((v) => advise(v, field)).map((v) => ({ ...v, ids: v.ids.filter((id) => !offered.has(id) && offered.add(id)) })), box = document.querySelector("#vague"); if (!box) return;
+  const offered = new Set(), rows = found.map((v) => advise(v, field, !!chosen.field)).map((v) => ({ ...v, ids: v.ids.filter((id) => !offered.has(id) && offered.add(id)) })), box = document.querySelector("#vague"); if (!box) return;
   const open = [...box.querySelectorAll("details")].map((d) => d.open);
   box.innerHTML = rows.map((v, i) => `<details class="vague-item" ${open[i] ?? !i ? "open" : ""}><summary><span>${v.found.map((w) => `<s>${esc(w)}</s>`).join(" ")}</span><span>${esc(v.question)}</span></summary>${v.ids.length ? `<ul class="choices">${v.ids.map(choice).join("")}</ul>` : `<p class="note">The words for it are in the list above.</p>`}</details>`).join("");
 }
@@ -472,7 +479,7 @@ function build(id) {
   if (!id) return show(`<h1 tabindex="-1">Build guides</h1><p class="lead">The order of steps that saves the most rework, with a prompt for each step.</p><ul class="guides cards pictures">${[...PLAYBOOKS].sort((x, y) => mine(y) - mine(x)).map((x) => `<li><a href="#/build/${x.id}" data-tone="${guideTone(x)}">${diagram(cover(x).term, "")}<strong>${esc(x.name)}</strong><span>${esc(x.for)}</span><small>${x.steps.length} steps</small></a></li>`).join("")}</ul>`);
   if (!p) return missing();
   const tone = guideTone(p), eng = (guideTrack ?? state.track) === "engineer";
-  show(`<p class="where"><a href="#/build">Build guides</a></p><h1 tabindex="-1">${esc(p.name)}</h1><p class="lead">${esc(p.for)}</p><div class="seg" role="group" aria-label="Prompt version"><button data-track="beginner" aria-pressed="${!eng}">New to this</button><button data-track="engineer" aria-pressed="${eng}">Engineer</button></div><ol class="steps">${p.steps.map(([title, why, b, e, w]) => `<li><h2>${esc(title)}</h2><p>${esc(why)}</p><div class="fix"><p class="precise">${esc(eng ? e : b)}</p><button class="link" type="button" data-copy="${esc(eng ? e : b)}">Copy prompt</button></div><p class="wordlist">${w.map((x) => wordLink(byId.get(x))).join(" ")}</p></li>`).join("")}</ol>`, { tone });
+  show(`<p class="where"><a href="#/build">Build guides</a></p><h1 tabindex="-1">${esc(p.name)}</h1><p class="lead">${esc(p.for)}</p><div class="seg" role="group" aria-label="Prompt version"><button data-track="beginner" aria-pressed="${!eng}">New to this</button><button data-track="engineer" aria-pressed="${eng}">Engineer</button></div><ol class="steps">${p.steps.map(([title, why, b, e, w]) => `<li><h2>${esc(title)}</h2><p>${esc(why)}</p><div class="fix"><p class="precise">${esc(eng ? e : b)}</p><button class="link" type="button" data-copy="${esc(eng ? e : b)}">Copy prompt</button></div><p class="wordlist">${w.map((x) => wordLink(byId.get(x))).join(" ")}</p></li>`).join("")}</ol><p class="row next"><button class="btn" data-act="guide" data-id="${p.id}">Practise the words of this guide</button></p><p id="done" role="status"></p>`, { tone });
 }
 function setUp(f) {
   const d = new FormData(f), areas = d.getAll("area"); f.querySelector(".error").hidden = !!areas.length; if (!areas.length) return false;
@@ -549,6 +556,7 @@ document.addEventListener("click", async (e) => {
     const list = session ? [[session.t.id, session.draft]] : toGrade; await copyFor(gradeRequest(list), "Copied. Paste it into Claude or another AI.");
     if (!document.querySelector("#judged")) document.querySelector("#done").insertAdjacentHTML("afterend", `<div id="judged"><p><strong>What did the AI say?</strong> Used correctly:</p><ul>${list.map(([id]) => `<li><strong>${esc(byId.get(id).term)}</strong> ${["yes", "partly", "no"].map((x) => `<button class="tag" type="button" data-judge="${id}" data-said="${x}">${x[0].toUpperCase()}${x.slice(1)}</button>`).join(" ")}</li>`).join("")}</ul></div>`);
   }
+  else if (b.dataset.act === "guide") document.querySelector("#done").textContent = learn([...new Set(PLAYBOOKS.find((x) => x.id === b.dataset.id).steps.flatMap((step) => step[4]))]);
   else if (b.dataset.act === "learn") { const ids = ticked(); (b.parentElement.querySelector("[role=status]") ?? document.querySelector("#done")).textContent = ids.length ? learn(ids) : "Tick at least one word first."; }
   else if (b.dataset.act === "hint") { // First the picture, so that the learner still has to find the word. The letters come on the second tap.
     const pic = session.hinted ? "" : picture(session.t, state.notes[session.t.id]);
@@ -606,7 +614,7 @@ document.addEventListener("submit", (e) => {
   }
   if (f.id === "recall") { const q = desk.queue[0]; q.named = review(f.querySelector("textarea").value, TERMS, []).used.filter((id) => q.order.some(([x]) => x === id)); return drawFix(); }
   if (f.id === "type") { const v = f.querySelector("input").value.trim(); if (e.submitter?.name === "dunno") return answer(false, ""); if (v) answer(matches(v, session.t), v, true); }
-  if (f.id === "write") { const v = f.querySelector("textarea").value.trim(); if (e.submitter?.name !== "skip" && !v) return; session.draft = e.submitter?.name === "skip" ? "" : v; if (session.draft) { session.drafts.set(session.t.id, v); state.mine[session.t.id] = v; save(); } session.i++; step(); }
+  if (f.id === "write") { const v = f.querySelector("textarea").value.trim(); if (e.submitter?.name !== "skip" && !v) return; session.draft = e.submitter?.name === "skip" ? "" : v; if (session.draft) { session.drafts.set(session.t.id, v); session.before = state.mine[session.t.id]; state.mine[session.t.id] = v; save(); } session.i++; step(); }
 });
 document.addEventListener("input", (e) => { if (e.target.id === "q") { dict.q = e.target.value; drawDictionary(); } });
 document.addEventListener("change", async (e) => {

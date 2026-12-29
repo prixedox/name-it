@@ -12,11 +12,34 @@ export const TASKS = [
   t("chat ?bot|from our (?:documents|docs)", "aiapps"),
   t("react|css|html|javascript", "frontend"),
   t("sql|database", "data"),
-  t("excel|spreadsheets?", "office"),
+  t("excel|spreadsheets?|powerpoint|(?:the|my|our|a) (?:presentation|slides)", "office"),
+  t("soup|sauce|stew|curry|dough|my (?:cake|bread)|cook (?:a|the|some)", "cooking"),
+  t("draw (?:a|an|me|the)", "image"),
   t("log in|sign in|signed in|passwords", "security"),
   t("arduino|raspberry|3d print(?:er|ed|ing)?", "making"),
   t("blender|3d models?", "threed"),
   t("claude|codex|sub-?agents?", "agents"),
   t("living room|bedroom|sofa|my (?:flat|apartment)", "interior"),
   t("landing page|web design", "look"),
+];
+
+// Things a vague word can describe, and where its advice comes from: the first key that the row in vague.js knows. The thing nearest to the vague word in the same sentence counts.
+const o = (things, ...keys) => [new RegExp(`(?<![a-z0-9])(?:${things})(?![a-z0-9])`, "gi"), keys];
+export const OBJECTS = [
+  o("e-?mails?|reply|replies|letter", "email", "writing"),
+  o("buttons?|icons?", "button", "ui"),
+  o("landing pages?|web ?pages?|web ?sites?|home ?pages?|pages?|layout|header|footer", "look"),
+  o("menus?|forms?|pop-?ups?|sidebar|dropdown|settings screen|dashboard", "ui"),
+  o("rooms?|living room|bedroom|kitchen|bathroom|hallway|flat|apartment", "interior"),
+  o("fights?|fighting|boss|boss fight|bosses|combat|battles?", "fight", "design"),
+  o("enemy|enemies|levels?|quests?|puzzles?|gameplay", "design"),
+  o("jumps?|jumping|swords?|punch|punches|guns?|shots?|shooting|explosions?|hits?|attacks?", "feel"),
+  o("music|songs?|sounds?|soundtrack|melody|beat|voice", "sound"),
+  o("blog posts?|articles?|posts?|texts?|paragraphs?|headlines?|slogans?|newsletters?|cover letter", "writing"),
+  o("pictures?|photos?|images?|portraits?|posters?|thumbnails?", "image"),
+  o("story|stories|chapters?|scenes?|villains?|dialogues?|novel", "story"),
+  o("code|functions?|classes|scripts?|components?", "quality"),
+  o("quer(?:y|ies)|apis?|servers?|endpoints?|database", "backend"),
+  o("presentations?|slides?|report", "office"),
+  o("soup|sauce|cake|bread|pasta|curry|stew|dough", "cooking"),
 ];

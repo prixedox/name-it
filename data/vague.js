@@ -1,13 +1,29 @@
 // [pattern, question to answer, term ids that say it precisely, { field or area: [question, term ids] }]
+// A key can also be a thing from OBJECTS in tasks.js, such as "email" or "fight": the thing beside the vague word says more than the field.
 // The same vague word means different things in a game, on a page or in code. The third part is for fields without an own entry, so it must fit everywhere.
 const G = "games", W = "web-and-apps", E = "engineering", J = "other-jobs", H = "home-and-hobbies";
 export const VAGUE = [
-["better|improve|improved|nicer|nice|good|great|cool|awesome|amazing", "Better in what way, and how would a stranger notice?", ["prompting/acceptance-criteria", "prompting/reference", "prompting/success-check"]],
+["better|improve|improved|nicer|nice|good|great|cool|awesome|amazing", "Better in what way, and how would a stranger notice?", ["prompting/acceptance-criteria", "prompting/reference", "prompting/success-check"], {
+  email: ["What should the reader feel, and what should they do next?", ["writing/tone-of-voice", "sales/active-listening", "sales/service-recovery", "ui/call-to-action"]],
+  button: ["Is it the shape, the colour or what happens when you press it?", ["look/border-radius", "look/accent-colour", "ui/hover-state", "look/micro-interaction"]],
+  fight: ["What does the player decide in the fight, and what do they feel when they hit?", ["design/telegraphing", "feel/hitstop", "design/pacing", "design/counterplay"]],
+  feel: ["Which moment exactly: the press, the movement or the hit?", ["feel/hitstop", "feel/screen-shake", "feel/anticipation", "feel/follow-through"]],
+  interior: ["Is it the light, the colours or where the furniture stands?", ["interior/ambient-lighting", "interior/60-30-10-rule", "interior/zoning", "look/mood-board"]],
+  writing: ["For whom, and what should they do after reading?", ["writing/target-audience", "writing/tone-of-voice", "writing/copy-editing"]],
+  image: ["Is it the light, the colours or the place of things in the picture?", ["image/composition", "image/key-light", "image/color-grading", "image/style-reference"]],
+  sound: ["Which part: the volume, the tone or the melody?", ["sound/mixing", "sound/equalization", "sound/instrumentation"]],
+  story: ["What does the character want, and what can they lose?", ["story/stakes", "story/conflict", "story/character-arc"]],
+  office: ["Which decision should the reader make, and what can go?", ["writing/executive-summary", "writing/outline", "prompting/acceptance-criteria"]],
+  [E]: ["Better means what here: easier to change, faster or fewer errors?", ["quality/refactoring", "quality/technical-debt", "prompting/acceptance-criteria"]],
+  [G]: ["Which part of the game, and how would a player notice?", ["design/playtest", "design/core-loop", "feel/juice"]],
+  [W]: ["Is it the look, the order of things or how it reacts?", ["ui/visual-hierarchy", "look/white-space", "look/type-scale", "prompting/acceptance-criteria"]] }],
 ["modern|sleek|stylish|fancy|beautiful|pretty|professional", "Which example looks or sounds like that? What exactly should be copied from it?", ["prompting/reference", "look/style-guide"], {
   [W]: ["Which site or app looks like that? What exactly should be copied from it?", ["prompting/reference", "look/type-scale", "look/white-space", "look/accent-colour"]],
   [G]: ["Which game looks like that? What exactly should be copied from it?", ["visuals/art-direction", "visuals/color-palette", "visuals/silhouette", "prompting/reference"]],
   image: ["Which picture looks like that? What exactly should be copied from it?", ["image/style-reference", "image/color-grading", "image/key-light", "image/composition"]],
   writing: ["Which text sounds like that? Paste two sentences of it.", ["writing/tone-of-voice", "writing/target-audience", "prompting/few-shot-examples"]],
+  email: ["How should it sound to the reader? Paste one mail that sounds right.", ["writing/tone-of-voice", "writing/subject-line", "prompting/few-shot-examples"]],
+  sound: ["Which recording sounds like that, and what in it do you like?", ["sound/mastering", "sound/mixing", "sound/instrumentation"]],
   interior: ["Which room looks like that? What exactly should be copied from it?", ["look/mood-board", "visuals/focal-point", "interior/ambient-lighting"]] }],
 ["clean|cleaner|simple|simpler|minimal|minimalistic", "What should disappear, and what must stay?", ["prompting/scope", "prompting/constraint"], {
   [W]: ["What should disappear, and what must stay?", ["look/minimalism", "look/white-space", "ui/visual-hierarchy", "ui/progressive-disclosure"]],
@@ -45,6 +61,9 @@ export const VAGUE = [
   [G]: ["Is it the picture or the controls, and how many frames per second do you get?", ["quality/profiling", "feel/frame-rate", "frontend/jank", "feel/input-buffering"]],
   [W]: ["Which page, how many seconds now, and on which connection?", ["frontend/core-web-vitals", "frontend/lazy-loading", "ui/skeleton-screen", "quality/bottleneck"]],
   [E]: ["What is slow, how slow is it now, and what number is good enough?", ["quality/profiling", "quality/bottleneck", "quality/p95-latency", "backend/cache"]],
+  fight: ["Is there too much waiting, or does every enemy live too long?", ["design/pacing", "design/time-to-kill", "feel/attack-windup", "feel/recovery-frames"]],
+  story: ["Which scene is slow, and what is at risk in it?", ["story/pacing-story", "story/stakes", "story/conflict"]],
+  sound: ["How many beats per minute now, and how many do you want?", ["sound/tempo"]],
   office: ["Which step takes the most time, and how often is it done?", ["office/macro", "office/trigger", "quality/bottleneck"]] }],
 ["secure|safe|safer|safely|protect", "What do you protect, and from whom?", ["prompting/constraint"], {
   [E]: ["What do you protect, and from whom?", ["security/threat-model", "security/authorization", "security/least-privilege"]],
@@ -58,14 +77,43 @@ export const VAGUE = [
   [W]: ["Who comes to the page, and what is the one thing they should do?", ["ui/call-to-action", "ui/visual-hierarchy", "writing/value-proposition", "writing/a-b-test"]],
   writing: ["Who reads it, and what is their biggest doubt?", ["writing/value-proposition", "writing/objection-handling", "ui/call-to-action", "writing/headline"]],
   sound: ["Which part should people hum afterwards?", ["sound/leitmotif", "sound/verse-and-chorus"]] }],
-["friendly|formal|human|natural|sound like ai|sounds like ai|like a robot", "Can you paste two samples that sound right?", ["writing/tone-of-voice", "prompting/few-shot-examples"]],
+["friendly|polite|warm|formal|human|natural|sound like ai|sounds like ai|like a robot", "Can you paste two samples that sound right?", ["writing/tone-of-voice", "prompting/few-shot-examples"]],
 ["fix it|make it work|doesn't work|does not work|not working|broken|bug|works on my computer", "What did you do, what did you expect, and what happened?", ["quality/reproduction-steps", "quality/root-cause", "quality/regression-test"]],
 ["don't break|do not break|without breaking|don't change anything else|keep everything", "How will you know that nothing broke?", ["quality/regression-test", "prompting/scope", "prompting/success-check"]],
 ["everything|whole|all of it|complete|completely|full", "What is in, and what is out?", ["prompting/scope", "product/non-goal", "prompting/decomposition"]],
 ["sometimes|from time to time|randomly", "When exactly? What is the same each time it happens?", ["quality/reproduction-steps", "quality/root-cause"], {
   [E]: ["When exactly? What is the same each time it happens?", ["quality/reproduction-steps", "backend/race-condition", "quality/structured-logging", "quality/root-cause"]],
   aiapps: ["In how many answers of 100, and for which questions?", ["aiapps/evals", "aiapps/golden-dataset", "prompting/hallucination"]] }],
-["some|a few|several|many|a lot|lots|bit|slightly|short|long|big|bigger|small|smaller", "How many, or how much? Give a number.", ["prompting/constraint", "prompting/output-format"]],
+["big|bigger|small|smaller|huge|tiny", "Compared with what? Give a size or a number.", ["prompting/constraint", "prompting/reference"], {
+  interior: ["Must it be bigger, or only look bigger?", ["interior/open-plan-layout", "interior/zoning", "interior/ambient-lighting", "interior/clearance-room"]],
+  button: ["How many pixels, and is it for fingers or for a mouse?", ["ui/touch-target", "look/visual-weight", "ui/visual-hierarchy"]],
+  feel: ["Which part should look bigger: the picture, the sound or the camera?", ["feel/screen-shake", "visuals/particle-system", "feel/camera-punch"]],
+  [W]: ["Which element, and how important is it compared with the others?", ["look/type-scale", "ui/visual-hierarchy", "look/visual-weight"]] }],
+["pop|pops|stand out|stands out|bold|bolder|wow|striking", "What should people see first, and what should be quieter?", ["visuals/focal-point", "prompting/reference"], {
+  [W]: ["What should people see first, and what should be quieter?", ["ui/visual-hierarchy", "look/accent-colour", "look/white-space", "look/contrast-ratio"]],
+  [G]: ["What must the player see first against the background?", ["visuals/silhouette", "visuals/value-contrast", "visuals/rim-light", "visuals/color-palette"]],
+  image: ["What should people see first, and what is behind it?", ["image/composition", "image/depth-of-field", "look/complementary-colors", "image/key-light"]],
+  writing: ["What should the reader notice first?", ["writing/headline", "writing/hook-writing", "writing/unique-selling-point"]],
+  sound: ["Which instrument should come forward?", ["sound/mixing", "sound/equalization"]],
+  interior: ["Which one thing should people see when they enter?", ["interior/accent-wall", "visuals/focal-point", "interior/task-lighting"]] }],
+["epic(?!s| and user stor| and stor)|powerful|intense|legendary", "Which moment, and what should people feel in it?", ["prompting/reference"], {
+  [G]: ["Which moment, and what do the camera, the sound and the picture do in it?", ["feel/screen-shake", "feel/slow-motion", "visuals/particle-system", "feel/camera-punch"]],
+  sound: ["Which instruments, and where is the loudest moment?", ["sound/crescendo", "sound/instrumentation", "sound/leitmotif"]],
+  story: ["What is lost if the hero fails?", ["story/stakes", "story/climax", "story/antagonist"]],
+  writing: ["What should the reader do or feel, and which fact proves it?", ["writing/hook-writing", "writing/storytelling", "writing/social-proof"]],
+  image: ["Where does the camera stand, and where does the light come from?", ["image/camera-angle", "image/volumetric-light", "image/composition"]] }],
+["annoying|annoys|irritating|frustrating|frustrates|painful", "When exactly, and after how many times?", ["product/pain-point", "quality/reproduction-steps"], {
+  sound: ["Is it too loud, too sharp or repeated too often?", ["sound/pitch-variation", "sound/attenuation", "sound/low-pass-filter", "sound/ducking"]],
+  [G]: ["At which place do players get angry, and what do they lose there?", ["design/difficulty-spike", "design/fail-state", "design/quality-of-life-improvement", "design/playtest"]],
+  [W]: ["At which step, and what does the person want to do there?", ["product/pain-point", "product/usability-test", "ui/progressive-disclosure"]] }],
+["weird|strange|ugly|odd|awful|terrible|looks off|feels off|looks wrong", "What do you see, and what should it look like instead?", ["prompting/reference", "quality/reproduction-steps"], {
+  [W]: ["What do you see: wrong places, sizes or colours?", ["look/alignment", "look/white-space", "look/complementary-colors", "look/font-pairing"]],
+  [G]: ["What do you see: the shape, the light or the movement?", ["visuals/art-direction", "visuals/color-palette", "feel/easing", "visuals/z-fighting"]],
+  image: ["Which part is wrong, and what should it look like?", ["image/negative-prompt", "image/inpainting", "image/style-reference"]],
+  story: ["Which scene, and what does not make sense in it?", ["story/plot-hole", "story/exposition", "story/point-of-view"]],
+  [E]: ["What makes it hard to change now, and what must keep working?", ["quality/refactoring", "quality/technical-debt", "quality/regression-test"]],
+  sound: ["Which sound, and at which second?", ["sound/clipping", "sound/equalization", "sound/mixing"]] }],
+["some|a few|several|many|a lot|lots|bit|slightly|short|long", "How many, or how much? Give a number.", ["prompting/constraint", "prompting/output-format"]],
 ["etc|and so on|or something|whatever|stuff|things|somehow", "What else belongs here? If you do not know, ask the AI to list it.", ["prompting/interview-prompt", "prompting/open-question", "prompting/assumption"]],
 ["properly|correctly|best practice|best practices|high quality|perfect", "Which rule or check decides that?", ["prompting/acceptance-criteria", "prompting/success-check", "agents/independent-review"]],
 ["animation|animations|animated|effects", "What moves, when, for how long?", ["feel/easing"], {

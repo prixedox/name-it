@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { existsSync, readFileSync } from "node:fs";
 import { apply, current } from "./version.mjs";
+import { OBJECTS } from "./data/tasks.js";
 import { AREAS, TERMS, addPhrases, byId, setOwn, slug } from "./data/index.js";
 import { PLAYBOOKS } from "./data/playbooks.js";
 import { VAGUE } from "./data/vague.js";
@@ -251,7 +252,7 @@ test("photos exist, are free to use, credited, and their question does not name 
   }
 });
 test("prompt review", () => {
-  for (const [p, q, base, by = {}] of VAGUE) { const ids = [...base, ...Object.values(by).flatMap(([ask, list]) => { assert.ok(ask.endsWith("?") || ask.endsWith(".")); return list; })]; for (const k of Object.keys(by)) assert.ok(AREAS.some((a) => a.id === k || slug(a.group) === k), k); assert.doesNotThrow(() => new RegExp(p)); assert.ok(q.endsWith("?") || q.endsWith(".")); for (const id of ids) assert.ok(byId.has(id), id); }
+  for (const [p, q, base, by = {}] of VAGUE) { const ids = [...base, ...Object.values(by).flatMap(([ask, list]) => { assert.ok(ask.endsWith("?") || ask.endsWith(".")); return list; })]; for (const k of Object.keys(by)) assert.ok(AREAS.some((a) => a.id === k || slug(a.group) === k) || OBJECTS.some(([, keys]) => keys[0] === k), k); assert.doesNotThrow(() => new RegExp(p)); assert.ok(q.endsWith("?") || q.endsWith(".")); for (const id of ids) assert.ok(byId.has(id), id); }
   const r = review("Make the combat more satisfying. The page jumps when the image loads.", TERMS, VAGUE);
   assert.ok(r.vague.some((v) => v.found.includes("satisfying") && advise(v, "feel").ids.includes("feel/hitstop")));
   assert.ok(r.fields.length === AREAS.length && r.fields.slice(0, 4).includes("frontend"), r.fields.slice(0, 4).join());
@@ -324,9 +325,26 @@ test("plain-language search finds the word", () => {
 
 test("advice for a vague word depends on the field, and phrasings and examples help", async () => {
   const { SCENES } = await import("./data/scenes.js"), [clean] = review("make the code cleaner", TERMS, VAGUE).vague;
-  assert.ok(advise(clean, "quality").ids.includes("quality/refactoring")); assert.ok(advise(clean, "look").ids.includes("look/minimalism")); assert.ok(!advise(clean, "sound").ids.some((id) => id.startsWith("look/")));
+  assert.ok(advise(clean, "quality").ids.includes("quality/refactoring")); assert.ok(advise(clean, "look", true).ids.includes("look/minimalism")); assert.ok(!advise(clean, "sound", true).ids.some((id) => id.startsWith("look/")));
   await addPhrases(); reindex(TERMS); const top = (q, n) => search(q, TERMS, n).map((t) => t.id);
   assert.ok(TERMS.filter((t) => t.say).length > 1200);
   for (const [q, id] of [["jump feels floaty", "feel/gravity-scale"], ["when I resize the window everything breaks", "ui/responsive-layout"], ["the same order is saved twice", "backend/idempotency"], ["money customers pay every month", "finance/monthly-recurring-revenue"]]) if (byId.has(id)) assert.ok(top(q, 5).includes(id), `${q}: ${top(q, 5)}`);
-  const words = suggest("The sword fight in my game feels weak. Make the hits better.", TERMS, ["feel", "design"], new Set(), asCases(SCENES)); assert.ok(words.includes("feel/hitstop"), String(words)); assert.ok(words.length <= 6);
+  const words = suggest("The sword fight in my game feels weak. Make the hits better.", TERMS, ["feel", "design"], new Set(), asCases(SCENES)); assert.ok(words.includes("feel/hitstop"), String(words)); assert.ok(words.length <= 4);
+});
+
+test("advice follows the thing that a vague word describes", () => {
+  const ids = (text, field, chosen) => review(text, TERMS, VAGUE).vague.map((v) => advise(v, field, chosen).ids);
+  assert.ok(ids("Write a nice email to an angry customer.", "sales")[0].includes("writing/tone-of-voice"));
+  assert.ok(ids("The boss fight feels slow.", "feel")[0].includes("design/pacing"));
+  assert.ok(ids("The boss fight feels slow.", "backend", true)[0].includes("quality/profiling"));
+  assert.ok(ids("Make my living room look bigger.", "look")[0].includes("interior/zoning"));
+  assert.equal(ids("Make the button nicer and the email nicer.", "ui").length, 2);
+  for (const text of ["Make the page pop.", "The explosion should feel epic.", "The sound is annoying."]) assert.equal(ids(text, "ui").length, 1, text);
+  const plan = review("Split this epic into user stories.", TERMS, VAGUE); assert.deepEqual([plan.vague.length, plan.used.includes("product/epic")], [0, true]);
+  assert.ok(!review("The explosion should feel epic.", TERMS, VAGUE).used.includes("product/epic"));
+});
+
+test("every word has two more situations to write a prompt for", async () => {
+  const { SITUATIONS } = await import("./data/situations.js"); assert.equal(SITUATIONS.size, TERMS.filter((t) => !t.own).length);
+  for (const [id, list] of SITUATIONS) { const t = byId.get(id); assert.ok(t, id); assert.equal(new Set([t.vague, ...list]).size, 3, id); for (const text of list) { assert.ok(/[.?]$/.test(text) && text.split(" ").length <= 20, text); assert.ok(t.term.length < 4 || !` ${text.toLowerCase()} `.includes(` ${t.term.replace(/ \(.*/, "").toLowerCase()} `), `${id}: ${text}`); } }
 });
