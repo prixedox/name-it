@@ -35,7 +35,6 @@ Normal map|bump map|A bump map stores only height. A normal map stores the direc
 Tone mapping|hdr|HDR is the wide range of light in the scene. Tone mapping squeezes it onto a normal screen.
 Tone mapping|overexposure|Overexposure is a problem: bright areas turn pure white and lose detail. Tone mapping helps to keep that detail on a normal screen.
 Global illumination|color bleeding,colour bleeding|Colour bleeding is one effect of it: a red carpet makes the wall pink. Global illumination is all the light that bounces.
-Fog|atmospheric perspective|Atmospheric perspective is the effect in nature and painting. Fog is the setting in a game engine that imitates it.
 Billboard|impostor|An impostor is a picture taken from the real model. A billboard is any flat picture that always turns to the camera.
 Tileset|tilemap|The tileset is the box of pieces. The tilemap is the level built from them.
 Juice|game feel|Game feel is how the controls feel as a whole. Juice is the extra reaction on top: sparks, shakes and sounds.

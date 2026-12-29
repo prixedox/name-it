@@ -1,10 +1,10 @@
 import { AREAS, TERMS, addPhrases, byId, setOwn, slug } from "./data/index.js";
 import { PLAYBOOKS } from "./data/playbooks.js";
-import { OPEN, VAGUE } from "./data/vague.js";
+import { OPEN, START, VAGUE } from "./data/vague.js";
 import { PAIRS, pairsOf } from "./data/pairs.js";
 import { near } from "./data/near.js";
 import { SETS } from "./data/groups.js";
-import { openAsk, writingTask, sessionSeconds, writesFor, countToday, logAnswer, addDays, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, listed, unlisted, countUsed, reindex, merge, rewrite, matches, newPerDay, spelled, startOfDay, picture, review, search, stepsFor, suggest, unsorted, advise, asCases } from "./core.js";
+import { LIMIT, openAsk, writingTask, sessionSeconds, writesFor, countToday, logAnswer, addDays, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, listed, unlisted, countUsed, reindex, merge, rewrite, matches, newPerDay, spelled, startOfDay, picture, review, search, stepsFor, suggest, unsorted, advise, asCases } from "./core.js";
 import { MINUTES } from "./data/areas.js";
 import { setupPage } from "./setup.js";
 import { mount } from "./demos.js";
@@ -234,7 +234,7 @@ function contrast() {
 /** The learner's prompt between its task and a good answer to the same task. Only the learner or an AI can judge the meaning, so the page asks instead of approving. */
 function compared() {
   const { t, draft, scene, before } = session, ask = answers?.get(t.id)?.[2], [used] = checkPrompt(draft, t), good = scene?.answer;
-  return `${scene?.task ? `<h2>The task</h2><p class="vague big"><s>${esc(scene.task)}</s></p>` : ""}<h2>Your prompt</h2><p class="mine">${esc(draft)}</p>${used.ok ? "" : `<ul class="checks"><li class="no">Missing: ${esc(used.label)}</li></ul>`}${draft.trim().split(/\s+/).length < 5 ? "<p>This is very short. Add what it is for, and a number, a place or a limit.</p>" : ""}
+  return `${scene?.task ? `<h2>The task</h2><p class="vague big"><s>${esc(scene.task)}</s></p>` : ""}<h2>Your prompt</h2><p class="mine">${esc(draft)}</p>${used.ok ? "" : `<ul class="checks"><li class="no">Missing: ${esc(used.label)}</li></ul>`}${draft.trim().split(/\s+/).length < 5 ? "<p>This is very short. Add what it is for, and a number, a place or a limit.</p>" : draft.trim().split(/\s+/).length < 13 && !LIMIT.test(draft) ? "<p>There is no number or limit in it yet. How much, how long, or until when?</p>" : ""}
   ${good || t.precise ? `<h2>${good ? "A good answer to this task" : "A good prompt for another task"}</h2><div class="fix"><p class="precise">${esc(good || t.precise)}</p></div>` : ""}
   <div class="judge"><p><strong>Check yourself:</strong> ${esc(ask ?? "Could someone else tell when it is done?")}</p><p><button class="link" type="button" data-act="again">Not yet, change my prompt</button></p></div>${before && before !== draft ? `<h3>What you wrote last time</h3><p class="mine">${esc(before)}</p>` : ""}${feedback("Copy for feedback from the AI")}`;
 }
@@ -386,12 +386,12 @@ function drawReview() {
   const alone = (w) => all.filter((x) => x !== w && x.includes(w)).reduce((s, x) => s.replaceAll(x, " "), text).includes(w);
   const vague = r.vague.map((v) => ({ ...v, found: v.found.filter((w) => alone(w.toLowerCase())) })).filter((v) => v.found.length);
   vagueNow = vague;
-  const ask = r.vague.length ? null : openAsk(draft, OPEN);
+  const ask = r.vague.length ? null : openAsk(draft, OPEN, START, field);
   const found = r.vague.flatMap((v) => v.found).sort((a, b) => b.length - a.length).map((w) => escapeRe(esc(w)));
   const marked = found.length ? esc(draft).replace(new RegExp(`(?<![\\p{L}&#])(?:${found.join("|")})(?![\\p{L};])`, "giu"), "<mark>$&</mark>") : "";
-  document.querySelector("#review").innerHTML = `<div>${!r.english ? `<h2>Is this another language?</h2><p>This page knows only English words. Write the prompt in English, or copy the request below: the AI understands your language and answers with the English terms.</p>` : `${r.vague.length ? `<h2>Vague words</h2><p class="mine marked">${marked}</p><div id="vague"></div>` : ask ? `<h2>Not vague, but something is missing</h2><p class="lead">${esc(ask.question)}</p><ul class="choices" id="open">${ask.ids.map(choice).join("")}</ul>` : `<h2>No vague words found</h2><p>Check yourself: could someone else tell when it is done?</p>`}
+  document.querySelector("#review").innerHTML = `<div>${!r.english ? `<h2>Is this another language?</h2><p>This page knows only English words. Write the prompt in English, or copy the request below: the AI understands your language and answers with the English terms.</p>` : `${r.vague.length ? `<h2>Vague words</h2><p class="mine marked">${marked}</p><div id="vague"></div>` : ask ? `<h2>Not vague, but something is missing</h2><p class="lead">${esc(ask.question)}</p><ul class="choices" id="open">${ask.ids.filter((id) => !r.taken.has(id)).map(choice).join("")}</ul>` : `<h2>No vague words found</h2><p>Check yourself: could someone else tell when it is done?</p>`}
   <form id="field"><fieldset><legend>What is it about?</legend><p class="note">This is a guess. Tap the right field to get better words.</p>${likely.map((id) => `<label class="chip"><input type="radio" name="field" value="${id}" ${id === field ? "checked" : ""}><span>${esc(area(id).name)}</span></label>`).join("")}<select name="other" aria-label="Another field"><option value="">Another field…</option>${AREAS.filter((x) => !likely.includes(x.id)).map((x) => `<option value="${x.id}" ${x.id === field ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></fieldset></form>
-  <h2>Words that may fit</h2><ul class="choices" id="fit"></ul>`}
+  <h2>Words that may fit</h2><p class="note">Guessed from single words of your prompt. Tick only what you mean. The AI finds the rest.</p><ul class="choices" id="fit"></ul>`}
   ${r.used.length ? `<h2>Precise words you already use</h2><p class="wordlist">${r.used.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}
   <p>${r.english ? "Tick the words that match what you mean. Then let" : "Let"} the AI ask you for the missing details.</p><p class="row next"><button class="btn" type="button" data-act="ask-ai">Copy request for the AI</button><span id="done" role="status"></span></p>${r.english ? `<p><button class="link" type="button" data-act="learn">Practise ticked words</button></p>` : ""}</div>
   <form id="reply"><h2>Back from the AI?</h2><label for="r">Paste its last answer, with the list of terms. The terms go to your practice.</label><textarea id="r" rows="4"></textarea><button class="btn quiet">Find the words</button><div id="found" role="status"></div></form>`;
@@ -634,7 +634,7 @@ document.addEventListener("submit", (e) => {
   }
   if (f.id === "recall") { const q = desk.queue[0]; q.named = review(f.querySelector("textarea").value, TERMS, []).used.filter((id) => q.order.some(([x]) => x === id)); return drawFix(); }
   if (f.id === "type") { const v = f.querySelector("input").value.trim(); if (e.submitter?.name === "dunno") return answer(false, ""); if (v) answer(matches(v, session.t) && (spelled(v, session.t) || !TERMS.some((x) => x !== session.t && spelled(v, x))), v, true); }
-  if (f.id === "write") { const v = f.querySelector("textarea").value.trim(); if (e.submitter?.name !== "skip" && !v) return; session.draft = e.submitter?.name === "skip" ? "" : v; if (session.draft) { session.drafts.set(session.t.id, v); session.before = state.mine[session.t.id]; state.mine[session.t.id] = v; save(); } session.i++; step(); }
+  if (f.id === "write") { const v = f.querySelector("textarea").value.trim(); if (e.submitter?.name !== "skip" && !v) return; session.draft = e.submitter?.name === "skip" ? "" : v; if (session.draft) { if (!session.drafts.has(session.t.id)) session.before = state.mine[session.t.id]; session.drafts.set(session.t.id, v); state.mine[session.t.id] = v; save(); } session.i++; step(); }
 });
 document.addEventListener("input", (e) => { if (e.target.id === "q") { dict.q = e.target.value; drawDictionary(); } });
 document.addEventListener("change", async (e) => {

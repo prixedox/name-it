@@ -12,6 +12,9 @@ export const TASKS = [
   // A message to a person is about writing, whatever it asks for.
   [...t("(?:e-?mail|message|letter|note|reply|answer|text)(?: \\w+){0,3}? to (?:my|our|the|a|an|his|her) (?:\\w+ )?(?:boss|manager|colleagues?|co-?workers?|team|teacher|landlord|neighbou?rs?|friends?|parents|doctor|customers?|clients?|guests?)", "writing"), 2],
   [...t("(?:my|our|this|the|a|an|open|review|merge) prs?|pull requests?|merge conflicts?|(?:failing|flaky) tests?", "quality"), 3],
+  [...t("(?:angry|unhappy|upset) (?:customer|client|guest)s?|money back|(?:package|parcel|order) (?:came|arrived)|refunds?|complain(?:s|ed|ts?)?", "sales"), 3],
+  [...t("job (?:ad|post|offer|description)s?|(?:applicants?|candidates?)", "people"), 2],
+  [...t("logos?|flyers?", "image"), 3],
   t("chat ?bot|from our (?:documents|docs)", "aiapps"),
   t("react|css|html|javascript", "frontend"),
   t("sql|database", "data"),

@@ -1392,6 +1392,8 @@ Spawn point|They appear in the wrong place.|Check that the place is free first. 
 Behavior tree|Make the enemies smarter.|Start with three branches. A tree with fifty is as hard to understand as the code it replaced.
 Gravity scale|The jump feels floaty, fix it.|Change it only while the character falls. A higher value all the time also makes the jump lower.
 Save point|Do not make players start again.|Never save in the middle of a fall or a fight. The player would load a lost position again and again.
+Atmospheric perspective|Give the landscape more depth.|It fades colour and contrast, not sharpness. A blurred background is depth of field.
+Background removal|Only the cup, please.|Hair, glass and thin handles get rough edges. Zoom in on them before you use the picture.
 Expand and contract|Rename the column safely.|Many teams never do the last step. Plan a date for removing the old column.
 Distributed lock|Run the job only once.|A server can die with the lock in its hand. Give every lock a time limit.
 Cache invalidation|Do not show old data.|If you forget one place that changes the data, old copies stay. A time limit on every copy is the safety net.

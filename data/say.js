@@ -1,6 +1,10 @@
 // How people describe a word when they do not know it: "id|phrase; phrase; phrase". Loaded after the start, only the search and "Improve my prompt" use it.
 export default `
+finance/markup|price is what I pay for material plus what I earn
+cloud/cost-alert|deploy it cheaply; tell me before the bill gets big
 design/save-point|the game saves where you were; continue from the same place after I die; players lose their progress
+image/atmospheric-perspective|far mountains look blue and pale; make the landscape look deep; distant things fade into the mist
+image/background-removal|cut out the product from the photo; only the cup without the table; make it transparent behind the person
 backend/expand-and-contract|old and new column exist together for a while; change the database without stopping the app; rename a column and nothing breaks
 backend/distributed-lock|only one server should run the job; same task runs on every instance at once; two workers take the same order
 backend/cache-invalidation|clear the saved copy when the data changes; empty the cache after an update; page still shows the old price after I edited it
@@ -197,7 +201,7 @@ ml/target-leakage|suspiciously perfect, it is cheating somewhere; the answer is 
 ml/gradient-boosting|XGBoost, how does it work; next tree repairs errors of the previous one; team of weak trees in a row
 feel/hitstop|game stops for a blink when I strike; tiny pause at the punch to feel power; hits feel weak, no freeze
 feel/screen-shake|camera wobbles when bomb goes off; make the picture shiver after big impact; it makes me dizzy, turn off the shaking
-feel/coyote-time|I jumped at the edge but fell; let me jump slightly too late; cartoon guy still standing in the air
+feel/coyote-time|I jumped at the edge but fell; let me jump slightly too late; cartoon guy still standing in the air; I miss ledges when I jump
 feel/input-buffering|I pressed too early and nothing happened; remember my button until he lands; game eats my jump presses
 feel/easing|movement starts and stops too suddenly; make it slow down smoothly at the end; menu slides in like a machine
 feel/squash-and-stretch|make the ball rubbery like in cartoons; character looks stiff, no elasticity; flat when landing, long when jumping
@@ -812,7 +816,7 @@ cloud/deployment|how do I put my app online; publish new build to production; fi
 cloud/localhost|what is address 127.0.0.1; site opens for me but not for others; my own machine as a web server
 cloud/port|3000 or 8080 is already in use; number behind the address like :5432; which door does the program listen on
 cloud/ssh|connect to remote Linux terminal; control server from my command line; log in to VPS with a key file
-cloud/uptime|99.9 percent available, what is it; how often is our site down; monitor if website is alive
+cloud/uptime|99.9 percent available, what is it; how often is our site down; monitor if website is alive; tell me when it goes down
 cloud/domain-name|I want to buy mycompany.com; nice words in browser instead of numbers; how much costs a .cz address yearly
 cloud/vpn|connect to work network from home; hide my IP, be in another country; can't open intranet from hotel
 cloud/software-as-a-service|subscription app in the web, like Gmail; rent software instead of buying it; sell my tool online for monthly fee
@@ -838,7 +842,7 @@ writing/plain-language|write it so my grandma understands; too complicated, use 
 writing/jargon|too many expert expressions; I don't understand their professional slang; replace technical words for normal people
 writing/transition|text jumps from topic to topic; connect these two paragraphs smoothly; sections don't flow together
 writing/storytelling|make it like a story, not facts; tell it with hero and problem; presentation is dry, add human experience
-writing/social-proof|show reviews and logos of clients; how to look trustworthy with testimonials; ten thousand people already use it, say that; landing page for my game or shop
+writing/social-proof|show reviews and logos of clients; how to look trustworthy with testimonials; ten thousand people already use it, say that; landing page for my game or shop; customers write how good it was
 writing/unique-selling-point|what makes us different from the others; only we can do this; one reason that rivals can't copy
 writing/buyer-persona|imagine our ideal client, Jana, 35, two kids; invent example customer with hobbies and worries; portrait of who buys from us
 writing/newsletter|monthly mail with news for my fans; collect emails and write them weekly; how to send updates to subscribers
@@ -1026,7 +1030,7 @@ sales/battle-card|cheat sheet against our rival; what to say when they mention t
 sales/proof-of-concept|try it small to see if it works; quick experiment before we invest big money; show me it is possible with our data
 sales/champion|our fan inside the client's firm; someone there who pushes our product to his bosses; ally in their office who fights for us
 finance/cash-flow|we have profit but the account is empty; when does money come and when does it go; will we have enough to pay wages in March
-finance/profit-margin|we sell a lot but keep almost nothing; what percent stays after costs; what percent do I earn on each piece
+finance/profit-margin|we sell a lot but keep almost nothing; what percent stays after costs; what percent do I earn on each piece; the price is what I pay for material plus what I earn
 finance/fixed-costs|I pay this every month even with zero clients; bills that stay the same no matter what; rent, insurance and salaries when shop is closed
 finance/variable-costs|expenses go up when we produce more; material and packaging for each extra piece; what we pay only when an order comes
 finance/budget|how much can we spend this year; split money for food, rent and fun beforehand; we always overspend, need a limit

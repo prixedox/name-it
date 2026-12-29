@@ -411,3 +411,23 @@ test("a request without a limit gets one question, PR is a pull request, table a
   assert.deepEqual(unlisted("| Term | Meaning |\n|---|---|\n| Advisory lock | a lock that programs agree to respect |", TERMS), [{ term: "Advisory lock", def: "a lock that programs agree to respect" }]);
   assert.deepEqual(review("The page is slow because of big pictures and the menu covers everything", TERMS, VAGUE).vague.flatMap((v) => v.found), ["slow"]);
 });
+
+test("small rules of round 10", async () => {
+  const { OPEN } = await import("./data/vague.js");
+  for (const text of ["Why does the build fail on the server?", "Translate the menu to German, never change the prices"]) assert.equal(openAsk(text, OPEN), null, text);
+  const names = (text) => unlisted(text, TERMS).map((x) => x.term);
+  assert.deepEqual(names("Professional terms\nWrite-through cache: writes go to both places\nIdempotency: same result"), ["Write-through cache"]);
+  assert.deepEqual(names("| # | Concept | Meaning |\n|---|---|---|\n| 1 | Idempotency | same result |\n| 2 | Advisory lock | a lock that programs respect |"), ["Advisory lock"]);
+  assert.deepEqual(listed("| # | Concept | Meaning |\n|---|---|---|\n| 1 | Idempotency | same result |", TERMS), ["backend/idempotency"]);
+  assert.deepEqual(names("Term\tMeaning\nAdvisory lock\ta lock that programs respect"), ["Advisory lock"]);
+});
+
+test("software advice stays with software, and a bare wish gets a question of its field", async () => {
+  const { OPEN, START } = await import("./data/vague.js"), all = [...OPEN.flatMap(([, , ids]) => ids), ...Object.values(START).flatMap(([, ids]) => ids)];
+  for (const id of all) assert.ok(byId.has(id), id);
+  const parcel = review("write to a customer, the package came broken and he wants money back", TERMS, VAGUE, ["prompting", "writing"]);
+  assert.equal(parcel.fields[0], "sales"); assert.ok(!parcel.vague.flatMap((v) => advise(v, parcel.fields[0]).ids).some((id) => /^(?:quality|aiapps)/.test(id)));
+  const logo = review("logo for flower shop", TERMS, VAGUE, ["prompting", "writing"]); assert.match(openAsk("logo for flower shop", OPEN, START, logo.fields[0]).question, /show, in which style/);
+  assert.match(openAsk("deploy it to azure and tell me when it goes down", OPEN, START, "cloud").question, /go back/);
+  assert.ok(checkPrompt("Decompose moving the company into ten steps", TERMS.find((t) => t.term === "Decomposition"))[0].ok);
+});

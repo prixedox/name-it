@@ -35,7 +35,8 @@ export const VAGUE = [
   [G]: ["Is the movement wrong, or are pictures missing?", ["feel/easing", "feel/frame-rate", "feel/linear-interpolation", "frontend/jank"]],
   [W]: ["Is it about movement, or about loading?", ["feel/easing", "look/spring-animation", "ui/skeleton-screen", "frontend/jank"]],
   cooking: ["Where are the lumps from, and how thick should it be?", ["cooking/emulsion", "cooking/deglazing"]] }],
-["bouncy|juicy|satisfying|punchy|weight|heavier|impact|floaty", "Which one action should feel that way?", ["prompting/reference", "prompting/acceptance-criteria"], {
+["floaty", "How high is the jump, how long is it in the air, and how fast does it fall?", ["feel/gravity-scale", "feel/variable-jump-height", "feel/air-control", "feel/coyote-time"]],
+["bouncy|juicy|satisfying|punchy|weight|heavier|impact", "Which one action should feel that way?", ["prompting/reference", "prompting/acceptance-criteria"], {
   [G]: ["Which one action should feel that way?", ["feel/hitstop", "feel/screen-shake", "feel/squash-and-stretch", "feel/juice", "feel/gravity-scale", "feel/variable-jump-height"]],
   [W]: ["Which one tap or movement should feel that way?", ["look/spring-animation", "look/micro-interaction", "feel/haptics"]] }],
 ["fun|funnier|exciting|addictive|engaging|interesting|boring", "Who is it for, and what should they do or feel at the end?", ["writing/target-audience", "prompting/acceptance-criteria"], {
@@ -97,7 +98,9 @@ export const VAGUE = [
   [G]: ["Is it the light, the colours or the fog?", ["visuals/color-palette", "visuals/tone-mapping", "visuals/global-illumination"]],
   [W]: ["Which colours, and can people still read the text?", ["look/dark-mode", "look/saturation", "look/contrast-ratio"]] }],
 ["friendly|polite|warm|formal|human|natural|sound like ai|sounds like ai|like a robot", "Can you paste two samples that sound right?", ["writing/tone-of-voice", "prompting/few-shot-examples"]],
-["fix it|make it work|doesn't work|does not work|not working|broken|bug|works on my computer", "What did you do, what did you expect, and what happened?", ["quality/reproduction-steps", "quality/root-cause", "quality/regression-test"]],
+["fix it|make it work|doesn't work|does not work|not working|broken|bug|works on my computer", "What did you do, what did you expect, and what happened?", ["quality/reproduction-steps", "quality/root-cause", "quality/regression-test"], {
+  [J]: ["What exactly is broken, since when, and what should happen now?", ["prompting/context", "sales/service-recovery", "sales/de-escalation"]],
+  [H]: ["What exactly is broken, since when, and what did you already try?", ["prompting/context", "prompting/constraint"]] }],
 ["don't break|do not break|without breaking|don't change anything else|keep everything", "How will you know that nothing broke?", ["quality/regression-test", "prompting/scope", "prompting/success-check"]],
 ["everything|whole|all of it|complete|completely|full", "What is in, and what is out?", ["prompting/scope", "product/non-goal", "prompting/decomposition"]],
 ["sometimes|from time to time|randomly", "When exactly? What is the same each time it happens?", [], {
@@ -147,7 +150,7 @@ export const VAGUE = [
 ["insights|key takeaways|interesting patterns|deep dive", "Which decision depends on the answer, and which groups or periods should be compared?", ["analysis/segmentation", "analysis/trend", "analysis/outlier", "analysis/key-performance-indicator"]],
 ["significantly|substantially|considerably|dramatically|drastically", "By how much, and compared with what?", ["analysis/baseline", "analysis/statistical-significance", "analysis/percentage-point", "research/effect-size"]],
 ["profitable|worth it|pay off|pays off|make money|save money", "How much goes in, how much comes back, and after how many months?", ["finance/return-on-investment", "finance/payback-period", "finance/break-even-point", "finance/profit-margin"]],
-["cheap|cheaper|affordable|inexpensive|low cost|low-cost|cost effective|cost-effective", "What is the highest price, and does it include running costs?", ["finance/budget", "finance/fixed-costs", "finance/variable-costs", "prompting/constraint"]],
+["cheap|cheaply|cheaper|affordable|inexpensive|low cost|low-cost|cost effective|cost-effective", "What is the highest price, and does it include running costs?", ["finance/budget", "finance/fixed-costs", "finance/variable-costs", "prompting/constraint"]],
 ["team player|right person|right candidate|strong candidate|culture fit|cultural fit|self-starter", "What did this person do in a past job that would prove it?", ["people/job-description", "people/structured-interview", "people/star-method"]],
 ["basics|the basics|basic knowledge|basic understanding|fundamentals", "What should the person be able to do afterwards, and what do they know already?", ["teaching/learning-objective", "teaching/prior-knowledge", "teaching/curriculum"]],
 ["tasty|tastier|delicious|yummy|flavorful|flavourful", "Which taste should be stronger: salty, sour, sweet, bitter or savoury? Which dish do you like?", ["cooking/flavor-profile", "cooking/seasoning", "cooking/caramelization"]],
@@ -175,6 +178,8 @@ export const VAGUE = [
 ["smart|smarter|intelligent|ai powered|ai-powered|with ai|use ai", "What goes in, what should come out, and what happens when the answer is wrong?", ["aiapps/classification", "aiapps/entity-extraction", "aiapps/evals", "aiapps/fallback"], {
   [G]: ["What should the enemy notice, decide and do?", ["threed/animation-state-machine", "design/pathfinding", "design/telegraphing", "design/behavior-tree"]] }],
 ["accurate|accurately|reliable|reliably|trustworthy|makes things up|made up", "How many mistakes in 100 are acceptable, and which kind of mistake is worse?", ["aiapps/evals", "prompting/success-check"], {
+  [J]: ["How would a stranger notice it? Name something that can be checked.", ["prompting/success-check", "prompting/acceptance-criteria"]],
+  [H]: ["How would you notice it? Name something that can be checked.", ["prompting/success-check"]],
   aiapps: ["How many wrong answers in 100 are acceptable, and where must the facts come from?", ["prompting/grounding", "prompting/hallucination", "aiapps/evals", "aiapps/golden-dataset"]],
   ml: ["How many mistakes in 100 are acceptable, and which kind of mistake is worse?", ["ml/precision", "ml/recall", "ml/test-set"]],
   prompting: ["Which source must it use, and what should it say when the source has no answer?", ["prompting/grounding", "prompting/hallucination", "prompting/fact-checking"]],
@@ -189,7 +194,18 @@ export const VAGUE = [
 export const OPEN = [
   ["review|check|look (?:at|over|through)", "Review for what: mistakes, safety, speed or style? And what should the answer look like?", ["prompting/scope", "prompting/output-format", "prompting/acceptance-criteria"]],
   ["fix|repair|solve|debug", "What happens now, what should happen, and what is the exact error text?", ["quality/root-cause", "quality/reproduction-steps", "prompting/context"]],
+  ["deploy|publish|release|host|install|migrate", "To which place, what may it cost, and how do you go back when it fails?", ["quality/rollback", "cloud/cost-alert", "prompting/constraint"]],
   ["refactor|clean up|rewrite|restructure", "What must stay the same, and what should be easier afterwards?", ["quality/refactoring", "quality/regression-test", "prompting/scope"]],
   ["add|build|create|make|implement|write|generate", "Which parts, for whom, and how will you know that it is done?", ["prompting/acceptance-criteria", "prompting/scope", "prompting/constraint"]],
   ["summari[sz]e|explain|describe|translate", "For whom, how long, and in which form?", ["prompting/output-format", "writing/target-audience", "prompting/constraint"]],
 ];
+
+/** The same for a short prompt without any verb, such as "logo for flower shop", by field or group. */
+export const START = {
+  image: ["What should it show, in which style, and where will it be used?", ["image/style-reference", "image/aspect-ratio", "image/composition"]],
+  sound: ["Where does it play, how long is it, and which mood should it have?", ["prompting/reference", "prompting/constraint", "prompting/context"]],
+  look: ["What is it for, what should a visitor do there, and which page do you like?", ["ui/call-to-action", "prompting/reference", "ui/visual-hierarchy"]],
+  sales: ["What happened, what does the customer want, and what do you offer?", ["prompting/context", "writing/tone-of-voice", "sales/de-escalation"]],
+  "other-jobs": ["Who gets it, how long may it be, and what should they do afterwards?", ["writing/target-audience", "writing/tone-of-voice", "prompting/output-format"]],
+  "": ["What should be there at the end, for whom, and how will you know that it is done?", ["prompting/context", "prompting/constraint", "prompting/acceptance-criteria"]],
+};

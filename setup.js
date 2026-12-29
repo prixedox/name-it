@@ -15,7 +15,7 @@ document.addEventListener("change", (e) => { if (e.target.name === "area") docum
 /** The first screen, and the upper part of Settings (`first` is false there). */
 export function setupPage(state, first = true) {
   const groups = [...new Set(AREAS.map((a) => a.group))];
-  return `<h1 tabindex="-1" class="hero"><s>Make it feel better.</s><span>Add 80 ms of hitstop.</span></h1>
+  return `<h1 tabindex="-1" class="hero"><s>Make it look better.</s><span>Golden hour, low angle, shallow depth of field.</span></h1>
   <p class="lead">AI builds what you can name. Learn the words that people in the field use, and practise putting them into prompts.</p>${first ? tryIt : ""}
   <form id="setup"><fieldset><legend>Do you build software?</legend>
   <label class="pick"><input type="radio" name="track" value="beginner" ${state.track !== "engineer" ? "checked" : ""}><span><strong>I am new to this</strong>You guess from four words, see an example, then type the word from memory.</span></label>

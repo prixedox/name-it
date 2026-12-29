@@ -1590,6 +1590,8 @@ Spawn point|After losing, you always start again next to the blue flag.
 Behavior tree|The shop owner serves a customer if there is one, otherwise cleans, and at eight in the evening closes the door.
 Gravity scale|A balloon in the game gets 0.1 and sinks slowly, a stone gets 3 and drops at once.
 Save point|The knight sits down at a campfire, and from now on the game always continues there.
+Atmospheric perspective|From the tower you see the near roofs in strong red, and the last village is only a pale stripe.
+Background removal|A child cuts a horse out of a magazine and glues it on blue paper.
 Expand and contract|The town builds the new bridge next to the old one, moves the traffic, and only then tears the old one down.
 Distributed lock|An office has one key for the archive. Whoever holds it works inside, and the others wait at the door.
 Cache invalidation|The school changes the timetable, and somebody walks through the building to take down every old printout.

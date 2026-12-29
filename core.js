@@ -212,9 +212,11 @@ export function mentions(text, term) {
 const nearly = (text, term) => { const list = text.split(/[^\p{L}\p{N}-]+/u), n = term.term.replace(/ \([^)]*\)/, "").split(" ").length; return list.some((_, i) => matches(list.slice(i, i + n).join(" "), term)); };
 /** Forms that professionals say instead of the general name. */
 const SPOKEN = new Map([["image/shot-size", /\b(?:close-?up|(?:medium|wide|long|full|establishing) shot)\b/i]]);
+/** "Decompose the move" uses Decomposition. */
+const verbForm = (text, term) => { const n = norm(term.term), root = n.replace(/(?:it|at)?ion$/, ""); return root !== n && root.length > 5 && norm(text).includes(root); };
 export function checkPrompt(text, term) {
   return [
-    { ok: !!SPOKEN.get(term.id)?.test(text) || mentions(text, term) || nearly(text, term), label: `uses "${term.term.replace(/ \(.*\)/, "")}"` },
+    { ok: !!SPOKEN.get(term.id)?.test(text) || mentions(text, term) || nearly(text, term) || verbForm(text, term), label: `uses "${term.term.replace(/ \(.*\)/, "")}"` },
   ];
 }
 
@@ -293,7 +295,7 @@ export function fieldsOf(text, terms, own = []) {
   return list;
 }
 /** How much a word counts when its field is the likely one, one nearly as likely, among the first four, or any other. Tuned on 50 prompts and checked on 50 others: a right word for 78 % of them. As a filter the field gave only 56 %, because a good word often comes from a neighbouring field. */
-const NEARBY = [1, 0.9, 0.6, 0.35], MOST = 4;
+const NEARBY = [1, 0.8, 0.3, 0.1], MOST = 4;
 /** Texts whose right words are known: the worked examples and the situations of the writing steps. */
 export const asCases = (scenes, situations) => {
   const doc = (text, precise, area, good) => ({ term: "", aka: [], also: [], rel: [], plain: text, precise, use: 0, area, good });
@@ -320,9 +322,19 @@ export function suggest(text, terms, field, taken = new Set(), cases = []) {
 /** The line of a heading such as "Professional terms", or -1. */
 const headingAt = (lines) => lines.findLastIndex((l, i) => lines.slice(i + 1).some((x) => /^\s*(?:[-*•|]|\d+[.)]|[^:.?!]{2,40}: \S)/.test(x)) && l.length < 90 && /\b(terms|vocabulary|glossary)\b/i.test(l) && !/^\s*\|?\s*terms?\s*[|\t]/i.test(l));
 /** Dictionary words that an AI listed, in a list, a table or as headings. Only the beginning of a line counts, because many terms are also everyday words. After a heading such as "Professional terms" only the rest counts, so "Scope:" in the prompt itself does not. */
+/** The lines of an AI answer. A table row becomes "- term: meaning", without the header and the row number. */
+const linesOf = (text) => {
+  const rule = (l) => /^[\s|:-]*-{2,}[\s|:-]*$/.test(l ?? "") && l.includes("|"), lines = text.split(/\r?\n/);
+  return lines.flatMap((line, i) => {
+    if (rule(line) || rule(lines[i + 1])) return [];
+    const cells = line.split(line.includes("\t") ? "\t" : "|").map((c) => c.trim()).filter(Boolean); if (cells.length < 2) return [line];
+    if (/^(?:#|\d+\.?)$/.test(cells[0])) cells.shift();
+    return /^[*_`]*(?:terms?|words?|name)[*_`]*$/i.test(cells[0]) || cells.length < 2 ? [] : [`- ${cells[0]}: ${cells[1]}`];
+  });
+};
 export function listed(text, terms) {
   const names = new Map(); for (const t of terms) for (const n of new Set([t.term.replace(/ \([^)]*\)/, ""), ...t.aka].map(norm))) names.set(n, [...(names.get(n) ?? []), t]);
-  const find = (n) => names.get(norm(n)) ?? names.get(norm(n).replace(/s$/, "")), lines = text.split(/\r?\n/);
+  const find = (n) => names.get(norm(n)) ?? names.get(norm(n).replace(/s$/, "")), lines = linesOf(text);
   const from = headingAt(lines);
   const read = (part) => [...new Set(part.flatMap((line) => {
     const row = line.replace(/^[\s>|#*•–-]*(?:\[[ x]\]\s*|\d+[.)]\s*)?[*_`"“‘]*/i, ""), name = row.match(/^(.{2,60}?)[*_`"”’]*\s*(?:[:|(\t→=]|\s[–—-]\s|–|—|$)/)?.[1] ?? "";
@@ -334,13 +346,11 @@ export function listed(text, terms) {
 }
 /** Lines "- Term: meaning" of an AI answer whose term is not in the dictionary. */
 export function unlisted(text, terms) {
-  const lines = text.split(/\r?\n/);
-  return lines.slice(headingAt(lines) + 1).flatMap((line) => {
-    const cells = /^\s*\|.*\|\s*$/.test(line) && !/^[\s|:-]+$/.test(line) ? line.split("|").slice(1, 3).map((c) => c.trim()) : null;
-    if (cells && /^(?:terms?|words?|name)$/i.test(cells[0].replace(/[*_`]/g, ""))) return [];
-    if (cells?.[1]) line = `- ${cells[0]}: ${cells[1]}`;
-    const m = line.match(/^\s*(?:[-*•]|\d+[.)])\s*[*_`"“]*([^:*_`"”]{2,50}?)[*_`"”]*\s*(?::[*_]*|\s[–—-])\s+(.{5,300})$/);
-    return m && m[1].split(/\s+/).length <= 4 && !listed(line, terms).length ? [{ term: m[1].trim(), def: m[2].replace(/[*_`]/g, "").trim() }] : [];
+  const lines = linesOf(text), from = headingAt(lines);
+  return lines.slice(from + 1).flatMap((line) => {
+    // Under a heading such as "Professional terms" the lines need no bullet.
+    const m = line.match(/^\s*([-*•]|\d+[.)])?\s*[*_`"“]*([^:*_`"”]{2,50}?)[*_`"”]*\s*(?::[*_]*|\s[–—-])\s+(.{5,300})$/);
+    return m && (m[1] || from >= 0) && m[2].split(/\s+/).length <= 4 && !listed(line, terms).length ? [{ term: m[2].trim(), def: m[3].replace(/[*_`]/g, "").trim() }] : [];
   }).slice(0, 12);
 }
 /** Counts words from a real prompt, only those the learner has started or waits for: many terms are everyday words too. */
@@ -361,21 +371,25 @@ function thingAt(text, at, length) {
 const GENERAL = /^(?:better|improved?|nicer?|good|great|cool|awesome|amazing|some|a few|several|many|a lot|lots|bit|slightly|short|long)$/;
 const groupId = (id) => slug(AREAS.find((a) => a.id === id)?.group ?? "");
 /** Question and words for one vague word: by the thing it describes, unless the learner chose the field, then by the field, its group, or neutral. */
+/** Groups in which advice from the software fields makes sense, and those fields. */
+const SOFT = new Set(["ai", "games", "web-and-apps", "engineering"]), SOFTWARE = new Set(["quality", "backend", "data", "aiapps", "cloud", "security", "frontend", "agents", "ml", "mobile"]);
 export function advise(v, field, chosen = false) {
   const own = !chosen && v.thing ? v.thing.map((k) => v.by?.[k] ?? v.by?.[groupId(k)]).find(Boolean) : null;
   const [question, ids] = own ?? v.by?.[field] ?? v.by?.[groupId(field)] ?? [v.question, v.ids];
-  return { found: v.found, question, ids };
+  return { found: v.found, question, ids: SOFT.has(groupId(field)) ? ids : ids.filter((id) => !SOFTWARE.has(id.split("/")[0])) };
 }
 /** Terms that are everyday words too: an "epic" is planned work only where people plan, and a "warmer" is an exercise only in a class. */
 const ONLY = new Map([["fitness/personal-best", /\b(?:personal best|run(?:ning)?|race|squat|bench|deadlift|lift(?:ing)?|workout|gym|km|kg|marathon)\b/i], ["office/meeting-minutes", /\bmeetings?\b|\b(?:write|take|the|our) minutes\b/i], ["product/epic", /\b(?:epics|backlog|sprint|jira|user stor(?:y|ies)|stories|tickets?|roadmap)\b/i], ["teaching/warm-up-activity", /\b(?:warm-?up|class|lesson|students?|pupils?|teach\w*)\b/i]]);
 /** "Because of big pictures" and "the menu covers everything" describe a cause or a fault. They need no question about size or scope. */
 const EXACT = /\b(?:big|huge|large) (?:pictures?|images?|photos?|files?|videos?)\b|\b(?:covers?|hides?|breaks?|blocks?|deletes?|loses?|forgets?) (?:everything|the whole|the full)\b/i;
-const LIMIT = /\d|\b(?:so that|must|should|only|at (?:most|least)|until|without|except|instead|because|done when|under|within)\b/i;
+export const LIMIT = /\d|\b(?:so that|must|should|only|at (?:most|least)|until|without|except|instead|because|never|do not|don['’]t|done when|under|within)\b/i;
 /** The open question of a prompt that has no vague word and sets no limit, or null. */
-export function openAsk(text, rows) {
-  if (LIMIT.test(text.replace(/\b\d+ (?:lines|files)\b/g, "")) || text.split(/\s+/).length > 25) return null;
+export function openAsk(text, rows, start = null, field = "") {
+  if (LIMIT.test(text.replace(/\b\d+ (?:lines|files)\b/g, "")) || text.split(/\s+/).length > 25 || /^\s*(?:why|what|how|when|where|which|who|does|do|did|is|are|was)\b/i.test(text)) return null;
   const hits = rows.map(([verb, question, ids]) => ({ at: text.search(new RegExp(`(?<![a-z0-9])(?:${verb})(?![a-z0-9])`, "i")), question, ids })).filter((x) => x.at >= 0).sort((a, b) => a.at - b.at);
-  return hits[0] ?? null;
+  if (hits[0] || !start || text.trim().split(/\s+/).length > 12) return hits[0] ?? null;
+  const [question, ids] = start[field] ?? start[groupId(field)] ?? start[""];
+  return { question, ids };
 }
 /** Look through a real prompt: vague words, dictionary words already used, and the fields it may be about. */
 export function review(text, terms, vagueRows, own = []) {

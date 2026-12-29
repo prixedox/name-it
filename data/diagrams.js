@@ -210,6 +210,29 @@ t 45 135 before
 t 150 135 both
 t 265 135 after
 
+Background removal ?
+a 20 40 110 80 
+- 20 60 54 60
+- 96 60 130 60
+- 20 100 54 100
+- 96 100 130 100
+o 75 80 20
+> 142 80 186 80
+o 245 80 20
+t 75 142 messy photo
+t 245 142 only the subject
+
+Atmospheric perspective ?
+- 20 120 90 60
+- 90 60 140 120
+- 113 88 160 46
+- 160 46 215 120
+- 190 86 240 36
+- 240 36 300 120
+- 20 120 300 120
+t 80 142 near: strong
+t 245 142 far: pale, blue
+
 Save point ?
 - 10 120 310 120
 s 100 84 44 34 save
