@@ -200,7 +200,7 @@ data/optimistic-locking|my colleague overwrote my edits without knowing; sorry, 
 data/isolation-level|read committed or serializable, which one; two bank transfers at once see half done numbers; dirty reads, how strict should the database be
 data/seed-data|fake users so i can try the new app; script that puts first rows into empty tables; every developer should start with the same demo content
 data/star-schema|how to arrange tables for power bi reports; orders in the centre, product, date and shop around; facts and dimensions, looks like a snowflake but simpler
-data/change-data-capture|copy every edit from our shop database to the warehouse live; stream what was altered instead of nightly full export; debezium, listen to the database for new rows
+data/change-data-capture|copy every edit from our shop database to the warehouse live; stream what was altered instead of nightly full export; debezium, listen to the database for new rows; save only the rows which changed since last time
 data/write-ahead-log|postgres wal folder is huge, what is it; how does a database survive when someone pulls the plug; write in the diary first, do it second
 data/point-in-time-recovery|undo a stupid delete from this afternoon in the database; rewind the whole database like a video; last night's backup is too old, need five minutes ago
 data/covering-index|make a select fast without touching the rows; include extra columns so the lookup is enough; index only scan in postgres, how to get it
@@ -315,7 +315,7 @@ people/informed-consent|doctor explains the operation before i sign; tell people
 people/intellectual-property|someone copied my design, is it mine by law; patents, trademarks and copyright all together; does my boss own what i invent at work
 people/statute-of-limitations|can they still sue me after so many years; old unpaid bill from 2010, do i have to pay; crime too old to be punished
 people/span-of-control|how many workers can one manager handle; my boss has too many of us under him; flat company or many levels, team size per lead
-teaching/spaced-repetition|flashcards that come back just before i forget; anki, how does it choose when to show a word; learn vocabulary bit by bit, not all the night before
+teaching/spaced-repetition|flashcards that come back just before i forget; anki, how does it choose when to show a word; learn vocabulary bit by bit, not all the night before; test myself with little cards again and again after some days
 teaching/interleaving|shuffle fractions, areas and percent in homework; train forehand, backhand and serve mixed up; should i study one topic at a time or jump between
 teaching/socratic-questioning|teacher answers me with another question; make the ai tutor not tell me but let me find it; why do you think so, and what if, until they get it
 teaching/mnemonic|rhyme to learn how many days months have; funny word made of first letters for the exam; knuckles trick, easy way to keep a list in my head
@@ -983,7 +983,7 @@ mobile/over-the-air-update|fix bug without waiting for Apple; phone downloads ne
 mobile/forced-update|users with ancient version must upgrade; block the app until they install newest; can't continue until I get newer version
 mobile/app-not-responding|Android says wait or close; app hangs and taps do nothing; ANR in Play Console
 backend/endpoint|which URL do I call to get users; make /orders on the server for my app; address where I send the data
-backend/idempotency|customer was charged two times; safe to retry without doing it again; double click made two orders; message processed twice when the consumer retries; same request sent twice should not do it twice
+backend/idempotency|customer was charged two times; safe to retry without doing it again; double click made two orders; message processed twice when the consumer retries; same request sent twice should not do it twice; running the same import twice should not make duplicates
 backend/background-job|don't make user wait, do it later; big export blocks the website; send mails behind the scenes
 backend/rate-limiting|stop bots hammering my server; max 100 calls per minute; I get 429 too many requests
 backend/cache|remember the answer so it's faster; page shows old data after I changed it; don't ask database every time for same thing; old data shown because it was not refreshed

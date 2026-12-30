@@ -641,7 +641,7 @@ teaching|I want to learn 500 Spanish words before my trip in March. I study alon
 -teaching/classroom-management|You study alone at home. There is no class to keep calm.
 -teaching/peer-assessment|No other learners are here who could judge your work.
 -teaching/wait-time|This is a teacher's pause after a question. You have no teacher here.
-=Make me a plan for 500 Spanish travel words in 10 weeks, 15 minutes a day. Give me 50 new words a week, each as a Spanish and Czech flashcard. Use spaced repetition: repeat after 1, 3, 7 and 21 days. Every day starts with retrieval practice: I say the word before I turn the card. Test me every Sunday on 40 old words. Goal: 32 right.
+=Make me a plan for 500 Spanish travel words in 10 weeks, 15 minutes a day. Give me 50 new words a week, each as a flashcard with Spanish on the front and my language on the back. Use spaced repetition: repeat after 1, 3, 7 and 21 days. Every day starts with retrieval practice: I say the word before I turn the card. Test me every Sunday on 40 old words. Goal: 32 right.
 
 research|Does magnesium help people sleep? Find studies and tell me. The internet says everything and its opposite.
 +research/systematic-review|It sums up all studies found by fixed rules, not three that somebody liked.

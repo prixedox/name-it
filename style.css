@@ -151,6 +151,8 @@ summary { display: grid; grid-template-columns: 210px 1fr 130px; gap: 2px 16px; 
 summary::-webkit-details-marker { display: none; }
 summary .word { color: var(--tone); font-size: 18px; overflow-wrap: anywhere; }
 #results details { margin-bottom: 8px; padding: 0 16px; background: var(--card); border: 0; border-radius: 12px; contain-intrinsic-size: auto 74px; }
+/* An open row is much higher than the estimate, and Back would land beside it. */
+#results details[open] { content-visibility: visible; }
 summary:hover .word { text-decoration: underline; }
 summary small { text-align: right; }
 .entry { padding: 4px 0 14px; }

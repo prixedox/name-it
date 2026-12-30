@@ -150,7 +150,7 @@ function home() {
   const rest = resumable(), left = rest && rest.queue.length - (rest.ok && rest.typed && rest.steps[rest.i] === "reveal" ? 1 : 0), mixed = state.mixed.slice(-3).reverse().map((k) => PAIRS.find((p) => pairKey(p) === k));
   const mastered = active().filter((t) => known(t.id)).length, gained = lookBack(state.log, now).known.filter((id) => !isOff(id) && known(id)).length, soon = active().filter((t) => state.cards[t.id]?.box === 3 && !known(t.id)).length;
   const started = active().filter((t) => state.cards[t.id]).length;
-  const total = mastered ? `${mastered} ${mastered === 1 ? "word" : "words"} known${gained ? `, ${gained} of them new this week` : soon ? `, ${soon} nearly` : ""}` : soon ? `${soon} ${soon === 1 ? "word is" : "words are"} nearly known` : started ? `${started} ${started === 1 ? "word" : "words"} started` : "";
+  const total = mastered ? `${mastered} ${mastered === 1 ? "word" : "words"} known${gained ? (gained === mastered ? ", new this week" : `, ${gained} of them new this week`) : soon ? `, ${soon} nearly` : ""}` : soon ? `${soon} ${soon === 1 ? "word is" : "words are"} nearly known` : started ? `${started} ${started === 1 ? "word" : "words"} started` : "";
   const away = state.log.length > 0 && Math.max(...state.log.map((e) => e.d)) < addDays(startOfDay(now), -4);
   const next = Object.entries(state.cards).filter(([id]) => !isOff(id)).map(([, c]) => c.due).filter((d) => d > now).sort((a, b) => a - b)[0];
   show(`${warnUnsaved()}<div class="cols"><div><section class="today"><h1 tabindex="-1">${rest ? "Go on with your practice" : plan.length ? (away ? "Welcome back" : "Today’s practice") : wait ? "Done for today" : "Nothing left for today"}</h1>${total ? `<p class="total"><strong>${total}</strong></p>` : ""}
@@ -318,7 +318,7 @@ function drawDictionary() {
   // The dictionary is English. Czech letters would only find words that look alike.
   const list = /[ěščřžůťďň]/i.test(q) ? search(q, TERMS, 40, (t) => t.own && base.includes(t)) : q ? search(q, TERMS, 40, (t) => base.includes(t), state.areas) : [...base].sort((a, b) => a.term.localeCompare(b.term, "en", { sensitivity: "base" }));
   if (!q && !dict.az) list.sort((a, b) => b.use - a.use || state.areas.includes(b.area) - state.areas.includes(a.area) || (b.first >= 0) - (a.first >= 0));
-  const row = (t) => `<details data-id="${t.id}" data-tone="${toneOf(t.area)}"><summary><span><span class="word">${esc(t.term)}</span> ${meter(t)}</span><span>${esc(t.def)}</span><small>${esc(areaName(t))}${known(t.id) ? ", known" : state.cards[t.id] ? ", started" : ""}${t.demo ? ", demo" : ""}${t.own ? ", yours" : ""}</small></summary><div class="entry"></div></details>`;
+  const opened = history.state?.open ?? [], row = (t) => `<details data-id="${t.id}" data-tone="${toneOf(t.area)}" ${opened.includes(t.id) ? "open" : ""}><summary><span><span class="word">${esc(t.term)}</span> ${meter(t)}</span><span>${esc(t.def)}</span><small>${esc(areaName(t))}${known(t.id) ? ", known" : state.cards[t.id] ? ", started" : ""}${t.demo ? ", demo" : ""}${t.own ? ", yours" : ""}</small></summary><div class="entry">${opened.includes(t.id) ? entry(t) : ""}</div></details>`;
   const letter = (t) => (/^[a-z]/i.test(t.term) ? t.term[0].toUpperCase() : "#"), letters = [...new Set(list.map(letter))];
   const wide = `<button type="button" class="link" data-filter="all" data-clear>Search the whole dictionary</button>`, best = q && list.length ? search(q, TERMS, 1, null, state.areas)[0] : null, askAi = `Ask the AI: “What is the professional term for this: ${esc(q)}? Give me 3 candidates and how they differ.”`;
   const poor = q && list.length > 0 && unlikely(q, TERMS);
@@ -682,7 +682,7 @@ document.addEventListener("submit", (e) => {
   if (f.id === "type") { const v = f.querySelector("input").value.trim(); if (e.submitter?.name === "dunno" || /^(?:no idea|(?:i )?don['’]?t know|dunno|idk|\?+)$/i.test(v)) return answer(false, ""); if (v) answer(matches(v, session.t) && (spelled(v, session.t) || !TERMS.some((x) => x !== session.t && spelled(v, x))), v, true); }
   if (f.id === "write") { const v = f.querySelector("textarea").value.trim(); if (e.submitter?.name !== "skip" && !v) return; session.draft = e.submitter?.name === "skip" ? "" : v; if (session.draft) { if (!session.drafts.has(session.t.id)) session.before = state.mine[session.t.id]; session.drafts.set(session.t.id, v); state.mine[session.t.id] = v; save(); } session.i++; step(); }
 });
-document.addEventListener("input", (e) => { const mine = e.target.closest("#own"); if (mine) ownDrafts[mine.dataset.id] = Object.fromEntries(new FormData(mine)); if (e.target.id === "p") unsent = e.target.value; if (e.target.id === "r") pasted = e.target.value; if (e.target.id === "q") { dict.q = e.target.value; drawDictionary(); } });
+document.addEventListener("input", (e) => { const mine = e.target.closest("#own"); if (mine) ownDrafts[mine.dataset.id] = Object.fromEntries(new FormData(mine)); if (e.target.id === "p") unsent = e.target.value; if (e.target.id === "r") pasted = e.target.value; if (e.target.id === "q") { dict.q = e.target.value; history.replaceState({ ...history.state, open: undefined }, ""); drawDictionary(); } });
 // A tap on the field that is already guessed confirms it. The browser reports no change then.
 document.addEventListener("click", (e) => { if (e.target.name === "field" && !chosen.field && e.target.checked) drawFit(chosen.field = e.target.value); });
 document.addEventListener("change", async (e) => {
@@ -701,12 +701,15 @@ document.addEventListener("change", async (e) => {
   document.querySelector("#import").focus({ preventScroll: true }); document.querySelector("#msg").scrollIntoView({ block: "center" });
 });
 // Entries fill in when opened, so 900 closed rows stay light.
+/** The opened row of the dictionary. After Back it is drawn at once, otherwise the place on the page is wrong. */
+const entry = (t) => `<p>${esc(t.plain)}</p>${t.diagram ? diagram(t.term, `Diagram: ${t.def}`) : photo(t)}${remember(t)}${correction(t)}${t.trap ? `<p><strong>Watch out:</strong> ${esc(t.trap)}</p>` : ""}${names(t)}<p class="row"><a class="link" href="#/word/${t.id}">${t.demo ? "Try the live demo" : "Open its page"}</a> ${pick(t)}</p>`;
 document.addEventListener("toggle", (e) => {
   if (e.target.parentElement?.id === "fit") chosen.open = e.target.open;
   // After Back the folded results are open again, as they were left.
   if (e.target.matches?.(".others")) history.replaceState({ ...history.state, more: e.target.open ? dict.q.trim() : undefined }, "");
   const d = e.target, t = d.dataset?.id && byId.get(d.dataset.id), box = d.querySelector?.(".entry");
-  if (t && d.open && !box.innerHTML) box.innerHTML = `<p>${esc(t.plain)}</p>${t.diagram ? diagram(t.term, `Diagram: ${t.def}`) : photo(t)}${remember(t)}${correction(t)}${t.trap ? `<p><strong>Watch out:</strong> ${esc(t.trap)}</p>` : ""}${names(t)}<p class="row"><a class="link" href="#/word/${t.id}">${t.demo ? "Try the live demo" : "Open its page"}</a> ${pick(t)}</p>`;
+  if (t && d.open && !box.innerHTML) box.innerHTML = entry(t);
+  if (t && d.closest("#results")) history.replaceState({ ...history.state, open: [...document.querySelectorAll("#results details[data-id][open]")].map((x) => x.dataset.id) }, "");
 }, true);
 // Back and Forward return to the same place on the page. Every address in the history gets a number, a known number means that the learner was here before.
 const places = new Map(); let place = 0, steps = Date.now();
