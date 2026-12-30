@@ -354,6 +354,11 @@ design/dynamic-difficulty-adjustment|When someone dies five times in my ninja ga
 design/output-randomness|My soldier aims from one meter with a 95 percent chance and still misses.|In my farming game, you plant perfect seeds and a dice roll destroys the harvest.
 design/save-scumming|In my casino game, people load the file from before each bet until they win.|My spy game loses all tension because players go back in time after every small mistake.
 design/save-point|When my hero dies in the ice cave, he walks twenty minutes from the village again.|My phone game is played on the bus, and people lose everything when they get off.
+writing/organic-reach|The ads eat half of our budget, and I want to know what happens without them.|I post every day on Instagram, and since spring fewer and fewer people see it.
+writing/influencer-marketing|Our soap is good, but nobody knows it, and the budget is 600 euros.|A blogger asks for 400 euros for one post, and I do not know if it is worth it.
+analysis/reach|The owner asks after the campaign how many people know our new soap now.|My posts are shown often, but I think it is always the same 50 friends.
+analysis/bounce-rate|Our new page got 2,000 visitors from the newsletter, and nearly nobody opened a second page.|My blog has many readers from Google, and each one reads one article and disappears.
+visuals/seamless-texture|My desert is made of one sand picture, and dark lines run through it like a net.|I want wrapping paper with small foxes, and the pattern should go on without end.
 interior/bill-of-quantities|I want offers from three companies for a new fence, and I fear that each one will count something else.|Our office gets drawings of a school and has two weeks to say how much of everything is needed.
 product/subcontractor|The company for the floor works for us on three buildings, and nobody wrote down who orders the material.|A man broke my door. He came from another firm than the one I pay.
 finance/retention-money|Our new bathroom is nearly ready, and I fear that nobody will come back for the last tiles.|A company that builds halls wants a rule for all its suppliers, so that repairs are done in time.

@@ -60,7 +60,7 @@ feel/wall-slide|ninja slips down the side of a building; stick to the bricks and
 feel/ledge-magnetism|game helps me land when i almost missed the edge; platform sucks you in if you are close; forgiving landing for nearly good jumps
 feel/slow-motion|bullet time like in matrix; everything goes slow when the boss dies; make the final kick look epic by slowing it
 feel/camera-punch|screen jerks closer when my hammer hits; quick zoom in on a big hit then back; make the punch feel strong with a short view jolt
-feel/look-ahead-camera|i run into enemies because i see too little in front; hero should sit left of centre when going right; show more of the road ahead of the car
+feel/look-ahead-camera|i run into enemies because i see too little in front; hero should sit left of centre when going right; show more of the road ahead of the car; camera is wrong when the player turns around; camera is jerky when the player turns
 feel/rumble-pattern|gamepad shakes differently for shotgun and pistol; short short long buzz in the hands; make the joypad feel like a heartbeat
 feel/quick-time-event|press x now or you die in a cutscene; mash the button to escape the bear; movie part where i suddenly must hit the right key
 feel/active-frames|moment when the kick can really hit someone; punch hurts too long after the arm is out; how many ticks a sword is dangerous in a fighting game
@@ -126,7 +126,7 @@ ui/infinite-scroll|instagram feed never ends; no page 2 button, it just goes on;
 ui/bulk-action|tick many emails and delete them in one go; change the price of fifty products together; select all and do the same thing
 ui/touch-target|buttons too small for my thumb; i keep pressing the wrong x on ads; how big should a tap spot be
 ui/split-button|send now, or little triangle for send later; paste in word with a tiny arrow for other pastes; one half does it, other half shows more choices
-ui/scrim|grey out everything around the popup; dim the background when the side menu slides in; black see through sheet under a dialog
+ui/scrim|grey out everything around the popup; dim the background when the side menu slides in; black see through sheet under a dialog; text is hard to read on top of a photo
 ui/input-mask|phone number field adds spaces by itself; card number splits into groups of four as i write; box that already has the slashes for birthday
 ui/step-size|slider jumps by 10 and i want 1; volume goes up too much with each press; plus button should add half an hour, not a full one
 look/elevation|card seems lifted off the background; which box is on top, make it look closer; popup looks glued flat to the page
@@ -151,7 +151,7 @@ look/swiss-style|helvetica poster look, very clean and ordered; old minimalist d
 look/vertical-rhythm|gaps above and below things look random; use 8 pixels, 16, 24 all the way down; page feels bumpy when i scroll through the text
 look/optical-alignment|play icon seems off though the math is right; logo looks crooked but the ruler says it is fine; nudge it a bit by feeling so it looks centered
 frontend/optimistic-update|heart turns red right away, even on slow internet; pretend it is saved and fix it if it fails; app feels slow because every tap waits
-frontend/list-virtualization|long chat history makes the page crawl; draw just what i can see and skip the rest; thousands of items kill my react page; table with 10000 rows should scroll smoothly
+frontend/list-virtualization|long chat history makes the page crawl; draw just what i can see and skip the rest; thousands of items kill my react page; table with 10000 rows should scroll smoothly; list renders ten thousand rows at once and is slow
 frontend/deep-link|url that brings you right to that product with size chosen; send friend a link to the exact minute of the video; everyone lands on the home page instead of the right screen
 frontend/container-query|same box looks different in sidebar and in main area; change the look by the space it has, not by phone or pc; media queries only know the window, i need the wrapper
 frontend/event-bubbling|pressing delete also opens the item; why does my click fire twice, on inner and outer; stop the tap from going up to the box around
@@ -248,7 +248,7 @@ writing/parallel-structure|bullet points do not match, one starts with a verb, o
 writing/metaphor|her heart is a stone, what is that called; life is a journey kind of sentence; calling a thing something else to paint a picture
 writing/inverted-pyramid|put the main news in the first sentence; reader stops after two lines, still knows it all; how journalists order an article
 writing/aida|catch the eye, make curious, make want, make buy; old four letter recipe for ads; order of parts in a sales letter
-writing/lead-magnet|free ebook if you sign up for the newsletter; what can i offer so people leave their email; gift pdf to collect addresses of possible clients
+writing/lead-magnet|free ebook if you sign up for the newsletter; what can i offer so people leave their email; gift pdf to collect addresses of possible clients; free thing people get for their email
 writing/microcopy|what to write on the button instead of submit; tiny hints under a form field; friendly words for the empty cart page
 writing/ghostwriting|celebrity book that someone else really wrote; pay a person to write posts under my name; writer whose name is not on the cover
 writing/readability-score|can a 12 year old understand my page, get a grade; flesch test for my letter; tool that says my text is too hard
@@ -293,7 +293,7 @@ sales/price-anchoring|crossed out higher amount next to the new one; put the mos
 sales/batna|other job offer in my pocket before asking for a raise; plan b if the seller says no; when should i walk away from the table
 sales/canned-response|ready made text for where is my parcel mails; stop typing the same email again and again; saved answers in gmail for customers
 sales/de-escalation|angry man at my counter, what do i say; talk softly so the fight does not get worse; get a furious caller back to normal
-sales/service-recovery|cold soup, so the waiter gives a free dessert and says sorry; we sent the wrong shoes, how to win her back; turn an upset guest into a fan after our mistake; answer to a bad review; customer wrote something angry about my shop, what do I reply
+sales/service-recovery|cold soup, so the waiter gives a free dessert and says sorry; we sent the wrong shoes, how to win her back; turn an upset guest into a fan after our mistake; answer to a bad review; customer wrote something angry about my shop, what do I reply; package came broken and the customer wants the money back
 sales/ticket-deflection|fewer emails to helpdesk because the faq is good; people find the answer themselves and do not call; how many calls did our help bot save
 sales/spin-selling|ask the client about his pain before showing the product; what to ask first, second, third in a big b2b sale; let buyer say himself why he needs it
 finance/break-even-point|how many coffees a day until my cafe is not in the red; when am i at zero, no loss no gain; tickets to sell to cover the hall rent
@@ -347,6 +347,11 @@ fitness/negative-split|save energy at first and speed up later in a marathon; la
 fitness/lactate-threshold|fastest pace i can hold for about an hour; point where my muscles turn sour on the bike; how hard can i go before i blow up
 fitness/eccentric-phase|slowly going down in a squat or pull up; walking downhill makes my legs so sore; three seconds down, one second up at the gym
 design/save-point|the game saves where you were; continue from the same place after I die; players lose their progress
+writing/organic-reach|people who find us for free, without ads; more followers without paying; visitors who did not come from an ad
+writing/influencer-marketing|famous person shows our product for money; pay somebody with many followers to talk about us; youtuber recommends our product
+analysis/reach|how many people saw the post; number of different people who saw the ad; how many persons did we get to
+analysis/bounce-rate|when people leave the page without clicking; visitors close my page after a few seconds; how many people go away at once
+visuals/seamless-texture|picture that repeats without visible edges; floor tiles look good next to each other; background image I can repeat; I see lines between the ground pictures
 interior/bill-of-quantities|table with all works and amounts so that builders can fill in the prices; list how many metres and pieces the building needs; compare offers from more builders line by line
 product/subcontractor|company that does part of the work for the main company; builder hired somebody else for the electricity; firm that works for our firm on one project
 finance/retention-money|money we keep back until the defects are repaired; pay the last part a year after the work; hold some percent of the price from the builder
@@ -361,7 +366,7 @@ analysis/average-order-value|how much one customer spends in the shop on average
 sales/abandoned-cart|people put things in the basket and leave without paying; customer filled the cart and went away; remind people who did not finish the order
 data/bulk-insert|save many rows at once; insert a big file into the database fast; saving row by row takes forever
 data/incremental-load|save only the rows which changed since last time; copy only new data every night; do not load the whole table again
-office/absolute-reference|dollar sign in formula so it does not move; formula changes the cell when I pull it down; keep one cell the same in all rows
+office/absolute-reference|dollar sign in formula so it does not move; formula changes the cell when I pull it down; keep one cell the same in all rows; formula breaks when I copy it down
 finance/price-elasticity|how many customers do I lose if I raise the price; do people buy less when it costs more; how strongly demand reacts to price
 finance/gross-domestic-product|value of everything a country makes in one year; number that says if the economy grows; how rich is a country in total
 finance/inflation|everything gets more expensive every year; money buys less than before; why prices in the shop go up
@@ -586,14 +591,14 @@ ml/gradient-descent|walk down the hill to the smallest error; how does training 
 ml/regularization|stop the model from getting too complicated; punish big weights, L1 L2 thing; keep it simple so it doesn't memorize
 ml/target-leakage|suspiciously perfect, it is cheating somewhere; the answer is hidden in the input; it knows something from the future
 ml/gradient-boosting|XGBoost, how does it work; next tree repairs errors of the previous one; team of weak trees in a row
-feel/hitstop|game stops for a blink when I strike; tiny pause at the punch to feel power; hits feel weak, no freeze
+feel/hitstop|game stops for a blink when I strike; tiny pause at the punch to feel power; hits feel weak, no freeze; player hits the enemy and nothing really happens
 feel/screen-shake|camera wobbles when bomb goes off; make the picture shiver after big impact; it makes me dizzy, turn off the shaking
 feel/coyote-time|I jumped at the edge but fell; let me jump slightly too late; cartoon guy still standing in the air; I miss ledges when I jump
 feel/input-buffering|I pressed too early and nothing happened; remember my button until he lands; game eats my jump presses
 feel/easing|movement starts and stops too suddenly; make it slow down smoothly at the end; menu slides in like a machine
 feel/squash-and-stretch|make the ball rubbery like in cartoons; character looks stiff, no elasticity; flat when landing, long when jumping
 feel/knockback|enemy flies backwards when I punch him; hit throws me off the platform; monsters don't move when I hit them
-feel/juice|game feels boring to touch, no pop; add sparks, sounds and bounce to everything; it works but there is no satisfaction
+feel/juice|game feels boring to touch, no pop; add sparks, sounds and bounce to everything; it works but there is no satisfaction; enemy dies and it feels like nothing happened; player kills the enemy and nothing really happens
 feel/animation-cancelling|I can't roll until the swing finishes; interrupt the attack with another move; character ignores me until he ends motion
 feel/hitbox|he didn't touch me and I died; the area that hurts is too big; my bullet goes through his head
 feel/invincibility-frames|short blinking when nothing can hurt me; I die instantly from one touching enemy; protect me a second after damage
@@ -630,14 +635,14 @@ feel/friction|character slides like on soap; he doesn't stop when I release the 
 feel/fixed-timestep|physics behaves differently on every PC; calculate movement 50 times per second always; jump height changes with FPS
 design/core-loop|what does the player do over and over; fight, collect, upgrade, and again; the heart of the game in one circle
 design/telegraphing|let me see the attack is coming; red circle on floor before explosion; I died and couldn't know it; enemy shows what he will do before the attack; enemy shows what he will do before he hits
-design/difficulty-curve|game should get harder little by little; how hard is each level, draw it; first too easy, later too hard
+design/difficulty-curve|game should get harder little by little; how hard is each level, draw it; first too easy, later too hard; too hard at the beginning and people leave the game
 design/progression|I play for hours and nothing improves; give players something new to earn; getting better and opening new stuff
 design/risk-and-reward|dangerous way has better treasure; do I dare to go for more gold; double or nothing feeling
 design/vertical-slice|one level fully polished to show publisher; short demo that looks like the finished game; make five minutes perfect, rest later
 design/greyboxing|build the map from simple cubes first; test the room without any art; ugly level just to try walking
 design/emergent-gameplay|players do crazy things we didn't design; fire plus grass plus wind makes surprise; funny stories happen by themselves in game
 design/onboarding|new people quit after two minutes, confused; teach the controls without long text; first steps for beginners
-design/dominant-strategy|one tactic beats everything; why use anything else, this is best; everyone plays the same way and wins
+design/dominant-strategy|one tactic beats everything; why use anything else, this is best; everyone plays the same way and wins; all players buy the same sword in the shop
 design/game-mechanic|one thing you can do in the game; the jumping and grappling rule itself; how does this part of play work
 design/meta-progression|I died but I keep my upgrades; permanent bonuses between runs; start again a bit stronger, like Hades; player gets stronger with each run but loses items after death
 design/roguelike|game like Binding of Isaac; die and begin from zero, new dungeon; every run is different and death is final
@@ -687,7 +692,7 @@ visuals/ambient-occlusion|objects look like floating, no contact shadow; darker 
 visuals/rim-light|glowing edge around the character; hero is lost in the dark, separate him; thin bright line on hair and shoulders
 visuals/bloom|make the lamps glow; neon with shiny haze around; everything bright is blurry and too glowing
 visuals/field-of-view|slider for wider view, I get sick; I see too little on the sides; camera is too zoomed in first person
-visuals/parallax|background moves slower than foreground; 2D game looks flat when scrolling; layers sliding differently for 3D feeling
+visuals/parallax|background moves slower than foreground; 2D game looks flat when scrolling; layers sliding differently for 3D feeling; background moves when the player walks
 visuals/silhouette|recognize the character just from his shadow; all enemies have the same body shape; black cutout must still be clear
 visuals/value-contrast|turn it to grayscale and everything disappears; light and dark are too similar; text is hard to see, same brightness
 visuals/texel-density|some objects are sharp, others blurry up close; textures have different resolution side by side; how many pixels per meter on models
@@ -826,9 +831,9 @@ story/subplot|side story about her brother; something else should go on besides 
 story/hero-s-journey|farm boy goes on adventure and comes back wiser; same pattern like Star Wars and Lord of Rings; mentor, trials, reward, return home
 story/breaking-the-fourth-wall|Deadpool talks to us; actor winks at the viewers; he knows he is in a movie
 ui/visual-hierarchy|my eyes don't know where to go; important thing is lost among the rest; make main info pop, rest quieter
-ui/call-to-action|visitors read but nobody signs up; big Buy now thing; make people click and order; landing page for my game; landing page for my bakery; page that sells my product; sentence that makes people click buy; the line at the end of a post that tells people what to do; sentence at the end of a letter which says what the parents should do; button text that says what to do; the line where people decide to click the button
+ui/call-to-action|visitors read but nobody signs up; big Buy now thing; make people click and order; landing page for my game; landing page for my bakery; page that sells my product; sentence that makes people click buy; the line at the end of a post that tells people what to do; sentence at the end of a letter which says what the parents should do; button text that says what to do; the line where people decide to click the button; the button that you want people to press
 ui/empty-state|nothing here yet, what to show; fresh account looks broken with no items; friendly picture and hint when list has zero
-ui/skeleton-screen|gray boxes blinking before the text comes; fake outline of page during loading; like Facebook shows gray bars at first
+ui/skeleton-screen|gray boxes blinking before the text comes; fake outline of page during loading; like Facebook shows gray bars at first; show that something is loading
 ui/toast|little popup says Saved and vanishes; short notice at the bottom, no clicking needed; brief info bubble after I send
 ui/modal|popup in the middle, background goes dark; box I must close first; can't click anything behind the window
 ui/accordion|FAQ where questions unfold; click plus sign to see more text; sections that fold open and shut
@@ -848,9 +853,9 @@ ui/carousel|slideshow with arrows left and right; banner images that rotate; fli
 ui/hero-section|huge photo with slogan at the top; first thing visitors see on homepage; big welcome area with title and button; landing page for my game or shop
 ui/card|show products as tiles; little rectangles with photo, name and price; like Pinterest boxes
 ui/navigation-bar|main links like Home, Shop, Contact; visitors can't find other pages; menu strip across the top
-ui/hamburger-menu|three little stripes in the corner; where did the menu go on mobile; tap the lines and links come out
+ui/hamburger-menu|three little stripes in the corner; where did the menu go on mobile; tap the lines and links come out; menu hides behind three lines on the phone
 ui/progress-bar|how many percent is finished; line that fills up while installing; I don't know how long I must wait
-ui/spinner|rotating wheel while I wait; app looks frozen, show it is working; circle going round and round
+ui/spinner|rotating wheel while I wait; app looks frozen, show it is working; circle going round and round; user does not see that something is loading
 ui/toggle-switch|like light switch in phone settings; slide it to turn wifi on; little lever, green means active
 ui/radio-button|pick just one, S or M or L; round dots where selecting one clears other; user can select two answers but shouldn't
 ui/placeholder-text|light example inside input, like name@mail.com; hint vanishes when I start typing; empty input should say what goes there
@@ -879,7 +884,7 @@ ui/alert-banner|tell everyone about maintenance on top of site; yellow bar acros
 ui/list-detail-view|like Outlook, messages left, content right; click item and see it beside the list; two panes so I don't go back and forth
 ui/autosave|I lost my text when browser closed; like Google Docs, no Save needed; keep my draft while I am typing
 look/white-space|let the design breathe; too crowded, I feel claustrophobic; add more air around the text
-look/contrast-ratio|pale letters are hard to see in sun; does my text pass accessibility check; colors of text and background too similar; white text on a photo is hard to read
+look/contrast-ratio|pale letters are hard to see in sun; does my text pass accessibility check; colors of text and background too similar; white text on a photo is hard to read; text is hard to read on the background
 look/line-height|rows of text are glued together; more space between rows in paragraph; I lose the row when reading
 look/type-scale|headings and text sizes are random; which sizes for h1, h2, body; too many different letter sizes, make system
 look/grid|nothing is lined up, make it tidy; 12 column thing designers use; divide the page into equal columns
@@ -904,7 +909,7 @@ look/above-the-fold|first screen, before I move down; people don't scroll, so pu
 look/iconography|my little symbols are from different sets; draw all pictograms in same style; need matching symbols for the menu
 look/visual-weight|page tips over to one side; this photo pulls all the attention; big dark block feels too dominant
 look/mood-board|collage of pictures for inspiration; pin photos and colors to show the vibe; client can't explain style, collect examples
-look/style-guide|rulebook for logo, colors and tone; everyone makes it other way, need standards; how do we write and design in company
+look/style-guide|rulebook for logo, colors and tone; everyone makes it other way, need standards; how do we write and design in company; same look of all our posts, colors and fonts
 look/typography|text looks amateur, make lettering nicer; everything about fonts on my page; how to set the text beautifully
 look/opacity|make the background half see-through; image is too strong, make it more transparent; glass effect at 50 percent
 look/flat-design|no 3D buttons, just plain colored shapes; like Windows 8 tiles, simple; remove shine and shadows from icons
@@ -975,7 +980,7 @@ mobile/pull-to-refresh|tug down at the top for new posts; how do I update the fe
 mobile/offline-first|must work in airplane mode, sync later; no internet in the field, app is useless; save on phone first, send when connected
 mobile/app-lifecycle|video keeps playing after I switch apps; I lose data when user minimizes; what happens when app is paused or killed
 mobile/splash-screen|picture with logo when I open it; white flash before app appears, put brand there; opening screen for a second
-mobile/cold-start|app opens slowly when it was fully closed; first launch after reboot takes ages; second open is quick, first is not; first request to the cloud function is slow; first call after a pause takes seconds
+mobile/cold-start|app opens slowly when it was fully closed; first launch after reboot takes ages; second open is quick, first is not; first request to the cloud function is slow; first call after a pause takes seconds; azure function takes long on the first request
 mobile/in-app-purchase|sell extra coins in my game; Apple takes 30 percent from it; unlock premium with payment on phone
 mobile/app-store-listing|screenshots and description for Google Play; nobody downloads, improve the page in store; what to write about my app there
 mobile/beta-testing|give early version to few friends; TestFlight for volunteers; find bugs with real people before launch
@@ -1018,7 +1023,7 @@ backend/session|I get logged out all the time; stay signed in while I click arou
 backend/jwt|long string starting with eyJ; token with user id inside; login without saving anything on server
 backend/microservice|split the big app into small independent ones; each team deploys own little program; payments separate from the rest
 backend/message-broker|RabbitMQ or Kafka, thing between services; keep events until other system is ready; services should not call each other directly
-backend/cron-job|do backup each night automatically; run script every Monday morning; what means 0 4 * * *
+backend/cron-job|do backup each night automatically; run script every Monday morning; what means 0 4 * * *; script that starts by itself every night
 backend/timeout|request hangs, give up after 10 seconds; it loads and loads, never stops; how long to wait before error
 backend/concurrency|do many things at same time; process files in parallel, not in line; server handles only one user at once
 backend/health-check|is my server alive; /ping that returns ok; restart the app when it stops answering
@@ -1185,7 +1190,7 @@ cloud/container|pack my app with everything inside; works on my machine but not 
 cloud/docker-image|what I get after docker build; frozen package I can start many times; how to make it smaller, it has 2 GB
 cloud/docker-compose|yaml file which launches all my services; start whole local setup at once; web, redis and postgres with one up command
 cloud/kubernetes|the thing with pods and clusters; k8s manages our many services; restart crashed containers over many machines
-cloud/serverless-function|code sleeps and wakes on request; like AWS Lambda, pay per run; I don't want server for one tiny script
+cloud/serverless-function|code sleeps and wakes on request; like AWS Lambda, pay per run; I don't want server for one tiny script; run a script every night without our own server or VM
 cloud/virtual-machine|run Linux inside my Windows; pretend computer in a window; second operating system without second PC; a cheap server for my small app
 cloud/object-storage|bucket for uploads like S3; where to put user videos in cloud; server disk is full of photos
 cloud/cdn|site is slow for people overseas; serve images from nearest city; put Cloudflare before my static files
@@ -1214,7 +1219,7 @@ cloud/container-registry|where to push my docker images; Docker Hub but private 
 cloud/rolling-update|upgrade servers gradually without downtime; swap instances one at a time; no maintenance break during new version
 cloud/on-premises|server in our basement, no cloud; we host everything ourselves; data can't leave our company building
 cloud/multi-tenancy|many client firms in one installation; customer A saw customer B's records; one app shared by all companies, separated
-writing/target-audience|who am I writing this for; make it for young mothers, not everyone; which readers should we aim at; is my leaflet meant for pensioners or students; what kind of person will be looking at this
+writing/target-audience|who am I writing this for; make it for young mothers, not everyone; which readers should we aim at; is my leaflet meant for pensioners or students; what kind of person will be looking at this; who exactly we want to reach
 writing/tone-of-voice|make it sound friendlier, less stiff; text doesn't feel like our brand; should we be funny or serious; email to my boss, polite and nice; our posts sound like a robot, we are a cheerful bakery; how to always speak the same way to customers
 writing/value-proposition|why should anyone choose us; explain our benefit in one sentence; visitors don't understand what we offer; landing page for my game or shop; tell people quickly what they get and why it's worth it; short promise at the top so strangers get why buy here
 writing/hook-writing|catch attention in first seconds; the beginning is dull, nobody continues; start my post with something grabbing; first line so good they can't stop reading; how to begin a video so people don't scroll away
@@ -1237,7 +1242,7 @@ writing/subject-line|nobody opens my mails; what to write in the first row of em
 writing/landing-page|single website screen for my campaign; where should people arrive after clicking the ad; simple page with one button to sign up; one screen on the web only for the spring sale; where the ad sends you, with just one thing to do
 writing/meta-description|grey text below title in Google results; Google shows wrong text about my site; write 155 characters for search result; two lines about my site that show up under the blue link; change the little blurb people see before they visit my web
 writing/keyword|which words do people google; what phrase should my article target; find terms with many searches; what do customers type when they look for a plumber; words I should use so searchers come across my shop
-writing/backlink|get other sites to mention me with link; who links to my page; more websites should point to us; a blog wrote about us and you can click through; how to get the town website to point at mine
+writing/backlink|get other sites to mention me with link; who links to my page; more websites should point to us; a blog wrote about us and you can click through; how to get the town website to point at mine; other pages that link to our page
 writing/content-calendar|what to post on which day; schedule for Instagram and blog; we publish chaotically, make a plan; table with dates and what we put online; plan posts for the whole month ahead
 writing/repurposing|make tweets from my podcast; reuse old article as video; one content, use it on more channels; cut my long talk into ten short clips; I wrote a blog, make a leaflet and posts from it
 writing/press-release|official message for newspapers; we opened new factory, tell the media; text to send to reporters; how to let the local paper know about our event; one page about our news that journalists can print
@@ -1252,15 +1257,15 @@ writing/clich|phrase is worn out, everybody uses it; sounds like every motivatio
 writing/evergreen-content|articles that never get old; topic useful also next year; write something that brings visitors forever; how to tie a tie, people will always read that; write once and it's still read in five years
 writing/topic-sentence|first sentence should tell the point of paragraph; I don't know what this paragraph wants to say; start each paragraph with main thought; one line at the start that says what these lines are about; how to open each part of my essay so it's clear
 writing/click-through-rate|many see my ad, few open it; how many percent click on it; CTR is low, improve it; 1000 people saw the banner and only 5 went to the site; how many of those who see the link really press it
-writing/retargeting|ads follow me after I visited eshop; remind people who left without buying; advertise again to previous visitors; I looked at shoes once and now they are everywhere; show my banner again to people who were in my shop online
+writing/retargeting|ads follow me after I visited eshop; remind people who left without buying; advertise again to previous visitors; I looked at shoes once and now they are everywhere; show my banner again to people who were in my shop online; show the ad again to people who were on our page
 writing/brand-positioning|are we the cheap one or luxury one; how should people think about our company; find our spot on the market; we want to be seen as the fancy cafe, not cheap; what place should we have in people's heads next to others
 writing/drip-campaign|automatic welcome emails one after another; send mail series after registration; follow-up messages by schedule, no manual work; new member gets a mail on day 1, 3 and 7; set up a row of messages that go out on their own
 writing/hedging|too many maybes, sound more sure; author is afraid to say it directly; remove "it seems" and "could be"; "it could perhaps be possible", why not say it straight; writer never says anything for sure
-writing/pay-per-click|Google Ads, how much for one click; I pay only when someone visits; cost for each visitor from advertisement; does Google charge me when people only see my ad; my ad costs 10 crowns every time someone opens it
+writing/pay-per-click|Google Ads, how much for one click; I pay only when someone visits; cost for each visitor from advertisement; does Google charge me when people only see my ad; my ad costs 10 crowns every time someone opens it; we pay so that more people see it
 writing/engagement-rate|many followers but nobody reacts; percentage of fans who interact; how active is my Instagram audience; 2000 follow me and only ten hearts, is that bad; how many of my followers like or write something
 writing/utm-parameter|did visitors come from Facebook or mail; those ?source= things behind URL; mark my links to track campaigns; add something to the link so I know which leaflet worked; long strange ending of a link after the question mark
 writing/sitemap|xml with all urls for Google; Google doesn't find my subpages; map of my web for robots; list of everything on my web so Google can see it all; what file do I give Google so it knows every page
-analysis/pivot-table|Excel, summarize big list by category; drag fields to rows and columns; turn long list into small overview; Excel add up sales by shop and month without formulas; thousands of receipts, show me sum for each seller
+analysis/pivot-table|Excel, summarize big list by category; drag fields to rows and columns; turn long list into small overview; Excel add up sales by shop and month without formulas; thousands of receipts, show me sum for each seller; I need months as columns instead of rows
 analysis/outlier|one crazy number spoils my chart; value that doesn't fit the rest; suspicious extreme, should I remove it; everyone spent 200 but one guy spent 90000; one measurement is way off from all the rest; one value that is much bigger than the others
 analysis/median|half are above, half below; typical wage without rich people distorting; number exactly in the center of the list; line up kids by height and take the one halfway; what does an ordinary person earn if you ignore millionaires
 analysis/correlation|when one goes up, other also does; are these two things connected; more ads, more sales, is there relation; do kids who sleep more get better grades; hot days and ice cream sales move side by side
@@ -1359,7 +1364,7 @@ office/workflow-automation|I do the same clicks every day; when mail arrives, do
 office/approval-workflow|manager must say yes before payment; request goes to boss, then finance; who has to sign off my vacation; my holiday paper goes to the boss, then HR says yes; nothing gets bought until two people say okay
 office/meeting-agenda|what will we talk about tomorrow; list of points before the call; meeting without plan, wasted hour; what do I send people beforehand so they know what we'll discuss; order of things to go through when we sit together on Monday
 office/meeting-minutes|write down what we decided; summary from the call for absent people; notes with decisions after the session; summarize the meeting and send it to everybody; someone has to write what was said at the parents' evening; I wasn't there, where can I read what they agreed
-office/action-item|who does what after the meeting; we talked but nobody did anything; to-do with name and deadline; summarize the meeting and send it to everybody; Peter calls the printer by Friday, write that down; what each of us has to do after we talked; who must do what until when after a meeting
+office/action-item|who does what after the meeting; we talked but nobody did anything; to-do with name and deadline; summarize the meeting and send it to everybody; Peter calls the printer by Friday, write that down; what each of us has to do after we talked; who must do what until when after a meeting; nobody knows who does what after the meeting
 office/checklist|boxes to tick before trip; make sure nothing gets forgotten; list where I cross off finished things; what to pack for camp, tick when it's in the bag; pilot goes through the same points before every flight
 office/knowledge-base|company wiki with how-tos; people ask same questions all the time; where do we write internal guides; one place where new people find how we do things; help pages where customers can look up answers alone
 office/slide-deck|make me PowerPoint for the pitch; pictures and bullets to project at meeting; presentation file for investors; pages to show on the big screen when I talk; make something for the projector for my school talk
@@ -1398,7 +1403,7 @@ sales/customer-onboarding|new client paid but doesn't know how to begin; guide f
 sales/support-ticket|I reported a problem and got number 4521; log every complaint so it is not lost; is my help request still open or closed; they gave me a number for my broken washing machine; where do I see what happened with the problem I wrote about
 sales/first-response-time|people write to us and hear nothing for hours; how fast do we react to a new message; support is slow to even say hello; how long do people wait before somebody writes back; I wrote to the shop at nine and they answered at four
 sales/net-promoter-score|survey asking how likely you'd tell friends; zero to ten question about our company; number showing fans minus haters; "would you tell a friend about us, 0 to 10"; one number that says if people would recommend our shop
-sales/case-study|success story of a client for our website; article how firm X saved money thanks to us; before and after with real client and numbers; write about one customer and how we helped him; show new people how it went for a firm like theirs
+sales/case-study|success story of a client for our website; article how firm X saved money thanks to us; before and after with real client and numbers; write about one customer and how we helped him; show new people how it went for a firm like theirs; story of how a customer used our product, with numbers
 sales/referral|my friend sent me to you; give bonus to clients who bring a buddy; new business by word of mouth; my neighbour told me about you, that's why I'm here; thank people who send their friends to my salon
 sales/prospecting|hunting for new clients from zero; make me list of firms we could approach; we have nobody to sell to, go find some; where do I look for people who might buy from me; go through the phone book and ring firms one by one
 sales/crm|one place for all client history and calls; client info is scattered in excel and mails; app showing who last spoke with this client; program where I see everything about each customer; notes on who called, what he bought and what he wants
@@ -1493,7 +1498,7 @@ teaching/retrieval-practice|close the book and say what you remember; I reread n
 teaching/formative-assessment|quick check if class gets it, no grades; thumbs up or down during the explanation; find out who is lost before it's too late; ask on the way if they get it, not for marks; little slips at the door, what did you understand today
 teaching/summative-assessment|big final exam that counts for the grade; test after whole chapter is finished; how do I grade what they learned this term; big test in June that goes on the report card; find out what they know once everything has been taught
 teaching/misconception|pupils have it wrong in their heads; typical false belief about the topic; everybody thinks this but it isn't true; kids think the sun goes round the earth; he learned it wrong and keeps believing it
-teaching/differentiation|give harder tasks to fast kids, easier to slow; every pupil in class has another level; same topic but three difficulty versions; one kid is done in a minute, another needs the whole hour; how to teach strong and weak pupils in one room
+teaching/differentiation|give harder tasks to fast kids, easier to slow; every pupil in class has another level; same topic but three difficulty versions; one kid is done in a minute, another needs the whole hour; how to teach strong and weak pupils in one room; what makes us different from the others
 teaching/cognitive-load|my brain is full, too much information; slide is too full and pupils can't follow; explain it in smaller pieces, head can't take it; too many new things at once and the child switches off; how much can a kid take in before it's too much
 teaching/bloom-s-taxonomy|pyramid of thinking skills from easy to hard; verbs like remember, apply, analyze, evaluate; my questions only test memory, want higher level; triangle with remembering at the bottom and creating at the top; how to ask kids harder questions than "what year was it"
 teaching/flashcard|small paper with word one side, translation other; make me Anki deck for vocabulary; flip it over to see if I was right; little papers for learning English words, turn them round; word in front, meaning on the back

@@ -30,6 +30,7 @@ export const TASKS = [
   t("sql|database", "data"),
   t("excel|spreadsheets?|powerpoint|(?:the|my|our|a) (?:presentation|slides)", "office"),
   t("soup|sauce|stew|curry|dough|my (?:cake|bread)|cook (?:a|the|some)", "cooking"),
+  [...t("(?:plan|cook|make|need|idea for)\\b[^.!?\\n]{0,20}\\b(?:dinner|lunch|breakfast|meal)s?(?! (?:\\w+ )?(?:apps?|pages?|(?:web)?sites?|table|party|invitation|meeting|planner))", "cooking"), 4],
   t("draw (?:a|an|me|the)", "image"),
   t("log in|sign in|signed in|passwords", "security"),
   t("arduino|raspberry|3d print(?:er|ed|ing)?", "making"),

@@ -1392,6 +1392,11 @@ Spawn point|They appear in the wrong place.|Check that the place is free first. 
 Behavior tree|Make the enemies smarter.|Start with three branches. A tree with fifty is as hard to understand as the code it replaced.
 Gravity scale|The jump feels floaty, fix it.|Change it only while the character falls. A higher value all the time also makes the jump lower.
 Save point|Do not make players start again.|Never save in the middle of a fall or a fight. The player would load a lost position again and again.
+Organic reach|Get more people without money.|It is not free. It costs time, and the platform can change the rules overnight.
+Influencer marketing|Find somebody famous for our product.|Paid posts must be marked as advertising. And many followers can be bought, so ask for the comments too.
+Reach|Did many people see it?|Impressions count every view, also the fifth one of the same person. Do not mix the two.
+Bounce rate|People do not stay on the page.|For a page with opening hours, a high number is fine: people found the answer and left.
+Seamless texture|Make a texture for the floor.|Edges that fit are not enough. One white stone in the grass shows the repetition again.
 Bill of quantities|How much will the building cost?|An amount that is missing here comes back later as extra work with an extra price.
 Subcontractor|Tell the other company to hurry.|Your contract is with the main company. Send complaints there, not to the people on the site.
 Retention money|Pay them when it is really finished.|Agree on it before the work starts. Holding money back without a contract is simply a late payment.

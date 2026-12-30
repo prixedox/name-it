@@ -691,6 +691,11 @@ Spawn point|The arrival gate where all passengers come out.|To spawn is what fis
 Behavior tree|In Halo, small enemies shoot, take cover, and run away in panic when their leader dies.|Drawn on paper, the decisions spread out like the branches of a tree, from one trunk to many small actions.
 Gravity scale|In Super Mario, Mario goes up slowly and drops down fast, because his pull downwards is stronger on the way back.|A kitchen scale shows a bigger number for heavier things. Here you turn the number up, and the body falls as if it were heavier.
 Save point|In Resident Evil you save at a typewriter in a quiet room.|Like a bookmark: close the book, and next time open it at the same page.
+Organic reach|A photo of a cat in the shop is shared by 40 customers. 3,000 people see it, and it cost nothing.|Organic like a plant: it grows by itself, slowly, if the ground is good.
+Influencer marketing|A runner with 8,000 fans wears your socks in a video. The next day, 60 pairs are sold.|Her word has influence, so it flows into the heads of her fans.
+Reach|A poster at the station is passed by 800 people a day. 300 of them come every day, so in a week it is far less than 5,600.|How far does your arm reach? Count the people it touches, each one once.
+Bounce rate|Of 100 people who open the recipe, 60 close it at once. The number is 60 %.|A ball touches the floor once and is gone again. So does the visitor.
+Seamless texture|A brick wall 50 metres long uses one small picture. Left fits to right and top fits to bottom, so nobody sees where it starts again.|A good seam in a dress cannot be seen. Here the edges of the picture are the seam.
 Bill of quantities|"Plaster, 140 m2. Doors, 6 pieces. Cable, 220 m." Each builder writes a price next to the same lines.|A bill in a restaurant lists each dish and how many. This one lists walls, doors and metres.
 Subcontractor|You order a kitchen from one shop. The shop pays a plumber to connect the water. You never sign anything with the plumber.|"Sub" means under: a contract under the main contract.
 Retention money|A roof costs 20,000 euros. The family pays 19,000 now and 1,000 after the first winter, when no water came in.|You retain, so you hold back, the last slice of the cake until the kitchen is clean.

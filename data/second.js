@@ -1590,6 +1590,11 @@ Spawn point|After losing, you always start again next to the blue flag.
 Behavior tree|The shop owner serves a customer if there is one, otherwise cleans, and at eight in the evening closes the door.
 Gravity scale|A balloon in the game gets 0.1 and sinks slowly, a stone gets 3 and drops at once.
 Save point|The knight sits down at a campfire, and from now on the game always continues there.
+Organic reach|The shop stops its ads for a month. The visitors who still come, from search and from friends, are this part.
+Influencer marketing|A small bakery sends cakes to three food bloggers in the town and not to a film star.
+Reach|One post was seen by 2,000 people, another was shown 6,000 times to the same 500. The first one got further.
+Bounce rate|An ad promises free shoes, and the page sells socks. Nearly everybody leaves in two seconds.
+Seamless texture|A web page has paper in the background. The file is 200 pixels wide and fills every screen without a line.
 Bill of quantities|One offer was 4,000 euros cheaper. The table showed why: 30 m2 of tiles were missing in it.
 Subcontractor|An agency sells a web page and lets another studio draw the pictures. If they are late, the agency has to explain it.
 Retention money|A painter comes back for one ugly wall within two days, because 400 euros still wait for the work.

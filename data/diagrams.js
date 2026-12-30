@@ -580,6 +580,48 @@ s 30 104 120 34 cable
 b 156 104 130 34 220 m
 t 160 162 the same lines for every builder
 
+Seamless texture ?
+s 20 30 60 60 a
+s 80 30 60 60 a
+s 20 90 60 60 a
+s 80 90 60 60 a
+t 80 166 no line between them
+> 152 90 186 90
+b 196 50 104 80 one wall
+
+Bounce rate ?
+s 20 50 90 50 100 visits
+> 114 66 186 44
+> 114 84 186 112
+b 190 26 110 36 22 stay
+s 190 94 110 36 78 leave
+t 160 160 left without a click
+
+Reach ?
+o 40 60 16
+o 90 60 16
+o 140 60 16
+t 90 100 3 people
+> 166 60 206 60
+b 210 36 96 48 7 views
+t 160 150 each person counts once
+
+Influencer marketing ?
+s 16 56 80 44 tea
+> 100 78 126 78
+b 130 50 80 56 her post
+> 214 78 240 78
+s 244 50 64 56 fans
+t 160 146 her fans trust her
+
+Organic reach ?
+s 30 36 110 40 ads
+b 180 36 110 40 no ads
+> 85 82 85 108
+> 235 82 235 108
+t 85 126 stops with the money
+t 235 126 grows slowly
+
 Save point ?
 - 10 120 310 120
 s 100 84 44 34 save

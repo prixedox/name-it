@@ -4,7 +4,7 @@ import { OPEN, START, CHECK, VAGUE } from "./data/vague.js";
 import { PAIRS, pairsOf } from "./data/pairs.js";
 import { near } from "./data/near.js";
 import { SETS } from "./data/groups.js";
-import { CRAFT, fieldsOf, problemOf, checkOf, weak as unlikely, LIMIT, norm, openAsk, writingTask, sessionSeconds, writesFor, countToday, logAnswer, addDays, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, listed, unlisted, longer, countUsed, reindex, merge, rewrite, matches, newPerDay, spelled, startOfDay, sameDay, picture, review, search, stepsFor, suggest, unsorted, advise, asCases, words as wordsOf } from "./core.js";
+import { CRAFT, fieldsOf, described, problemOf, checkOf, weak as unlikely, LIMIT, norm, openAsk, writingTask, sessionSeconds, writesFor, countToday, logAnswer, addDays, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, listed, unlisted, longer, countUsed, reindex, merge, rewrite, matches, newPerDay, spelled, startOfDay, sameDay, picture, review, search, stepsFor, suggest, unsorted, advise, asCases, words as wordsOf } from "./core.js";
 import { MINUTES } from "./data/areas.js";
 import { setupPage } from "./setup.js";
 import { mount } from "./demos.js";
@@ -164,7 +164,7 @@ function home() {
   ${realUse(now)}
   ${weekView()}
   <h2>Your areas</h2><ul class="areas">${state.areas.map((id) => { const all = active().filter((t) => t.area === id), k = all.filter((t) => known(t.id)).length, s = all.filter((t) => state.cards[t.id]).length, m = all.filter((t) => state.cards[t.id]?.box === 3 && !known(t.id)).length; return `<li><a href="#/words/${id}" data-tone="${toneOf(id)}"><span>${esc(area(id).name)}</span><span class="count">${s} of ${all.length} started${m ? `, ${m} nearly known` : ""}, ${k} known</span><span class="bar" aria-hidden="true"><i style="width:${(s / all.length) * 100}%"></i><b style="width:${(k / all.length) * 100}%"></b></span></a></li>`; }).join("")}</ul>
-  <h2>More to do</h2><ul class="guides cards">
+  ${rest ? "" : askFeedback()}<h2>More to do</h2><ul class="guides cards">
     <li><a href="#/fix"><strong>Fix the prompt</strong><span>Five vague prompts. Choose the words that make each one precise, then see the better version.</span></a></li>
     <li><a href="#/pairs"><strong>Tell them apart</strong><span>${mixed.length ? `You mixed up ${mixed.map((p) => `${esc(p.a.term)} and ${esc(p.b.term)}`).join(", ")}. The next round includes ${state.mixed.length === 1 ? "this pair" : "the pairs you mixed up"}.` : "Hitstop or slow motion? Ten short cases, two to four similar words each."}</span></a></li>
     <li><a href="#/words/all/0d"><strong>Browse the demos</strong><span>Move a slider and see what a word changes. ${DEMO_WORDS.length} words have one.</span></a></li></ul>
@@ -285,12 +285,12 @@ function advance() {
 }
 function finish() {
   if (!session.total) { session = null; return home(); }
-  const s = session, here = (id) => byId.has(id); session = null; s.missed = s.missed.filter(here); toGrade = [...s.drafts].filter(([id]) => here(id));
+  const s = session, here = (id) => byId.has(id); session = null; s.missed = s.missed.filter(here); if (s.drafts.size) { toGrade = [...s.drafts]; copied = false; written = startOfDay(Date.now()); }
   const met = [...s.boxes.values()].filter((c) => !c).length, back = s.boxes.size - met, knew = [...s.boxes].filter(([id, card]) => !card && here(id) && known(id)).length;
   const now = [...s.boxes].filter(([id, card]) => card && card.box < 4 && !(card.box === 3 && card.n === 1) && here(id) && !isOff(id) && known(id)).map(([id]) => id), sum = active().filter((t) => known(t.id)).length;
   const close = now.length || s.drill ? null : [...s.boxes.keys()].filter((id) => here(id) && !isOff(id) && !known(id) && state.cards[id]?.box === 3)[0];
   const best = byId.get([...s.boxes.keys()].filter((id) => here(id) && !isOff(id)).sort((a, b) => (state.cards[a]?.n ?? 0) - (state.cards[b]?.n ?? 0) || s.missed.includes(a) - s.missed.includes(b))[0]);
-  show(`${warnUnsaved()}<section class="today finished">${s.right * 2 >= s.total || (!s.drill && s.recalled * 2 >= back) ? `<span class="confetti" aria-hidden="true">${"<i></i>".repeat(18)}</span>` : ""}<h1 tabindex="-1">Practice finished</h1><p class="lead">${s.drill ? `${s.right} of ${s.total} recalled on the first try.` : [back && `${s.recalled} of ${back} ${back === 1 ? "repeat" : "repeats"} recalled`, met && `${met} new ${met === 1 ? "word" : "words"} met${knew ? `, ${knew} of them you already knew` : ""}`].filter(Boolean).join(", ") + "."}</p>${now.length ? `<p><strong>Now known: ${now.map((id) => esc(byId.get(id).term)).join(", ")}.</strong> ${sum} in total.</p>` : close ? `<p><strong>Nearly known: ${esc(byId.get(close).term)}.</strong> One more right answer on ${new Date(state.cards[close].due).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}.</p>` : ""}${sevenDays(Date.now())}</section>${best ? `<section class="daily use-now" data-tone="${toneOf(best.area)}"><div><p class="where">Use one today</p><h2>${esc(best.term)}</h2><p>${esc(best.def)}</p></div>${correction(best)}</section>` : ""}<p class="row"><a class="btn" href="#/improve">Try it in my own prompt</a><a class="btn quiet" href="#/">Back to today</a></p>${s.missed.length ? `<h2>${s.drill ? "Still hard" : "These come back tomorrow"}</h2><p class="wordlist">${s.missed.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}${s.drafts.size ? `<h2>Get feedback on your prompts</h2><p>You wrote ${s.drafts.size === 1 ? "one prompt" : `${s.drafts.size} prompts`}. An AI can tell you if you used the words correctly.</p>${feedback("Copy for the AI")}` : ""}`);
+  show(`${warnUnsaved()}<section class="today finished">${s.right * 2 >= s.total || (!s.drill && s.recalled * 2 >= back) ? `<span class="confetti" aria-hidden="true">${"<i></i>".repeat(18)}</span>` : ""}<h1 tabindex="-1">Practice finished</h1><p class="lead">${s.drill ? `${s.right} of ${s.total} recalled on the first try.` : [back && `${s.recalled} of ${back} ${back === 1 ? "repeat" : "repeats"} recalled`, met && `${met} new ${met === 1 ? "word" : "words"} met${knew ? `, ${knew} of them you already knew` : ""}`].filter(Boolean).join(", ") + "."}</p>${now.length ? `<p><strong>Now known: ${now.map((id) => esc(byId.get(id).term)).join(", ")}.</strong> ${sum} in total.</p>` : close ? `<p><strong>Nearly known: ${esc(byId.get(close).term)}.</strong> One more right answer on ${new Date(state.cards[close].due).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}.</p>` : ""}${sevenDays(Date.now())}</section>${best ? `<section class="daily use-now" data-tone="${toneOf(best.area)}"><div><p class="where">Use one today</p><h2>${esc(best.term)}</h2><p>${esc(best.def)}</p></div>${correction(best)}</section>` : ""}<p class="row"><a class="btn" href="#/improve">Try it in my own prompt</a><a class="btn quiet" href="#/">Back to today</a></p>${s.missed.length ? `<h2>${s.drill ? "Still hard" : "These come back tomorrow"}</h2><p class="wordlist">${s.missed.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}${askFeedback()}`);
 }
 
 const GROUPS = [...new Set(AREAS.map((a) => a.group))].map((name) => ({ id: slug(name), name, areas: AREAS.filter((a) => a.group === name) }));
@@ -359,8 +359,11 @@ const realUse = (now) => {
   if (!month.length && learned.length < 5) return "";
   return `<section class="weak"><h2>In your real prompts</h2>${month.length ? `<p>You used ${month.length} of your words in the last 30 days.</p><p class="wordlist">${some(month)}</p>` : `<p>Put one word into a prompt you send today${idle.length ? `, for example ${wordLink(byId.get(idle[Math.floor(now / 864e5) % idle.length]))}` : ""}. Check it here, and the word is counted.</p>`}${month.length && idle.length ? `<h3>Known, but never used</h3><p class="wordlist">${some(idle.slice(0, 10))}</p>` : ""}<p><a class="btn quiet" href="#/improve">Check a prompt I want to send</a></p></section>`;
 };
-let draft = "", unsent = null, reply = "", pasted = null, toGrade = [], chosen = { field: null, ids: [] };
+let draft = "", unsent = null, reply = "", pasted = null, toGrade = [], copied = false, chosen = { field: null, ids: [] };
 const feedback = (label) => `<p><button class="btn quiet" type="button" data-act="grade">${label}</button></p><div id="done" role="status"></div>`;
+const verdicts = (list) => `<div id="judged"><p><strong>What did the AI say?</strong> Used correctly:</p><ul>${list.map(([id]) => `<li><strong>${esc(byId.get(id).term)}</strong> ${["yes", "partly", "no"].map((x) => `<button class="tag" type="button" data-judge="${id}" data-said="${x}">${x[0].toUpperCase()}${x.slice(1)}</button>`).join(" ")}</li>`).join("")}</ul></div>`;
+/** The prompts of the last practice wait for a verdict, on its end screen and then on Today. */
+const askFeedback = () => { toGrade = toGrade.filter(([id]) => byId.has(id) && !isOff(id)); return toGrade.length ? `<h2>Get feedback on your prompts</h2><p>You wrote ${toGrade.length === 1 ? "one prompt" : `${toGrade.length} prompts`}. An AI can tell you if you used the words correctly.</p>${feedback("Copy for the AI")}${copied ? verdicts(toGrade) : ""}` : ""; };
 /** Ready answers teach more after an own attempt, so the AI must judge first and show its version last. */
 const gradeRequest = (list) => `I am learning professional terms. Check how I used ${list.length === 1 ? "this one" : "these"} in my own ${list.length === 1 ? "prompt" : "prompts"}. Judge the prompts, do not carry them out.\n\n${list.map(([id, text], i) => { const t = byId.get(id); return `${i + 1}. ${t.term}: ${t.def}\n<my_prompt>\n${text}\n</my_prompt>`; }).join("\n\n")}\n\nFor each prompt, in simple English and at most 5 short lines:\n- Did I use the term correctly? Yes, partly or no, and why. Be strict. Do not praise me to be polite.\n- What would you still have to guess before you could do the work?\n- One question that helps me improve it myself.\nThen wait for my new version. Show me your own version only after that.`;
 async function copyFor(text, ok) {
@@ -385,9 +388,9 @@ const helpers = (() => { let p; return () => (p ??= Promise.all([addPhrases().th
 })), Promise.all([import("./data/scenes.js"), import("./data/situations.js")]).then(([a, b]) => { cases = asCases(a.SCENES, b.SITUATIONS); })]).catch(() => { p = null; })); })();
 /** The advice for the vague words depends on the field. */
 function drawVague(found, field, taken = new Set()) {
-  const problem = problemOf(draft, OPEN, field), offered = new Set(taken), rows = [...[...(problem ? [{ ...problem, found: [] }] : []), ...found.map((v) => advise(v, field, !!chosen.field))].reduce((m, v) => m.set(v.question, { ...v, found: [...new Set([...(m.get(v.question)?.found ?? []), ...v.found])] }), new Map()).values()].map((v) => ({ ...v, ids: v.ids.filter((id) => !offered.has(id) && offered.add(id)) })), box = document.querySelector("#vague"); if (!box) return;
+  const problem = problemOf(draft, OPEN, field), offered = new Set(taken), named = problem || !found.length ? [] : described(draft, TERMS, found.flatMap((v) => v.found), [field, ...state.areas], offered), rows = [...[...(problem ? [{ ...problem, found: [] }] : named.length ? [{ question: named.length > 1 ? "One of these may be the word for it." : "This may be the word for it.", ids: named, found: [], named: true }] : []), ...found.map((v) => advise(v, field, !!chosen.field))].reduce((m, v) => m.set(v.question, { ...v, found: [...new Set([...(m.get(v.question)?.found ?? []), ...v.found])] }), new Map()).values()].map((v) => ({ ...v, ids: v.ids.filter((id) => !offered.has(id) && offered.add(id)) })), box = document.querySelector("#vague"); if (!box) return;
   // Rows that the person opened or closed stay so when another field or Back draws them again.
-  box.innerHTML = rows.map((v, i) => `<details class="vague-item" data-row="${esc(v.found.join())}" ${chosen.rows?.[v.found.join()] ?? !i ? "open" : ""}><summary><span>${v.found.length ? v.found.map((w) => `<s>${esc(w)}</s>`).join(" ") : "<strong>The problem itself</strong>"}</span><span>${esc(v.question)}</span></summary>${v.ids.length ? `<ul class="choices">${v.ids.map(choice).join("")}</ul>` : `<p class="note">Answer this question in your prompt.</p>`}</details>`).join("");
+  box.innerHTML = rows.map((v, i) => `<details class="vague-item" data-row="${esc(v.found.join())}" ${chosen.rows?.[v.found.join()] ?? (!i || (i === 1 && rows[0].named)) ? "open" : ""}><summary><span>${v.found.length ? v.found.map((w) => `<s>${esc(w)}</s>`).join(" ") : `<strong>${v.named ? "What you describe" : "The problem itself"}</strong>`}</span><span>${esc(v.question)}</span></summary>${v.ids.length ? `<ul class="choices">${v.ids.map(choice).join("")}</ul>` : `<p class="note">Answer this question in your prompt.</p>`}</details>`).join("");
 }
 let vagueNow = [];
 /** `field` is one chosen area, or all of them, ranked, while it is only a guess. */
@@ -580,20 +583,32 @@ function pause() {
 const halfway = () => ({ ...session, text: document.querySelector("#w")?.value ?? session.text ?? "", day: startOfDay(Date.now()) });
 const resumable = () => (paused?.queue.length && sameDay(paused.day, startOfDay(Date.now())) ? paused : null);
 /** A phone unloads this page while the learner is in the AI app. So the open practice and the open prompt are stored whenever the page is left, for the same day and only in this browser. */
-const OPEN_WORK = { practice: "name-it.practice", prompt: "name-it.prompt" }, MAPS = ["boxes", "drafts", "fails", "dues"], kept = new Set();
+const OPEN_WORK = { practice: "name-it.practice", prompt: "name-it.prompt", feedback: "name-it.feedback" }, MAPS = ["boxes", "drafts", "fails", "dues"], kept = new Set();
 function keep() {
   const s = session && !session.drill ? halfway() : resumable(), work = {
     practice: s && { ...s, t: { id: s.t.id }, again: [...s.again], ...Object.fromEntries(MAPS.map((k) => [k, [...s[k]]])) },
-    prompt: draft || unsent || pasted ? { day: startOfDay(Date.now()), draft, unsent, reply, pasted, chosen } : null };
+    prompt: draft || unsent || pasted ? { day: startOfDay(Date.now()), draft, unsent, reply, pasted, chosen } : null,
+    feedback: toGrade.length ? { day: written, toGrade, copied } : null };
   // Another tab may have stored its own work: only remove what belongs to this one.
   for (const [k, name] of Object.entries(OPEN_WORK)) try { if (work[k]) { localStorage.setItem(name, JSON.stringify(work[k])); kept.add(k); } else if (kept.delete(k)) localStorage.removeItem(name); } catch { /* it lasts until the tab closes */ }
 }
+const DAYS = { feedback: 3 }; // An evening learner reads the verdict of the AI the next day.
+const stored = (k) => { try { const x = JSON.parse(localStorage.getItem(OPEN_WORK[k])); if (x) kept.add(k); return x && x.day >= addDays(startOfDay(Date.now()), -(DAYS[k] ?? 0)) ? x : null; } catch { return null; } };
+function reopenPractice() {
+  const p = stored("practice"); paused = null;
+  try { if (byId.has(p?.t?.id) && p.queue.length && p.steps.length && p.cue) paused = { ...p, waited: false, again: new Set(p.again), ...Object.fromEntries(MAPS.map((k) => [k, new Map(p[k].map(([id, v]) => [id, v ?? undefined]))])) }; } catch { /* stored by another version: start again */ }
+}
+let written = 0;
+function reopenFeedback() {
+  const f = stored("feedback"); toGrade = []; copied = false;
+  if (Array.isArray(f?.toGrade) && f.toGrade.every((x) => Array.isArray(x) && typeof x[1] === "string")) { ({ toGrade, copied } = f); written = f.day; }
+}
 function reopen() {
-  const read = (k) => { try { const x = JSON.parse(localStorage.getItem(OPEN_WORK[k])); if (x) kept.add(k); return x && sameDay(x.day, startOfDay(Date.now())) ? x : null; } catch { return null; } };
-  const p = read("practice"), w = read("prompt");
-  try { if (byId.has(p?.t?.id) && p.queue.length && p.steps.length && p.cue) paused = { ...p, again: new Set(p.again), ...Object.fromEntries(MAPS.map((k) => [k, new Map(p[k].map(([id, v]) => [id, v ?? undefined]))])) }; } catch { /* stored by another version: start again */ }
+  reopenPractice(); reopenFeedback(); const w = stored("prompt");
   if (typeof w?.draft === "string" && Array.isArray(w.chosen?.ids)) ({ draft, unsent, reply, pasted, chosen } = w);
 }
+// Another tab went on with the practice or finished it: do not offer the old state here.
+addEventListener("storage", (e) => { const verdict = e.key === OPEN_WORK.feedback; if ((!verdict && e.key !== OPEN_WORK.practice) || session) return; const had = !!paused; if (!e.newValue) kept.delete(verdict ? "feedback" : "practice"); if (verdict) reopenFeedback(); else reopenPractice(); if ((verdict || had || paused) && ["", "#/"].includes(location.hash) && app.querySelector(".today:not(.finished)")) home(); });
 addEventListener("pagehide", keep);
 document.addEventListener("visibilitychange", () => { if (document.hidden) keep(); });
 function route() {
@@ -640,7 +655,7 @@ document.addEventListener("click", async (e) => {
   else if (b.dataset.act === "ask-ai") await copyFor(aiRequest(), "Copied. Paste it into Claude or another AI.");
   else if (b.dataset.act === "grade") {
     const list = session ? [[session.t.id, session.draft]] : toGrade; await copyFor(gradeRequest(list), "Copied. Paste it into Claude or another AI.");
-    if (!document.querySelector("#judged")) document.querySelector("#done").insertAdjacentHTML("afterend", `<div id="judged"><p><strong>What did the AI say?</strong> Used correctly:</p><ul>${list.map(([id]) => `<li><strong>${esc(byId.get(id).term)}</strong> ${["yes", "partly", "no"].map((x) => `<button class="tag" type="button" data-judge="${id}" data-said="${x}">${x[0].toUpperCase()}${x.slice(1)}</button>`).join(" ")}</li>`).join("")}</ul></div>`);
+    if (!document.querySelector("#judged")) document.querySelector("#done").insertAdjacentHTML("afterend", verdicts(list)); if (list === toGrade) copied = true;
   }
   else if (b.dataset.act === "guide") document.querySelector("#done").textContent = learn([...new Set(PLAYBOOKS.find((x) => x.id === b.dataset.id).steps.flatMap((step) => step[4]))]);
   else if (b.dataset.act === "learn") { const got = b.closest("#found"), ids = got ? [...got.querySelectorAll("[name=got]:checked")].map((x) => x.value) : ticked(); (b.parentElement.querySelector("[role=status]") ?? document.querySelector("#done")).textContent = ids.length ? learn(ids) : "Tick at least one word first."; }
@@ -661,19 +676,19 @@ document.addEventListener("click", async (e) => {
     if (session) { session.ok = session.typed = true; advance(); } else wordView(id);
   }
   else if (b.dataset.judge) {
-    const id = b.dataset.judge, good = b.dataset.said === "yes"; if (!good && state.cards[id]) { state.cards[id] = rewrite(state.cards[id], Date.now()); save(); }
+    const id = b.dataset.judge, good = b.dataset.said === "yes"; if (session) session.drafts.delete(id); else { toGrade = toGrade.filter(([x]) => x !== id); if (!toGrade.length) document.querySelector("[data-act=grade]")?.parentElement.remove(); } if (!good && state.cards[id]) { state.cards[id] = rewrite(state.cards[id], Date.now()); save(); }
     b.closest("li").innerHTML = `<strong>${esc(byId.get(id).term)}</strong> ${good ? "Good. It keeps its place." : !state.cards[id] ? "Look at it again." : `It comes back on ${new Date(state.cards[id].due).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}${state.cards[id].box === 2 ? ", and you write with it again" : ""}.`}`;
   }
   else if (b.dataset.act === "install") { const i = installer; installer = null; await i.prompt(); await i.userChoice; if (location.hash === "#/settings") settings(); }
   else if (b.dataset.act === "again" && session?.draft) { const text = session.draft; session.i = session.steps.indexOf("write"); step(); const w = document.querySelector("#w"); if (w) { w.value = text; w.focus(); } }
   else if (b.dataset.act === "next") advance();
-  else if (b.dataset.act === "resume") { session = resumable(); paused = null; if (!session) return home(); const { id } = session.t; if (!byId.has(id) || isOff(id) || (!session.retry && !session.drill && session.ok === null && session.dues.get(id) !== state.cards[id]?.due)) return begin(); session.t = byId.get(session.t.id); step(); }
+  else if (b.dataset.act === "resume") { if (resumable()?.draft && !situations) { await Promise.race([loadSituations(), new Promise((done) => setTimeout(done, 3000))]); if (session || !b.isConnected) return; } session = resumable(); paused = null; if (!session) return home(); const { id } = session.t; if (!byId.has(id) || isOff(id) || (!session.retry && !session.drill && session.ok === null && session.dues.get(id) !== state.cards[id]?.due)) return begin(); session.t = byId.get(session.t.id); step(); }
   else if (b.dataset.act === "quit") { pause(); home(); }
   else if (b.dataset.act === "sync") { document.querySelector("#synced").textContent = "Syncing…"; sync(); }
   else if (b.dataset.act === "unlink") { unlink(); settings(); }
   else if (b.dataset.act === "copy-link") { const box = document.querySelector("#synced"), url = `${location.origin}${location.pathname}#/sync/${link.host}/${link.key}`; try { await navigator.clipboard.writeText(url); box.textContent = "Copied. Send it only to yourself."; } catch { box.innerHTML = `Copying is blocked. Select the link: <textarea readonly rows="3" aria-label="Sync link">${esc(url)}</textarea>`; } }
   else if (b.dataset.act === "export") { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(state)], { type: "application/json" })); a.download = "name-it-progress.json"; a.click(); URL.revokeObjectURL(a.href); }
-  else if (b.dataset.act === "reset" && confirm(`Delete all progress in this browser? This cannot be undone.${link ? " Sync is turned off here. The synced copy stays." : ""}`)) { unlink(); for (const id in ownDrafts) delete ownDrafts[id]; state = blank(); withOwn(); paused = null; draft = reply = ""; unsent = pasted = null; chosen = { field: null, ids: [] }; save(); location.hash = "#/"; route(); }
+  else if (b.dataset.act === "reset" && confirm(`Delete all progress in this browser? This cannot be undone.${link ? " Sync is turned off here. The synced copy stays." : ""}`)) { unlink(); for (const id in ownDrafts) delete ownDrafts[id]; state = blank(); withOwn(); paused = null; toGrade = []; try { for (const name of Object.values(OPEN_WORK)) localStorage.removeItem(name); } catch { /* nothing was stored */ } draft = reply = ""; unsent = pasted = null; chosen = { field: null, ids: [] }; save(); location.hash = "#/"; route(); }
 });
 document.addEventListener("submit", (e) => {
   e.preventDefault(); const f = e.target;
