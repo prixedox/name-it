@@ -527,6 +527,17 @@ test("a vague word is read with its neighbours", async () => {
   for (const t of ["make the code clean", "make a clean page with a table", "a clean table design", "clean the kitchen table"]) assert.ok(!asks(t, ["frontend"]).includes("analysis/data-cleaning"), t);
   assert.doesNotMatch(ask("write me a contract for the musician who makes my music", "sound"), /mood/); assert.match(ask("music for the menu of my game", "sound"), /mood/);
   assert.equal(open("clean up this csv", "office")[0], "analysis/data-cleaning");
+  for (const t of ["I want to log in but the server crashes", "We need help: the app crashes when I open settings", "Send button: request fails"]) assert.equal(open(t, "backend")[0], "quality/reproduction-steps", t);
+  for (const t of ["I want an alert when the server crashes", "we need a page with all requests that failed"]) assert.notEqual(open(t, "backend")[0], "quality/reproduction-steps", t);
+  for (const t of ["Compose a calm piano track for my app", "Create a notification sound that fits my app", "Record a voice-over for my website"]) assert.match(ask(t, "sound"), /mood/, t);
+  assert.ok(!asks("Clean code in the export function", ["backend"]).includes("analysis/data-cleaning"));
+  assert.equal(hint({ term: "🚀 Rocket launch" }), "🚀 R····· l·····");
+  const about = asks("rewrite this text for the About us page so it sounds better and not so boring", ["writing"]); assert.ok(!about.some((id) => /^(?:sound|design|feel)\//.test(id)) && about.includes("writing/copy-editing") && !about.includes("look/white-space"), String(about));
+  assert.ok(!asks("make the song less boring", ["sound"]).includes("design/core-loop")); assert.ok(asks("make the sound better", ["sound"]).includes("sound/mixing"));
+  assert.ok(!listed("Terms:\n- Schedule widget: a small live timetable of classes\n- Hero section: the top of the page", TERMS).includes("mobile/home-screen-widget"));
+  assert.deepEqual(found("how much should i charge for a small website for a dentist", ["writing"]), []); assert.ok(found("the button is small", ["ui"]).includes("small"));
+  assert.ok(!found("chatbot for our docs, it must not make things up", ["aiapps"]).includes("things"));
+  assert.equal(open("make a excel table for invoices so i see who did not pay", "office")[0], "office/data-validation"); assert.equal(open("write a contract with a client for a website", "writing")[0], "people/contract-clause");
   const used = (text) => review(text, TERMS, VAGUE, []).used;
   assert.ok(!used("contract for renting the gym").includes("backend/api-contract")); assert.ok(!used("the menu slides in").includes("office/slide-deck")); assert.ok(used("five slides about bees").includes("office/slide-deck"));
   const term = (name) => TERMS.find((t) => t.term === name);

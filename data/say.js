@@ -453,7 +453,7 @@ agents/monorepo|all our apps in a single repo; frontend and backend together in 
 agents/lockfile|huge generated JSON next to package.json, why; works on my machine, other has different packages; everyone must install exactly the same versions
 agents/branch-protection|forbid pushing straight to main; nobody merges without review and passing tests; lock main so AI can't break it
 image/aspect-ratio|make it vertical for Instagram story; I need widescreen, not square; picture has the wrong shape, 16 to 9
-image/depth-of-field|only the person sharp, rest blurry; everything is in focus and looks flat; how deep the sharp zone goes
+image/depth-of-field|only the person sharp, rest blurry; everything is in focus and looks flat; how deep the sharp zone goes; photo where the background is blurred
 image/focal-length|how many mm lens for portraits; nose looks huge, use a longer lens; wide or zoomed lens look
 image/rule-of-thirds|don't put the person in the middle; the grid with nine boxes in the camera; move the subject to the side line
 image/key-light|where should the strongest lamp be; most important lamp for the face; strongest one should shine from the left
@@ -968,7 +968,7 @@ mobile/over-the-air-update|fix bug without waiting for Apple; phone downloads ne
 mobile/forced-update|users with ancient version must upgrade; block the app until they install newest; can't continue until I get newer version
 mobile/app-not-responding|Android says wait or close; app hangs and taps do nothing; ANR in Play Console
 backend/endpoint|which URL do I call to get users; make /orders on the server for my app; address where I send the data
-backend/idempotency|customer was charged two times; safe to retry without doing it again; double click made two orders
+backend/idempotency|customer was charged two times; safe to retry without doing it again; double click made two orders; message processed twice when the consumer retries
 backend/background-job|don't make user wait, do it later; big export blocks the website; send mails behind the scenes
 backend/rate-limiting|stop bots hammering my server; max 100 calls per minute; I get 429 too many requests
 backend/cache|remember the answer so it's faster; page shows old data after I changed it; don't ask database every time for same thing; old data shown because it was not refreshed
