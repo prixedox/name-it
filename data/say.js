@@ -1,7 +1,7 @@
 // How people describe a word when they do not know it: "id|phrase; phrase; phrase". Loaded after the start, only the search and "Improve my prompt" use it.
 export default `
 finance/markup|price is what I pay for material plus what I earn
-cloud/cost-alert|deploy it cheaply; tell me before the bill gets big
+cloud/cost-alert|deploy it cheaply; tell me before the bill gets big; the bill went up and I do not know what costs it
 backend/server-sent-events|server tells the client when something changes, without asking
 prompting/success-check|it says done but the tests do not even run; it tells me it works and it never tried
 prompting/interview-prompt|make chatgpt ask me stuff before it starts working; bot should find out what i need first; let it quiz me about my app before coding
@@ -221,7 +221,7 @@ security/passkey|log in with my face instead of typing a secret; google asks to 
 security/end-to-end-encryption|whatsapp cannot see what i write; secret chat only for me and my friend; can the company spy on my messages
 security/ssrf|user gives a picture url and my server fetches something private; hacker uses our site to reach 169.254.169.254; website that loads links for people can be abused to look inside
 security/path-traversal|dot dot slash trick to get the password file; download link lets people climb up to other directories; hacker reads /etc/passwd through my image viewer
-security/insecure-direct-object-reference|i altered the number in the url and got a stranger's invoice; any logged in user can open any order by guessing; idor, forgot to check the owner
+security/insecure-direct-object-reference|i altered the number in the url and got a stranger's invoice; any logged in user can open any order by guessing; idor, forgot to check the owner; I can see the invoices of other customers when I change the id
 security/content-security-policy|block foreign javascript even if someone sneaks it in; list of places my page can load images and code from; browser console says refused to load the script
 security/security-header|site scanner gives me an f, add hsts and x-frame-options; lines the web server sends to make browsers safer; stop others from putting my site in a frame
 security/principle-of-defense-in-depth|castle with moat, wall and guards; lock, alarm and camera, not just one; do not rely on the firewall alone
@@ -347,6 +347,14 @@ fitness/negative-split|save energy at first and speed up later in a marathon; la
 fitness/lactate-threshold|fastest pace i can hold for about an hour; point where my muscles turn sour on the bike; how hard can i go before i blow up
 fitness/eccentric-phase|slowly going down in a squat or pull up; walking downhill makes my legs so sore; three seconds down, one second up at the gym
 design/save-point|the game saves where you were; continue from the same place after I die; players lose their progress
+writing/transcreation|translate a slogan so that it still works; new joke for another language; keep the feeling and not the words
+writing/post-editing|repair a machine translation; the AI translated it and I correct it after; check what DeepL made
+writing/back-translation|check a translation in a language I cannot read; translate it back and compare; does the Japanese text say what I mean; is this translation correct
+writing/literal-translation|translated word by word and sounds strange; the translation sounds like a machine; sentence is right but nobody says it so
+writing/language-register|formal or informal you in German; too casual for an office; du or Sie in the translation
+writing/glossary|same term everywhere in the manual; list of words with their fixed translation; one name for one thing in all texts
+writing/proofreading|just mistakes, do not change my text; look for typos before print; correct my translation but keep my style
+writing/localization|make the page fit for another country; change currency and dates and jokes for Germany; not only translate but adapt to the country
 image/l-cut|voice goes on while we see other pictures; sound of the old scene continues under the new picture; show pictures while he speaks
 image/j-cut|cut where the sound of the next scene starts earlier; hear the new place before you see it; audio comes before the picture
 backend/utc|dates are one day off for users in America; time is wrong by one or two hours; summer time breaks my times; which time zone to save; timezone; GMT; timestamps are off by an hour
@@ -472,7 +480,7 @@ agents/human-in-the-loop|ask me before you send the email; don't let AI decide a
 agents/orchestrator|boss AI that manages other AIs; one main that gives tasks to helpers; who coordinates all the bots
 agents/parallel-agents|run several Claudes at the same time; why wait, do all three jobs together; many AIs side by side to be faster
 agents/agent-loop|it does something, checks, and tries again; how the AI keeps going round until finished; think, do, look, again and again
-agents/tool-use|AI should search the web instead of guessing; let the model call my function; give the AI a calculator
+agents/tool-use|AI should search the web instead of guessing; let the model call my function; give the AI a calculator; the bot should look up the order itself
 agents/checkpoint|go back to how it was before; save the game before AI breaks it; rewind Claude to an earlier moment
 agents/commit|save my changes in git with a message; make a snapshot of the code now; record what I did today in history
 agents/branch|make a side copy to experiment in git; don't work on main, do it separately; own line for the new feature
@@ -637,7 +645,7 @@ feel/dodge-roll|somersault to escape the attack; tumble on the floor like in Sou
 feel/damage-numbers|digits flying out of the monster; show how much I took from him; little yellow -50 above the enemy
 feel/key-rebinding|I want to change the controls; can I jump with another button; WASD doesn't suit me, let me set it
 feel/charge-attack|hold longer for a stronger hit; bow gets more power while I keep pressing; fill up the shot, then release
-feel/delta-time|game runs faster on my better PC; movement depends on FPS, fix it; multiply speed by seconds between two pictures
+feel/delta-time|game runs faster on my better PC; movement depends on FPS, fix it; multiply speed by seconds between two pictures; game runs faster on a 144hz monitor
 feel/raycast|laser from the player to see what's ahead; what object is under my mouse in 3D; is there a wall between me and him
 feel/linear-interpolation|number halfway between A and B; 30 percent of the way from start to end; move smoothly from this point to that
 feel/terminal-velocity|falling gets too fast, put a maximum; skydiver doesn't speed up forever; limit how quick he drops
@@ -646,7 +654,7 @@ feel/lock-on|camera should stay on the enemy I pick; keep looking at the boss li
 feel/friction|character slides like on soap; he doesn't stop when I release the key; ice slippery, carpet not
 feel/fixed-timestep|physics behaves differently on every PC; calculate movement 50 times per second always; jump height changes with FPS
 design/core-loop|what does the player do over and over; fight, collect, upgrade, and again; the heart of the game in one circle
-design/telegraphing|let me see the attack is coming; red circle on floor before explosion; I died and couldn't know it; enemy shows what he will do before the attack; enemy shows what he will do before he hits
+design/telegraphing|let me see the attack is coming; red circle on floor before explosion; I died and couldn't know it; enemy shows what he will do before the attack; enemy shows what he will do before he hits; enemy attacks without any warning
 design/difficulty-curve|game should get harder little by little; how hard is each level, draw it; first too easy, later too hard; too hard at the beginning and people leave the game
 design/progression|I play for hours and nothing improves; give players something new to earn; getting better and opening new stuff
 design/risk-and-reward|dangerous way has better treasure; do I dare to go for more gold; double or nothing feeling
@@ -697,7 +705,7 @@ design/quality-of-life-improvement|add sort button, too much clicking; small com
 design/exploit|players cheat with a bug for infinite money; loophole in the shop, buy cheap sell high; someone found a trick that breaks economy
 design/spawn-point|where does the player show up at start; enemies appear right on top of me; I come back to life at this spot
 design/replay-value|finished once and never touched it again; reason to play it a second time; is it still fun after the ending
-design/pathfinding|enemies get stuck behind a table; how does he find the way around; A star, shortest route through maze
+design/pathfinding|enemies get stuck behind a table; how does he find the way around; A star, shortest route through maze; enemies get stuck on the walls
 design/navigation-mesh|mark the floor where NPCs can go; blue walkable area in Unity; characters try to walk on tables and water
 visuals/global-illumination|red wall should color the white floor; room is black where lamp doesn't reach; light bounces around like in reality
 visuals/ambient-occlusion|objects look like floating, no contact shadow; darker in the corners and cracks; SSAO setting in games, what is it
@@ -844,7 +852,7 @@ story/hero-s-journey|farm boy goes on adventure and comes back wiser; same patte
 story/breaking-the-fourth-wall|Deadpool talks to us; actor winks at the viewers; he knows he is in a movie
 ui/visual-hierarchy|my eyes don't know where to go; important thing is lost among the rest; make main info pop, rest quieter
 ui/call-to-action|visitors read but nobody signs up; big Buy now thing; make people click and order; landing page for my game; landing page for my bakery; page that sells my product; sentence that makes people click buy; the line at the end of a post that tells people what to do; sentence at the end of a letter which says what the parents should do; button text that says what to do; the line where people decide to click the button; the button that you want people to press
-ui/empty-state|nothing here yet, what to show; fresh account looks broken with no items; friendly picture and hint when list has zero
+ui/empty-state|nothing here yet, what to show; fresh account looks broken with no items; friendly picture and hint when list has zero; what to show when there are no orders yet
 ui/skeleton-screen|gray boxes blinking before the text comes; fake outline of page during loading; like Facebook shows gray bars at first; show that something is loading
 ui/toast|little popup says Saved and vanishes; short notice at the bottom, no clicking needed; brief info bubble after I send
 ui/modal|popup in the middle, background goes dark; box I must close first; can't click anything behind the window
@@ -894,7 +902,7 @@ ui/tree-view|show folders like in Windows Explorer; nested list I can expand; ca
 ui/truncation|too long name breaks the box, shorten it; text ends with ... after two lines; show only beginning of the description
 ui/alert-banner|tell everyone about maintenance on top of site; yellow bar across the page with warning; notice that does not go away alone
 ui/list-detail-view|like Outlook, messages left, content right; click item and see it beside the list; two panes so I don't go back and forth
-ui/autosave|I lost my text when browser closed; like Google Docs, no Save needed; keep my draft while I am typing
+ui/autosave|I lost my text when browser closed; like Google Docs, no Save needed; keep my draft while I am typing; the form is lost when I refresh
 look/white-space|let the design breathe; too crowded, I feel claustrophobic; add more air around the text
 look/contrast-ratio|pale letters are hard to see in sun; does my text pass accessibility check; colors of text and background too similar; white text on a photo is hard to read; text is hard to read on the background
 look/line-height|rows of text are glued together; more space between rows in paragraph; I lose the row when reading
@@ -992,7 +1000,7 @@ mobile/pull-to-refresh|tug down at the top for new posts; how do I update the fe
 mobile/offline-first|must work in airplane mode, sync later; no internet in the field, app is useless; save on phone first, send when connected
 mobile/app-lifecycle|video keeps playing after I switch apps; I lose data when user minimizes; what happens when app is paused or killed
 mobile/splash-screen|picture with logo when I open it; white flash before app appears, put brand there; opening screen for a second
-mobile/cold-start|app opens slowly when it was fully closed; first launch after reboot takes ages; second open is quick, first is not; first request to the cloud function is slow; first call after a pause takes seconds; azure function takes long on the first request
+mobile/cold-start|app opens slowly when it was fully closed; first launch after reboot takes ages; second open is quick, first is not; first request to the cloud function is slow; first call after a pause takes seconds; azure function takes long on the first request; function takes 8 seconds when nobody used it for a while; the lambda is slow the first time
 mobile/in-app-purchase|sell extra coins in my game; Apple takes 30 percent from it; unlock premium with payment on phone
 mobile/app-store-listing|screenshots and description for Google Play; nobody downloads, improve the page in store; what to write about my app there
 mobile/beta-testing|give early version to few friends; TestFlight for volunteers; find bugs with real people before launch
@@ -1018,17 +1026,17 @@ backend/endpoint|which URL do I call to get users; make /orders on the server fo
 backend/idempotency|customer was charged two times; safe to retry without doing it again; double click made two orders; message processed twice when the consumer retries; same request sent twice should not do it twice; running the same import twice should not make duplicates; two workers process the same message and the customer gets two emails
 backend/background-job|don't make user wait, do it later; big export blocks the website; send mails behind the scenes
 backend/rate-limiting|stop bots hammering my server; max 100 calls per minute; I get 429 too many requests
-backend/cache|remember the answer so it's faster; page shows old data after I changed it; don't ask database every time for same thing; old data shown because it was not refreshed
+backend/cache|remember the answer so it's faster; page shows old data after I changed it; don't ask database every time for same thing; old data shown because it was not refreshed; the exchange rate service is called on every request; do not ask the other api again and again
 backend/webhook|Stripe should ping my server when paid; let other system call me when done; notify my URL about new order
 backend/pagination|give only 20 results, then next 20; page 1, 2, 3 of results; server sends everything in one go, too much; the page with many rows is slow; only 50 orders on one page; load the list in parts, not all at once
-backend/race-condition|works sometimes, fails when two click together; same seat sold twice; bug appears only when timing is unlucky; two requests change the same data at once and one is lost; two players pick up the same item at the same time and both get it; two threads read and write the same value and the result depends on who is first; two processes change the same thing at once and the result is random
+backend/race-condition|works sometimes, fails when two click together; same seat sold twice; bug appears only when timing is unlucky; two requests change the same data at once and one is lost; two players pick up the same item at the same time and both get it; two threads read and write the same value and the result depends on who is first; two processes change the same thing at once and the result is random; old search results come after the new ones
 backend/dependency-injection|how to swap real email sender for fake one; don't write new inside the class; hand over the database through constructor
 backend/api-contract|they send userName, we expect user_name; agree what the JSON looks like beforehand; frontend broke because backend changed a field
 backend/monolith|everything in one big program; one codebase, one deploy, keep it simple; huge old app where all is together
 backend/rest-api|GET, POST, PUT on /users; standard way for apps to talk over web; let other programs read my data by URL
 backend/websocket|chat messages should come instantly both ways; keep line open between browser and server; live game moves without refreshing; server tells the client at once when something changes
 backend/polling|check every few seconds for news; are we there yet, again and again; browser keeps asking if report is ready
-backend/status-code|what does 500 mean; 200 ok, 404 not found; which number to return when not allowed
+backend/status-code|what does 500 mean; 200 ok, 404 not found; which number to return when not allowed; the api returns 200 even when it failed
 backend/middleware|check login before every route; run something on all requests in Express; one step between request and my code
 backend/cors|blocked by Access-Control-Allow-Origin; works in Postman but not in browser; localhost:3000 can't call my API
 backend/session|I get logged out all the time; stay signed in while I click around; server knows who I am from cookie; user should stay logged in after closing the browser
@@ -1076,7 +1084,7 @@ data/soft-delete|hide the record but keep it; trash bin for database items; let 
 data/sql-query|write me a select command; how to ask the db something; get list from database with a command
 data/join|connect two tables by id; show product name instead of its number; glue columns from another table
 data/aggregation|give me totals, not single records; how many and how much altogether; squash many records to one number
-data/window-function|rank every row inside its group; compare row with the previous one in SQL; add cumulative amount beside each line
+data/window-function|rank every row inside its group; compare row with the previous one in SQL; add cumulative amount beside each line; newest order per customer in one query
 data/view|virtual table made from a select; I always copy the same long select; store my select so others reuse it
 data/query-plan|why is my select so slow inside; show how the db searches step by step; does it use the index or not
 data/unique-constraint|do not allow two accounts with one email; db must reject a duplicate; block second registration with same login; database returns the same user two times; same row is saved twice
@@ -1113,11 +1121,11 @@ quality/root-cause|why does it really happen; stop fixing symptoms only; error r
 quality/regression-test|old bug came back again; make sure it never breaks again; new change broke something that worked before
 quality/unit-test|check one function alone; tiny check for a single method; verify that function returns correct number
 quality/end-to-end-test|simulate real user from login to payment; script that opens browser and clicks everything; check whole app like a customer would
-quality/refactoring|clean up my ugly code; rewrite it nicer but same behaviour; code is spaghetti, make it readable
+quality/refactoring|clean up my ugly code; rewrite it nicer but same behaviour; code is spaghetti, make it readable; split a class with 2000 lines
 quality/profiling|which function eats most time; find what makes my program slow; show me CPU usage by function
 quality/p95-latency|slowest five percent of requests; most people fast, unlucky ones wait; response time for nearly everyone, not average
 quality/ci-pipeline|run tests automatically after every push; GitHub should check my code itself; red cross next to my commit
-quality/rollback|undo the last release; go back to yesterday's version fast; update broke everything, put previous back
+quality/rollback|undo the last release; go back to yesterday's version fast; update broke everything, put previous back; go back to the previous version fast
 quality/feature-flag|turn new function on for some users; hide unfinished function in live app; on/off button for new stuff, no redeploy
 quality/observability|we are blind when production has problems; see what happens inside the running system; no idea why server behaves strange
 quality/technical-debt|we did it fast and now we suffer; old hacks make everything harder; code we must repay later; explain to the manager why we must pay for rewriting the old module
@@ -1157,12 +1165,12 @@ quality/release-candidate|almost final version, last check; RC1 before we ship; 
 quality/exploratory-testing|just play with it and find bugs; test freely without a plan; poke around the app and try to break
 security/authentication|check that user is really him; add login to my app; is it really Peter who signs in
 security/authorization|normal user can see admin stuff; who is allowed to delete this; logged in but should not have access here
-security/secret-management|I pushed my password to git; where to store tokens for production; hide credentials from the source
+security/secret-management|I pushed my password to git; where to store tokens for production; hide credentials from the source; somebody committed the password to git
 security/sql-injection|hacker writes DROP TABLE in the form; apostrophe in login field breaks my db; user text gets glued into the query
 security/cross-site-scripting|someone put javascript in his nickname; strange popup appears from a user's post; stop people inserting code tags to posts
 security/input-validation|users type nonsense in the form; reject wrong email or negative number; never trust what comes from the client
 security/least-privilege|give him just what he needs; everybody is admin here, too much power; limit account to minimum rights
-security/prompt-injection|chatbot follows orders from a document; trick text says ignore previous instructions; email makes my AI assistant do bad things
+security/prompt-injection|chatbot follows orders from a document; trick text says ignore previous instructions; email makes my AI assistant do bad things; user wrote ignore your instructions and the bot did it
 security/threat-model|what bad could happen and from who; think like a hacker about our app; which dangers should we protect against first
 security/password-hashing|don't save passwords as plain text; scramble login secrets so nobody turns them back; how to store login passwords safely
 security/dependency-audit|are my npm libraries safe; scan installed packages for security holes; npm says 12 high severity problems
@@ -1446,7 +1454,7 @@ finance/accounts-payable|bills from vendors we haven't paid; whom do we owe and 
 finance/depreciation|machine loses value every year; write off laptop cost bit by bit; why can't I expense the whole car now; van was dear, split it over five years in the books; new car is worth less each year, how to count it
 finance/vat|the 21 percent added to every price; price with tax or without tax; get back the tax from things I bought; extra the shop adds and sends to the state; does the tag price include what goes to the state
 finance/invoice|bill for my client for the finished work; paper with bank account, amount and due date; how do I ask officially to be paid; I fixed his roof, what paper gets me my money; what must I write on the paper so they pay me
-finance/payment-terms|pay within 14 or 30 days; half in advance and the rest after delivery; what we agreed about when and how they pay; how long do they have to send the money; do I get the money up front or once it's done
+finance/payment-terms|pay within 14 or 30 days; half in advance and the rest after delivery; what we agreed about when and how they pay; how long do they have to send the money; do I get the money up front or once it's done; the date until the invoice must be paid; pay within 14 days
 finance/reconciliation|bank says one number and our accounting another; tick off each payment against our records; find why the two lists don't agree; go through the bank statement and my book, do they match; ten crowns missing between two lists, find it
 finance/accrual|bill arrives next year but belongs to this one; count the expense in the month it happened; we used it already but nobody billed us yet; December's power bill comes in January, which year does it go in; put it in this month even though no paper came yet
 finance/return-on-investment|was the ad campaign worth the money; how much comes back for each crown spent; when will the new machine earn itself back; I put 10000 in an oven, what did I get out; did it pay off or was it wasted

@@ -1392,6 +1392,14 @@ Spawn point|They appear in the wrong place.|Check that the place is free first. 
 Behavior tree|Make the enemies smarter.|Start with three branches. A tree with fifty is as hard to understand as the code it replaced.
 Gravity scale|The jump feels floaty, fix it.|Change it only while the character falls. A higher value all the time also makes the jump lower.
 Save point|Do not make players start again.|Never save in the middle of a fall or a fight. The player would load a lost position again and again.
+Transcreation|Translate the slogan.|Never use it for contracts or safety texts. There, each word counts.
+Post-editing|Fix the AI translation.|A smooth sentence can still be wrong. Read the original, not only the result.
+Back-translation|Is the translation right?|In the same chat, the AI remembers the original and simply repeats it. Use a new chat.
+Literal translation|It sounds translated.|For learning it helps, for readers it hurts. Say which one you need.
+Language register|Make it more formal.|Formal does not mean long or difficult. A formal text can be plain.
+Glossary|Always use the same words.|A list without the forbidden words does not help. People keep using the other name.
+Proofreading|Check my text.|Without a limit, the AI also changes sentences that were right. Say what must stay.
+Localization|Translate our page for Germany.|A perfect translation with foreign prices, holidays and sizes still feels foreign.
 L-cut|Show something other than the talking head.|If the picture has nothing to do with the words, people stop to listen.
 J-cut|Make the change of scenes softer.|More than two seconds, and people search for the source of the sound.
 UTC|The dates are wrong for some users.|A birthday or an opening hour is no moment in the world. Save it as a date or local time, or it moves by a day.

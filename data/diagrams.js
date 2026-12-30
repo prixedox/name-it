@@ -712,6 +712,60 @@ s 30 84 170 36 his voice
 b 204 84 80 36 music
 t 160 146 the voice goes on
 
+Localization ?
+b 20 50 110 60 $ 50, miles
+> 136 80 176 80
+s 182 50 118 60 47 €, km
+t 160 146 the same offer, at home there
+
+Proofreading ?
+b 30 40 120 60 Desert 4 €
+> 156 70 176 70
+s 182 40 120 60 Dessert 4 €
+t 160 140 only mistakes, no new style
+
+Glossary ?
+t 74 34 display, monitor
+d 22 48 104 60 3 names
+> 134 78 172 78
+s 178 48 116 60 screen
+t 160 146 one thing, one word
+
+Language register ?
+b 26 90 80 40 Hey!
+b 120 66 80 64 Hello
+s 214 40 84 90 Dear Sir
+t 160 154 friend, colleague, office
+
+Literal translation ?
+b 24 44 126 50 cats and dogs
+> 156 70 182 70
+d 188 44 110 50 animals fall
+t 160 136 right words, wrong sense
+
+Back-translation ?
+b 24 40 96 44 fresh
+> 126 62 194 62
+b 200 40 96 44 Japanese
+> 240 90 240 112
+> 194 128 126 128
+d 24 106 96 44 raw?
+t 240 134 back
+
+Post-editing ?
+b 14 54 84 46 original
+> 102 77 116 77
+b 120 54 80 46 machine
+> 204 77 218 77
+s 222 54 84 46 person
+t 160 140 the person comes after
+
+Transcreation ?
+b 24 50 116 50 Rest is best
+> 146 75 172 75
+s 178 50 120 50 a new line
+t 160 138 same feeling, other words
+
 Save point ?
 - 10 120 310 120
 s 100 84 44 34 save

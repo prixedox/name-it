@@ -60,7 +60,6 @@ Overflow|horizontal overflow|Horizontal overflow is one direction: the content i
 Elevation|drop shadow|The shadow is the means. Elevation is the idea: how high above the page a thing seems to be.
 ARIA label|accessible name|The accessible name is what the screen reader says. The ARIA label is one way to give it.
 Type scale|typographic hierarchy|The hierarchy says what is more important. The type scale is the row of sizes you use for it.
-Internationalization|localization|Localization makes the German version. Internationalization prepares the app so that any version can be made.
 CORS|same-origin policy|The same-origin policy is the browser's ban. CORS is how a server allows an exception.
 Local storage|cookie|A cookie travels to the server with each request. Local storage stays in the browser.
 Semantic HTML|keyboard accessibility|Keyboard use is one thing you gain. Semantic HTML is the choice of the right tags.
@@ -85,7 +84,6 @@ Load test|stress testing,stress test|A stress test goes on until something break
 Observability|monitoring|Monitoring watches for problems you know. Observability lets you ask about those nobody expected.
 Backup and restore|snapshot|A snapshot is one copy at one moment. The restore is the half that people forget to test.
 Cost alert|spending cap|A cap stops the service. An alert only tells you.
-Copy editing|proofreading|Proofreading is the last look for typos. Copy editing comes earlier and also repairs style and unclear sentences.
 Income statement|cash flow forecast|The forecast says when money will come and go. The income statement says whether you earned in the past period.
 Burn rate|runway|The runway is how many months are left. The burn rate is how much disappears each month.
 Markup|gross margin|Both use the same profit. Markup divides it by the cost, margin by the price.

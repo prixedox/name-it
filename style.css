@@ -352,3 +352,6 @@ h1.compare { font-size: 26px; margin-bottom: 0; }
   body { padding: 0; }
   .today { padding: 0; background: none; color: #000; }
 }
+/* New rows would count as 60 px until they are drawn, and the page would jump. */
+#review { overflow-anchor: none; }
+#review details { content-visibility: visible; }

@@ -268,7 +268,7 @@ function record(ok, again = false) {
   if (!again && s.dues.get(id) !== state.cards[id]?.due) { if (ok) s.right++; s.kept = id; return; }
   if (again && s.kept === id) { s.right++; return; }
   if (!again) state.day = countToday(state, s.t, s.prev, now, !s.steps.includes("write"), id === s.task); state.picked = state.picked.filter((x) => x !== id);
-  state.cards[id] = grade(s.prev, ok, state.track, now, s.hinted); state.log = logAnswer(state.log, id, ok, s.prev, state.cards[id], now); if (ok) { s.right++; if (s.prev) s.recalled++; } save();
+  const w = state.cards[id]?.w; state.cards[id] = grade(s.prev, ok, state.track, now, s.hinted); if (w) state.cards[id].w = w; state.log = logAnswer(state.log, id, ok, s.prev, state.cards[id], now); if (ok) { s.right++; if (s.prev) s.recalled++; } save();
 }
 function answer(ok, text, typed = false) {
   const s = session; s.ok = ok; s.answer = text; s.typed = typed;
@@ -328,7 +328,7 @@ function drawDictionary() {
   // The filter may hide a better answer.
   const elsewhere = best && !list.includes(best) ? `<p>The best match is outside this filter: ${wordLink(best)}. ${wide}</p>` : "";
   const start = q || dict.level || dict.demo ? [] : base.filter((t) => t.first >= 0 && t.area === dict.filter).sort((a, b) => a.first - b.first);
-  document.querySelector("#results").innerHTML = `${start.length ? `<h2>Learn these first</h2><p class="wordlist">${start.map(wordLink).join(" ")}</p><p class="note">The most useful words here, in the order you get them in practice.${state.track === "engineer" && CRAFT.has(dict.filter) ? " Basic words come last for you." : ""}</p>` : ""}<div class="count-row"><p class="note" role="status">${q && list.length && poor ? "Maybe not in the dictionary. The closest words" : q && list.length > 5 ? "The five closest words" : `${list.length} ${list.length === 1 ? "word" : "words"}`}${q ? "" : dict.az ? "" : ". The order is our estimate of how often people in the field say them."}</p>${q || !list.length ? "" : `<div class="seg" role="group" aria-label="Order"><button type="button" data-sort="use" aria-pressed="${!dict.az}">Most used</button><button type="button" data-sort="az" aria-pressed="${dict.az}">A to Z</button></div>`}</div>${!list.length ? none : q ? `${poor ? `<p>${askAi} Then <a href="#/own">add the word here</a>.</p>` : ""}${elsewhere}${list.slice(0, 5).map(row).join("")}${poor ? "" : `<p class="note">Not what you mean? ${askAi}</p>`}${list.length > 5 ? `<details class="more others" ${history.state?.more === q ? "open" : ""}><summary>${list.length - 5} more, less likely</summary>${list.slice(5).map(row).join("")}</details>` : ""}` : dict.az ? `<div class="letters" role="group" aria-label="Jump to letter">${letters.map((l) => `<button type="button" data-letter="${l}">${l}</button>`).join("")}</div>${letters.map((l) => `<section><h2 id="letter-${l}" tabindex="-1">${l}</h2>${list.filter((t) => letter(t) === l).map(row).join("")}</section>`).join("")}` : [5, 4, 3, 2, 1].filter((u) => list.some((t) => t.use === u)).map((u) => `<section><h2>${USE[u]}</h2>${list.filter((t) => t.use === u).map(row).join("")}</section>`).join("")}`;
+  document.querySelector("#results").innerHTML = `${start.length ? `<h2>Learn these first</h2><p class="wordlist">${start.map(wordLink).join(" ")}</p><p class="note">The most useful words here, in the order you get them in practice.${state.track === "engineer" && CRAFT.has(dict.filter) ? " Basic and everyday words come last for you." : ""}</p>` : ""}<div class="count-row"><p class="note" role="status">${q && list.length && poor ? "Maybe not in the dictionary. The closest words" : q && list.length > 5 ? "The five closest words" : `${list.length} ${list.length === 1 ? "word" : "words"}`}${q ? "" : dict.az ? "" : ". The order is our estimate of how often people in the field say them."}</p>${q || !list.length ? "" : `<div class="seg" role="group" aria-label="Order"><button type="button" data-sort="use" aria-pressed="${!dict.az}">Most used</button><button type="button" data-sort="az" aria-pressed="${dict.az}">A to Z</button></div>`}</div>${!list.length ? none : q ? `${poor ? `<p>${askAi} Then <a href="#/own">add the word here</a>.</p>` : ""}${elsewhere}${list.slice(0, 5).map(row).join("")}${poor ? "" : `<p class="note">Not what you mean? ${askAi}</p>`}${list.length > 5 ? `<details class="more others" ${history.state?.more === q ? "open" : ""}><summary>${list.length - 5} more, less likely</summary>${list.slice(5).map(row).join("")}</details>` : ""}` : dict.az ? `<div class="letters" role="group" aria-label="Jump to letter">${letters.map((l) => `<button type="button" data-letter="${l}">${l}</button>`).join("")}</div>${letters.map((l) => `<section><h2 id="letter-${l}" tabindex="-1">${l}</h2>${list.filter((t) => letter(t) === l).map(row).join("")}</section>`).join("")}` : [5, 4, 3, 2, 1].filter((u) => list.some((t) => t.use === u)).map((u) => `<section><h2>${USE[u]}</h2>${list.filter((t) => t.use === u).map(row).join("")}</section>`).join("")}`;
   history.replaceState(history.state, "", `#/words/${dict.filter}/${dict.level}${dict.demo ? "d" : ""}${dict.az ? "a" : ""}${q ? `/${encodeURIComponent(q)}` : ""}`);
 }
 function wordView(id) {
@@ -410,6 +410,11 @@ function drawFit(field, taken = review(draft, TERMS, VAGUE).taken) {
   document.querySelectorAll("#review [name=use]").forEach((x) => { x.checked = chosen.ids.includes(x.value); });
   countTicked();
 }
+/** The words above and below change with the field. The tapped field stays where it is, so nothing jumps under the finger. */
+function toField(input) {
+  const top = () => input.getBoundingClientRect().top, before = top(); drawFit(chosen.field = input.value);
+  scrollBy({ top: top() - before, behavior: "instant" });
+}
 /** On a phone the fields are one row: the chosen one is moved into sight, without moving the page. */
 const inSight = () => { const row = document.querySelector("#field .chips"), on = row?.querySelector("label:has(:checked)"); if (on) row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2; };
 function drawReview() {
@@ -441,6 +446,7 @@ function drawReply(fresh = false) {
     : inside.length ? `<p>This answer has no list of terms, but these words are in it. Tick those you want to learn.</p><ul class="choices">${inside.map((id) => choice(id).replace('name="use"', 'name="got"')).join("")}</ul><p><button class="btn quiet" type="button" data-act="learn">Practise ticked words</button> <span role="status"></span></p>` : news.length ? "" : "<p>No words from the dictionary found in this text.</p>";
   f.querySelectorAll("[name=got]").forEach((x) => { x.checked = got.includes(x.value); });
   if (news.length) f.querySelector("#found").insertAdjacentHTML("beforeend", `<p><strong>Not in the dictionary yet:</strong></p><ul class="choices">${news.map((n) => `<li><span><strong>${esc(n.term)}</strong> ${esc(n.def)}</span><button class="link" type="button" data-add-own="${esc(JSON.stringify(n))}">Add as my word</button></li>`).join("")}</ul>`);
+  if (fresh) f.querySelector("#found").scrollIntoView({ block: "center" }); // On a phone the result stands below the screen.
 }
 const countTicked = () => { const any = !!document.querySelector("#review [name=use]"); for (const [id, on] of [["tick", any], ["ticked", any], ["only", !any]]) { const el = document.getElementById(id); if (el) el.hidden = !on; }
   const n = ticked().length, b = document.querySelector("[data-act=ask-ai]"); if (b) b.textContent = `Copy request for the AI${n ? ` (${n} ${n === 1 ? "word" : "words"})` : ""}`; };
@@ -719,11 +725,11 @@ document.addEventListener("submit", (e) => {
 document.addEventListener("input", (e) => { const mine = e.target.closest("#own"); if (mine) ownDrafts[mine.dataset.id] = Object.fromEntries(new FormData(mine)); if (e.target.id === "p") unsent = e.target.value; if (e.target.id === "r") pasted = e.target.value; if (e.target.id === "q") { dict.q = e.target.value; history.replaceState({ ...history.state, open: undefined }, ""); drawDictionary(); } });
 // A tap on the field that is already guessed confirms it. The browser reports no change then.
 document.addEventListener("click", (e) => { const row = e.target.closest?.(".vague-item > summary")?.parentElement; if (row) (chosen.rows ??= {})[row.dataset.row] = !row.open; });
-document.addEventListener("click", (e) => { if (e.target.name === "field" && !chosen.field && e.target.checked) drawFit(chosen.field = e.target.value); });
+document.addEventListener("click", (e) => { if (e.target.name === "field" && !chosen.field && e.target.checked) toField(e.target); });
 document.addEventListener("change", async (e) => {
-  if (e.target.name === "field") { e.target.form.other.value = ""; inSight(); return drawFit(chosen.field = e.target.value); }
+  if (e.target.name === "field") { e.target.form.other.value = ""; inSight(); return toField(e.target); }
   if (e.target.name === "other" && !e.target.value) { chosen.field = null; return drawReview(); }
-  if (e.target.name === "other") { e.target.form.querySelectorAll("[name=field]").forEach((x) => { x.checked = false; }); return drawFit(chosen.field = e.target.value); }
+  if (e.target.name === "other") { e.target.form.querySelectorAll("[name=field]").forEach((x) => { x.checked = false; }); return toField(e.target); }
   if (e.target.name === "got") { got = [...document.querySelectorAll("[name=got]:checked")].map((x) => x.value); return; }
   if (e.target.name === "use") { document.querySelectorAll(`[name=use][value="${e.target.value}"]`).forEach((x) => { x.checked = e.target.checked; }); chosen.ids = ticked(); countTicked(); return; }
   if (e.target.form?.id === "setup" && document.querySelector("#msg")) return setUp(e.target.form);

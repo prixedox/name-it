@@ -691,6 +691,14 @@ Spawn point|The arrival gate where all passengers come out.|To spawn is what fis
 Behavior tree|In Halo, small enemies shoot, take cover, and run away in panic when their leader dies.|Drawn on paper, the decisions spread out like the branches of a tree, from one trunk to many small actions.
 Gravity scale|In Super Mario, Mario goes up slowly and drops down fast, because his pull downwards is stronger on the way back.|A kitchen scale shows a bigger number for heavier things. Here you turn the number up, and the body falls as if it were heavier.
 Save point|In Resident Evil you save at a typewriter in a quiet room.|Like a bookmark: close the book, and next time open it at the same page.
+Transcreation|"Have a break, have a KitKat" is not translated word by word in most countries.|Translation plus creation: the feeling stays, the words may go.
+Post-editing|A light repair only removes what is wrong. A full one makes the page sound as if a person wrote it.|Post means after: first the machine, then you.
+Back-translation|The English "fresh" went to Japanese and came back as "raw". Now you know that something is wrong.|There and back again: if the same thing returns, the way was good.
+Literal translation|The Czech "to je mi španělská vesnice" becomes "that is a Spanish village to me".|Literal comes from letter: letter by letter.
+Language register|To a friend: "Can't make it, sorry!" To a client: "Unfortunately, I am not able to attend."|An organ has registers too. You pull another one for a wedding than for a funeral.
+Glossary|On the list, "cart" is always "Warenkorb" and never "Einkaufswagen".|From the Greek word for tongue: a list for all who must speak alike.
+Proofreading|She reads the menu one last time and finds "desert" where "dessert" belongs.|A proof was the test print. It was read once more before the big print.
+Localization|The app for Japan writes the family name first and shows the price in yen without decimals.|Local is in the word: it must feel as if it was made there.
 L-cut|A teacher speaks, and we see the faces of the class while the voice goes on.|In the editing program, the sound sticks out to the right under the picture, like the letter L.
 J-cut|A face looks out of the window. You hear waves. One second later you see the sea.|In the editing program, the sound sticks out to the left under the picture, like the letter J.
 UTC|The server saves 21:30Z. The page in Prague shows 23:30, and the one in New York shows 17:30.|Pilots all over the world use one clock. So do servers.

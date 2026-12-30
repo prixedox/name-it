@@ -1590,6 +1590,14 @@ Spawn point|After losing, you always start again next to the blue flag.
 Behavior tree|The shop owner serves a customer if there is one, otherwise cleans, and at eight in the evening closes the door.
 Gravity scale|A balloon in the game gets 0.1 and sinks slowly, a stone gets 3 and drops at once.
 Save point|The knight sits down at a campfire, and from now on the game always continues there.
+Transcreation|The funny name of a cheese works in Denmark. In France, it needs a new joke.
+Post-editing|A client pays half the price, because "the AI did it already". Then every second sentence is wrong.
+Back-translation|A study asks the same questions in four languages. All go back to English first and are compared.
+Literal translation|A learner of German asks for it to see where the verb stands.
+Language register|The German translation says "du" to a bank customer of 70 years.
+Glossary|Three people translate one manual. The same button has three names.
+Proofreading|You ask for a check of your letter, and the AI writes a new one in its own style.
+Localization|A shop translates "Free shipping over $50" word by word. In Prague, nobody pays in dollars.
 L-cut|A cook explains the dough. After three seconds, only the hands are in the picture, and the voice stays.
 J-cut|In an interview, the answer starts while we still see the person who asks.
 UTC|A shop saves local time. In October, two orders have the same hour 2:15, and nobody knows which came first.

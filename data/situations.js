@@ -354,6 +354,14 @@ design/dynamic-difficulty-adjustment|When someone dies five times in my ninja ga
 design/output-randomness|My soldier aims from one meter with a 95 percent chance and still misses.|In my farming game, you plant perfect seeds and a dice roll destroys the harvest.
 design/save-scumming|In my casino game, people load the file from before each bet until they win.|My spy game loses all tension because players go back in time after every small mistake.
 design/save-point|When my hero dies in the ice cave, he walks twenty minutes from the village again.|My phone game is played on the bus, and people lose everything when they get off.
+writing/transcreation|Our children's book is full of rhymes, and a Polish publisher wants it.|The slogan of our bike shop is a pun that only works in English.
+writing/post-editing|A client sends 40 pages that a program has translated and asks what it costs to repair them.|Our help pages were translated by AI over night, and they go online on Friday.
+writing/back-translation|The warning on our toy is now also in Polish and Finnish, and nobody here speaks them.|An AI translated my wedding speech to Vietnamese for my new family.
+writing/literal-translation|The German page of our hotel sounds as if a machine wrote it.|I learn Spanish and want to understand how the sentence is built.
+writing/language-register|Our app says du to everybody, and the new customer is an insurance company.|I must write to the tax office in English, and my English is from films.
+writing/glossary|Our help pages call the same thing customer, client and user.|The next 12 chapters come from two translators, and the names of the machine parts must be the same.
+writing/proofreading|The program of the school concert goes to the printer tonight.|I wrote my thesis in English, and my teacher wants my own style, only without mistakes.
+writing/localization|Our newsletter for Spain wishes people a warm Christmas by the fire.|The size table of our shop is only in inches, and we now sell in France.
 image/l-cut|My video is ten minutes of one talking face.|The guest speaks about his first workshop, and I have old photos of it.
 image/j-cut|My travel video jumps from the hotel to the market like a slideshow.|In my interview, each question and answer starts with a hard cut.
 backend/utc|Customers in Canada see the delivery date one day too early.|Our nightly job ran twice in October and not at all in March.
