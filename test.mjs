@@ -574,8 +574,14 @@ test("a vague word is read with its neighbours", async () => {
   assert.deepEqual(found("excel table for grades that counts the average automatically", ["office"]), []); assert.equal(open("excel table for grades that counts the average automatically", "office")[0], "office/data-validation"); assert.ok(found("send the report automatically", ["office"]).includes("automatically"));
   assert.ok(!asks("two users save the same order at the same time, handle it better", ["backend"]).includes("quality/refactoring")); assert.ok(asks("make this code better", ["quality"]).includes("quality/refactoring"));
   assert.ok(!asks("admin page lists 2 million rows, users export it to excel, make it fast", ["backend", "data"]).includes("frontend/skeleton-screen"));
-  assert.ok(asks("clicking the big cookie button should feel more satisfying", ["feel"]).includes("feel/hitstop")); assert.ok(!found("a satisfying meal", ["cooking"]).includes("satisfying"));
+  assert.ok(asks("clicking the big cookie button should feel more satisfying", ["feel"]).includes("look/micro-interaction")); assert.ok(!found("a satisfying meal", ["cooking"]).includes("satisfying"));
   assert.equal(open("write a complaint to the shop, the sofa came with a scratch", "sales")[0], "prompting/context");
+  for (const t of ["Write a customer newsletter", "Write a buyer persona", "Write a customer survey", "Write a guest list for my wedding", "Write a client in Python for the weather service", "Answer customer questions with a bot"]) assert.ok(!open(t, "writing").includes("sales/return-policy"), t);
+  for (const t of ["answer the customer politely", "write to the customer that we are closed", "reply to a client who wants money back"]) assert.ok(open(t, "sales").includes("sales/return-policy"), t);
+  for (const t of ["Make a summary of my meetings automatically", "Add new leads to the CRM automatically", "Detect the country automatically and set the language"]) assert.ok(found(t, ["office"]).includes("automatically"), t);
+  for (const h of ["Here are the key concepts:", "## 2. Key concepts", "## 📚 Klíčové pojmy", "Hier sind die Fachbegriffe:", "Terminology (new for you):"]) for (const [x, y] of [["", ""], ["```\n", "\n```"]]) assert.deepEqual(listed(`Write a page.\n- Layout: two columns\n- State: saved\n\n${h}\n${x}Debounce: wait until the typing stops\nFoobar: nothing special${y}`, TERMS), ["frontend/debounce"], h + x);
+  assert.ok(asks("Make the button click feel more satisfying", ["ui"]).includes("look/micro-interaction") && !asks("Make the button click feel more satisfying", ["ui"]).includes("feel/screen-shake"));
+  assert.notEqual(open("Handle complaints about the shop", "sales")[0] + open("Handle complaints about the shop", "sales")[2], "prompting/contextsales/return-policy");
   const used = (text) => review(text, TERMS, VAGUE, []).used;
   assert.ok(!used("contract for renting the gym").includes("backend/api-contract")); assert.ok(!used("the menu slides in").includes("office/slide-deck")); assert.ok(used("five slides about bees").includes("office/slide-deck"));
   const term = (name) => TERMS.find((t) => t.term === name);
