@@ -373,7 +373,7 @@ teaching/reading-comprehension|text with questions for the class; check if the k
 teaching/jigsaw-method|every group learns something else and then they teach each other; mixed groups where each child explains one part; puzzle lesson
 writing/testimonial|customer says something nice about us and we put it on web; kind words from a happy client with name and photo; show that other people were satisfied
 writing/open-rate|how many people opened the email; nobody looks at my newsletter; share of readers who click on the mail to see it
-sales/return-policy|customer wants money back; people send things back and I need rules; how many days can they give it back
+sales/return-policy|customer wants money back; people send things back and I need rules; how many days can they give it back; money back for a broken product
 feel/object-pooling|too many bullets on screen make the game slow; use the same enemies again instead of making new ones; lag when many things spawn and disappear
 image/atmospheric-perspective|far mountains look blue and pale; make the landscape look deep; distant things fade into the mist
 image/background-removal|cut out the product from the photo; only the cup without the table; make it transparent behind the person
@@ -1310,7 +1310,7 @@ product/usability-test|watch my mom use the app; are people confused by our scre
 product/business-model|how will we make money; subscription, ads or commission, which one; explain how this company works and earns; the app is free, so where does their money come from; who pays us, for what, and what it costs us
 product/customer-acquisition-cost|we spend too much on ads per buyer; marketing divided by new customers; how expensive is it to win someone; I paid 5000 for leaflets and got ten new shoppers; how much do I spend before one new person buys
 product/lifetime-value|how much money one client leaves over years; is loyal customer worth the ad price; total earned from a person altogether; a regular buys coffee here for ten years, how much is that; what is one shopper worth to me from first to last visit
-product/retention|users try once and never return; how to keep people in the app; how many are still active after 30 days; do people still open the app a month later; how many of my gym members are still coming; number of players who come back next day
+product/retention|users try once and never return; how to keep people in the app; how many are still active after 30 days; do people still open the app a month later; how many of my gym members are still coming; number of players who come back next day; customers who come back and buy again
 product/activation|registered but never really started; new users don't get to the aha moment; get people to do first important thing; they made an account but never did anything with it; the moment a new person first gets something out of the app
 product/go-to-market-plan|how to launch and sell it; where, to whom and for how much; product finished, now first customers please; we made a new jam, how do we get it into shops; steps for bringing our new thing to people
 product/competitive-analysis|compare us with other firms; what do rivals do better; table of similar products and prices; look at other cafes in town, their menu and prices; who else sells this and where are they stronger

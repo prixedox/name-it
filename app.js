@@ -413,7 +413,7 @@ function drawReview() {
   <form id="field"><fieldset><legend>What is it about?</legend><p class="note">This is a guess. Tap the right field to get better words.</p><div class="chips">${likely.map((id) => `<label class="chip"><input type="radio" name="field" value="${id}" ${id === field ? "checked" : ""}><span>${esc(area(id).name)}</span></label>`).join("")}</div><select name="other" aria-label="Another field"><option value="">Another field…</option>${AREAS.filter((x) => !likely.includes(x.id)).map((x) => `<option value="${x.id}" ${x.id === field ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></fieldset></form>
   <div id="fit"></div>`}
   ${r.used.length ? `<h2>Precise words you already use</h2><p class="wordlist">${r.used.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}
-  <p>${r.english ? "Tick the words that match what you mean. Then let" : "Let"} the AI ask you for the missing details.</p><p class="row next"><button class="btn" type="button" data-act="ask-ai">Copy request for the AI</button><span id="done" role="status"></span></p>${r.english ? `<p><button class="link" type="button" data-act="learn">Practise ticked words</button></p>` : ""}</div>
+  <p>${r.english ? `<span id="tick">Tick the words that match what you mean. Then let</span><span id="only">Let</span>` : "Let"} the AI ask you for the missing details.</p><p class="row next"><button class="btn" type="button" data-act="ask-ai">Copy request for the AI</button><span id="done" role="status"></span></p>${r.english ? `<p id="ticked"><button class="link" type="button" data-act="learn">Practise ticked words</button></p>` : ""}</div>
   <form id="reply"><h2>Back from the AI?</h2><label for="r">Paste its last answer, with the list of terms. The terms go to your practice.</label><textarea id="r" rows="4"></textarea><button class="btn quiet">Find the words</button><div id="found" role="status"></div></form>`;
   if (r.english) { drawFit(chosen.field ?? r.fields, r.taken); inSight(); }
   countTicked();
@@ -427,7 +427,8 @@ function drawReply(fresh = false) {
     : inside.length ? `<p>This answer has no list of terms, but these words are in it. Tick those you want to learn.</p><ul class="choices">${inside.map(choice).join("")}</ul><p><button class="btn quiet" type="button" data-act="learn">Practise ticked words</button> <span role="status"></span></p>` : news.length ? "" : "<p>No words from the dictionary found in this text.</p>";
   if (news.length) f.querySelector("#found").insertAdjacentHTML("beforeend", `<p><strong>Not in the dictionary yet:</strong></p><ul class="choices">${news.map((n) => `<li><span><strong>${esc(n.term)}</strong> ${esc(n.def)}</span><button class="link" type="button" data-add-own="${esc(JSON.stringify(n))}">Add as my word</button></li>`).join("")}</ul>`);
 }
-const countTicked = () => { const n = ticked().length, b = document.querySelector("[data-act=ask-ai]"); if (b) b.textContent = `Copy request for the AI${n ? ` (${n} ${n === 1 ? "word" : "words"})` : ""}`; };
+const countTicked = () => { const any = !!document.querySelector("#review [name=use]"); for (const [id, on] of [["tick", any], ["ticked", any], ["only", !any]]) { const el = document.getElementById(id); if (el) el.hidden = !on; }
+  const n = ticked().length, b = document.querySelector("[data-act=ask-ai]"); if (b) b.textContent = `Copy request for the AI${n ? ` (${n} ${n === 1 ? "word" : "words"})` : ""}`; };
 const ticked = () => [...document.querySelectorAll("[name=use]:checked")].map((x) => x.value).filter((v, i, a) => a.indexOf(v) === i);
 function aiRequest() {
   const words = ticked().map((id) => byId.get(id));
