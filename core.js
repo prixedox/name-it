@@ -262,6 +262,13 @@ function indexOf(terms) {
   return indexes.get(terms);
 }
 /** How well each word fits a description (BM25): rare words count more, a synonym about half, and words that cover the whole description win. */
+/** Known words one slip away from an unknown one. Looked up by the first letter and the length, because this runs at every typed letter. */
+const shelves = new WeakMap();
+function slips(w, places) {
+  let shelf = shelves.get(places);
+  if (!shelf) { shelf = new Map(); for (const x of places.keys()) { const k = x[0] + x.length; shelf.set(k, [...(shelf.get(k) ?? []), x]); } shelves.set(places, shelf); }
+  return [-1, 0, 1].flatMap((n) => shelf.get(w[0] + (w.length + n)) ?? []).filter((x) => distance(w, x) < 2 || swapped(w, x));
+}
 function rank(query, terms) {
   const { docs, places, mean } = indexOf(terms), q = [...new Set(words(query).map(stem))], score = new Float64Array(docs.length), covered = new Float64Array(docs.length); let all = 0;
   const rarity = (w) => { const n = places.get(w)?.length ?? 0; return Math.log(1 + (docs.length - n + 0.5) / (n + 0.5)); };
@@ -271,8 +278,8 @@ function rank(query, terms) {
     take(w, 1); for (const x of NEAR.get(w) ?? []) take(x, 0.45);
     // An unfinished or unknown word: take what begins like it.
     if (!places.has(w) && w.length > 3) for (const x of places.keys()) if (x.startsWith(w) || (x.length > 3 && w.startsWith(x))) take(x, 0.7);
-    // Nothing begins like it: a typing mistake.
-    if (!best.size && w.length > 3) for (const x of places.keys()) if (x[0] === w[0] && Math.abs(x.length - w.length) < 2 && (distance(w, x) < 2 || swapped(w, x))) take(x, 0.6);
+    // The dictionary does not know it: perhaps a typing mistake.
+    if (!places.has(w) && w.length > 3) for (const x of slips(w, places)) take(x, 0.9);
     for (const [i, s] of best) { score[i] += s; covered[i] += Math.min(own, s); }
   }
   return docs.flatMap((d, i) => (score[i] ? [{ d, s: score[i] * (0.4 + 0.6 * covered[i] / all) * (1 + 0.04 * d.t.use) }] : []));
@@ -338,7 +345,14 @@ export function suggest(text, terms, field, taken = new Set(), cases = []) {
   return found;
 }
 /** The line of a heading such as "Professional terms", or -1. */
-const headingAt = (lines) => lines.findLastIndex((l, i) => lines.slice(i + 1).some((x) => /^\s*(?:[-*•|]|\d+[.)]|[^:.?!]{2,40}: \S)/.test(x)) && l.length < 90 && /\b(terms|vocabulary|glossary)\b/i.test(l) && !/^\s*\|?\s*terms?\s*[|\t]/i.test(l));
+const headingAt = (lines) => {
+  // A row "- Long-tail keywords: more specific search terms" and a closing question are no headings.
+  const row = (l) => /^\s*(?:[-*•|]|\d+[.)])/.test(l), head = (l, i) => lines.slice(i + 1).some((x) => /^\s*(?:[-*•|]|\d+[.)]|[^:.?!]{2,40}: \S)/.test(x)) && l.length < 90 && /\b(terms|vocabulary|glossary)\b/i.test(l) && !/^\s*\|?\s*terms?\s*[|\t]/i.test(l) && !/\?[\s*_]*$/.test(l) && !(row(l) && /(?::[*_]*|\s[–—-])\s+\S/.test(l));
+  let at = lines.findLastIndex(head);
+  // Two lists, each with its own heading, belong together.
+  for (let i = at - 1; i >= 0 && (!lines[i].trim() || row(lines[i]) || head(lines[i], i)); i--) if (head(lines[i], i)) at = i;
+  return at;
+};
 /** Dictionary words that an AI listed, in a list, a table or as headings. Only the beginning of a line counts, because many terms are also everyday words. After a heading such as "Professional terms" only the rest counts, so "Scope:" in the prompt itself does not. */
 /** The lines of an AI answer, without code. A table row becomes "- term: meaning", without the header and the row number. */
 const linesOf = (text) => {
@@ -415,13 +429,13 @@ export function advise(v, field, chosen = false) {
   return { found: v.found, question, ids: own || SOFT.has(groupId(field)) ? ids : ids.filter((id) => !SOFTWARE.has(id.split("/")[0])) };
 }
 /** Words that are vague only sometimes: [word, what stands before it, what stands after it, what must not stand anywhere in the text]. "Two small kids" and "how many orders" need no number. */
-const CLEAR = [[/^(?:strong|stronger|powerful|heavy|heavier|satisfying)$/i, null, null, /\b(?:games?|gameplay|players?|enem(?:y|ies)|boss(?:es)?|combat|hero|swords?|guns?|hits?|jumps?|jumping|punch(?:es)?|attacks?|shots?|shooting|explosions?|weapons?|car|controls)\b/i], [/^(?:faster|slower)$/i, null, /^ than (?:the|my|a|an)\b/i], [/^many$/i, null, /^ of (?:them|these|those)\b/i], [/^some$/i, null, /^ (?:(?:\w+ )?(?:are|is|were|was)|of (?:them|these|those))\b/i], [/^good$/i, /\b(?:english|czech|german|spelling|grammar) is not (?:so |very |that )?$/i, null], [/^(?:fast|quick)$/i, /\b(?:click|press|tap|type)(?:s|ed|ing)? $/i, null], [/^bit$/i, /\ba $/i, /^ (?!of\b|to\b|more\b|less\b|(?!(?:under|over|clever|bitter|tender|sober|eager|after)\b)[a-z]+er\b)[a-z]+/i], [/^(?:fast|quick|slow)$/i, /\b(?:(?:gets?|got|getting) (?:so |very |really |too )?(?:angry|bored|tired|hungry|sick|upset|nervous|cold|dirty)|angry|bored|tired|hungry|finish(?:es|ed)?|learns?|talks?|speaks?|grows?|eats?) (?:so |very |really )?$/i, null, /\b(?:apps?|pages?|(?:web)?sites?|screens?|lists?|quer(?:y|ies)|servers?|apis?|games?|players?|enem(?:y|ies)|characters?|cars?|animations?|videos?|code|scripts?|programs?|tests?|builds?|phones?|laptops?|computers?|wifi|internet|loads?|loading)\b/i], [/^simple$/i, /\b(?:present|past|future) $/i, null], [/^weak$/i, null, /^ (?:pupils?|students?|learners?|readers?|knees?|back|wifi|password|spots?|in )/i], [/^warm$/i, null, /^ (?:welcome|water|clothes|jacket|weather|meal|up)\b/i], [/^clean$/i, null, /^ (?:jokes?|water|clothes|up)\b/i], [/^(?:small|big|tiny)$/i, null, /^ (?:\w+ )?(?:kids?|child(?:ren)?|boys?|girls?|dogs?|cats?|business|company|shop|team|town|village|platformer|games?|studio|bakery)\b/i], [/^(?:many|long)$/i, /\bhow $/i, null], [/^long$/i, null, /^ (?:reports?|texts?|documents?|lists?|articles?|videos?|e-?mails?)\b/i], [/^boring$/i, /\blooks? (?:\w+ and |\w+, )?$/i, null]];
+const CLEAR = [[/^good$/i, null, /^ ?(?:or|and|\/) ?bad\b/i], [/^(?:fast|faster|quick|quickly)$/i, /\b(?:exams?|learn|study)(?: \w+){0,3} $/i, null], [/^(?:strong|stronger|powerful|heavy|heavier|satisfying)$/i, null, null, /\b(?:games?|gameplay|players?|enem(?:y|ies)|boss(?:es)?|combat|hero|swords?|guns?|hits?|jumps?|jumping|punch(?:es)?|attacks?|shots?|shooting|explosions?|weapons?|car|controls)\b/i], [/^(?:faster|slower)$/i, null, /^ than (?:the|my|a|an)\b/i], [/^many$/i, null, /^ of (?:them|these|those)\b/i], [/^some$/i, null, /^ (?:(?:\w+ )?(?:are|is|were|was)|of (?:them|these|those))\b/i], [/^good$/i, /\b(?:english|czech|german|spelling|grammar) is not (?:so |very |that )?$/i, null], [/^(?:fast|quick)$/i, /\b(?:click|press|tap|type)(?:s|ed|ing)? $/i, null], [/^bit$/i, /\ba $/i, /^ (?!of\b|to\b|more\b|less\b|(?!(?:under|over|clever|bitter|tender|sober|eager|after)\b)[a-z]+er\b)[a-z]+/i], [/^(?:fast|quick|slow)$/i, /\b(?:(?:gets?|got|getting) (?:so |very |really |too )?(?:angry|bored|tired|hungry|sick|upset|nervous|cold|dirty)|angry|bored|tired|hungry|finish(?:es|ed)?|learns?|talks?|speaks?|grows?|eats?) (?:so |very |really )?$/i, null, /\b(?:apps?|pages?|(?:web)?sites?|screens?|lists?|quer(?:y|ies)|servers?|apis?|games?|players?|enem(?:y|ies)|characters?|cars?|animations?|videos?|code|scripts?|programs?|tests?|builds?|phones?|laptops?|computers?|wifi|internet|loads?|loading)\b/i], [/^simple$/i, /\b(?:present|past|future) $/i, null], [/^weak$/i, null, /^ (?:pupils?|students?|learners?|readers?|knees?|back|wifi|password|spots?|in )/i], [/^warm$/i, null, /^ (?:welcome|water|clothes|jacket|weather|meal|up)\b/i], [/^clean$/i, null, /^ (?:jokes?|water|clothes|up)\b/i], [/^(?:small|big|tiny)$/i, null, /^ (?:\w+ )?(?:kids?|child(?:ren)?|boys?|girls?|dogs?|cats?|business|company|shop|team|town|village|platformer|games?|studio|bakery)\b/i], [/^(?:many|long)$/i, /\bhow $/i, null], [/^long$/i, null, /^ (?:reports?|texts?|documents?|lists?|articles?|videos?|e-?mails?)\b/i], [/^boring$/i, /\blooks? (?:\w+ and |\w+, )?$/i, null]];
 const clear = (text, at, word) => CLEAR.some(([w, before, after, unless]) => w.test(word) && !unless?.test(text) && (!before || before.test(text.slice(0, at))) && (!after || after.test(text.slice(at + word.length))));
 /** Terms that are everyday words too: an "epic" is planned work only where people plan, and a "warmer" is an exercise only in a class. */
 const ONLY = new Map([["prompting/interview-prompt", /\binterview (?:me|prompt)|\bask me\b|questions/i], ["image/white-balance", /photo|picture|image|camera|light|lamp|yellow|blue|orange/i], ["backend/api-contract", /\bapis?\b|endpoint|backend|frontend|json|schema/i], ["office/slide-deck", /presentation|deck|\bslides?\b(?! (?:in|out|up|down|to|across|over|along|under|into)\b)/i], ["product/rice-score", /RICE|\b[Rr]ice score|prioriti[sz]/], ["mobile/cross-platform", /cross.?platform|platforms|android|iphone|ios\b|windows|mac\b|linux|both/i], ["fitness/taper", /\b(?:taper|race|marathon|competition|event|match|tournament)\b/i], ["fitness/personal-best", /\b(?:personal best|run(?:ning)?|race|squat|bench|deadlift|lift(?:ing)?|workout|gym|km|kg|marathon)\b/i], ["office/meeting-minutes", /\bmeetings?\b|\b(?:write|take|the|our) minutes\b/i], ["product/epic", /\b(?:epics|backlog|sprint|jira|user stor(?:y|ies)|stories|tickets?|roadmap)\b/i], ["teaching/warm-up-activity", /\b(?:warm-?up|class|lesson|students?|pupils?|teach\w*)\b/i]]);
 /** "Because of big pictures" and "the menu covers everything" describe a cause or a fault. They need no question about size or scope. */
 const EXACT = /\b(?:big|huge|large) (?:pictures?|images?|photos?|files?|videos?)\b|\b(?:covers?|hides?|breaks?|blocks?|deletes?|loses?|forgets?) (?:everything|the whole|the full)\b/i;
-export const LIMIT = /\d|\b(?:so that|must|should|only|at (?:most|least)|until|without|except|instead|because|never|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w{3,5}teen|twenty|thirty|forty|fifty|sixty|hundred|dozen|up to|(?:no )?(?:longer|more|less|fewer|shorter) than|by (?:\w+day|tomorrow|tonight|noon|the end)|half|max(?:imum)?|min(?:imum)?|do not|don['’]t|done when|under|within)\b/i;
+export const LIMIT = /(?<![a-z])\d|\b(?:so that|must|should|only|at (?:most|least)|until|without|except|instead|because|never|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w{3,5}teen|twenty|thirty|forty|fifty|sixty|hundred|dozen|up to|(?:no )?(?:longer|more|less|fewer|shorter) than|by (?:\w+day|tomorrow|tonight|noon|the end)|half|max(?:imum)?|min(?:imum)?|do not|don['’]t|done when|under|within)\b/i;
 /** The open question of a prompt that has no vague word and sets no limit, or null. */
 export function openAsk(text, rows, start = null, field = "") {
   if (LIMIT.test(text.replace(/\b\d+ (?:lines|files)\b/g, "")) || text.split(/\s+/).length > 25 || /^\s*(?:why|what|how|when|where|which|who|does|do|did|is|are|was)\b/i.test(text)) return null;

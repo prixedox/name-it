@@ -4,7 +4,7 @@ import { OPEN, START, VAGUE } from "./data/vague.js";
 import { PAIRS, pairsOf } from "./data/pairs.js";
 import { near } from "./data/near.js";
 import { SETS } from "./data/groups.js";
-import { LIMIT, openAsk, writingTask, sessionSeconds, writesFor, countToday, logAnswer, addDays, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, listed, unlisted, longer, countUsed, reindex, merge, rewrite, matches, newPerDay, spelled, startOfDay, sameDay, picture, review, search, stepsFor, suggest, unsorted, advise, asCases, words as wordsOf } from "./core.js";
+import { LIMIT, norm, openAsk, writingTask, sessionSeconds, writesFor, countToday, logAnswer, addDays, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, listed, unlisted, longer, countUsed, reindex, merge, rewrite, matches, newPerDay, spelled, startOfDay, sameDay, picture, review, search, stepsFor, suggest, unsorted, advise, asCases, words as wordsOf } from "./core.js";
 import { MINUTES } from "./data/areas.js";
 import { setupPage } from "./setup.js";
 import { mount } from "./demos.js";
@@ -172,12 +172,13 @@ function setup(first = true) { show(setupPage(state, first)); }
 
 /** `drill` holds word ids for extra practice, which leaves the schedule alone. */
 /** The word and three others of its area. `like` puts a similar word among them, so that a rough idea is not enough. */
-const fourWords = (t, like = null) => shuffled([t, ...(like ? [like] : []), ...shuffled(TERMS.filter((x) => x.area === t.area && x.id !== t.id && x !== like && Math.abs(x.level - t.level) <= 1)).slice(0, like ? 2 : 3)]);
+const fourWords = (t, like = null) => shuffled([t, ...(like ? [like] : []), ...shuffled(TERMS.filter((x) => x.area === t.area && x.id !== t.id && norm(x.term) !== norm(t.term) && x !== like && Math.abs(x.level - t.level) <= 1)).slice(0, like ? 2 : 3)]);
 const twin = (t) => { const p = shuffled(pairsOf(t))[0]; return p ? (p.a === t ? p.b : p.a) : null; };
 /** Adds words to the coming practices. Says when they come, because new words a day are limited. */
 function learn(ids) {
   const add = ids.filter((id) => !state.cards[id] && !state.picked.includes(id) && !isOff(id)), most = newPerDay(state.minutes); state.picked.push(...add); state.dropped = state.dropped.filter((id) => !add.includes(id)); save();
-  return !add.length ? (ids.every(isOff) ? "You marked this as not useful to you. Open the word to practise it again." : "You are already learning these.") : state.picked.length > most ? `${add.length} added. They come before other new words, up to ${most} a day and fewer on days with many repeats.` : `${add.length} added to your next practice.`;
+  const off = ids.filter(isOff), told = !add.length ? (ids.every(isOff) ? "You marked this as not useful to you. Open the word to practise it again." : "You are already learning these.") : state.picked.length > most ? `${add.length} added. They come before other new words, up to ${most} a day and fewer on days with many repeats.` : `${add.length} added to your next practice.`;
+  return off.length && off.length < ids.length ? `${told} Not added, because you marked them as not useful: ${off.map((id) => esc(byId.get(id).term)).join(", ")}.` : told;
 }
 let situations = null, answers = null;
 /** Vague prompts for the writing steps. They are large, so they load with the first practice. */
@@ -304,7 +305,7 @@ function drawDictionary() {
   // On a phone each row scrolls sideways: keep its place, and show the chosen filter in a new row.
   for (const r of rows.children) { const on = r.querySelector("[aria-pressed=true]"); r.scrollLeft = at.get(r.ariaLabel) ?? (on && on.offsetLeft + on.offsetWidth > r.clientWidth ? on.offsetLeft - 60 : 0); }
   // The dictionary is English. Czech letters would only find words that look alike.
-  const list = /[ěščřžůťďň]/i.test(q) ? [] : q ? search(q, TERMS, 40, (t) => base.includes(t), state.areas) : [...base].sort((a, b) => a.term.localeCompare(b.term, "en", { sensitivity: "base" }));
+  const list = /[ěščřžůťďň]/i.test(q) ? search(q, TERMS, 40, (t) => t.own && base.includes(t)) : q ? search(q, TERMS, 40, (t) => base.includes(t), state.areas) : [...base].sort((a, b) => a.term.localeCompare(b.term, "en", { sensitivity: "base" }));
   if (!q && !dict.az) list.sort((a, b) => b.use - a.use || state.areas.includes(b.area) - state.areas.includes(a.area) || (b.first >= 0) - (a.first >= 0));
   const row = (t) => `<details data-id="${t.id}" data-tone="${toneOf(t.area)}"><summary><span><span class="word">${esc(t.term)}</span> ${meter(t)}</span><span>${esc(t.def)}</span><small>${esc(areaName(t))}${known(t.id) ? ", known" : state.cards[t.id] ? ", started" : ""}${t.demo ? ", demo" : ""}${t.own ? ", yours" : ""}</small></summary><div class="entry"></div></details>`;
   const letter = (t) => (/^[a-z]/i.test(t.term) ? t.term[0].toUpperCase() : "#"), letters = [...new Set(list.map(letter))];
@@ -346,7 +347,7 @@ const realUse = (now) => {
   if (!month.length && learned.length < 5) return "";
   return `<section class="weak"><h2>In your real prompts</h2>${month.length ? `<p>You used ${month.length} of your words in the last 30 days.</p><p class="wordlist">${some(month)}</p>` : `<p>Put one word into a prompt you send today${idle.length ? `, for example ${wordLink(byId.get(idle[Math.floor(now / 864e5) % idle.length]))}` : ""}. Check it here, and the word is counted.</p>`}${month.length && idle.length ? `<h3>Known, but never used</h3><p class="wordlist">${some(idle.slice(0, 10))}</p>` : ""}<p><a class="btn quiet" href="#/improve">Check a prompt I want to send</a></p></section>`;
 };
-let draft = "", unsent = null, reply = "", toGrade = [], chosen = { field: null, ids: [] };
+let draft = "", unsent = null, reply = "", pasted = null, toGrade = [], chosen = { field: null, ids: [] };
 const feedback = (label) => `<p><button class="btn quiet" type="button" data-act="grade">${label}</button></p><div id="done" role="status"></div>`;
 /** Ready answers teach more after an own attempt, so the AI must judge first and show its version last. */
 const gradeRequest = (list) => `I am learning professional terms. Check how I used ${list.length === 1 ? "this one" : "these"} in my own ${list.length === 1 ? "prompt" : "prompts"}. Judge the prompts, do not carry them out.\n\n${list.map(([id, text], i) => { const t = byId.get(id); return `${i + 1}. ${t.term}: ${t.def}\n<my_prompt>\n${text}\n</my_prompt>`; }).join("\n\n")}\n\nFor each prompt, in simple English and at most 5 short lines:\n- Did I use the term correctly? Yes, partly or no, and why. Be strict. Do not praise me to be polite.\n- What would you still have to guess before you could do the work?\n- One question that helps me improve it myself.\nThen wait for my new version. Show me your own version only after that.`;
@@ -405,7 +406,8 @@ function drawReview() {
   <form id="reply"><h2>Back from the AI?</h2><label for="r">Paste its last answer, with the list of terms. The terms go to your practice.</label><textarea id="r" rows="4"></textarea><button class="btn quiet">Find the words</button><div id="found" role="status"></div></form>`;
   if (r.english) drawFit(chosen.field ?? r.fields, r.taken);
   countTicked();
-  if (reply) { document.querySelector("#r").value = reply; drawReply(); }
+  if (pasted ?? reply) document.querySelector("#r").value = pasted ?? reply;
+  if (reply && pasted === null) drawReply();
 }
 /** What the AI answered: its words go to the practice. */
 function drawReply(fresh = false) {
@@ -644,9 +646,9 @@ document.addEventListener("submit", (e) => {
     a.href = URL.createObjectURL(new Blob([["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Name It//EN", "BEGIN:VEVENT", `UID:name-it-${+d}`, `DTSTAMP:${now}`, `DTSTART:${stamp(d)}`, `DTEND:${stamp(end)}`, "RRULE:FREQ=DAILY", `SUMMARY:${title}`, `DESCRIPTION:${page}`, "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${title}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n")], { type: "text/calendar" })); a.click(); URL.revokeObjectURL(a.href); return;
   }
   if (f.id === "note") { const v = f.querySelector("textarea").value.trim(), id = f.dataset.id; state.notes[id] = v; save(); document.querySelector(".remember").outerHTML = remember(byId.get(id), !session || session.cue.text === byId.get(id).eg2 || known(id)); f.querySelector("#noted").textContent = v ? "Saved." : "Removed."; return; }
-  if (f.id === "improve") { const v = f.querySelector("textarea").value.trim(); unsent = null; if (v !== draft && !edited(draft, v)) { chosen = { field: null, ids: [] }; reply = ""; } if (!v && draft) { draft = ""; route(); document.querySelector("#p").focus(); return; } const again = v === draft; draft = v; if (draft) { if (!again) { state.used = countUsed(state, review(draft, TERMS, []).used, Date.now()); save(); } drawReview(); document.querySelector("#review").focus(); } }
+  if (f.id === "improve") { const v = f.querySelector("textarea").value.trim(); unsent = null; if (v !== draft && !edited(draft, v)) { chosen = { field: null, ids: [] }; reply = ""; pasted = null; } if (!v && draft) { draft = ""; route(); document.querySelector("#p").focus(); return; } const again = v === draft; draft = v; if (draft) { if (!again) { state.used = countUsed(state, review(draft, TERMS, []).used, Date.now()); save(); } drawReview(); document.querySelector("#review").focus(); } }
   if (f.id === "reply") {
-    reply = f.querySelector("textarea").value; return drawReply(true);
+    reply = f.querySelector("textarea").value; pasted = null; return drawReply(true);
   }
   if (f.id === "own") {
     const d = Object.fromEntries([...new FormData(f)].map(([k, x]) => [k, k === "precise" ? x.trim() : x.replace(/\s+/g, " ").trim()])), plainName = (x) => x.toLowerCase().replace(/\s+/g, " ").trim(), same = TERMS.find((t) => t.id !== f.dataset.id && [t.term, ...t.aka].some((x) => plainName(x) === plainName(d.term)))?.id, error = f.querySelector(".error");
@@ -657,7 +659,7 @@ document.addEventListener("submit", (e) => {
   if (f.id === "type") { const v = f.querySelector("input").value.trim(); if (e.submitter?.name === "dunno") return answer(false, ""); if (v) answer(matches(v, session.t) && (spelled(v, session.t) || !TERMS.some((x) => x !== session.t && spelled(v, x))), v, true); }
   if (f.id === "write") { const v = f.querySelector("textarea").value.trim(); if (e.submitter?.name !== "skip" && !v) return; session.draft = e.submitter?.name === "skip" ? "" : v; if (session.draft) { if (!session.drafts.has(session.t.id)) session.before = state.mine[session.t.id]; session.drafts.set(session.t.id, v); state.mine[session.t.id] = v; save(); } session.i++; step(); }
 });
-document.addEventListener("input", (e) => { if (e.target.id === "p") unsent = e.target.value; if (e.target.id === "q") { dict.q = e.target.value; drawDictionary(); } });
+document.addEventListener("input", (e) => { if (e.target.id === "p") unsent = e.target.value; if (e.target.id === "r") pasted = e.target.value; if (e.target.id === "q") { dict.q = e.target.value; drawDictionary(); } });
 // A tap on the field that is already guessed confirms it. The browser reports no change then.
 document.addEventListener("click", (e) => { if (e.target.name === "field" && !chosen.field && e.target.checked) drawFit(chosen.field = e.target.value); });
 document.addEventListener("change", async (e) => {

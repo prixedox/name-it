@@ -196,7 +196,7 @@ data/document-database|mongodb, save json just as it is; no fixed columns, every
 data/key-value-store|redis, like a cloakroom ticket gives you your coat; simplest database, one label one content; big dictionary to store sessions
 data/full-text-search|find a recipe by any ingredient in the description; google like box over my own articles; sql like %word% is slow and dumb
 data/sharding|users a to m here, n to z there; database too big for a single machine; cut a huge table into pieces on many computers
-data/optimistic-locking|my colleague overwrote my edits without knowing; sorry, this was updated meanwhile, please reload; version number on a row to stop lost edits
+data/optimistic-locking|my colleague overwrote my edits without knowing; sorry, this was updated meanwhile, please reload; version number on a row to stop lost edits; two people edit the same record and one loses the changes
 data/isolation-level|read committed or serializable, which one; two bank transfers at once see half done numbers; dirty reads, how strict should the database be
 data/seed-data|fake users so i can try the new app; script that puts first rows into empty tables; every developer should start with the same demo content
 data/star-schema|how to arrange tables for power bi reports; orders in the centre, product, date and shop around; facts and dimensions, looks like a snowflake but simpler
@@ -347,6 +347,9 @@ fitness/negative-split|save energy at first and speed up later in a marathon; la
 fitness/lactate-threshold|fastest pace i can hold for about an hour; point where my muscles turn sour on the bike; how hard can i go before i blow up
 fitness/eccentric-phase|slowly going down in a squat or pull up; walking downhill makes my legs so sore; three seconds down, one second up at the gym
 design/save-point|the game saves where you were; continue from the same place after I die; players lose their progress
+writing/plagiarism|copy text from the internet and say it is mine; teacher says I stole sentences; is my essay too similar to the website
+writing/counterargument|say what the other side thinks and then answer it; reason against my own opinion in the essay; what people could say against me
+writing/thesis-statement|the sentence at the start of an essay that says what I want to prove; main point of my essay; one sentence with my opinion that the text defends
 office/swimlane-diagram|process picture with a row for each department; who does which step and when it goes to the next person; steps sorted by team in stripes
 office/flowchart|picture of a process with boxes and arrows; draw the steps and where yes or no leads; diagram that shows what happens after what
 office/merged-cells|join several boxes in excel into one; one title over more columns; make one big cell from five small ones
@@ -971,7 +974,7 @@ backend/rate-limiting|stop bots hammering my server; max 100 calls per minute; I
 backend/cache|remember the answer so it's faster; page shows old data after I changed it; don't ask database every time for same thing; old data shown because it was not refreshed
 backend/webhook|Stripe should ping my server when paid; let other system call me when done; notify my URL about new order
 backend/pagination|give only 20 results, then next 20; page 1, 2, 3 of results; server sends everything in one go, too much; the page with many rows is slow; only 50 orders on one page; load the list in parts, not all at once
-backend/race-condition|works sometimes, fails when two click together; same seat sold twice; bug appears only when timing is unlucky; two requests change the same data at once and one is lost; two players pick up the same item at the same time and both get it
+backend/race-condition|works sometimes, fails when two click together; same seat sold twice; bug appears only when timing is unlucky; two requests change the same data at once and one is lost; two players pick up the same item at the same time and both get it; two threads read and write the same value and the result depends on who is first
 backend/dependency-injection|how to swap real email sender for fake one; don't write new inside the class; hand over the database through constructor
 backend/api-contract|they send userName, we expect user_name; agree what the JSON looks like beforehand; frontend broke because backend changed a field
 backend/monolith|everything in one big program; one codebase, one deploy, keep it simple; huge old app where all is together
@@ -981,7 +984,7 @@ backend/polling|check every few seconds for news; are we there yet, again and ag
 backend/status-code|what does 500 mean; 200 ok, 404 not found; which number to return when not allowed
 backend/middleware|check login before every route; run something on all requests in Express; one step between request and my code
 backend/cors|blocked by Access-Control-Allow-Origin; works in Postman but not in browser; localhost:3000 can't call my API
-backend/session|I get logged out all the time; stay signed in while I click around; server knows who I am from cookie
+backend/session|I get logged out all the time; stay signed in while I click around; server knows who I am from cookie; user should stay logged in after closing the browser
 backend/jwt|long string starting with eyJ; token with user id inside; login without saving anything on server
 backend/microservice|split the big app into small independent ones; each team deploys own little program; payments separate from the rest
 backend/message-broker|RabbitMQ or Kafka, thing between services; keep events until other system is ready; services should not call each other directly

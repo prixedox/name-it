@@ -354,6 +354,9 @@ design/dynamic-difficulty-adjustment|When someone dies five times in my ninja ga
 design/output-randomness|My soldier aims from one meter with a 95 percent chance and still misses.|In my farming game, you plant perfect seeds and a dice roll destroys the harvest.
 design/save-scumming|In my casino game, people load the file from before each bet until they win.|My spy game loses all tension because players go back in time after every small mistake.
 design/save-point|When my hero dies in the ice cave, he walks twenty minutes from the village again.|My phone game is played on the bus, and people lose everything when they get off.
+writing/plagiarism|I took half of my homework about Rome from a website.|Our new shop texts sound a lot like those of another shop.
+writing/counterargument|My essay for shorter school days shows only my own side.|I want to ask my boss for home office, and I know what the answer will be.
+writing/thesis-statement|My essay about mobile phones in school has no clear opinion.|The teacher wrote "And what do you want to say?" under my text about zoos.
 office/swimlane-diagram|Orders get stuck between sales and the warehouse, and each side blames the other.|Four people organize our summer party and two of them buy the same drinks.
 office/flowchart|New colleagues always ask what to do with an invoice that came by mail.|I want to show my parents what to do when the internet does not work.
 office/merged-cells|The word Lunch should go across all days in my timetable.|My price list needs one heading above three columns.

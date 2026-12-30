@@ -13,7 +13,7 @@ Git worktree|A bug fix waits in one folder, while a big redesign goes on in the 
 Independent review|A new chat gets only the finished code and the task, and must look for mistakes as if a stranger had made it.
 Path-scoped rule|The advice about database scripts appears only when Claude opens something in the "migrations" folder.
 Headless mode|Every night a script asks Claude to check the logs, and in the morning a report lies in the inbox.
-Orchestrator|One AI splits the research into five questions, sends out five helpers and writes the report. What is that one AI called?
+Orchestrator|One AI splits the research into five questions, sends out five helpers and writes the report.
 Spec-driven development|You change the sentence "a guest may order without an account" in the document, and the code is changed to match.
 Focal length|You photograph a flat for sale. At 16 mm the whole room fits in, at 50 mm only the sofa.
 Chiaroscuro|In a film noir, only half of the detective's face comes out of the black.
@@ -315,7 +315,7 @@ Separation of concerns|The function that draws the invoice does not calculate th
 Backward compatibility|You add a field to the reply, and three-year-old phones do not even notice.
 Database index|Finding a customer by email took 3 seconds, and after one CREATE statement it takes 3 ms.
 N+1 query|The page shows 50 articles, and the log shows 51 SELECTs, because each author was fetched separately.
-Transaction|Take the money from one account and add it to the other: either both happen, or neither. What is such a group of steps called?
+Transaction|Take the money from one account and add it to the other: either both happen, or neither.
 Normalization|The customer moves, and you change the address in one row, not in all of their 200 orders.
 Deduplication|The import brought the same 300 invoices twice, and the script leaves each only once.
 Soft delete|The row gets a deleted_at date, the app stops showing it, and support can still bring it back.
@@ -1590,6 +1590,9 @@ Spawn point|After losing, you always start again next to the blue flag.
 Behavior tree|The shop owner serves a customer if there is one, otherwise cleans, and at eight in the evening closes the door.
 Gravity scale|A balloon in the game gets 0.1 and sinks slowly, a stone gets 3 and drops at once.
 Save point|The knight sits down at a campfire, and from now on the game always continues there.
+Plagiarism|A band uses the melody of an old song and writes only its own name under it.
+Counterargument|A child asks for a dog: "I know, you think I will not walk him. I walked the neighbour's dog all summer."
+Thesis statement|A lawyer opens with: "My client was in Brno that night, and I will show you three proofs."
 Swimlane diagram|A relay race drawn from above: every runner stays between two lines, and the baton crosses them.
 Flowchart|A first aid poster asks "Is the person breathing?" and sends you left or right to the next box.
 Merged cells|In a printed timetable the lunch break is one long box across all five days.

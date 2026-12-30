@@ -487,6 +487,16 @@ test("a vague word is read with its neighbours", async () => {
   for (const [q, id] of [["aperature", "image/aperture"], ["bokhe", "image/bokeh"]]) assert.equal(search(q, TERMS, 1)[0]?.id, id);
   assert.ok(!asks("write to my landlord that there are small scratches on the floor from before", ["image", "writing"]).some((id) => /^(?:look|interior|visuals)/.test(id)));
   assert.ok(asks("photo of chocolate cake, make it look tasty", ["image", "cooking"]).includes("image/backlighting"));
+  assert.deepEqual(listed("Professional terms:\n- Call to action: the main button\n- Social proof: quotes that build trust\n- Long-tail keywords: more specific search terms\n- Search intent: what the person wants", TERMS).slice(0, 2), ["ui/call-to-action", "writing/social-proof"]);
+  assert.deepEqual(listed("Professional terms:\n- Hitstop: a freeze\n- Layout shift: a jump\n\nWant me to explain any of these terms?\n- Edge cases: tell me more", TERMS).slice(0, 2), ["feel/hitstop", "frontend/layout-shift"]);
+  assert.deepEqual(listed("Final prompt: make a page.\n- Scope: one page\n\nTerms (design):\n- Layout shift: a jump\n\nTerms (games):\n- Hitstop: a freeze", TERMS), ["frontend/layout-shift", "feel/hitstop"]);
+  for (const [q, term] of [["transitoin", "Transition"], ["headine", "Headline"], ["costraint", "Constraint"]]) assert.ok(search(q, TERMS, 5).some((t) => t.term === term), q);
+  assert.ok(!found("write an essay if school uniforms are good or bad", ["writing"]).includes("good") && found("write a good essay", ["writing"]).includes("good"));
+  assert.match(ask("write an essay if school uniforms are good or bad", "writing"), /^Which position/);
+  const exam = "i have exam from history on friday about ww1, help me learn it fast"; assert.ok(!found(exam, ["teaching"]).includes("fast")); assert.match(ask(exam, "teaching"), /how many days/);
+  assert.match(ask("prepare me for a job interview", "people"), /other side/); assert.match(ask("prepare me for the biology exam", "teaching"), /how many days/);
+  assert.ok(!asks("write a message to my landlord that the heating does not work and he ignores me", ["writing"]).includes("quality/regression-test"));
+  assert.ok(asks("deploy it to azure so that nothing breaks for users during update", ["backend"]).includes("cloud/zero-downtime-deployment"));
   const used = (text) => review(text, TERMS, VAGUE, []).used;
   assert.ok(!used("contract for renting the gym").includes("backend/api-contract")); assert.ok(!used("the menu slides in").includes("office/slide-deck")); assert.ok(used("five slides about bees").includes("office/slide-deck"));
   const term = (name) => TERMS.find((t) => t.term === name);

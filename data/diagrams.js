@@ -327,6 +327,28 @@ s 150 84 64 32 pack
 > 214 102 238 144
 b 224 144 72 32 invoice
 
+Thesis statement ?
+s 90 16 140 36 claim
+> 120 54 64 96
+> 160 54 160 96
+> 200 54 256 96
+b 20 100 84 36 reason 1
+b 118 100 84 36 reason 2
+b 216 100 84 36 reason 3
+
+Counterargument ?
+s 20 30 110 40 my claim
+b 190 30 110 40 "But ..."
+> 188 50 134 50
+b 105 120 110 40 my answer
+> 245 72 190 118
+
+Plagiarism ?
+b 24 30 110 90 source
+r 190 30 110 90 my essay
+> 138 75 184 75
+t 160 150 copied, and no name given
+
 Save point ?
 - 10 120 310 120
 s 100 84 44 34 save

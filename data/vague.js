@@ -38,7 +38,11 @@ export const VAGUE = [
   [W]: ["Is it about movement, or about loading?", ["feel/easing", "look/spring-animation", "ui/skeleton-screen", "frontend/jank"]],
   cooking: ["Where are the lumps from, and how thick should it be?", ["cooking/emulsion", "cooking/deglazing"]] }],
 ["floaty", "How high is the jump, how long is it in the air, and how fast does it fall?", ["feel/gravity-scale", "feel/variable-jump-height", "feel/air-control", "feel/coyote-time"]],
-["bouncy|juicy|satisfying|punchy|weight|heavier|impact", "Which one action should feel that way?", ["prompting/reference", "prompting/acceptance-criteria"], {
+["punchy|punchier|impact", "What should people see, hear or feel in that moment? Name one example.", ["prompting/reference", "prompting/acceptance-criteria"], {
+  [G]: ["What makes the hit strong: a pause, a shake, a push back or a sound?", ["feel/hitstop", "feel/screen-shake", "feel/knockback", "feel/juice"]],
+  sound: ["Which part should hit harder: the start of the sound or the low tones?", ["sound/adsr-envelope", "sound/compression-audio", "sound/equalization"]],
+  writing: ["Which one sentence should stay in the head?", ["writing/headline", "writing/hook-writing", "writing/filler-words"]] }],
+["bouncy|juicy|satisfying|weight|heavier", "Which one action should feel that way?", ["prompting/reference", "prompting/acceptance-criteria"], {
   [G]: ["Which one action should feel that way?", ["feel/hitstop", "feel/screen-shake", "feel/squash-and-stretch", "feel/juice", "feel/gravity-scale", "feel/variable-jump-height"]],
   [W]: ["Which one tap or movement should feel that way?", ["look/spring-animation", "look/micro-interaction", "feel/haptics"]] }],
 ["looks? (?:(?:very|so|too|a bit) )?(?:flat|dull)(?: and boring)?|looks? (?:\\w+ and )?boring", "What should stand out first, and against what?", ["prompting/reference"], {
@@ -131,6 +135,9 @@ export const VAGUE = [
   interior: ["Which light, colors and materials make it warm?", ["interior/color-temperature", "interior/ambient-lighting", "look/mood-board"]],
   sound: ["Is it the key, the instruments or the high tones?", ["sound/major-and-minor", "sound/instrumentation", "sound/equalization"]] }],
 ["friendly|polite|formal|human|natural|sound like ai|sounds like ai|like a robot", "Can you paste two samples that sound right?", ["writing/tone-of-voice", "prompting/few-shot-examples"]],
+["nothing (?:breaks|goes down)|(?:without|no) (?:any )?downtime", "What may people notice while it changes, and how do you go back when it fails?", ["prompting/success-check", "prompting/constraint"], {
+  [E]: ["May it stop at all, for how long, and how do you go back when it fails?", ["cloud/zero-downtime-deployment", "quality/blue-green-deployment", "quality/rollback"]],
+  [W]: ["May it stop at all, for how long, and how do you go back when it fails?", ["cloud/zero-downtime-deployment", "quality/blue-green-deployment", "quality/rollback"]] }],
 ["fix it|make it work|doesn't work|does not work|not working|broken|bug|works on my computer", "What did you do, what did you expect, and what happened?", ["quality/reproduction-steps", "quality/root-cause", "quality/regression-test"], {
   [J]: ["What exactly is broken, since when, and what should happen now?", ["prompting/context", "sales/service-recovery", "sales/de-escalation"]],
   [H]: ["What exactly is broken, since when, and what did you already try?", ["prompting/context", "prompting/constraint"]] }],
@@ -227,6 +234,8 @@ export const VAGUE = [
 
 /** Requests without a vague word that still leave the most important thing open: [verb, question, words]. Asked only when nothing vague was found and the prompt sets no limit. */
 export const OPEN = [
+  ["(?:write|make|need|have|help me)\\b[^.!?]{0,40}\\b(?:essay|term paper|seminar paper)s?", "Which position do you take, how long may it be, and which evidence must be in it?", ["writing/thesis-statement", "writing/counterargument", "research/primary-source"]],
+  ["prepare me(?![^!?]*\\b(?:exam|test|quiz|class|course|lesson))|help me (?:to )?prepare(?![^!?]*\\b(?:exam|test|quiz|class|course|lesson))", "What do you want to reach, who sits on the other side, and what is your limit?", ["prompting/context", "prompting/role-prompting", "teaching/role-play"]],
   ["help me (?:to )?(?:learn|study|understand)|learn for|study for|prepare me", "What do you know already, which topics do you need, and how many days are left?", ["teaching/prior-knowledge", "teaching/retrieval-practice", "teaching/spaced-repetition"]],
   ["review|check|look (?:at|over|through)", "Review for what: mistakes, safety, speed or style? And what should the answer look like?", ["prompting/scope", "prompting/output-format", "prompting/acceptance-criteria"]],
   ["fix|repair|solve|debug", "What happens now, what should happen, and what is the exact error text?", ["quality/root-cause", "quality/reproduction-steps", "prompting/context"], "software"],

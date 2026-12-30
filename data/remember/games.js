@@ -129,7 +129,7 @@ Leitmotif|Two low notes, and everybody knows that the shark is coming.|German "l
 Instrumentation|The same tune on a flute is a shepherd, and on trumpets a king.|You hear the word instrument in it. A cook chooses spices, a composer chooses instruments.
 Major and minor|Happy Birthday sounds bright, a funeral march dark.|Latin "larger" and "smaller": the third note is higher or lower.
 Chord progression|Hundreds of pop songs use the same four harmonies in a row.|The chords progress, they walk from one to the next.
-Verse and chorus|New words, then the part everybody sings, new words again, then the part everybody sings. What are these two parts called?|Verse is "turning" to a new line, and in the chorus everybody sings.
+Verse and chorus|New words, then the part everybody sings, new words again, then the part everybody sings.|Verse is "turning" to a new line, and in the chorus everybody sings.
 Pitch variation|Coins in a row each sound a bit different, so it does not annoy.|Nobody says "hello" twice at exactly the same pitch. Only a machine does.
 Spatial audio|With headphones, you turn your head toward the footsteps.|With closed eyes you still know from which side the car is coming.
 Low-pass filter|Music from the neighbour's flat: you hear only the bass.|A low bridge over the road: low cars pass, and tall trucks stay behind.
@@ -143,7 +143,7 @@ Low poly|A fox that looks folded from paper.|Low number of polygons: a ball cut 
 UV unwrapping|You peel an orange and press the peel flat on the table.|X, Y and Z were taken, so the flat picture got U and V.
 Rigging|A puppet gets strings and a cross to hold.|As on a ship: ropes by which sails are controlled.
 Skinning|You pull a glove over a hand of bones, and it bends with the fingers.|A tent on its poles: move one pole, and the cloth nearest to it moves most.
-Keyframe|A senior animator draws the start of the jump, the top and the landing. What is each of these drawings called?|Key means most important. You pin a string at a few points, and it fills the way between them.
+Keyframe|A senior animator draws the start of the jump, the top and the landing.|Key means most important. You pin a string at a few points, and it fills the way between them.
 Inverse kinematics|You take a puppet by the hand, and the elbow follows by itself.|Inverse: from the hand back to the shoulder, not from the shoulder out.
 Blend tree|The faster you push the stick, the more the walk becomes a run.|Movements are blended like paints, along branches.
 Animation state machine|A turnstile: locked, coin, open, person, locked.|A traffic light: always in one state, and green may go to orange, but never straight to red.

@@ -691,6 +691,9 @@ Spawn point|The arrival gate where all passengers come out.|To spawn is what fis
 Behavior tree|In Halo, small enemies shoot, take cover, and run away in panic when their leader dies.|Drawn on paper, the decisions spread out like the branches of a tree, from one trunk to many small actions.
 Gravity scale|In Super Mario, Mario goes up slowly and drops down fast, because his pull downwards is stronger on the way back.|A kitchen scale shows a bigger number for heavier things. Here you turn the number up, and the body falls as if it were heavier.
 Save point|In Resident Evil you save at a typewriter in a quiet room.|Like a bookmark: close the book, and next time open it at the same page.
+Plagiarism|Two students hand in the same paragraph about volcanoes, and it is also on Wikipedia.|From the Latin word for a kidnapper: somebody steals the child of another mind.
+Counterargument|"Some say that bike lanes hurt shops. Yet sales on this street rose by 8 % after a year."|Counter means against: it runs against your own argument.
+Thesis statement|The first paragraph ends: "Cities should close their centres to cars, because air, noise and shops all improve."|Greek "thesis" means something that you put down: you lay your claim on the table.
 Swimlane diagram|Kitchen, waiter and guest each have their own row, and the order jumps from row to row until the food is on the table.|Like a swimming pool: everybody stays in their own lane.
 Flowchart|On the wall by the printer: "Paper empty? Yes: tray 2. No: call Eva." Arrows show where to go next.|The work flows along the arrows, like water through pipes.
 Merged cells|One wide field "Monday" stands above the three columns for morning, noon and evening.|To merge is to flow together, like two lanes of a road that become one.

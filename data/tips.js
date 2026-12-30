@@ -1392,6 +1392,9 @@ Spawn point|They appear in the wrong place.|Check that the place is free first. 
 Behavior tree|Make the enemies smarter.|Start with three branches. A tree with fifty is as hard to understand as the code it replaced.
 Gravity scale|The jump feels floaty, fix it.|Change it only while the character falls. A higher value all the time also makes the jump lower.
 Save point|Do not make players start again.|Never save in the middle of a fall or a fight. The player would load a lost position again and again.
+Plagiarism|Check if my essay is okay.|Changing a few words is not enough. The idea still needs its source.
+Counterargument|Make my essay more convincing.|Take the strongest point of the other side. A weak one looks like a trick.
+Thesis statement|Write a good beginning for my essay.|A fact is no thesis: nobody can disagree with "Many schools have uniforms".
 Swimlane diagram|Show who does what in our process.|One lane for each role, not for each name. People leave, roles stay.
 Flowchart|Make a picture of how we do it.|More than ten boxes on one page and nobody reads it. Split it into two.
 Merged cells|Make one big box over the table.|Do not merge inside the data: sorting and filtering stop working there.
