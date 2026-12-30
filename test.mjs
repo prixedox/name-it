@@ -538,6 +538,17 @@ test("a vague word is read with its neighbours", async () => {
   assert.deepEqual(found("how much should i charge for a small website for a dentist", ["writing"]), []); assert.ok(found("the button is small", ["ui"]).includes("small"));
   assert.ok(!found("chatbot for our docs, it must not make things up", ["aiapps"]).includes("things"));
   assert.equal(open("make a excel table for invoices so i see who did not pay", "office")[0], "office/data-validation"); assert.equal(open("write a contract with a client for a website", "writing")[0], "people/contract-clause");
+  for (const t of ["My email sounds bad", "My email sounds better than before but is too long"]) assert.ok(!asks(t, ["writing"]).some((id) => id.startsWith("sound/")), t);
+  assert.ok(asks("the sound is not good", ["sound"]).includes("sound/mixing"));
+  for (const t of ["I want to upload a photo, the upload fails", "I want to play my game and it crashes", "When I want to upload a photo, the app crashes"]) assert.equal(open(t, "backend")[0], "quality/reproduction-steps", t);
+  for (const t of ["Create a page. It shows a message when the upload fails", "Add a help page for users whose login failed", "Add a page that shows an error message"]) assert.ok(!/^quality/.test(open(t, "frontend")[0]), t);
+  for (const t of ["I get an error when I click save", "My code gives an error"]) assert.equal(open(t, "backend")[0], "quality/stack-trace", t);
+  const room = asks("create a simple prototype of a page where people can book a meeting room, should look modern", ["product"]); assert.ok(room.includes("look/accent-colour") && !room.some((id) => id.startsWith("interior/")), String(room));
+  assert.ok(asks("make my living room look modern, i have a big sofa", ["interior"]).includes("interior/ambient-lighting")); assert.ok(asks("make a page with a big button", ["ui"]).includes("ui/touch-target"));
+  assert.ok(asks("add a boss fight that feels better", ["design"]).includes("design/telegraphing"));
+  assert.equal(open("the app loses the form when I rotate the phone", "mobile")[0], "quality/reproduction-steps"); assert.notEqual(open("a page that resets the password", "frontend")[0], "quality/reproduction-steps");
+  const again = "when the user clicks save twice it creates two records, fix it"; assert.deepEqual(found(again, ["backend"]), []); assert.equal(open(again, "backend")[0], "backend/idempotency");
+  assert.ok(found("write job ad for a junior tester, make it attractive", ["people"]).includes("attractive"));
   const used = (text) => review(text, TERMS, VAGUE, []).used;
   assert.ok(!used("contract for renting the gym").includes("backend/api-contract")); assert.ok(!used("the menu slides in").includes("office/slide-deck")); assert.ok(used("five slides about bees").includes("office/slide-deck"));
   const term = (name) => TERMS.find((t) => t.term === name);

@@ -153,7 +153,7 @@ function home() {
   show(`${warnUnsaved()}<div class="cols"><div><section class="today"><h1 tabindex="-1">${rest ? "Go on with your practice" : plan.length ? (away ? "Welcome back" : "Today’s practice") : wait ? "Done for today" : "Nothing left for today"}</h1>${total ? `<p class="total"><strong>${total}</strong></p>` : ""}
   ${rest ? `<p class="lead">${left ? `You stopped in the middle. ${left} ${left === 1 ? "word" : "words"} to go.` : "Only the last answer is left to read."}</p><p class="row"><button class="btn" data-act="resume">Continue practice</button></p>` : plan.length ? `<p class="lead">${[back && `${back} to repeat`, plan.length - back && `${plan.length - back} new`].filter(Boolean).join(", ")}. About ${minutes} ${minutes === 1 ? "minute" : "minutes"}.</p>${wait ? `<details class="later"><summary>${back ? "The oldest come first, the others in the next days" : "Words you chose come first, repeats in the next days"}</summary><p>${wait} more ${wait === 1 ? "word waits" : "words wait"}.${plan.length === back ? ` New words start again when the repeats fit into your ${state.minutes} minutes a day.` : ""} <a href="#/settings">Change the time</a></p>${wait > 5 ? `<p><button class="link" data-act="quick">Catch up: more repeats, no writing</button></p>` : ""}</details>` : ""}${state.track === "engineer" && seen < 20 ? `<p>You know some of these words already. Twenty quick questions take them out of your practice.</p><p class="row"><a class="btn" href="#/speed">Skip what I know</a> <button class="btn quiet" data-act="start">Start practice</button></p>` : `<p class="row"><button class="btn" data-act="start">Start practice</button> <a class="btn quiet" href="#/speed">Skip what I know</a></p>`}`
     : wait ? `<p class="lead">${wait} more ${wait === 1 ? "word waits" : "words wait"} to be repeated. The oldest come first tomorrow.</p><p><button class="btn quiet" data-act="more">Practise ${more} more now</button></p>`
-    : `<p class="lead">${next ? `The next words come back on ${new Date(next).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}.` : ""} ${more ? "A short practice every day works better than a long one once a week." : `You have started every word in your areas. <a href="#/settings">Add an area</a>.`}</p>${more ? `<p><button class="btn quiet" data-act="more">Learn ${more} more now</button></p>` : ""}`}
+    : `<p class="lead">${next ? `The next words come back on ${new Date(next).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}.` : ""} ${more ? "A short practice every day works better than a long one once a week." : `${active().some((t) => state.areas.includes(t.area)) ? "You have started every word in your areas." : "Every word in your areas is switched off."} <a href="#/settings">Add an area</a>.`}</p>${more ? `<p><button class="btn quiet" data-act="more">Learn ${more} more now</button></p>` : ""}`}
   ${sevenDays(now)}</section>
   <form id="find"><label for="f">What is it called?</label><div class="row"><input id="f" autocomplete="off" placeholder="the page jumps when the picture loads"><button class="btn quiet">Find the word</button></div></form></div>
   ${wordOfDay(now)}</div>
@@ -256,6 +256,8 @@ function record(ok, again = false) {
   const s = session, id = s.t.id, now = Date.now();
   if (s.retry || !byId.has(id)) return; // An own word may have been removed in another tab.
   if (s.drill) { if (ok) s.right++; return; }
+  // Another tab has practised or loaded this word meanwhile: its result stays.
+  if (!again && s.dues.get(id) !== state.cards[id]?.due) { if (ok) s.right++; return; }
   if (!again) state.day = countToday(state, s.t, s.prev, now, !s.steps.includes("write"), id === s.task); state.picked = state.picked.filter((x) => x !== id);
   state.cards[id] = grade(s.prev, ok, state.track, now, s.hinted); state.log = logAnswer(state.log, id, ok, s.prev, state.cards[id], now); if (ok) { s.right++; if (s.prev) s.recalled++; } save();
 }
@@ -275,6 +277,7 @@ function advance() {
   begin();
 }
 function finish() {
+  if (!session.total) { session = null; return home(); }
   const s = session, here = (id) => byId.has(id); session = null; s.missed = s.missed.filter(here); toGrade = [...s.drafts].filter(([id]) => here(id));
   const met = [...s.boxes.values()].filter((c) => !c).length, back = s.boxes.size - met;
   const now = [...s.boxes].filter(([id, card]) => card && card.box < 4 && !(card.box === 3 && card.n === 1) && here(id) && !isOff(id) && known(id)).map(([id]) => id), sum = active().filter((t) => known(t.id)).length;
@@ -360,7 +363,7 @@ const choice = (id) => { const t = byId.get(id); return `<li><label><input type=
 function improve() {
   const sample = byId.get("feel/hitstop");
   show(`<h1 tabindex="-1">Improve my prompt</h1><p class="lead">Paste a prompt you want to send. You see which words are vague and what professionals say instead.</p>
-  <div class="cols"><div><form id="improve"><label for="p">Your prompt</label><textarea id="p" rows="6" placeholder="Make the combat feel better and the page more modern">${esc(unsent ?? draft)}</textarea><button class="btn">Check my prompt</button> <small class="keys">or Ctrl + Enter</small></form><p class="note">It is checked in your browser and not sent anywhere.</p></div><div id="review" tabindex="-1"><section class="daily sample"><div><p class="where">What one word can do</p>${correction(sample)}</div></section></div></div>`);
+  <div class="cols"><div><form id="improve"><label for="p">Your prompt</label><textarea id="p" ${draft ? "" : "required "}rows="6" placeholder="Make the combat feel better and the page more modern">${esc(unsent ?? draft)}</textarea><button class="btn">Check my prompt</button> <small class="keys">or Ctrl + Enter</small></form><p class="note">It is checked in your browser and not sent anywhere.</p></div><div id="review" tabindex="-1"><section class="daily sample"><div><p class="where">What one word can do</p>${correction(sample)}</div></section></div></div>`);
   // Better words may arrive late. Then only the lists change, never the text that somebody is typing below.
   helpers().then(() => { if (document.querySelector("#fit") && !document.activeElement?.closest("#fit, #vague")) { const r = review(draft, TERMS, VAGUE, state.areas); if (!chosen.field && !document.activeElement?.closest("#review form") && document.querySelector("#review [name=field]:checked")?.value !== r.fields[0]) return drawReview(); drawFit(chosen.field ?? r.fields, r.taken); countTicked(); } });
   if (draft) drawReview();
@@ -439,9 +442,9 @@ function pairs() {
   const rank = (p) => (state.mixed.includes(pairKey(p)) ? 3 : mine([p.a, p.b]));
   // One round never asks for the same word twice, and never sets the same two words against each other again.
   const asked = new Set(), sets = [], pick = (list, n) => { const out = []; for (const x of list) { if (out.length === n) break; const free = shuffled([...x.words.keys()]).find((i) => !asked.has(x.words[i])); if (free === undefined || sets.some((s) => x.words.filter((w) => s.includes(w)).length > 1)) continue; asked.add(x.words[free]); sets.push(x.words); out.push({ ...x, i: free }); } return out; };
-  const couples = shuffled(PAIRS).sort((x, y) => rank(y) - rank(x)).map((p) => ({ p, words: [p.a, p.b], cases: p.cases, notes: [p.a.def, p.b.def] })), again = couples.filter((x) => state.mixed.includes(pairKey(x.p)));
+  const on = (words) => !words.some((t) => isOff(t.id)), couples = shuffled(PAIRS.filter((p) => on([p.a, p.b]))).sort((x, y) => rank(y) - rank(x)).map((p) => ({ p, words: [p.a, p.b], cases: p.cases, notes: [p.a.def, p.b.def] })), again = couples.filter((x) => state.mixed.includes(pairKey(x.p)));
   // What the learner mixed up comes before everything else.
-  const list = pick(again, 10), groups = pick(shuffled(SETS).sort((x, y) => mine(y.words) - mine(x.words)), 10 - Math.max(5, list.length));
+  const list = pick(again, 10), groups = pick(shuffled(SETS.filter((x) => on(x.words))).sort((x, y) => mine(y.words) - mine(x.words)), 10 - Math.max(5, list.length));
   list.push(...pick(couples.filter((x) => !again.includes(x)), 10 - groups.length - list.length));
   duel = { queue: shuffled([...list, ...groups]), total: list.length + groups.length, right: 0, picked: null, missed: [] };
   drawPair();
@@ -647,7 +650,7 @@ document.addEventListener("submit", (e) => {
     a.href = URL.createObjectURL(new Blob([["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Name It//EN", "BEGIN:VEVENT", `UID:name-it-${+d}`, `DTSTAMP:${now}`, `DTSTART:${stamp(d)}`, `DTEND:${stamp(end)}`, "RRULE:FREQ=DAILY", `SUMMARY:${title}`, `DESCRIPTION:${page}`, "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${title}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n")], { type: "text/calendar" })); a.click(); URL.revokeObjectURL(a.href); return;
   }
   if (f.id === "note") { const v = f.querySelector("textarea").value.trim(), id = f.dataset.id; state.notes[id] = v; save(); document.querySelector(".remember").outerHTML = remember(byId.get(id), !session || session.cue.text === byId.get(id).eg2 || known(id)); f.querySelector("#noted").textContent = v ? "Saved." : "Removed."; return; }
-  if (f.id === "improve") { const v = f.querySelector("textarea").value.trim(); unsent = null; if (v !== draft && !edited(draft, v)) { chosen = { field: null, ids: [] }; reply = ""; pasted = null; } if (!v && draft) { draft = ""; route(); document.querySelector("#p").focus(); return; } const again = v === draft; draft = v; if (draft) { if (!again) { state.used = countUsed(state, review(draft, TERMS, []).used, Date.now()); save(); } drawReview(); document.querySelector("#review").focus(); } }
+  if (f.id === "improve") { const v = f.querySelector("textarea").value.trim(); f.querySelector("textarea").required = !v; unsent = null; if (v !== draft && !edited(draft, v)) { chosen = { field: null, ids: [] }; reply = ""; pasted = null; } if (!v && draft) { draft = ""; route(); document.querySelector("#p").focus(); return; } const again = v === draft; draft = v; if (draft) { if (!again) { state.used = countUsed(state, review(draft, TERMS, []).used, Date.now()); save(); } drawReview(); document.querySelector("#review").focus(); } }
   if (f.id === "reply") {
     reply = f.querySelector("textarea").value; pasted = null; return drawReply(true);
   }
@@ -657,7 +660,7 @@ document.addEventListener("submit", (e) => {
     const id = d.term && d.def && addOwn(d, f.dataset.id); if (id) location.hash = `#/word/${id}`; else { error.hidden = false; error.textContent = "Write the word in Latin letters, and what it means."; } return;
   }
   if (f.id === "recall") { const q = desk.queue[0]; q.wrote = f.querySelector("textarea").value.trim(); q.named = review(q.wrote, TERMS, []).used.filter((id) => q.order.some(([x]) => x === id)); return drawFix(); }
-  if (f.id === "type") { const v = f.querySelector("input").value.trim(); if (e.submitter?.name === "dunno") return answer(false, ""); if (v) answer(matches(v, session.t) && (spelled(v, session.t) || !TERMS.some((x) => x !== session.t && spelled(v, x))), v, true); }
+  if (f.id === "type") { const v = f.querySelector("input").value.trim(); if (e.submitter?.name === "dunno" || /^(?:no idea|(?:i )?don['’]?t know|dunno|idk|\?+)$/i.test(v)) return answer(false, ""); if (v) answer(matches(v, session.t) && (spelled(v, session.t) || !TERMS.some((x) => x !== session.t && spelled(v, x))), v, true); }
   if (f.id === "write") { const v = f.querySelector("textarea").value.trim(); if (e.submitter?.name !== "skip" && !v) return; session.draft = e.submitter?.name === "skip" ? "" : v; if (session.draft) { if (!session.drafts.has(session.t.id)) session.before = state.mine[session.t.id]; session.drafts.set(session.t.id, v); state.mine[session.t.id] = v; save(); } session.i++; step(); }
 });
 document.addEventListener("input", (e) => { if (e.target.id === "p") unsent = e.target.value; if (e.target.id === "r") pasted = e.target.value; if (e.target.id === "q") { dict.q = e.target.value; drawDictionary(); } });
