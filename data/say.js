@@ -293,7 +293,7 @@ sales/price-anchoring|crossed out higher amount next to the new one; put the mos
 sales/batna|other job offer in my pocket before asking for a raise; plan b if the seller says no; when should i walk away from the table
 sales/canned-response|ready made text for where is my parcel mails; stop typing the same email again and again; saved answers in gmail for customers
 sales/de-escalation|angry man at my counter, what do i say; talk softly so the fight does not get worse; get a furious caller back to normal
-sales/service-recovery|cold soup, so the waiter gives a free dessert and says sorry; we sent the wrong shoes, how to win her back; turn an upset guest into a fan after our mistake
+sales/service-recovery|cold soup, so the waiter gives a free dessert and says sorry; we sent the wrong shoes, how to win her back; turn an upset guest into a fan after our mistake; answer to a bad review; customer wrote something angry about my shop, what do I reply
 sales/ticket-deflection|fewer emails to helpdesk because the faq is good; people find the answer themselves and do not call; how many calls did our help bot save
 sales/spin-selling|ask the client about his pain before showing the product; what to ask first, second, third in a big b2b sale; let buyer say himself why he needs it
 finance/break-even-point|how many coffees a day until my cafe is not in the red; when am i at zero, no loss no gain; tickets to sell to cover the hall rent
@@ -347,6 +347,18 @@ fitness/negative-split|save energy at first and speed up later in a marathon; la
 fitness/lactate-threshold|fastest pace i can hold for about an hour; point where my muscles turn sour on the bike; how hard can i go before i blow up
 fitness/eccentric-phase|slowly going down in a squat or pull up; walking downhill makes my legs so sore; three seconds down, one second up at the gym
 design/save-point|the game saves where you were; continue from the same place after I die; players lose their progress
+interior/bill-of-quantities|table with all works and amounts so that builders can fill in the prices; list how many metres and pieces the building needs; compare offers from more builders line by line
+product/subcontractor|company that does part of the work for the main company; builder hired somebody else for the electricity; firm that works for our firm on one project
+finance/retention-money|money we keep back until the defects are repaired; pay the last part a year after the work; hold some percent of the price from the builder
+data/staging-table|table where I load the raw data first and then clean it; check the import before it goes to the real table; temporary place for new rows
+security/managed-identity|login to azure service without password in the config; app signs in to the cloud by itself; no more secrets in the settings
+sales/packing-slip|paper inside the box with a list of what is in it; list for the person who packs the order; sheet that comes with the parcel
+sales/dropshipping|the seller sends goods straight from the factory to my customer; sell things I never have at home; shop without own stock
+finance/chargeback|bank takes the money back because customer complained; customer disputes the card payment; lost the money and paid a fee on top
+sales/discount-code|word I type at the end to pay less; code that gives 10 percent off; coupon for people from my newsletter; a short code that makes the order cheaper
+sales/product-variant|the same shirt in different sizes; one product with more versions to choose; choose size and shade on one page
+analysis/average-order-value|how much one customer spends in the shop on average; usual amount of one order; how big is a normal purchase; how much a customer spends per order
+sales/abandoned-cart|people put things in the basket and leave without paying; customer filled the cart and went away; remind people who did not finish the order
 data/bulk-insert|save many rows at once; insert a big file into the database fast; saving row by row takes forever
 data/incremental-load|save only the rows which changed since last time; copy only new data every night; do not load the whole table again
 office/absolute-reference|dollar sign in formula so it does not move; formula changes the cell when I pull it down; keep one cell the same in all rows
@@ -374,7 +386,7 @@ office/merged-cells|join several boxes in excel into one; one title over more co
 teaching/answer-key|right answers on a separate page; solutions for the worksheet; page for the teacher with the results
 teaching/reading-comprehension|text with questions for the class; check if the kids understood the story; short story and questions about it
 teaching/jigsaw-method|every group learns something else and then they teach each other; mixed groups where each child explains one part; puzzle lesson
-writing/testimonial|customer says something nice about us and we put it on web; kind words from a happy client with name and photo; show that other people were satisfied
+writing/testimonial|customer says something nice about us and we put it on web; kind words from a happy client with name and photo; show that other people were satisfied; comments of other customers on my page
 writing/open-rate|how many people opened the email; nobody looks at my newsletter; share of readers who click on the mail to see it
 sales/return-policy|customer wants money back; people send things back and I need rules; how many days can they give it back; money back for a broken product
 feel/object-pooling|too many bullets on screen make the game slow; use the same enemies again instead of making new ones; lag when many things spawn and disappear
@@ -1217,7 +1229,7 @@ writing/plain-language|write it so my grandma understands; too complicated, use 
 writing/jargon|too many expert expressions; I don't understand their professional slang; replace technical words for normal people; doctor talks to me in words only doctors know; new at work and I don't get their insider talk
 writing/transition|text jumps from topic to topic; connect these two paragraphs smoothly; sections don't flow together; what to say between one part and the next; words like "however" or "on the other hand"
 writing/storytelling|make it like a story, not facts; tell it with hero and problem; presentation is dry, add human experience; tell how grandpa started the shop so people care; explain my idea through what happened to one person
-writing/social-proof|show reviews and logos of clients; how to look trustworthy with testimonials; ten thousand people already use it, say that; landing page for my game or shop; customers write how good it was; put happy buyers on my site so new ones believe; people go where there is already a queue
+writing/social-proof|show reviews and logos of clients; how to look trustworthy with testimonials; ten thousand people already use it, say that; landing page for my game or shop; customers write how good it was; put happy buyers on my site so new ones believe; people go where there is already a queue; stars and comments of other customers on the page
 writing/unique-selling-point|what makes us different from the others; only we can do this; one reason that rivals can't copy; three bakeries in our street, why come to mine; the special thing nobody else in town has
 writing/buyer-persona|imagine our ideal client, Jana, 35, two kids; invent example customer with hobbies and worries; portrait of who buys from us; made-up person with name and age who shops with us; describe one pretend shopper so the team knows her
 writing/newsletter|monthly mail with news for my fans; collect emails and write them weekly; how to send updates to subscribers; people leave their address and get our news every month; school wants to mail parents what's new each week
@@ -1254,7 +1266,7 @@ analysis/median|half are above, half below; typical wage without rich people dis
 analysis/correlation|when one goes up, other also does; are these two things connected; more ads, more sales, is there relation; do kids who sleep more get better grades; hot days and ice cream sales move side by side
 analysis/cohort-analysis|follow new users by month of signup; do January customers behave differently than June ones; table of returning users by start month; of those who joined in March how many are still here; compare people who came in spring with those from autumn
 analysis/baseline|what was it before we changed anything; is 500 good, compared to what; measure the usual state first; write down my weight before the diet to compare later; how do things look on an ordinary day without changes
-analysis/conversion-rate|how many percent of visitors buy; lots of traffic but few orders; 3 of 100 visitors ordered; many people come into my shop, how many leave with something; out of 200 who looked, how many ordered
+analysis/conversion-rate|how many percent of visitors buy; lots of traffic but few orders; 3 of 100 visitors ordered; many people come into my shop, how many leave with something; out of 200 who looked, how many ordered; how many visitors buy something
 analysis/funnel|where do we lose people before payment; cart, address, payment, how many drop out; visitors, signups, buyers, fewer each step; people put things in the basket and then disappear, where; at which step do most of them give up
 analysis/sample-size|how many people should I survey; only ten answers, is it enough; too few respondents to believe it; I asked 20 customers, can I say anything from that; how many should we ask before we believe the answer
 analysis/key-performance-indicator|which metrics should boss watch; how do we measure success; most important figures for my team; the few numbers we check every month to know we do well; what should I count to see if my shop is on track; numbers that show if the project is successful
@@ -1313,7 +1325,7 @@ product/usability-test|watch my mom use the app; are people confused by our scre
 product/business-model|how will we make money; subscription, ads or commission, which one; explain how this company works and earns; the app is free, so where does their money come from; who pays us, for what, and what it costs us
 product/customer-acquisition-cost|we spend too much on ads per buyer; marketing divided by new customers; how expensive is it to win someone; I paid 5000 for leaflets and got ten new shoppers; how much do I spend before one new person buys
 product/lifetime-value|how much money one client leaves over years; is loyal customer worth the ad price; total earned from a person altogether; a regular buys coffee here for ten years, how much is that; what is one shopper worth to me from first to last visit
-product/retention|users try once and never return; how to keep people in the app; how many are still active after 30 days; do people still open the app a month later; how many of my gym members are still coming; number of players who come back next day; customers who come back and buy again
+product/retention|users try once and never return; how to keep people in the app; how many are still active after 30 days; do people still open the app a month later; how many of my gym members are still coming; number of players who come back next day; customers who come back and buy again; people who bought once and come again
 product/activation|registered but never really started; new users don't get to the aha moment; get people to do first important thing; they made an account but never did anything with it; the moment a new person first gets something out of the app
 product/go-to-market-plan|how to launch and sell it; where, to whom and for how much; product finished, now first customers please; we made a new jam, how do we get it into shops; steps for bringing our new thing to people
 product/competitive-analysis|compare us with other firms; what do rivals do better; table of similar products and prices; look at other cafes in town, their menu and prices; who else sells this and where are they stronger
@@ -1578,7 +1590,7 @@ interior/mdf|pressed sawdust board for painted furniture; material for white kit
 interior/paint-sheen|matte or glossy for living room; wall is too shiny after painting; which finish is washable but not reflecting
 interior/mid-century-modern|retro look like in Mad Men; 60s style sideboard with skinny angled legs; teak furniture like my grandparents had, but elegant
 interior/scandinavian-style|make it look like IKEA catalog; cosy nordic flat, white and pale wood; hygge living room, light and minimal
-interior/punch-list|builder left small things unfinished, write them down; what must be repaired before I pay the rest; walk through new flat and note all defects
+interior/punch-list|builder left small things unfinished, write them down; what must be repaired before I pay the rest; walk through new flat and note all defects; small things to finish before the handover of a building
 interior/rough-in|electrician puts cables in before plaster; when do I decide where the outlets go; pipes in the wall before tiles and plasterboard
 cooking/simmer|keep it low so it only bubbles little; soup boils too wild, turn it down; let the sauce cook quietly for an hour; soup should just move a little, not jump; tiny bubbles in the pot, how low should the flame be
 cooking/saut|fry onion shortly on butter and stir; toss vegetables in the pan for few minutes; quick frying with just a spoon of oil; throw sliced mushrooms in a hot pan and keep moving them; soften onion and garlic in some oil in a few minutes

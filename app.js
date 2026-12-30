@@ -233,7 +233,7 @@ const ask = () => { const { cue, t } = session; return cue.kind === "gap" ? `<h1
 const mixUp = () => { const { ok, answer, t } = session; return ok === false && answer ? pairsOf(t).find((p) => matches(answer, p.a === t ? p.b : p.a)) ?? null : null; };
 function verdict(name = true, versus = name) {
   const { ok, answer, t, typed } = session; if (ok === null) return "";
-  if (ok) return `<p class="verdict good" role="status">Correct${session.hinted ? ", with a hint" : ""}.${typed && !session.accepted && !spelled(answer, t) ? ` Mind the spelling: ${esc(t.term)}.` : ""}</p>`;
+  if (ok) return `<p class="verdict good" role="status">${name && !versus ? "You knew the word" : "Correct"}${session.hinted ? ", with a hint" : ""}.${typed && !session.accepted && !spelled(answer, t) ? ` Mind the spelling: ${esc(t.term)}.` : ""}</p>`;
   return `<p class="verdict bad" role="status">${answer ? `Not “${esc(answer)}”.` : ""} The word is${name ? ` ${esc(t.term)}.` : ":"}</p>${versus ? contrast() : ""}`;
 }
 /** What the learner answered instead. It stands below the right word, so that the right one is read first. */
@@ -386,8 +386,8 @@ const helpers = (() => { let p; return () => (p ??= Promise.all([addPhrases().th
 /** The advice for the vague words depends on the field. */
 function drawVague(found, field, taken = new Set()) {
   const problem = problemOf(draft, OPEN, field), offered = new Set(taken), rows = [...[...(problem ? [{ ...problem, found: [] }] : []), ...found.map((v) => advise(v, field, !!chosen.field))].reduce((m, v) => m.set(v.question, { ...v, found: [...new Set([...(m.get(v.question)?.found ?? []), ...v.found])] }), new Map()).values()].map((v) => ({ ...v, ids: v.ids.filter((id) => !offered.has(id) && offered.add(id)) })), box = document.querySelector("#vague"); if (!box) return;
-  const open = [...box.querySelectorAll("details")].map((d) => d.open);
-  box.innerHTML = rows.map((v, i) => `<details class="vague-item" ${open[i] ?? !i ? "open" : ""}><summary><span>${v.found.length ? v.found.map((w) => `<s>${esc(w)}</s>`).join(" ") : "<strong>The problem itself</strong>"}</span><span>${esc(v.question)}</span></summary>${v.ids.length ? `<ul class="choices">${v.ids.map(choice).join("")}</ul>` : `<p class="note">Answer this question in your prompt.</p>`}</details>`).join("");
+  // Rows that the person opened or closed stay so when another field or Back draws them again.
+  box.innerHTML = rows.map((v, i) => `<details class="vague-item" data-row="${esc(v.found.join())}" ${chosen.rows?.[v.found.join()] ?? !i ? "open" : ""}><summary><span>${v.found.length ? v.found.map((w) => `<s>${esc(w)}</s>`).join(" ") : "<strong>The problem itself</strong>"}</span><span>${esc(v.question)}</span></summary>${v.ids.length ? `<ul class="choices">${v.ids.map(choice).join("")}</ul>` : `<p class="note">Answer this question in your prompt.</p>`}</details>`).join("");
 }
 let vagueNow = [];
 /** `field` is one chosen area, or all of them, ranked, while it is only a guess. */
@@ -684,6 +684,7 @@ document.addEventListener("submit", (e) => {
 });
 document.addEventListener("input", (e) => { const mine = e.target.closest("#own"); if (mine) ownDrafts[mine.dataset.id] = Object.fromEntries(new FormData(mine)); if (e.target.id === "p") unsent = e.target.value; if (e.target.id === "r") pasted = e.target.value; if (e.target.id === "q") { dict.q = e.target.value; history.replaceState({ ...history.state, open: undefined }, ""); drawDictionary(); } });
 // A tap on the field that is already guessed confirms it. The browser reports no change then.
+document.addEventListener("click", (e) => { const row = e.target.closest?.(".vague-item > summary")?.parentElement; if (row) (chosen.rows ??= {})[row.dataset.row] = !row.open; });
 document.addEventListener("click", (e) => { if (e.target.name === "field" && !chosen.field && e.target.checked) drawFit(chosen.field = e.target.value); });
 document.addEventListener("change", async (e) => {
   if (e.target.name === "field") { e.target.form.other.value = ""; inSight(); return drawFit(chosen.field = e.target.value); }

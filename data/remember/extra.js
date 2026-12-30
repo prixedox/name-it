@@ -691,6 +691,18 @@ Spawn point|The arrival gate where all passengers come out.|To spawn is what fis
 Behavior tree|In Halo, small enemies shoot, take cover, and run away in panic when their leader dies.|Drawn on paper, the decisions spread out like the branches of a tree, from one trunk to many small actions.
 Gravity scale|In Super Mario, Mario goes up slowly and drops down fast, because his pull downwards is stronger on the way back.|A kitchen scale shows a bigger number for heavier things. Here you turn the number up, and the body falls as if it were heavier.
 Save point|In Resident Evil you save at a typewriter in a quiet room.|Like a bookmark: close the book, and next time open it at the same page.
+Bill of quantities|"Plaster, 140 m2. Doors, 6 pieces. Cable, 220 m." Each builder writes a price next to the same lines.|A bill in a restaurant lists each dish and how many. This one lists walls, doors and metres.
+Subcontractor|You order a kitchen from one shop. The shop pays a plumber to connect the water. You never sign anything with the plumber.|"Sub" means under: a contract under the main contract.
+Retention money|A roof costs 20,000 euros. The family pays 19,000 now and 1,000 after the first winter, when no water came in.|You retain, so you hold back, the last slice of the cake until the kitchen is clean.
+Staging table|New prices wait in a side table overnight. In the morning 12 bad rows are found there, and no customer saw them.|Backstage: the actors get ready there, and only then step in front of the public.
+Managed identity|The app asks Azure for a token and opens the storage with it. Nobody ever typed or saved a password.|The app has its own company badge. The guard knows it, so it needs no key under the doormat.
+Packing slip|Inside the box lies a paper: 2 candles, 1 holder, order 1042. The buyer counts and is done in ten seconds.|It slips into the box with the goods and says what was packed.
+Dropshipping|A shop for garden chairs has no chairs. Each order goes to the maker, who packs it and sends it to the buyer.|You drop the order at the supplier, and the supplier does the shipping.
+Chargeback|Somebody does not recognize "JK Trade" on the bank statement and calls the bank. The shop loses 60 euros and pays a fee of 15.|The bank charges the money back, from you to the customer.
+Discount code|A podcast tells its listeners to type MORNING at the till. The shop sees how many buyers came from the podcast.|It is a password for a lower price.
+Product variant|One mug comes in small and large, in white and blue. That is one product page with four versions to choose from.|One actor, many costumes. The person stays the same.
+Average order value|Three orders of 20, 30 and 70 euros make 120 euros. Divided by three, that is 40 euros.|Put all receipts of the day on one pile and share the money equally among them.
+Abandoned cart|Someone fills a basket with three books, sees 9 euros for delivery and closes the page. The basket stays behind.|Picture a full trolley standing alone between the shelves, and its owner is gone.
 Bulk insert|A shop loads 40,000 products from a file. Row by row it takes 20 minutes, in one go 6 seconds.|You carry the shopping home in one box, not one apple at a time.
 Incremental load|The stock table has 2 million items. At night only the 900 items sold today go to the reports.|You bring only the new letters from the mailbox, not all letters of your life.
 Absolute reference|All 50 prices are multiplied by the euro rate in cell E1. Written as $E$1, the address stays E1 in every row.|The dollar sign is a nail: what stands behind it stays where it is.

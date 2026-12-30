@@ -354,6 +354,18 @@ design/dynamic-difficulty-adjustment|When someone dies five times in my ninja ga
 design/output-randomness|My soldier aims from one meter with a 95 percent chance and still misses.|In my farming game, you plant perfect seeds and a dice roll destroys the harvest.
 design/save-scumming|In my casino game, people load the file from before each bet until they win.|My spy game loses all tension because players go back in time after every small mistake.
 design/save-point|When my hero dies in the ice cave, he walks twenty minutes from the village again.|My phone game is played on the bus, and people lose everything when they get off.
+interior/bill-of-quantities|I want offers from three companies for a new fence, and I fear that each one will count something else.|Our office gets drawings of a school and has two weeks to say how much of everything is needed.
+product/subcontractor|The company for the floor works for us on three buildings, and nobody wrote down who orders the material.|A man broke my door. He came from another firm than the one I pay.
+finance/retention-money|Our new bathroom is nearly ready, and I fear that nobody will come back for the last tiles.|A company that builds halls wants a rule for all its suppliers, so that repairs are done in time.
+data/staging-table|The import of our suppliers failed at half, and now the shop shows a mix of old and new prices.|Every partner sends a file with other mistakes, and I repair them directly in the live data.
+security/managed-identity|Our function in Azure reads files with a key that expires every year, and each year it breaks.|The security check complains about a password for SQL in the settings of our service.
+sales/packing-slip|My helper packs 30 orders a day and sometimes forgets the small things.|Customers write to me because they do not know if the second parcel is still on the way.
+sales/dropshipping|My friend sells phone cases and has never held one of them in the hand.|I want to try selling yoga mats before I rent a room for storage.
+finance/chargeback|The bank wrote that a customer never got the parcel, but I have a signature from the courier.|Every month a few buyers do not recognize the name of my company on their bank statement.
+sales/discount-code|I want to thank 50 loyal customers with 5 euros off their next order.|An influencer will talk about my soap, and I want to know how many sales came from it.
+sales/product-variant|My shop has six pages for one candle, because it comes in six scents.|A customer got shoes in size 41 instead of 42, because I count the stock only per model.
+analysis/average-order-value|My candle shop sells 300 orders a month, mostly one candle for 12 euros each.|The café wants to know if the new menu makes guests spend more per visit.
+sales/abandoned-cart|In my shop, many people choose a lamp and then disappear on the page with the delivery price.|I want to write to customers who chose a present for Christmas and never paid for it.
 data/bulk-insert|My script reads a list with 200,000 addresses and calls INSERT for each of them.|The import of our price list blocks the shop for a quarter of an hour.
 data/incremental-load|Our nightly job copies all invoices since 2015 and is still running when people come to work.|The weather station sends its whole history to my page every hour.
 office/absolute-reference|The first row of my price list is right, and all rows below it show zero.|My table of kilometres should use one fuel price from the top of the sheet for all trips.

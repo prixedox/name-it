@@ -1590,6 +1590,18 @@ Spawn point|After losing, you always start again next to the blue flag.
 Behavior tree|The shop owner serves a customer if there is one, otherwise cleans, and at eight in the evening closes the door.
 Gravity scale|A balloon in the game gets 0.1 and sinks slowly, a stone gets 3 and drops at once.
 Save point|The knight sits down at a campfire, and from now on the game always continues there.
+Bill of quantities|One offer was 4,000 euros cheaper. The table showed why: 30 m2 of tiles were missing in it.
+Subcontractor|An agency sells a web page and lets another studio draw the pictures. If they are late, the agency has to explain it.
+Retention money|A painter comes back for one ugly wall within two days, because 400 euros still wait for the work.
+Staging table|A bank loads all payments of the day into an empty table, compares the sum with the file, and only then books them.
+Managed identity|A key for the storage was in the repository for two years. With this account there is no key that could leak.
+Packing slip|The person who packs ticks each line. Since then only 1 of 200 parcels has something missing.
+Dropshipping|A buyer waits 18 days and complains to the shop, although the factory was slow. The shop has to answer for it.
+Chargeback|A stolen card buys a phone. The real owner complains, and the money goes back to them.
+Discount code|A customer types a code from last year. The page answers: "This code ended on 31 May."
+Product variant|A coffee shop sells the same beans whole, or ground for filter and espresso. Three versions, one description.
+Average order value|A tea shop offers free delivery from 40 euros. People add one more box, and the usual order grows from 31 to 36 euros.
+Abandoned cart|A flower shop writes to people two hours after they left. One in ten comes back and pays.
 Bulk insert|A sensor writes 1,000 values a second. The program collects them and saves them once a second.
 Incremental load|A phone book is not printed again for each new number. The office sends one page with the changes.
 Absolute reference|A bonus sheet has one percentage at the top. With $B$1 each row uses it. With B1 the second row already looks into B2.

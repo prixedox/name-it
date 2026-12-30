@@ -477,6 +477,109 @@ s 20 94 110 28 row
 b 190 40 110 72 table
 t 160 150 many rows, one command
 
+Abandoned cart ?
+s 20 40 100 60 40 baskets
+> 124 70 176 50
+> 124 70 176 100
+s 180 30 110 34 12 paid
+b 180 84 110 34 28 left
+t 160 150 filled, never paid
+
+Average order value ?
+s 16 30 70 30 20 euros
+s 16 66 70 30 30 euros
+s 16 102 70 30 70 euros
+> 92 81 176 81 : 3
+b 184 60 110 42 40 euros
+t 160 156 income divided by orders
+
+Product variant ?
+s 20 56 90 44 shirt
+> 114 78 176 34
+> 114 78 176 78
+> 114 78 176 122
+b 184 18 100 32 S, white
+b 184 62 100 32 M, white
+b 184 106 100 32 M, blue
+t 160 164 one product, more versions
+
+Discount code ?
+s 24 34 110 34 price 40 euros
+b 24 84 110 34 SPRING10
+> 138 76 186 76 - 10 %
+s 190 58 104 38 36 euros
+t 160 150 type it and pay less
+
+Chargeback ?
+s 16 50 80 40 shop
+s 124 50 80 40 bank
+s 232 50 74 40 buyer
+> 232 104 206 104
+> 120 104 98 104
+b 100 116 130 32 84 euros + fee
+t 160 26 the buyer complains to the bank
+
+Dropshipping ?
+s 16 30 84 38 buyer
+> 104 49 206 49 order
+s 212 30 90 38 shop
+> 257 72 257 106
+b 212 110 90 38 factory
+> 206 129 62 74 parcel
+t 90 160 no stock in the shop
+
+Packing slip ?
+s 30 60 110 80 parcel
+b 60 24 90 60 2 candles
+> 154 54 196 54
+t 244 46 what is inside
+t 244 70 no prices
+
+Managed identity ?
+s 16 56 80 40 app
+> 98 66 176 40
+t 92 28 who am I?
+b 180 20 110 38 Azure
+> 176 52 98 84
+t 164 86 token
+> 98 96 176 122
+s 180 104 110 38 database
+t 90 160 no password saved
+
+Staging table ?
+s 12 50 70 44 file
+> 86 72 112 72
+b 116 50 84 44 staging
+> 204 72 230 72
+s 234 50 74 44 real
+t 158 118 check here first
+
+Retention money ?
+s 20 40 170 44 95 % paid now
+b 190 40 60 44 5 %
+> 220 88 220 116
+t 220 130 paid after repairs
+t 90 26 price of the roof
+
+Subcontractor ?
+s 20 20 110 36 customer
+> 75 60 75 80
+b 20 84 110 36 builder
+> 134 102 186 60
+> 134 102 186 130
+s 190 40 110 36 windows
+s 190 112 110 36 floors
+t 160 170 each one does a part
+
+Bill of quantities ?
+s 30 20 120 34 plaster
+b 156 20 130 34 140 m2
+s 30 62 120 34 doors
+b 156 62 130 34 6 pieces
+s 30 104 120 34 cable
+b 156 104 130 34 220 m
+t 160 162 the same lines for every builder
+
 Save point ?
 - 10 120 310 120
 s 100 84 44 34 save

@@ -7,7 +7,7 @@ export const TASKS = [
   t(`${make}(?:blog post|article|e-?mail|newsletter|post|slogan|headline|product description|press release|caption|advert|ad)`, "writing"),
   t(`${make}(?:image|picture|photo|video|portrait|illustration)|midjourney`, "image"),
   t(`${make}(?:story|novel|chapter|villain|dialogue)|my (?:novel|story)`, "story"),
-  [...t("user ?-?stor(?:y|ies)", "product"), 4], [...t("class(?=[^.!?\\n]*\\b(?:does too much|methods|lines of code)\\b)", "quality"), 5],
+  [...t("user ?-?stor(?:y|ies)", "product"), 4], [...t("dashboards?", "ui"), 4], [...t("class(?=[^.!?\\n]*\\b(?:does too much|methods|lines of code)\\b)", "quality"), 5],
   t(`${make}(?:song|melody|beat|soundtrack|lyrics)|soundtrack`, "sound"),
   t(`${make}(?:training|training plan|workout|workout plan)|workouts?`, "fitness"),
   t(`${make}(?:lesson|course|worksheet)|my (?:students|pupils|class)`, "teaching"),

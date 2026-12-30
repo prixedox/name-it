@@ -1392,6 +1392,18 @@ Spawn point|They appear in the wrong place.|Check that the place is free first. 
 Behavior tree|Make the enemies smarter.|Start with three branches. A tree with fifty is as hard to understand as the code it replaced.
 Gravity scale|The jump feels floaty, fix it.|Change it only while the character falls. A higher value all the time also makes the jump lower.
 Save point|Do not make players start again.|Never save in the middle of a fall or a fight. The player would load a lost position again and again.
+Bill of quantities|How much will the building cost?|An amount that is missing here comes back later as extra work with an extra price.
+Subcontractor|Tell the other company to hurry.|Your contract is with the main company. Send complaints there, not to the people on the site.
+Retention money|Pay them when it is really finished.|Agree on it before the work starts. Holding money back without a contract is simply a late payment.
+Staging table|Import the file safely.|Empty it before each load. Otherwise the rows of yesterday go in again.
+Managed identity|Connect the app to the database safely.|It only says who the app is. You still have to give it rights to the database.
+Packing slip|Put some paper in the box.|It is not an invoice. Leave out prices, because the parcel may be a present.
+Dropshipping|Sell without a warehouse.|For the customer you are the seller. Late parcels and returns are your problem, not the factory's.
+Chargeback|The bank took my money.|It is not the same as a refund. With a refund you send the money yourself, without a fee.
+Discount code|Give my followers something off.|A code without an end and without a limit soon stands on every coupon page.
+Product variant|The same thing in more sizes.|Too many versions on one page confuse people. A really different thing deserves its own page.
+Average order value|Make people buy more.|One very big order pulls the number up. Look at the median too.
+Abandoned cart|People do not finish the order.|First find out why they leave. A mail does not help if the delivery is too expensive.
 Bulk insert|Saving is too slow.|One bad row can stop the whole batch. Say what should happen with it.
 Incremental load|Make the nightly import faster.|Deleted rows are not in the new ones. Say how the target learns that a row is gone.
 Absolute reference|The formula is wrong when I copy it.|$F1 holds only the column and F$1 only the row. Say which of the two may move.
