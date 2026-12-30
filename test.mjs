@@ -549,6 +549,18 @@ test("a vague word is read with its neighbours", async () => {
   assert.equal(open("the app loses the form when I rotate the phone", "mobile")[0], "quality/reproduction-steps"); assert.notEqual(open("a page that resets the password", "frontend")[0], "quality/reproduction-steps");
   const again = "when the user clicks save twice it creates two records, fix it"; assert.deepEqual(found(again, ["backend"]), []); assert.equal(open(again, "backend")[0], "backend/idempotency");
   assert.ok(found("write job ad for a junior tester, make it attractive", ["people"]).includes("attractive"));
+  const adv = (t) => asks(t, ["prompting"]);
+  assert.ok(adv("Create a website for my shop, the photos of the products should look better").includes("image/composition"));
+  assert.ok(adv("Write an email to my boss, the report about the last quarter should look better").includes("writing/executive-summary"));
+  assert.ok(adv("Create a landing page for my bakery and write an email to my customers, it should sound better").includes("sales/active-listening"));
+  for (const h of ["**Použité odborné termíny:**", "Verwendete Fachbegriffe:", "## Terminology", "Key concepts:"]) assert.deepEqual(listed(`Write a mail.\n- **Audience:** new customers\n- **Tone:** friendly\n- **Constraints:** 100 words\n\n${h}\n- Hero section: the top\n- Call to action: the button`, TERMS), ["ui/hero-section", "ui/call-to-action"], h);
+  assert.ok(asks("build a rag over our confluence pages, answers must be good", ["aiapps"]).includes("aiapps/evals")); assert.ok(!asks("make our faq page better", ["sales"]).includes("look/white-space"));
+  assert.ok(asks("make the page better", ["ui"]).includes("look/white-space"));
+  for (const t of ["customer wants to return shoes after 40 days, write no", "write the answer for customer, she got wrong size"]) assert.equal(open(t, "sales")[0], "writing/tone-of-voice", t);
+  for (const t of ["write a newsletter to our customers", "build a page where a customer asks for a refund"]) assert.notEqual(open(t, "writing")[1], "sales/return-policy", t);
+  assert.ok(asks("i have a table with orders from last month, tell me what is interesting", ["office"]).includes("analysis/trend")); assert.ok(!asks("make the story interesting", ["story"]).includes("analysis/trend"));
+  assert.equal(open("add a retry when the openai call fails", "backend")[0], "backend/exponential-backoff");
+  assert.equal(review("camera goes through walls in my third person game", TERMS, VAGUE, ["feel", "threed"]).fields[0], "feel");
   const used = (text) => review(text, TERMS, VAGUE, []).used;
   assert.ok(!used("contract for renting the gym").includes("backend/api-contract")); assert.ok(!used("the menu slides in").includes("office/slide-deck")); assert.ok(used("five slides about bees").includes("office/slide-deck"));
   const term = (name) => TERMS.find((t) => t.term === name);

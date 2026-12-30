@@ -4,6 +4,7 @@
 const G = "games", W = "web-and-apps", E = "engineering", J = "other-jobs", H = "home-and-hobbies";
 export const VAGUE = [
 ["better|improve|improved|nicer|nice|good|great|cool|awesome|amazing|(?<=\\b(?:looks?|feels?|sounds?) (?:so |very |really |too |a bit )?)bad", "Better in what way, and how would a stranger notice?", ["prompting/acceptance-criteria", "prompting/reference", "prompting/success-check"], {
+  aiapps: ["What counts as a correct answer, and on which 20 questions will you test it?", ["aiapps/evals", "prompting/grounding", "aiapps/rag", "prompting/acceptance-criteria"]],
   email: ["What should the reader feel, and what should they do next?", ["writing/tone-of-voice", "sales/active-listening", "sales/service-recovery", "ui/call-to-action"]],
   button: ["Is it the shape, the color or what happens when you press it?", ["look/border-radius", "look/accent-colour", "ui/hover-state", "look/micro-interaction"]],
   fight: ["What does the player decide in the fight, and what do they feel when they hit?", ["design/telegraphing", "feel/hitstop", "design/pacing", "design/counterplay"]],
@@ -66,7 +67,8 @@ export const VAGUE = [
   [G]: ["Which part gives it away: light, movement or surfaces?", ["visuals/global-illumination", "visuals/art-direction"]] }],
 ["(?:keeps?|always|still) (?:forget(?:s|ting)?|ignor(?:es?|ing))", "What exactly does it forget, and after how long?", ["prompting/context", "prompting/constraint"], {
   ai: ["What exactly does it forget, and after how long: in one chat, or in every new one?", ["agents/claude-md", "agents/context-window", "agents/compaction"]] }],
-["fun|funnier|exciting|addictive|engaging|interesting|boring", "Who is it for, and what should they do or feel at the end?", ["writing/target-audience", "prompting/acceptance-criteria"], {
+["(?<=\\b(?:tables?|orders|data|numbers|csv|spreadsheets?|excel|sales figures|statistics)\\b[^!?\\n]{0,80})(?:interesting|important|strange|unusual)", "Which decision should it help with, and compared with what: last month, last year or a goal?", ["analysis/trend", "analysis/outlier", "analysis/pivot-table", "analysis/key-performance-indicator"]],
+["fun|funnier|exciting|addictive|engaging|(?!(?<=\\b(?:tables?|orders|data|numbers|csv|spreadsheets?|excel|sales figures|statistics)\\b[^!?\\n]{0,80})(?:interesting|important|strange|unusual))interesting|boring", "Who is it for, and what should they do or feel at the end?", ["writing/target-audience", "prompting/acceptance-criteria"], {
   [G]: ["What does the player do again and again, and what do they decide?", ["design/core-loop", "design/risk-and-reward", "design/meaningful-choice", "design/pacing"]],
   writing: ["Who reads it, and what is the first thing that should catch them?", ["writing/hook-writing", "writing/target-audience", "writing/headline", "writing/tone-of-voice"]],
   story: ["What does the character want, and what can they lose?", ["story/stakes", "story/conflict", "story/foreshadowing"]],
@@ -113,7 +115,7 @@ export const VAGUE = [
   [E]: ["How often does it fail now, and under how many users?", ["quality/load-test", "backend/exponential-backoff", "quality/structured-logging"]],
   [W]: ["How often does it fail now, and on which device?", ["mobile/crash-report", "quality/regression-test", "frontend/layout-shift"]],
   [G]: ["How often does it crash, and at which place?", ["quality/reproduction-steps", "feel/frame-rate", "design/playtest"]] }],
-["aggressive|pushy|harsh|rude", "Which words or actions feel too strong, and to whom?", ["writing/tone-of-voice", "prompting/few-shot-examples"], {
+["aggressive|pushy|harsh|rude|cringe|cringy|cheesy|salesy", "Which words or actions feel too strong, and to whom?", ["writing/tone-of-voice", "prompting/few-shot-examples"], {
   sound: ["Is it too loud, or are the high tones too strong?", ["sound/equalization", "sound/low-pass-filter", "sound/compression-audio"]],
   [G]: ["How close, how often and how hard does the enemy attack?", ["design/difficulty-curve", "feel/cooldown", "design/telegraphing", "design/behavior-tree"]] }],
 ["scary|scarier|creepy|spooky|tense|mysterious|dangerous|alive|lively|magical", "What should people see or hear in that moment?", ["prompting/reference"], {
@@ -140,7 +142,7 @@ export const VAGUE = [
   image: ["Which light and which colors make it warm?", ["image/golden-hour", "image/color-grading", "image/key-light"]],
   interior: ["Which light, colors and materials make it warm?", ["interior/color-temperature", "interior/ambient-lighting", "look/mood-board"]],
   sound: ["Is it the key, the instruments or the high tones?", ["sound/major-and-minor", "sound/instrumentation", "sound/equalization"]] }],
-["friendly|polite|formal|human|natural|sound like ai|sounds like ai|like a robot", "Can you paste two samples that sound right?", ["writing/tone-of-voice", "prompting/few-shot-examples"]],
+["friendly|polite|politely|formal|human|natural|sound like ai|sounds like ai|like a robot", "Can you paste two samples that sound right?", ["writing/tone-of-voice", "prompting/few-shot-examples"]],
 ["(?<=\\b(?:deploy|updat|releas|migrat|upgrad|publish|server|production)[^.!?\\n]{0,80})nothing (?:breaks|goes down)|(?:without|no) (?:any )?downtime", "What may people notice while it changes, and how do you go back when it fails?", ["prompting/success-check", "prompting/constraint"], {
   [E]: ["May it stop at all, for how long, and how do you go back when it fails?", ["cloud/zero-downtime-deployment", "quality/blue-green-deployment", "quality/rollback"]],
   [W]: ["May it stop at all, for how long, and how do you go back when it fails?", ["cloud/zero-downtime-deployment", "quality/blue-green-deployment", "quality/rollback"]] }],
@@ -241,6 +243,8 @@ export const VAGUE = [
 
 /** Requests without a vague word that still leave the most important thing open: [verb, question, words]. Asked only when nothing vague was found and the prompt sets no limit. */
 export const OPEN = [
+  ["(?:write|answer|reply|respond|say)\\b[^.!?\\n]{0,40}\\b(?:to|for) (?:a |an |the |this |my |our |angry |unhappy )*(?:customer|client|guest|buyer)(?!s)|(?:customer|client|guest|buyer) (?:wants?|asks?|says|writes|wrote|got|complains?|is (?:angry|upset|unhappy))", "What does your rule say, what do you offer instead, and how should it sound?", ["writing/tone-of-voice", "sales/return-policy", "sales/service-recovery", "sales/de-escalation"], "reply"],
+  ["(?:add|build|implement|write)\\b[^.!?\\n]{0,20}\\b(?:retry|retries)", "How many times, with which pause, and what if the first call did work after all?", ["backend/exponential-backoff", "backend/idempotency", "backend/timeout", "backend/dead-letter-queue"], "software"],
   ["clean(?:ing)? up (?:\\w+ ){0,3}(?:tables?|data|datasets?|csv|columns?|rows?|spreadsheets?|excel|export)", "Which errors are in it, and what should happen to a bad row: fix, remove or mark?", ["analysis/data-cleaning", "analysis/missing-data", "data/deduplication", "analysis/outlier"]],
   ["(?:(?:make|create|build|prepare|set up)\\b[^.!?\\n]{0,20})?\\b(?:excel|spreadsheet|google sheets?)\\b[^.!?\\n]{0,60}\\b(?:spending|expenses|budget|costs|money|income|savings)|(?:spending|expenses|budget|costs|money|income|savings)\\b[^.!?\\n]{0,40}\\b(?:excel|spreadsheet|google sheets?)", "Which columns and categories does it need, and when should it warn you?", ["office/data-validation", "office/conditional-formatting", "analysis/pivot-table", "finance/budget"]],
   ["(?:make|create|build|prepare|set up)\\b[^.!?\\n]{0,20}\\b(?:excel|spreadsheet|google sheets?)", "Which columns does it need, what should it calculate, and what should stand out?", ["office/data-validation", "office/lookup-formula", "office/conditional-formatting", "analysis/pivot-table"]],

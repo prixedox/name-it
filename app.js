@@ -257,7 +257,8 @@ function record(ok, again = false) {
   if (s.retry || !byId.has(id)) return; // An own word may have been removed in another tab.
   if (s.drill) { if (ok) s.right++; return; }
   // Another tab has practised or loaded this word meanwhile: its result stays.
-  if (!again && s.dues.get(id) !== state.cards[id]?.due) { if (ok) s.right++; return; }
+  if (!again && s.dues.get(id) !== state.cards[id]?.due) { if (ok) s.right++; s.kept = id; return; }
+  if (again && s.kept === id) { s.right++; return; }
   if (!again) state.day = countToday(state, s.t, s.prev, now, !s.steps.includes("write"), id === s.task); state.picked = state.picked.filter((x) => x !== id);
   state.cards[id] = grade(s.prev, ok, state.track, now, s.hinted); state.log = logAnswer(state.log, id, ok, s.prev, state.cards[id], now); if (ok) { s.right++; if (s.prev) s.recalled++; } save();
 }
@@ -403,7 +404,7 @@ function drawReview() {
     const found = r.vague.flatMap((v) => v.found).sort((a, b) => b.length - a.length).map((w) => escapeRe(esc(w)));
   const marked = found.length ? esc(draft).replace(new RegExp(`(?<![\\p{L}&#])(?:${found.join("|")})(?![\\p{L};])`, "giu"), "<mark>$&</mark>") : "";
   document.querySelector("#review").innerHTML = `<div>${!r.english ? `<h2>Is this another language?</h2><p>This page knows only English words. Write the prompt in English, or copy the request below: the AI understands your language and answers with the English terms.</p>` : `${r.vague.length ? `<h2>Vague words</h2><p class="mine marked">${marked}</p><div id="vague"></div>` : `<div id="open"></div>`}
-  <form id="field"><fieldset><legend>What is it about?</legend><p class="note">This is a guess. Tap the right field to get better words.</p>${likely.map((id) => `<label class="chip"><input type="radio" name="field" value="${id}" ${id === field ? "checked" : ""}><span>${esc(area(id).name)}</span></label>`).join("")}<select name="other" aria-label="Another field"><option value="">Another field…</option>${AREAS.filter((x) => !likely.includes(x.id)).map((x) => `<option value="${x.id}" ${x.id === field ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></fieldset></form>
+  <form id="field"><fieldset><legend>What is it about?</legend><p class="note">This is a guess. Tap the right field to get better words.</p><div class="chips">${likely.map((id) => `<label class="chip"><input type="radio" name="field" value="${id}" ${id === field ? "checked" : ""}><span>${esc(area(id).name)}</span></label>`).join("")}</div><select name="other" aria-label="Another field"><option value="">Another field…</option>${AREAS.filter((x) => !likely.includes(x.id)).map((x) => `<option value="${x.id}" ${x.id === field ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></fieldset></form>
   <div id="fit"></div>`}
   ${r.used.length ? `<h2>Precise words you already use</h2><p class="wordlist">${r.used.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}
   <p>${r.english ? "Tick the words that match what you mean. Then let" : "Let"} the AI ask you for the missing details.</p><p class="row next"><button class="btn" type="button" data-act="ask-ai">Copy request for the AI</button><span id="done" role="status"></span></p>${r.english ? `<p><button class="link" type="button" data-act="learn">Practise ticked words</button></p>` : ""}</div>
@@ -491,7 +492,7 @@ async function fix() {
   if (location.hash !== here) return;
   if (!SCENES) return show(`<h1 tabindex="-1">Fix the prompt</h1><p>This exercise did not load. Check the connection and try again.</p><p><a class="btn" href="#/fix">Try again</a></p>`);
   const met = (x) => x.good.filter(([id]) => state.cards[id]).length, rank = (x) => (state.fixed.includes(x.key) ? 0 : 2 + state.areas.includes(x.area)), turn = new Map();
-  desk = { queue: shuffled(SCENES).filter((x) => [...x.good, ...x.bad].every(([id]) => byId.has(id))).sort((x, y) => state.fixed.indexOf(x.key) - state.fixed.indexOf(y.key) || met(y) - met(x)).map((x) => { const k = `${rank(x)} ${x.area}`, n = turn.get(k) ?? 0; turn.set(k, n + 1); return { ...x, n }; }).sort((x, y) => rank(y) - rank(x) || x.n - y.n).slice(0, 5), done: 0, right: 0, found: 0, of: 0, missed: [] };
+  desk = { queue: shuffled(SCENES).filter((x) => [...x.good, ...x.bad].every(([id]) => byId.has(id)) && !x.good.some(([id]) => isOff(id))).sort((x, y) => state.fixed.indexOf(x.key) - state.fixed.indexOf(y.key) || met(y) - met(x)).map((x) => { const k = `${rank(x)} ${x.area}`, n = turn.get(k) ?? 0; turn.set(k, n + 1); return { ...x, n }; }).sort((x, y) => rank(y) - rank(x) || x.n - y.n).slice(0, 5), done: 0, right: 0, found: 0, of: 0, missed: [] };
   drawFix();
 }
 function drawFix(picked = null) {
@@ -615,7 +616,7 @@ document.addEventListener("click", async (e) => {
   else if (b.dataset.act === "accept") { const pair = mixUp(); if (pair) { unmix(pair); save(); } const text = document.querySelector("#w")?.value; session.ok = session.accepted = true; record(true, true); step(); if (text) document.querySelector("#w").value = text; }
   else if (b.dataset.say) { const u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = "en-US"; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }
   else if (b.dataset.pick) { const id = b.dataset.pick, on = state.picked.includes(id); state.picked = on ? state.picked.filter((x) => x !== id) : [...state.picked, id]; state.dropped = [...state.dropped.filter((x) => x !== id), ...(on ? [id] : [])]; save(); b.textContent = on ? "Add to next practice" : "Remove from next practice"; }
-  else if (b.dataset.addOwn) { const id = addOwn({ ...JSON.parse(b.dataset.addOwn), area: chosen.field ?? "" }); if (id) b.outerHTML = `<a href="#/own/${id}">Added. Edit</a>`; }
+  else if (b.dataset.addOwn) { const id = addOwn({ ...JSON.parse(b.dataset.addOwn), area: chosen.field ?? "" }); b.outerHTML = id ? `<a href="#/own/${id}">Added. Edit</a>` : "<span>Write this word in Latin letters under <a href=\"#/own\">My words</a>.</span>"; }
   else if (b.dataset.forget && confirm("Remove your word and its progress?")) {
     const id = b.dataset.forget; state.own[id] = { gone: true, at: Date.now() }; state = clean(state); withOwn(); save(); location.hash = "#/words";
   }

@@ -348,16 +348,16 @@ export function suggest(text, terms, field, taken = new Set(), cases = []) {
 /** The line of a heading such as "Professional terms", or -1. */
 const headingAt = (lines) => {
   // A row "- Long-tail keywords: more specific search terms" and a closing question are no headings.
-  const row = (l) => /^\s*(?:[-*•|]|\d+[.)])/.test(l), head = (l, i) => lines.slice(i + 1).some((x) => /^\s*(?:[-*•|]|\d+[.)]|[^:.?!]{2,40}: \S)/.test(x)) && l.length < 90 && /\b(terms|vocabulary|glossary)\b/i.test(l) && !/^\s*\|?\s*terms?\s*[|\t]/i.test(l) && !/\?[\s*_]*$/.test(l) && !(row(l) && /(?::[*_]*|\s[–—-])\s+\S/.test(l)) && !/^[^:]{2,50}:\s.*\b(?:terms|vocabulary|glossary)\b/i.test(l);
+  const row = (l) => /^\s*(?:[-*•|]|\d+[.)])/.test(l), head = (l, i) => lines.slice(i + 1).some((x) => /^\s*(?:[-*•|]|\d+[.)]|[^:.?!]{2,40}: \S)/.test(x)) && l.length < 90 && /\b(terms|vocabulary|glossary|terminology|key concepts|termíny|pojmy|fachbegriffe)\b/i.test(l) && !/^\s*\|?\s*terms?\s*[|\t]/i.test(l) && !/\?[\s*_]*$/.test(l) && !(row(l) && /(?::[*_]*|\s[–—-])\s+\S/.test(l)) && !/^[^:]{2,50}:\s.*\b(?:terms|vocabulary|glossary|terminology|key concepts|termíny|pojmy|fachbegriffe)\b/i.test(l);
   let at = lines.findLastIndex(head);
   // Two lists, each with its own heading, belong together.
-  for (let i = at - 1; i >= 0 && (!lines[i].trim() || row(lines[i]) || head(lines[i], i)); i--) if (!row(lines[i]) && /^\W*(?:(?:professional|technical|key|more) )?(?:terms|vocabulary|glossary)\b/i.test(lines[i]) && head(lines[i], i)) at = i;
+  for (let i = at - 1; i >= 0 && (!lines[i].trim() || row(lines[i]) || head(lines[i], i)); i--) if (!row(lines[i]) && /^\W*(?:(?:professional|technical|key|more) )?(?:terms|vocabulary|glossary|terminology|key concepts|termíny|pojmy|fachbegriffe)\b/i.test(lines[i]) && head(lines[i], i)) at = i;
   return at;
 };
 /** Dictionary words that an AI listed, in a list, a table or as headings. Only the beginning of a line counts, because many terms are also everyday words. After a heading such as "Professional terms" only the rest counts, so "Scope:" in the prompt itself does not. */
 /** The lines of an AI answer, without code. A table row becomes "- term: meaning", without the header and the row number. */
 const linesOf = (text) => {
-  const plain = text.replace(/(?<=\b(?:terms|vocabulary|glossary)\b[^\n]{0,90}\n\s*)`{3,}\w*\n([\s\S]*?)(?:`{3,}|$)/gi, "$1").replace(/`{3,}[\s\S]*?(?:`{3,}|$)/g, (code) => (headingAt(code.split("\n")) >= 0 ? code.replace(/`{3,}\w*/g, "") : "")), lines = (plain.trim() ? plain : text).replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").split(/\r?\n/);
+  const plain = text.replace(/(?<=\b(?:terms|vocabulary|glossary|terminology|key concepts|termíny|pojmy|fachbegriffe)\b[^\n]{0,90}\n\s*)`{3,}\w*\n([\s\S]*?)(?:`{3,}|$)/gi, "$1").replace(/`{3,}[\s\S]*?(?:`{3,}|$)/g, (code) => (headingAt(code.split("\n")) >= 0 ? code.replace(/`{3,}\w*/g, "") : "")), lines = (plain.trim() ? plain : text).replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").split(/\r?\n/);
   const rule = (l) => /^[\s|:-]*-{2,}[\s|:-]*$/.test(l ?? "") && l.includes("|"), split = (l) => l.trim().replace(/^\||\|$/g, "").split(l.includes("\t") ? "\t" : "|").map((c) => c.trim());
   let head = null; // The cells of the header while the lines belong to one table.
   return lines.flatMap((line, i) => {
@@ -366,7 +366,7 @@ const linesOf = (text) => {
     if (!head && line.includes("\t") && lines[i + 1]?.includes("\t") && split(line).filter((c) => /^(?:\w+ ){0,2}(?:terms?|words?|concepts?|names?|meaning|definition|explanation)$/i.test(c)).length > 1) { head = split(line); return []; }
     if (!line.includes("|") && !line.includes("\t")) { head = null; return [line]; }
     if (!head && !/^\s*\|/.test(line) && !line.includes("\t")) return [line];
-    const cells = split(line), column = (re) => (head ?? []).findIndex((c) => re.test(c)), named = [/^(?!.*\byour\b).*\bterms?\b/i, /^(?!.*\byour\b).*\bconcepts?\b/i, /^(?!.*\byour\b).*\b(?:words?|names?)\b/i].map(column).find((n) => n >= 0) ?? -1, at = named >= 0 ? named : /^(?:#|\d+\.?)$/.test(cells[0]) ? 1 : 0, rest = cells.slice(at + 1).find(Boolean) ?? (named > 0 ? cells[at - 1] : "");
+    const cells = split(line), column = (re) => (head ?? []).findIndex((c) => re.test(c)), named = [/^(?!.*\byour\b).*\bterms?\b/i, /^(?!.*\byour\b).*\bconcepts?\b/i, /^(?!.*\byour\b).*\b(?:words?|names?)\b/i].map(column).find((n) => n >= 0) ?? -1, at = named >= 0 ? named : /^(?:#|\d+\.?)$/.test(cells[0]) ? 1 : 0, told = column(/\b(?:meaning|definition|explanation|význam|bedeutung)\b/i), rest = (told >= 0 && told !== at && cells[told]) || cells.slice(at + 1).find(Boolean) || (named > 0 ? cells[at - 1] : "");
     return !cells[at] || !rest || /^[*_`]*(?:terms?|words?|name)[*_`]*$/i.test(cells[at]) ? [] : [`- ${cells[at]}: ${rest}`];
   });
 };
@@ -414,12 +414,12 @@ function english(text, terms) { const { places } = indexOf(terms), all = words(t
 const PLAY = new Set(["fight", "feel", "design", "camera"]), PLAYS = /\b(?:games?|gameplay|players?|enem(?:y|ies)|boss(?:es)?|combat|platformer|shooter|rpg|(?:my|the|our) hero(?! (?:section|image|banner|text))|swords?|guns?)\b/i;
 function thingAt(text, at, length, plays) {
   const from = Math.max(...[".", "!", "?", "\n"].map((c) => text.lastIndexOf(c, at - 1))) + 1, rest = text.slice(at).search(/[.!?\n]/), sentence = text.slice(from, rest < 0 ? undefined : at + rest);
-  let best = null, near = Infinity;
-  for (const [re, keys] of OBJECTS) if (plays || !PLAY.has(keys[0])) for (const m of sentence.matchAll(re)) { const start = from + m.index, far = start >= at ? start - at - length : at - start - m[0].length + 0.5; if (far >= 0 && far < near) { near = far; best = keys; } }
-  // "Create a page where people book a room, it should look modern": what is made counts, unless another thing stands right beside the vague word.
-  const made = sentence.match(/\b(?:create|build|make|design|write|draw|add|generate|prepare|code|develop|implement)\b(?: (?!and\b|or\b)[\w-]+){0,4}/i), end = made && made.index + made[0].length;
-  if (!made || from + made.index > at || (near <= 14 && !/,/.test(text.slice(Math.min(at, at - near), at)))) return best;
-  let first = null, start = Infinity;
+  let best = null, near = Infinity, stands = 0;
+  for (const [re, keys] of OBJECTS) if (plays || !PLAY.has(keys[0])) for (const m of sentence.matchAll(re)) { const start = from + m.index, far = start >= at ? start - at - length : at - start - m[0].length + 0.5; if (far >= 0 && far < near) { near = far; best = keys; stands = start; } }
+  // "Create a page where people book a room, it should look modern": what is made counts, unless another thing stands right beside the vague word or in the same part of the sentence.
+  const before = sentence.slice(0, at - from), made = [...before.matchAll(/\b(?:create|build|make|design|write|draw|add|generate|prepare|code|develop|implement)\b(?: (?!and\b|or\b)[\w-]+){0,4}/gi)].at(-1), comma = from + before.lastIndexOf(",");
+  if (!made || (stands > comma && (near <= 14 || comma >= from))) return best;
+  const end = made.index + made[0].length; let first = null, start = Infinity;
   for (const [re, keys] of OBJECTS) if (plays || !PLAY.has(keys[0])) for (const m of sentence.matchAll(re)) if (m.index >= made.index && m.index + m[0].length <= end && m.index < start) { start = m.index; first = keys; }
   return first ?? best;
 }
@@ -447,6 +447,9 @@ export const LIMIT = /(?<![a-z])\d(?!d\b)|\b(?:so that|must|should|only|at (?:mo
 /** The open question of a prompt that has no vague word and sets no limit, or null. */
 export function openAsk(typed, rows, start = null, field = "") {
   const text = straight(typed);
+  // A reply to a customer needs the rule and an offer, whatever numbers it names.
+  const reply = !/\b(?:offer|instead|voucher|discount|automat\w*|function|api|page|app|table)\b/i.test(text) && rows.find((x) => x[3] === "reply" && new RegExp(`(?<![a-z0-9])(?:${x[0]})(?![a-z0-9])`, "i").test(text));
+  if (reply) return { question: reply[1], ids: reply[2] };
   // An error report is long and full of numbers, and still lacks the case that causes it.
   const wish = /^\s*(?:please |can you |could you )?(?:add|build|create|make|write|implement|show|list|design|plan|generate|explain|handle|send)\b|\b(?:i|we|users?|they|customers?|players?) (?:need|want|would like)s?\b/i.test(text);
   // "I want to log in but the server crashes" reports a fault all the same.
@@ -454,7 +457,7 @@ export function openAsk(typed, rows, start = null, field = "") {
   const bug = (!wish || report) && (!field || SOFT.has(groupId(field))) && !/\b(?:(?:i|we) expected|expected (?:result|behaviou?r)|should (?:have|show|be|return|make|open|happen))\b/i.test(text) && rows.find((x) => x[3] === "bug" && new RegExp(`(?<![a-z0-9])(?:${x[0]})(?![a-z0-9])`, "i").test(text));
   if (bug) return { question: bug[1], ids: bug[2] };
   if (LIMIT.test(text.replace(/\b\d+ (?:lines|files)\b/g, "")) || text.split(/\s+/).length > 25 || /^\s*(?:why|what|how|when|where|which|who|does|do|did|is|are|was)\b/i.test(text)) return null;
-  const hits = rows.filter((x) => x[3] !== "bug").filter((x) => !x[3] || !field || (SOFT.has(groupId(field)) && !["image", "sound", "story"].includes(field))).map(([verb, question, ids]) => ({ at: text.search(new RegExp(`(?<![a-z0-9])(?:${verb})(?![a-z0-9])`, "i")), question, ids })).filter((x) => x.at >= 0).sort((a, b) => a.at - b.at);
+  const hits = rows.filter((x) => x[3] !== "bug" && x[3] !== "reply").filter((x) => !x[3] || !field || (SOFT.has(groupId(field)) && !["image", "sound", "story"].includes(field))).map(([verb, question, ids]) => ({ at: text.search(new RegExp(`(?<![a-z0-9])(?:${verb})(?![a-z0-9])`, "i")), question, ids })).filter((x) => x.at >= 0).sort((a, b) => a.at - b.at);
   const row = start && (start[field] ?? start[groupId(field)] ?? start[""]), ofField = row && { question: row[0], ids: row[1] };
   // A contract for a musician and a menu with sound settings are no sounds.
   if (field === "sound" && start && /^\s*(?:please )?(?:add|build|create|make|write|design) (?:(?:me|us|a|an|the|my|our|simple|short|new) )*(?:contract|invoice|menu|settings|page|(?:web)?site|app|e-?mail|letter|button)s?\b(?! (?:music|sounds?|songs?|jingle|melody|loop|click))/i.test(text)) return hits[0] ?? { question: start[""][0], ids: start[""][1] };

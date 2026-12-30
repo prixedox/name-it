@@ -337,3 +337,11 @@ html { scroll-padding-bottom: 150px; }
 @media (hover: none) { .keys { display: none; } }
 h1.compare { font-size: 26px; margin-bottom: 0; }
 #results details.others { padding: 0; background: none; content-visibility: visible; }
+/* On a phone the fields are one row to swipe and the prompt takes only the height of its text, so the way on stays near. */
+@media (max-width: 600px) {
+  #field fieldset { display: flex; flex-wrap: wrap; min-width: 0; }
+  #field legend, #field .note { flex-basis: 100%; }
+  #field .chips { display: flex; overflow-x: auto; margin: 0 -20px 8px; padding: 2px 20px 6px; scrollbar-width: none; scroll-snap-type: x proximity; }
+  #field .chips .chip { flex: none; margin: 0 8px 0 0; scroll-snap-align: center; }
+  #p { field-sizing: content; min-height: 6.5em; }
+}
