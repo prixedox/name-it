@@ -1590,6 +1590,13 @@ Spawn point|After losing, you always start again next to the blue flag.
 Behavior tree|The shop owner serves a customer if there is one, otherwise cleans, and at eight in the evening closes the door.
 Gravity scale|A balloon in the game gets 0.1 and sinks slowly, a stone gets 3 and drops at once.
 Save point|The knight sits down at a campfire, and from now on the game always continues there.
+Key message|A letter about the move has two pages. On page two, at the end, stands the new address.
+Talent pool|Every autumn the firm starts from zero with a new advert and waits eight weeks.
+Employer branding|The advert promises a young dynamic team. The reviews on the internet speak about unpaid evenings.
+Redundancy|A seller steals and must go. That is no case of this word: the reason is the person, not the job.
+Formal warning|The boss shouts in the corridor. In court, nobody can prove what was said.
+Rejection letter|A company never answers. The applicant tells ten friends about it.
+Change management|The company buys a new program and gives nobody a training. Three months later, people still use paper.
 Service level agreement|A cleaning firm must react to a call within one hour. The contract says what happens if it comes later.
 Autocomplete|The shop shows "red shoes" and "red socks" when somebody types "red s".
 Organic reach|The shop stops its ads for a month. The visitors who still come, from search and from friends, are this part.

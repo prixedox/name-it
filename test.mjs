@@ -17,7 +17,7 @@ import tips from "./data/tips.js";
 import also from "./data/also.js";
 import { DEMOS, kit } from "./demos.js";
 import FIRST from "./data/first.js";
-import { checkOf, described, problemOf, weak, words, newToday, LIMIT, openAsk, spelled, norm, fieldsOf, writingTask, sessionSeconds, writesFor, advise, asCases, reindex, unlisted, countUsed, rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
+import { shares, checkOf, described, problemOf, weak, words, newToday, LIMIT, openAsk, spelled, norm, fieldsOf, writingTask, sessionSeconds, writesFor, advise, asCases, reindex, unlisted, countUsed, rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
 
@@ -790,6 +790,16 @@ test("a vague word is read with its neighbours", async () => {
   const orders = "make the orders page faster, it is really slow when there are many orders"; assert.equal(problemOf(orders, OPEN, "backend")?.ids[0], "backend/pagination"); assert.ok(!asks(orders, ["backend", "data"]).some((id) => id.startsWith("frontend/"))); assert.ok(asks("make the page faster", ["frontend"]).includes("frontend/core-web-vitals"));
   assert.ok(asks("add login to my web app, should be secure and simple", ["backend", "security"]).includes("prompting/scope")); assert.ok(asks("the code is too complicated, make it simple", ["backend"]).includes("quality/refactoring")); assert.ok(!found("our chatbot makes up things that are not in the documents", ["aiapps"]).includes("things"));
   for (const [q, id] of [["faq", "office/knowledge-base"], ["when the ticket goes to a higher colleague", "aiapps/escalation"]]) assert.equal(search(q, TERMS, 1)[0].id, id, q);
+  for (const t of ["i need a simple api for notes", "write a simple background worker", "can you create a simple booking service", "build a simple tool for invoices"]) assert.ok(asks(t, ["backend", "data"]).includes("prompting/scope"), t);
+  for (const t of ["build fails after a simple change, why", "make this service simple", "create it simple"]) assert.ok(!asks(t, ["backend", "data"]).includes("product/mvp"), t);
+  for (const t of ["slow down the player when he carries many items", "the kitchen is slow when there are many orders on friday"]) assert.notEqual(problemOf(t, OPEN, "backend")?.ids[0], "backend/pagination", t);
+  assert.ok(!found("create a quick summary of this code", ["backend"]).includes("quick")); assert.ok(found("make the api quick", ["backend"]).includes("quick")); assert.ok(!asks("make the animation slower", ["frontend"]).includes("frontend/core-web-vitals")); assert.equal(problemOf("make the animation slower", OPEN, "look")?.ids[0], "feel/easing");
+  assert.equal(fieldsOf("our azure bill is too high, find what costs so much", TERMS, ["backend"])[0], "cloud");
+  for (const [q, id] of [["change management", "people/change-management"], ["letter that says we dont take you", "people/rejection-letter"], ["warning letter", "people/formal-warning"], ["restructuring", "people/redundancy"], ["employer branding", "people/employer-branding"]]) assert.equal(search(q, TERMS, 1)[0].id, id, q);
+  assert.equal(problemOf("write a mail to all employees that we will have less home office from march. people will be angry so make it nice", OPEN, "people")?.ids[0], "writing/key-message"); assert.notEqual(problemOf("write a mail to everybody who comes to my party", OPEN, "writing")?.ids[0], "writing/key-message");
+  assert.equal(problemOf("the job imports the csv from the supplier every night, sometimes the file is broken", OPEN, "backend")?.ids[0], "backend/error-handling"); assert.ok(!found("write to the applicant, he was really good", ["people"]).includes("good")); assert.ok(found("write a good mail", ["people"]).includes("good"));
+  assert.ok(!found("the deadline is not realistic, tell him", ["people"]).includes("realistic")); assert.ok(!found("read the log and tell me if something is strange", ["backend"]).includes("strange"));
+  assert.ok(!shares("Please write it better and shorter, 5 minutes", "Write 5 better lines about the refund for a customer, please")); assert.ok(shares("Tell the customers about it", "Answer a customer who wants a refund"));
   const used = (text) => review(text, TERMS, VAGUE, []).used;
   assert.ok(!used("contract for renting the gym").includes("backend/api-contract")); assert.ok(!used("the menu slides in").includes("office/slide-deck")); assert.ok(used("five slides about bees").includes("office/slide-deck"));
   const term = (name) => TERMS.find((t) => t.term === name);

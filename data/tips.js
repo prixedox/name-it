@@ -1392,6 +1392,13 @@ Spawn point|They appear in the wrong place.|Check that the place is free first. 
 Behavior tree|Make the enemies smarter.|Start with three branches. A tree with fifty is as hard to understand as the code it replaced.
 Gravity scale|The jump feels floaty, fix it.|Change it only while the character falls. A higher value all the time also makes the jump lower.
 Save point|Do not make players start again.|Never save in the middle of a fall or a fight. The player would load a lost position again and again.
+Key message|What do I want to say?|One text, one sentence. With three of them, people remember none.
+Talent pool|Keep the good ones for later.|Ask for permission and delete old names. Without an agreement it breaks the data protection law.
+Employer branding|Make people want to work for us.|Ask your own people first. If the promise is not true, new colleagues leave in the probation period.
+Redundancy|We have to let some people go.|Do not use it to get rid of one person. If you fill the same job again, it can be illegal.
+Formal warning|Write him that this cannot go on.|The rules differ by country. Name facts and dates, not character, and let a lawyer read it.
+Rejection letter|Tell them no nicely.|Do not write "we will keep your data" without asking, and give no reason that could sound unfair.
+Change management|How do we get people to accept it?|A mail on the last day is no plan. People first want to know what they lose.
 Service level agreement|They must answer us fast enough.|A number without a consequence is only a wish. Write how it is measured and what happens when it is missed.
 Autocomplete|The search should help me while I write.|It needs a limit and a short wait, or each letter sends a request to the server.
 Organic reach|Get more people without money.|It is not free. It costs time, and the platform can change the rules overnight.

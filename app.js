@@ -4,7 +4,7 @@ import { OPEN, START, CHECK, VAGUE } from "./data/vague.js";
 import { PAIRS, pairsOf } from "./data/pairs.js";
 import { near } from "./data/near.js";
 import { SETS } from "./data/groups.js";
-import { ownWords, CRAFT, fieldsOf, described, problemOf, checkOf, weak as unlikely, LIMIT, norm, openAsk, writingTask, sessionSeconds, writesFor, countToday, logAnswer, addDays, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, listed, unlisted, longer, countUsed, reindex, merge, rewrite, matches, newPerDay, spelled, startOfDay, sameDay, picture, review, search, stepsFor, suggest, unsorted, advise, asCases, words as wordsOf } from "./core.js";
+import { ownWords, shares, CRAFT, fieldsOf, described, problemOf, checkOf, weak as unlikely, LIMIT, norm, openAsk, writingTask, sessionSeconds, writesFor, countToday, logAnswer, addDays, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, listed, unlisted, longer, countUsed, reindex, merge, rewrite, matches, newPerDay, spelled, startOfDay, sameDay, picture, review, search, stepsFor, suggest, unsorted, advise, asCases, words as wordsOf } from "./core.js";
 import { MINUTES } from "./data/areas.js";
 import { setupPage } from "./setup.js";
 import { mount } from "./demos.js";
@@ -185,6 +185,8 @@ function learn(ids) {
 }
 let situations = null, answers = null;
 /** Vague prompts for the writing steps. They are large, so they load with the first practice. */
+/** Tasks that mean nothing to somebody who never touches code. */
+const SOFTWARE_TASK = /\b(?:build a page|script|code|server|api|database|function|deploy|repo|bug|app|website)\b/i;
 const loadSituations = () => (situations ? null : Promise.all([import("./data/situations.js"), import("./data/answers.js").catch(() => ({}))]).then(([a, b]) => { situations = a.SITUATIONS; answers = b.ANSWERS; }, () => {}));
 function startSession(extra = false, drill = null, quick = false) { const ids = drill ?? buildSession(active(), quick ? { ...state, quick } : state, Date.now(), extra || quick); if (!ids.length) return home(); if (!drill) paused = null;
   const task = drill ? null : writingTask(ids, { ...state, quick });
@@ -223,7 +225,7 @@ function step() {
     Promise.race([loadSituations(), new Promise((done) => setTimeout(done, 3000))]).then(() => { now.waited = true; if (session === now && document.querySelector("#wait")) step(); });
   } else if (kind === "write") {
     // Another situation each time, and never the one whose answer the word's page shows. After those from the file comes the learner's own work.
-    const list = situations?.get(t.id) ?? [], turn = ((session.prev?.n ?? 0) + (state.track === "beginner")) % (list.length + 1), { task } = session.scene ??= { task: list[turn], answer: list[turn] && answers?.get(t.id)?.[turn] }; // The same task after "Not yet, change my prompt".
+    const list = situations?.get(t.id) ?? [], first = ((session.prev?.n ?? 0) + (state.track === "beginner")) % (list.length + 1), turn = !state.areas.some((a) => ["ai", "games", "web-and-apps", "engineering"].includes(groupOf(a)?.id)) && SOFTWARE_TASK.test(list[first] ?? "") && list.some((x) => !SOFTWARE_TASK.test(x)) ? list.findIndex((x) => !SOFTWARE_TASK.test(x)) : first, { task } = session.scene ??= { task: list[turn], answer: list[turn] && answers?.get(t.id)?.[turn] }; // The same task after "Not yet, change my prompt".
     show(`${head()}<div id="told">${verdict()}</div><h1 tabindex="-1" class="ask">Write a better prompt with <em>${esc(t.term)}</em></h1><p>${esc(t.def)}</p>${task ? `<p class="task big"><span class="sr">Vague prompt: </span>${esc(task)}</p>` : `<p class="lead">Now for your own work. Think of something you make or want to make, and ask the AI for it with this word.</p>`}<form id="write"><label for="w">Your version</label><textarea id="w" rows="4" aria-describedby="told" autofocus>${esc(session.text ?? "")}</textarea><button class="btn">Compare</button> <button class="link" type="submit" name="skip">Skip writing</button></form>`, { tone }); session.text = "";
   } else reveal();
 }
@@ -245,7 +247,7 @@ function contrast() {
 /** The learner's prompt between its task and a good answer to the same task. Only the learner or an AI can judge the meaning, so the page asks instead of approving. */
 function compared() {
   const { t, draft, scene, before } = session, ask = answers?.get(t.id)?.[2], [used] = checkPrompt(draft, t), good = scene?.answer;
-  return `${scene?.task ? `<h2>The task</h2><p class="task big">${esc(scene.task)}</p>` : ""}<h2>Your prompt</h2><p class="mine">${esc(draft)}</p>${used.ok ? "" : `<p class="note">You did not use the word <strong>${esc(t.term.replace(/ \([^)]*\)/, ""))}</strong>. That is fine if you described exactly what it means.</p>`}${draft.trim().split(/\s+/).length < 5 ? "<p>This is very short. Add what it is for, and a number, a place or a limit.</p>" : draft.trim().split(/\s+/).length < 13 && !LIMIT.test(draft) && /\d/.test(good || t.precise) ? "<p>There is no number or limit in it yet. How much, how long, or until when?</p>" : ""}
+  return `${scene?.task ? `<h2>The task</h2><p class="task big">${esc(scene.task)}</p>` : ""}<h2>Your prompt</h2><p class="mine">${esc(draft)}</p>${scene?.task && !shares(draft, `${scene.task} ${good ?? ""} ${t.term} ${t.def}`) ? `<p class="note">Your prompt does not mention the task yet. Say what it is about.</p>` : used.ok ? "" : `<p class="note">You did not use the word <strong>${esc(t.term.replace(/ \([^)]*\)/, ""))}</strong>. That is fine if you described exactly what it means.</p>`}${draft.trim().split(/\s+/).length < 5 ? "<p>This is very short. Add what it is for, and a number, a place or a limit.</p>" : draft.trim().split(/\s+/).length < 13 && !LIMIT.test(draft) && /\d/.test(good || t.precise) ? "<p>There is no number or limit in it yet. How much, how long, or until when?</p>" : ""}
   ${good || t.precise ? `<h2>${good ? "A good answer to this task" : "A good prompt for another task"}</h2><div class="fix"><p class="precise">${esc(good || t.precise)}</p></div>` : ""}
   <div class="judge"><p><strong>Check yourself:</strong> ${esc(ask ?? "Could someone else tell when it is done?")}</p><p><button class="link" type="button" data-act="again">Not yet, change my prompt</button></p></div>${before && before !== draft ? `<h3>What you wrote last time</h3><p class="mine">${esc(before)}</p>` : ""}${feedback("Copy for feedback from the AI")}`;
 }
@@ -372,7 +374,7 @@ async function copyFor(text, ok) {
 }
 const choice = (id) => { const t = byId.get(id); return `<li><label><input type="checkbox" name="use" value="${id}"><span><strong>${esc(t.term)}</strong> ${esc(t.def)}</span></label><a href="#/word/${id}" aria-label="More about ${esc(t.term)}">More</a></li>`; };
 function improve() {
-  const sample = byId.get("feel/hitstop");
+  const sample = TERMS.filter((x) => x.area === state.areas[0] && x.vague && x.precise && !x.own).sort((a, b) => b.use - a.use)[0] ?? byId.get("feel/hitstop");
   show(`<h1 tabindex="-1">Improve my prompt</h1><p class="lead">Paste a prompt you want to send. You see which words are vague and what professionals say instead.</p>
   <div class="cols"><div><form id="improve"><label for="p">Your prompt</label><textarea id="p" ${draft ? "" : "required "}rows="6" placeholder="Make the combat feel better and the page more modern">${esc(unsent ?? draft)}</textarea><button class="btn">Check my prompt</button> <small class="keys">or Ctrl + Enter</small></form><p class="note">It is checked in your browser and not sent anywhere.</p></div><div id="review" tabindex="-1"><section class="daily sample"><div><p class="where">What one word can do</p>${correction(sample)}</div></section></div></div>`);
   // Better words may arrive late. Then only the lists change, never the text that somebody is typing below.

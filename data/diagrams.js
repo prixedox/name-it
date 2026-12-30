@@ -635,6 +635,61 @@ s 190 50 110 50 answer
 t 152 60 4 h
 t 160 146 later costs money
 
+Change management ?
+b 16 50 84 50 old way
+> 104 75 134 75
+s 138 50 60 50 help
+> 202 75 228 75
+b 232 50 80 50 new way
+t 160 146 people need the middle step
+
+Rejection letter ?
+b 110 16 100 100
+t 160 44 Thank you
+t 160 70 No, sorry
+t 160 96 Good luck
+t 160 150 clear and kind
+
+Formal warning ?
+b 20 46 76 50 talk
+> 100 71 126 71
+s 130 46 76 50 paper
+> 210 71 236 71
+b 240 46 66 50 end
+t 160 146 the last step before the end
+
+Redundancy ?
+s 30 40 70 46 job
+s 125 40 70 46 job
+d 220 40 70 46 gone
+o 65 112 13
+o 160 112 13
+o 255 112 13
+t 160 156 the job goes, not the fault
+
+Employer branding ?
+s 30 44 90 56 our firm
+o 230 44 13
+o 270 72 13
+o 230 100 13
+> 206 72 128 72
+t 160 146 people come by themselves
+
+Talent pool ?
+b 90 30 140 80
+o 125 58 12
+o 160 80 12
+o 195 58 12
+> 236 70 280 70
+t 160 146 asked first next time
+
+Key message ?
+s 60 30 200 40 one sentence
+b 60 84 60 34 fact
+b 130 84 60 34 fact
+b 200 84 60 34 fact
+t 160 150 the rest supports it
+
 Save point ?
 - 10 120 310 120
 s 100 84 44 34 save

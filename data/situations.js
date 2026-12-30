@@ -354,6 +354,13 @@ design/dynamic-difficulty-adjustment|When someone dies five times in my ninja ga
 design/output-randomness|My soldier aims from one meter with a 95 percent chance and still misses.|In my farming game, you plant perfect seeds and a dice roll destroys the harvest.
 design/save-scumming|In my casino game, people load the file from before each bet until they win.|My spy game loses all tension because players go back in time after every small mistake.
 design/save-point|When my hero dies in the ice cave, he walks twenty minutes from the village again.|My phone game is played on the bus, and people lose everything when they get off.
+writing/key-message|I must tell 200 people about the new parking rules, and they read only the first line.|My talk has 20 slides, and my friend asked: so what is it about?
+people/talent-pool|We had three great applicants and only one free place.|Each summer we search for the same 20 waiters again.
+people/employer-branding|We search for a cook since May, and nobody even writes.|Students know our products, but none of them thinks about working here.
+people/redundancy|Two departments become one, and we need only one head of accounting.|Our machine now does the packing that three people did by hand.
+people/formal-warning|A driver has been late four times this month, and talking did not help.|A colleague smoked in the storage room again, although it is forbidden.
+people/rejection-letter|The second best applicant was really good, and we may need them in autumn.|We must tell 39 people that the job is gone, and I do not want to sound like a machine.
+people/change-management|From March, people may work from home one day a week instead of three.|The shop gets a new cash register, and two older colleagues are afraid of it.
 people/service-level-agreement|A customer asks what they get if our service is down for a day.|The supplier of our printers comes when they have time, sometimes after a week.
 ui/autocomplete|Users write the names of cities wrong, and the search finds nothing.|Our support staff type full customer names of 30 letters, all day long.
 writing/organic-reach|The ads eat half of our budget, and I want to know what happens without them.|I post every day on Instagram, and since spring fewer and fewer people see it.

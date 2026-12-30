@@ -347,6 +347,13 @@ fitness/negative-split|save energy at first and speed up later in a marathon; la
 fitness/lactate-threshold|fastest pace i can hold for about an hour; point where my muscles turn sour on the bike; how hard can i go before i blow up
 fitness/eccentric-phase|slowly going down in a squat or pull up; walking downhill makes my legs so sore; three seconds down, one second up at the gym
 design/save-point|the game saves where you were; continue from the same place after I die; players lose their progress
+writing/key-message|the one thing people must remember; what is the main point of my talk; everybody understood something else
+people/talent-pool|keep good applicants for later; list of people we could ask next time; second best candidate for the next job
+people/employer-branding|why should somebody want to work for us; look good as a place to work; nobody answers our job ads
+people/redundancy|the job disappears and the person did nothing wrong; we have to let 12 people go because the line closes; fewer jobs after two departments join
+people/formal-warning|paper before you fire somebody; he comes late all the time and must sign it; yellow card at work
+people/rejection-letter|letter that says we do not take you; tell an applicant no; mail to people who did not get the job
+people/change-management|help people to accept the new system; they keep working the old way; how to introduce something new so that they do not get angry
 people/service-level-agreement|the promise how fast support answers; contract says how quickly they must react; what we get back when the service is down
 ui/autocomplete|search should suggest words while I type; list of ideas under the search box; it guesses the rest of the word
 writing/organic-reach|people who find us for free, without ads; more followers without paying; visitors who did not come from an ad

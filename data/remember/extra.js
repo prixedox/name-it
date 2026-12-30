@@ -691,6 +691,13 @@ Spawn point|The arrival gate where all passengers come out.|To spawn is what fis
 Behavior tree|In Halo, small enemies shoot, take cover, and run away in panic when their leader dies.|Drawn on paper, the decisions spread out like the branches of a tree, from one trunk to many small actions.
 Gravity scale|In Super Mario, Mario goes up slowly and drops down fast, because his pull downwards is stronger on the way back.|A kitchen scale shows a bigger number for heavier things. Here you turn the number up, and the body falls as if it were heavier.
 Save point|In Resident Evil you save at a typewriter in a quiet room.|Like a bookmark: close the book, and next time open it at the same page.
+Key message|"From March, the shop closes at six." The rest of the letter only explains it.|A key opens the door: with this sentence, the rest of the text is easy to understand.
+Talent pool|A hotel keeps the names of 20 summer waiters. In April it writes to them first.|A pool is water that waits. You do not have to dig a new well each time.
+Employer branding|A joiner shows in short videos how an apprentice builds the first table. Next spring, nine people apply instead of two.|A brand sells a product. Here the product is the job.
+Redundancy|The shop in Brno closes. Its four sellers get two months of notice and three salaries.|Redundant means more than needed: the chair is taken away, whoever sits on it.
+Formal warning|The letter names 3, 9 and 17 March, 25 minutes late each time, and says what happens next time.|A yellow card at work: play on, but the next one is red.
+Rejection letter|Dear Omar, thank you for the talk on Tuesday. We chose another person. Your example with the angry guest impressed us.|To reject means to throw back. A good letter does it gently.
+Change management|Before the office moves, everybody gets the plan of the new rooms, a visit, and one person to ask.|Change needs a manager too, or it happens only on paper.
 Service level agreement|The internet provider promises 99.9 % uptime. After a day without a connection, the company gets part of the price back.|Agreement means two sides signed it. An objective is only a goal of your own.
 Autocomplete|You write three letters of a street, and the map shows five streets to choose from.|It completes the word automatically, like a friend who ends your sentence.
 Organic reach|A photo of a cat in the shop is shared by 40 customers. 3,000 people see it, and it cost nothing.|Organic like a plant: it grows by itself, slowly, if the ground is good.
