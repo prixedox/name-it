@@ -2,6 +2,7 @@
 const t = (words, area) => [new RegExp(`(?<![a-z0-9])(?:${words})(?![a-z0-9])`, "gi"), area];
 const make = "(?:write|draft|rewrite|create|make|generate|draw|need|want|plan)(?: (?!and |but )[\\w'-]+){0,4}? ";
 export const TASKS = [
+  [/\breturns page\b|\breturn(?:ing|s) (?:goods|a parcel|parcels|policy)\b|\bcustomers? (?:still )?ask\b/gi, "sales", 2],
   [/\b(?:release notes|change ?log|announcements?)\b/gi, "writing", 5],
   [/\bacceptance criteria\b|\buser stor(?:y|ies)\b|\bas an? \w+(?: \w+)?,? i (?:want|need)\b/gi, "product", 2],
   [...t("answers? (?:are|is) (?:sometimes |often )?(?:made up|wrong|invented)|(?:bot|assistant|ai|answers?|it)\\b[^.!?]{0,60}\\b(?:uses?|from|reads?) (?:only )?(?:our|my|the) (?:own )?(?:docs|documents|documentation|handbook)", "aiapps"), 2],
