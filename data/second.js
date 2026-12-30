@@ -1590,6 +1590,9 @@ Spawn point|After losing, you always start again next to the blue flag.
 Behavior tree|The shop owner serves a customer if there is one, otherwise cleans, and at eight in the evening closes the door.
 Gravity scale|A balloon in the game gets 0.1 and sinks slowly, a stone gets 3 and drops at once.
 Save point|The knight sits down at a campfire, and from now on the game always continues there.
+Contingency|A family drives to the sea. In the glove box lie 200 euros that nobody talks about.
+Deadline|A baker needs the cake at 15:00, so the cream must be ready at 13:00.
+Change order|A wedding couple adds 20 guests a week before the day. The caterer sends one page with the new sum, and they sign.
 Preheader|A letter lies in the box. Through the window in the envelope you can already read the first words.
 Cash on delivery|My grandmother orders shoes by phone. She has no card and gives the postman the money.
 Exit ticket|After a cooking class, each guest writes down one thing that is still unclear, and hangs it on the board by the way out.

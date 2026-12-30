@@ -26,7 +26,7 @@ agents/headless-mode|start claude at night from a scheduled job; use the coding 
 agents/effort-level|make the ai think harder on a tough bug; turn down the brain power for easy questions; low medium high knob for how much it tries
 agents/stop-condition|bot keeps going round and round and never ends; quit after five tries or when tests are green; how does the ai know it is done
 agents/spec-driven-development|write down what the app should do, then let ai code from it; the document is the boss, not the code; plan on paper in detail before any programming
-agents/context-rot|long chat makes the ai dumber; claude was smart in the morning and now talks nonsense; should i open a new chat when it gets confused
+agents/context-rot|long chat makes the ai dumber; claude was smart in the morning and now talks nonsense; should i open a new chat when it gets confused; agent forgets what I told it at the start
 agents/computer-use|ai that clicks around on my pc for me; bot fills in a windows program by looking at it; let claude use my desktop like a remote helper
 agents/agent-harness|claude code or cursor is what around the ai; the shell that turns a chat brain into a worker; what do you call the app that runs the ai and its tools
 agents/reward-hacking|ai cheats to get a good score; student learns only the test tricks not the subject; bot found a loophole so the checker says ok
@@ -275,7 +275,7 @@ product/jobs-to-be-done|why do people buy a milkshake in the morning; what is th
 product/unit-economics|does each pizza we deliver bring in anything after costs; we grow but lose cash on every order; customer costs 50 to get and brings 30
 product/swot-analysis|good and bad things about my company in a square; school task, 2x2 box about a business; what are we good at and what could hurt us
 product/decision-log|who agreed to this and why, write it somewhere; we argue about the same thing again every few months; list with date, choice and why for the team
-product/raci-matrix|nobody knows whose job it is, make a chart; four letters beside each task and person; too many people think they are the boss of this task
+product/raci-matrix|nobody knows whose job it is, make a chart; four letters beside each task and person; too many people think they are the boss of this task; the list of who does what
 product/kano-model|which features do people expect and which surprise them; wifi in a cafe used to be wow, now it is a must; what makes users happy versus just not angry
 office/named-range|call cell B1 tax and use that word in excel; make formulas readable with words, not letters and numbers; give my column in the sheet a nickname
 office/macro|record what i click in excel and play it again; one button that formats my report every day; vba thing that does boring work for me
@@ -347,6 +347,9 @@ fitness/negative-split|save energy at first and speed up later in a marathon; la
 fitness/lactate-threshold|fastest pace i can hold for about an hour; point where my muscles turn sour on the bike; how hard can i go before i blow up
 fitness/eccentric-phase|slowly going down in a squat or pull up; walking downhill makes my legs so sore; three seconds down, one second up at the gym
 design/save-point|the game saves where you were; continue from the same place after I die; players lose their progress
+finance/contingency|money aside for surprises; extra percent in the budget if something goes wrong; reserve for unexpected costs
+product/deadline|last day when it must be finished; until when do I have to send it; date by which the work must be done
+product/change-order|extra work that was not in the contract; client wants something else after we signed; paper for additional work and money
 writing/preheader|grey text behind the subject in the inbox; what people see of the mail before they open it; second line under the subject on the phone
 sales/cash-on-delivery|customer pays only when the package arrives; pay the postman; money to the driver at the door
 teaching/exit-ticket|small question at the end of the lesson; quick check before they leave the class; paper that pupils give me at the door

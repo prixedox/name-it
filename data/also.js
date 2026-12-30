@@ -61,7 +61,9 @@ Albedo|albedo map
 Touch target|touch target size
 Component|reusable component
 Cross-platform|cross-platform development,cross-platform app
-Idempotency|idempotency key
+Request for proposal|tender,call for tenders,invitation to tender
+RACI matrix|list of who does what,the list of who does what,who does what
+Idempotency|idempotent key
 Foreign key|foreign key constraint
 SQL query|query
 N+1 query|n+1 query problem

@@ -379,6 +379,25 @@ b 130 30 160 36 a bit more ...
 b 24 90 266 36 the next mail
 t 160 155 all of this before the click
 
+Change order ?
+s 20 40 80 50 contract
+> 104 65 126 65
+b 130 40 80 50 + 1 door
+> 214 65 236 65
+s 240 40 64 50 sign
+t 160 140 + 480 euros, + 2 days
+
+Deadline ?
+> 20 90 300 90
+s 30 50 60 28 step 1
+s 110 50 60 28 step 2
+b 230 40 60 100 Fri 12:00
+
+Contingency ?
+s 30 50 200 50 budget 10,000
+b 234 50 56 50 + 10 %
+t 160 140 for what nobody can foresee
+
 Save point ?
 - 10 120 310 120
 s 100 84 44 34 save

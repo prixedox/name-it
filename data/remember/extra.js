@@ -691,6 +691,9 @@ Spawn point|The arrival gate where all passengers come out.|To spawn is what fis
 Behavior tree|In Halo, small enemies shoot, take cover, and run away in panic when their leader dies.|Drawn on paper, the decisions spread out like the branches of a tree, from one trunk to many small actions.
 Gravity scale|In Super Mario, Mario goes up slowly and drops down fast, because his pull downwards is stronger on the way back.|A kitchen scale shows a bigger number for heavier things. Here you turn the number up, and the body falls as if it were heavier.
 Save point|In Resident Evil you save at a typewriter in a quiet room.|Like a bookmark: close the book, and next time open it at the same page.
+Contingency|Behind the old tiles, the pipe is rusty. The owner opens the envelope with the note "in case".|It is money for "what if". Without a "what if", you give it back.
+Deadline|The post office closes at 18:00. At 17:58 somebody runs across the square with a parcel.|A line on the calendar: behind it, the work is dead.
+Change order|The client points at the wall: "A door here, please." The builder takes out a form before the drill.|An order to change. No signature, no change.
 Preheader|Inbox on the phone: "Your boots are back" in bold, and in grey "Sizes 36 to 41, only until Sunday".|Pre means before, header is the top of the mail: what you read before you see the top.
 Cash on delivery|The driver stands at the door with a box and says: "That is 49 euros, please."|Delivery comes first, and cash follows at once at the door.
 Exit ticket|Before the bell, 24 pupils write on a small paper what 1/2 + 1/4 is. Nine write 2/6.|You need a ticket to get in. Here you hand one over to get out.

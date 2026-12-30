@@ -354,6 +354,9 @@ design/dynamic-difficulty-adjustment|When someone dies five times in my ninja ga
 design/output-randomness|My soldier aims from one meter with a 95 percent chance and still misses.|In my farming game, you plant perfect seeds and a dice roll destroys the harvest.
 design/save-scumming|In my casino game, people load the file from before each bet until they win.|My spy game loses all tension because players go back in time after every small mistake.
 design/save-point|When my hero dies in the ice cave, he walks twenty minutes from the village again.|My phone game is played on the bus, and people lose everything when they get off.
+finance/contingency|Under the old floor we found water, and the budget was already empty.|Our move to a new office costs 30,000, and nobody knows what will break.
+product/deadline|I asked for the drawings "soon", and they came three weeks later.|Five people write one report, and each believes that there is still time.
+product/change-order|During the bathroom job, the client asks for a second sink.|The customer wants a login with Google, but the signed offer has only e-mail.
 writing/preheader|In the inbox our newsletter shows "Click here if you cannot see this mail".|Our subject is good, but half of the space behind it stays empty.
 sales/cash-on-delivery|Many older customers leave my shop at the step with the card number.|People do not trust our new shop, and they fear that nothing will come.
 teaching/exit-ticket|The bell rings, and I do not know who understood photosynthesis.|At the end of our software training, everybody says that all is clear.

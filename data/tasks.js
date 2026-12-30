@@ -19,6 +19,7 @@ export const TASKS = [
   [...t("logos?|flyers?|(?:remove|change|blur|cut out|replace) (?:the|my) background|(?:from|in|on|of) (?:this|my|the) (?:photo|picture)", "image"), 3],
   t("chat ?bot|from our (?:documents|docs)", "aiapps"),
   [...t("camera\\b[^.!?\\n]{0,60}\\b(?:game|player|wall|walls)|(?:game|player)\\b[^.!?\\n]{0,60}\\bcamera", "feel"), 3],
+  [...t("subject lines?", "writing"), 3],
   [...t("(?:write|draft|prepare)\\b[^.!?\\n]{0,20}\\b(?:linkedin|facebook|instagram|social media|blog) (?:posts?|articles?)", "writing"), 3],
   t("react|css|html|javascript", "frontend"),
   t("sql|database", "data"),
@@ -36,7 +37,7 @@ export const TASKS = [
 // Things a vague word can describe, and where its advice comes from: the first key that the row in vague.js knows. The thing nearest to the vague word in the same sentence counts.
 const o = (things, ...keys) => [new RegExp(`(?<![a-z0-9])(?:${things})(?![a-z0-9])`, "gi"), keys];
 export const OBJECTS = [
-  o("(?:unity|unreal|godot|blender|3d|game) scenes?", "visuals"),
+  o("(?:unity|unreal|godot|blender|3d|game|js) scenes?|scenes? in (?:my |the |our |a )?(?:unity|unreal|godot|blender|3d|three)", "visuals"),
   o("subject lines?", "subject", "writing"),
   o("heating|heater|radiator|boiler|fridge|freezer|washing machine|dishwasher|toilet", "interior"),
   o("(?:a|an|the|my|our|this|short) (?:\\w+ )?(?<!unit |integration |load |usability )(?:test|quiz|exam|worksheet|homework|lesson)(?! (?:app|page|suite|server|data|coverage|runner))", "teaching"),

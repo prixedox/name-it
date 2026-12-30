@@ -603,6 +603,18 @@ test("a vague word is read with its neighbours", async () => {
   assert.equal(open("Set a price for my handmade candles", "sales")[0], "finance/cost-of-goods-sold"); assert.notEqual(open("Add a loading screen to my game", "design")[0], "ui/skeleton-screen");
   for (const t of ["Build a simple recipe app", "Make the text on my bread bakery page easier to read", "I bake bread and need an easy website"]) assert.ok(!asks(t, ["look"]).includes("cooking/mise-en-place"), t);
   assert.ok(asks("a simple dinner for four people", ["cooking"]).includes("cooking/mise-en-place"));
+  for (const t of ["easy recipes for the week", "Give me easy recipes for kids"]) assert.ok(asks(t, ["cooking"]).includes("cooking/mise-en-place"), t);
+  for (const t of ["My three.js scene is too dark", "The scene in my unity game is too dark"]) assert.ok(!asks(t, []).some((id) => id.startsWith("story/")), t); assert.ok(asks("The scene in my novel is too dark", ["story"]).some((id) => id.startsWith("story/")));
+  assert.equal(open("Make a shift plan for 6 nurses", "people")[0], "people/shift-schedule");
+  for (const t of ["Balance the weapon prices in my rpg", "balance prices in my tycoon game"]) assert.ok(asks(t, []).includes("design/sink-and-faucet"), t); assert.ok(!asks("balance the costs between two teams", []).includes("design/sink-and-faucet"));
+  assert.equal(open("Build a chatbot that answers questions from our company PDFs", "aiapps")[0], "aiapps/rag"); assert.equal(open("Plan a marketing campaign for my mobile game", "writing")[0], "writing/target-audience");
+  assert.equal(review("Fix the subject line in the email template, it shows undefined", TERMS, VAGUE, []).fields[0], "writing");
+  for (const t of ["write an offer for painting of 3 offices", "make me offer for reconstruction of bathroom, around 200 000 czk", "I need plan for building a garage, 3 months, 4 people", "write a mail to 2 clients that the price goes up"]) assert.ok(open(t, "writing").length, t);
+  for (const t of ["write an offer for painting of 3 offices in 120 words", "Add coyote time of ten frames after leaving a ledge", "make a table with 4 columns", "make a picture 1200x800 px", "plan the trip, at most 500 euros"]) assert.equal(open(t, "writing").length, 0, t);
+  assert.ok(asks("write email to supplier asking for better price", ["sales"]).includes("sales/negotiation")); assert.ok(!asks("make the offer better", ["sales"]).includes("sales/negotiation"));
+  assert.ok(asks("what should i cook for 6 people on saturday, something easy", ["cooking"]).includes("cooking/mise-en-place"));
+  assert.ok(!asks("Summarize this contract and tell me what is dangerous for us", ["people"]).includes("prompting/reference")); assert.ok(asks("the forest should be dangerous", ["design"]).length);
+  assert.deepEqual(unlisted("Terms:\n- Idempotency key: a unique id for a request", TERMS), []);
   const used = (text) => review(text, TERMS, VAGUE, []).used;
   assert.ok(!used("contract for renting the gym").includes("backend/api-contract")); assert.ok(!used("the menu slides in").includes("office/slide-deck")); assert.ok(used("five slides about bees").includes("office/slide-deck"));
   const term = (name) => TERMS.find((t) => t.term === name);
