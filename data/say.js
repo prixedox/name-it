@@ -1032,7 +1032,7 @@ data/aggregation|give me totals, not single records; how many and how much altog
 data/window-function|rank every row inside its group; compare row with the previous one in SQL; add cumulative amount beside each line
 data/view|virtual table made from a select; I always copy the same long select; store my select so others reuse it
 data/query-plan|why is my select so slow inside; show how the db searches step by step; does it use the index or not
-data/unique-constraint|do not allow two accounts with one email; db must reject a duplicate; block second registration with same login
+data/unique-constraint|do not allow two accounts with one email; db must reject a duplicate; block second registration with same login; database returns the same user two times; same row is saved twice
 data/null|the field has nothing in it at all; empty cell but not a zero; nobody filled it, value does not exist
 data/data-type|is this field number or text; 10 comes before 9 when ordered; column should hold dates, not letters
 data/enum|only let me pick from few options; column with set of permitted words; someone wrote status "payed", forbid that

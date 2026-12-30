@@ -503,6 +503,18 @@ test("a vague word is read with its neighbours", async () => {
   assert.match(ask("write an essay about the impact of tourism", "writing"), /^Which position/); assert.ok(!found("write an essay about the impact of tourism", ["writing"]).includes("impact"));
   assert.doesNotMatch(String(openAsk("help me prepare a presentation about bees", OPEN, START, "office")?.question), /other side/);
   assert.ok(found("make the study app load fast", ["frontend"]).includes("fast")); assert.match(ask("make a 2d platformer", "design"), /^Which parts/);
+  const open = (text, field) => openAsk(text, OPEN, START, field)?.ids ?? [];
+  for (const t of ["i get cannot read properties of undefined (reading 'map') in my product list", "TypeError: x is not a function when i open the page, fix"]) { assert.deepEqual(found(t, ["frontend"]), []); assert.equal(open(t, "frontend")[0], "quality/stack-trace"); }
+  assert.ok(found("my grandmother cannot read the menu", ["frontend"]).includes("cannot read"));
+  const twice = "when i click the button twice it makes two orders, please fix"; assert.deepEqual(found(twice, ["frontend"]), []); assert.equal(open(twice, "backend")[0], "backend/idempotency");
+  assert.deepEqual(found("when i click the button nothing happens", ["frontend"]), []); assert.equal(open("when i click the button nothing happens", "frontend")[0], "quality/reproduction-steps");
+  assert.ok(found("more people should click the button on my page", ["frontend"]).includes("click the button"));
+  assert.ok(!open("i pressed the shirt twice and it is still creased", "frontend").includes("backend/idempotency"));
+  assert.ok(!asks("make login page with email and password, should look nice", ["frontend"]).includes("sales/service-recovery") && asks("write a nice email to my boss", ["writing"]).includes("writing/tone-of-voice"));
+  assert.ok(asks("add a chat with our documentation to the web app, answers must be correct", ["aiapps"]).includes("aiapps/rag"));
+  assert.equal(open("make a excel table for my monthly spending", "office")[0], "office/data-validation");
+  for (const [t, f] of [["the test passes on my pc but fails in the pipeline", "quality"], ["page is blank after deploy, no error in console", "frontend"], ["login works in chrome but not in safari", "security"], ["memory grows until the server crashes after a few hours", "backend"], ["enemy gets stuck in the wall", "feel"]]) { assert.equal(open(t, f)[0], "quality/reproduction-steps", t); assert.deepEqual(found(t, [f]), [], t); }
+  for (const [t, f] of [["add a page that shows failed payments", "frontend"], ["write a story about a plane that crashed", "story"], ["add a message for the user when login fails", "frontend"], ["help a pupil who failed the exam", "teaching"], ["add retry when a payment is refused", "backend"]]) assert.notEqual(open(t, f)[0], "quality/reproduction-steps", t);
   const used = (text) => review(text, TERMS, VAGUE, []).used;
   assert.ok(!used("contract for renting the gym").includes("backend/api-contract")); assert.ok(!used("the menu slides in").includes("office/slide-deck")); assert.ok(used("five slides about bees").includes("office/slide-deck"));
   const term = (name) => TERMS.find((t) => t.term === name);

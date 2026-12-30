@@ -48,9 +48,13 @@ export const VAGUE = [
 ["looks? (?:(?:very|so|too|a bit) )?(?:flat|dull)(?: and boring)?|looks? (?:\\w+ and )?boring", "What should stand out first, and against what?", ["prompting/reference"], {
   [G]: ["What should the player see first, and does it differ from the background in light and color?", ["visuals/value-contrast", "visuals/color-palette", "visuals/silhouette", "visuals/focal-point"]],
   image: ["What should people see first, and where does the light come from?", ["image/key-light", "image/depth-of-field", "image/composition"]] }],
+["(?<=\\b(?:answers?|replies|reply|bot|chat|assistant) (?:must|should|has to|have to|needs? to) (?:always )?be )(?:correct|right|true|accurate)", "How will you check an answer, and what should it say when it does not know?", ["prompting/success-check", "prompting/grounding"], {
+  ai: ["How will you check an answer, and what should it say when it does not know?", ["aiapps/rag", "prompting/grounding", "aiapps/evals"]],
+  [W]: ["How will you check an answer, and what should it say when it does not know?", ["aiapps/rag", "prompting/grounding", "aiapps/evals"]],
+  [E]: ["How will you check an answer, and what should it say when it does not know?", ["aiapps/rag", "prompting/grounding", "aiapps/evals"]] }],
 ["dumb|stupid|brainless", "What does it do now, and what should a clever one do instead?", ["prompting/success-check", "prompting/few-shot-examples"], {
   [G]: ["What should an enemy notice, and how should it react?", ["design/behavior-tree", "design/telegraphing", "design/pathfinding"]] }],
-["(?<=\\bfeels? (?:more |very |so |really )?)(?:strong|stronger|powerful|heavy|heavier|satisfying)|(?<!\\b(?:if|when|while) )nothing (?:really )?happens(?! for \\d)", "What should people see, hear or feel then? Name one example.", ["prompting/reference", "prompting/success-check"], {
+["(?<=\\bfeels? (?:more |very |so |really )?)(?:strong|stronger|powerful|heavy|heavier|satisfying)|(?<!\\b(?:if|when|while) )(?<!\\b(?:when|if|after|every time|each time)\\b[^.!?\\n]{0,30}\\b(?:click|press|tap|submit|open)\\w*\\b[^.!?\\n]{0,40})nothing (?:really )?happens(?! for \\d)", "What should people see, hear or feel then? Name one example.", ["prompting/reference", "prompting/success-check"], {
   [G]: ["What shows the power: a short pause, a shake, a sound or particles?", ["feel/hitstop", "feel/screen-shake", "visuals/particle-system", "sound/sound-effect"]] }],
 ["weak|weaker|no (?:power|punch)", "Weak in what exactly, and what shows it?", ["prompting/success-check"], {
   ai: ["Compared to what, and how should people notice the strength?", ["prompting/reference", "prompting/success-check"]],
@@ -66,7 +70,7 @@ export const VAGUE = [
   story: ["What does the character want, and what can they lose?", ["story/stakes", "story/conflict", "story/foreshadowing"]],
   teaching: ["What do the learners do themselves, and how do they see that they are right?", ["teaching/retrieval-practice", "teaching/formative-assessment", "teaching/scaffolding-learning"]],
   sales: ["Who is it for, and what is their biggest doubt?", ["writing/value-proposition", "writing/objection-handling"]] }],
-["hard to read|hard to see|unreadable|can't read|cannot read", "Is it too small, too pale or too long?", ["look/contrast-ratio", "look/type-scale", "look/line-height"], {
+["hard to read|hard to see|unreadable|(?:can't|cannot) read(?! propert)", "Is it too small, too pale or too long?", ["look/contrast-ratio", "look/type-scale", "look/line-height"], {
   [E]: ["Is it the names, the length or the nesting?", ["quality/refactoring", "agents/independent-review"]],
   writing: ["Are the sentences too long, or the words too rare?", ["writing/plain-language", "writing/active-voice"]] }],
 ["hard|harder|easy|easier|balanced|balance|unfair|too difficult", "For whom, and at which step exactly?", ["prompting/success-check"], {
@@ -99,7 +103,7 @@ export const VAGUE = [
   [E]: ["For how many users, and which failure must it survive?", ["quality/load-test", "backend/exponential-backoff", "cloud/autoscaling"]] }],
 ["user friendly|user-friendly|intuitive|easy to use|usable", "Which task should a new user finish without help?", ["product/usability-test", "ui/affordance", "design/onboarding"]],
 ["mobile friendly|mobile-friendly|on mobile|on phone|on my phone|on the phone", "What is the narrowest screen, and what changes there?", ["ui/responsive-layout", "ui/touch-target", "mobile/safe-area"]],
-["catchy|engaging text|convincing|persuasive|click the button|don't click", "Who reads it, and what is their biggest doubt?", ["writing/target-audience", "writing/value-proposition"], {
+["catchy|engaging text|convincing|persuasive|(?<!\\b(?:when|if|after|once|time) (?:\\w+ ){1,2})click the button(?! (?:twice|two times|and nothing))|don't click", "Who reads it, and what is their biggest doubt?", ["writing/target-audience", "writing/value-proposition"], {
   [W]: ["Who comes to the page, and what is the one thing they should do?", ["ui/call-to-action", "ui/visual-hierarchy", "writing/value-proposition", "writing/a-b-test"]],
   writing: ["Who reads it, and what is their biggest doubt?", ["writing/value-proposition", "writing/objection-handling", "ui/call-to-action", "writing/headline"]],
   sound: ["Which part should people hum afterwards?", ["sound/leitmotif", "sound/verse-and-chorus"]] }],
@@ -176,7 +180,7 @@ export const VAGUE = [
   story: ["Which scene, and what does not make sense in it?", ["story/plot-hole", "story/exposition", "story/point-of-view"]],
   [E]: ["What makes it hard to change now, and what must keep working?", ["quality/refactoring", "quality/technical-debt", "quality/regression-test"]],
   sound: ["Which sound, and at which second?", ["sound/clipping", "sound/equalization", "sound/mixing"]] }],
-["some|a few|several|many|a lot|lots|bit|slightly|short|long", "How many, or how much? Give a number.", ["prompting/constraint", "prompting/output-format"]],
+["some|a few|several|many|a lot|lots|bit|slightly|short|long", "How many, or how much? Give a number.", ["prompting/constraint"]],
 ["etc|and so on|or something|whatever|stuff|things|somehow", "What else belongs here? If you do not know, ask the AI to list it.", ["prompting/interview-prompt", "prompting/open-question", "prompting/assumption"]],
 ["properly|correctly|best practice|best practices|high quality|perfect", "Which rule or check decides that?", ["prompting/acceptance-criteria", "prompting/success-check", "agents/independent-review"]],
 ["animation|animations|animated|effects", "What moves, when, for how long?", ["feel/easing"], {
@@ -234,6 +238,11 @@ export const VAGUE = [
 
 /** Requests without a vague word that still leave the most important thing open: [verb, question, words]. Asked only when nothing vague was found and the prompt sets no limit. */
 export const OPEN = [
+  ["(?:(?:make|create|build|prepare|set up)\\b[^.!?\\n]{0,20})?\\b(?:excel|spreadsheet|google sheets?)\\b[^.!?\\n]{0,60}\\b(?:spending|expenses|budget|costs|money|income|savings)|(?:spending|expenses|budget|costs|money|income|savings)\\b[^.!?\\n]{0,40}\\b(?:excel|spreadsheet|google sheets?)", "Which columns and categories does it need, and when should it warn you?", ["office/data-validation", "office/conditional-formatting", "analysis/pivot-table", "finance/budget"]],
+  ["(?:clicks?|clicked|press(?:es|ed)?(?= (?:\\w+ ){0,3}(?:button|key|link))|taps?|tapped|submits?)[^.!?\\n]{0,40}\\b(?:twice|two times|double)|double[- ]click\\w*[^.!?\\n]{0,40}\\b(?:two|twice|double|duplicate)", "What should the second click do, and what stops it: the page, the server or the database?", ["backend/idempotency", "ui/disabled-state", "data/unique-constraint", "quality/reproduction-steps"], "bug"],
+  ["(?:type|reference|syntax|range|value|key|index|attribute|import|runtime|null ?reference|null ?pointer|argument)(?:error|exception)|cannot read propert(?:y|ies)|is not a function|is not defined|is not iterable|undefined is not|stack ?trace|unhandled (?:promise )?(?:rejection|exception)", "Which line of your code does the error name, which input causes it, and what did you expect?", ["quality/stack-trace", "quality/reproduction-steps", "quality/root-cause"], "bug"],
+  ["(?:when|if|after|every time|each time)\\b[^.!?\\n]{0,30}\\b(?:click|press|tap|submit|open)\\w*\\b[^.!?\\n]{0,40}\\bnothing (?:really )?happens", "What should happen, what does the console show, and since which change?", ["quality/reproduction-steps", "quality/root-cause", "frontend/event-handler"], "bug"],
+  ["(?<!^\\s*(?:please |can you )?(?:add|build|create|make|write|implement|show|design|plan|generate|explain|handle)\\b[^]*)(?:(?:fails|failed|crash(?:es|ed)|freezes|hangs|leaks)(?! (?:the|an|my|your|his|her) exam)|(?:connection|connect) ?(?:econn)?refused|econn\\w+|(?:is|are|stays?|goes) (?:blank|white|empty) (?:after|when|on)|works? (?:in|on|for) [^.!?\\n]{1,30} but not (?:in|on|for)|(?:falls?|walks?|goes) through (?:the )?(?:floor|walls?|ground)|gets? stuck|(?:is|are|gets?) logged out|duplicate key|memory grows)", "Which steps cause it each time, what did you expect, and what do the logs say?", ["quality/reproduction-steps", "quality/root-cause", "quality/regression-test"], "bug"],
   ["(?:write|make|need|have|help me)\\b[^.!?]{0,40}\\b(?:essay|term paper|seminar paper)s?", "Which position do you take, how long may it be, and which evidence must be in it?", ["writing/thesis-statement", "writing/counterargument", "research/primary-source"]],
   ["(?:prepare me|help me (?:to )?prepare)(?=[^!?]*\\b(?:interview|negotiat\\w+|talk|meeting|conversation|call|date|discussion|boss|manager)\\b)", "What do you want to reach, who sits on the other side, and what is your limit?", ["prompting/context", "prompting/role-prompting", "teaching/role-play"]],
   ["help me (?:to )?(?:learn|study|understand)|learn for|study for|prepare me", "What do you know already, which topics do you need, and how many days are left?", ["teaching/prior-knowledge", "teaching/retrieval-practice", "teaching/spaced-repetition"]],
