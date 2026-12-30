@@ -18,7 +18,7 @@ const valid = (s) => s && typeof s === "object" && [null, "beginner", "engineer"
 function clean(s) {
   const own = Object.fromEntries(Object.entries(s.own ?? {}).filter(([id, o]) => /^own\/[a-z0-9-]+$/.test(id) && Number.isFinite(o?.at) && (o.gone || (o.term && o.def && [o.term, o.def, o.plain ?? "", o.precise ?? ""].every((x) => typeof x === "string") && AREAS.some((a) => a.id === o.area)))));
   const byId = { has: (id) => (id in own ? !own[id].gone : !String(id).startsWith("own/") && words.has(id)) };
-  const cards = Object.fromEntries(Object.entries(s.cards).filter(([id, c]) => byId.has(id) && Number.isInteger(c?.box) && c.box >= 1 && c.box <= 6 && Number.isFinite(c.due)).map(([id, c]) => [id, { box: c.box, due: c.due, ...(Number.isInteger(c.n) && c.n >= 0 && { n: c.n }), ...(Number.isInteger(c.miss) && c.miss > 0 && { miss: c.miss }) }]));
+  const cards = Object.fromEntries(Object.entries(s.cards).filter(([id, c]) => byId.has(id) && Number.isInteger(c?.box) && c.box >= 1 && c.box <= 6 && Number.isFinite(c.due)).map(([id, c]) => [id, { box: c.box, due: c.due, ...(Number.isInteger(c.n) && c.n >= 0 && { n: c.n }), ...(Number.isInteger(c.miss) && c.miss > 0 && { miss: c.miss }), ...(Number.isInteger(c.w) && c.w > 0 && { w: c.w }) }]));
   const texts = (o) => Object.fromEntries(Object.entries(o ?? {}).filter(([id, text]) => byId.has(id) && typeof text === "string"));
   return { track: s.track, minutes: MINUTES.includes(s.minutes) ? s.minutes : 10, areas: s.areas.filter((a) => AREAS.some((x) => x.id === a)), cards,
     picked: Array.isArray(s.picked) ? s.picked.filter((id) => byId.has(id)) : [],
@@ -199,7 +199,7 @@ function begin() {
   const id = session.queue[0]; if (!id) return finish();
   const t = byId.get(id), retry = session.again.has(id);
   if (!retry) session.boxes.set(id, state.cards[id]);
-  Object.assign(session, { t, retry, steps: retry || session.drill ? ["type", "reveal"] : id === session.task ? ["type", "write", "reveal"] : stepsFor(state.cards[id], state.track, session.writes <= 0), i: 0, ok: null, answer: "", draft: "", hinted: false, accepted: false, before: "", prev: session.boxes.get(id), cue: cueFor(t, session.boxes.get(id), retry), scene: null });
+  Object.assign(session, { t, retry, steps: retry || session.drill ? ["type", "reveal"] : id === session.task ? ["type", "write", "reveal"] : stepsFor(state.cards[id], state.track, session.writes <= 0), i: 0, ok: null, answer: "", draft: "", hinted: false, accepted: false, before: "", prev: session.boxes.get(id), cue: cueFor(t, session.boxes.get(id), retry), scene: null, wrote: false });
   if (session.steps.includes("write")) session.writes--;
   step();
 }
@@ -225,7 +225,7 @@ function step() {
     Promise.race([loadSituations(), new Promise((done) => setTimeout(done, 3000))]).then(() => { now.waited = true; if (session === now && document.querySelector("#wait")) step(); });
   } else if (kind === "write") {
     // Another situation each time, and never the one whose answer the word's page shows. After those from the file comes the learner's own work.
-    const list = situations?.get(t.id) ?? [], first = ((session.prev?.n ?? 0) + (state.track === "beginner")) % (list.length + 1), turn = !state.areas.some((a) => ["ai", "games", "web-and-apps", "engineering"].includes(groupOf(a)?.id)) && SOFTWARE_TASK.test(list[first] ?? "") && list.some((x) => !SOFTWARE_TASK.test(x)) ? list.findIndex((x) => !SOFTWARE_TASK.test(x)) : first, { task } = session.scene ??= { task: list[turn], answer: list[turn] && answers?.get(t.id)?.[turn] }; // The same task after "Not yet, change my prompt".
+    const list = situations?.get(t.id) ?? [], soft = state.areas.some((a) => ["ai", "games", "web-and-apps", "engineering"].includes(groupOf(a)?.id)), fits = list.map((_, i) => i).filter((i) => soft || !SOFTWARE_TASK.test(list[i])), tasks = fits.length ? fits : list.map((_, i) => i), slot = (state.cards[t.id]?.w ?? 0) % (tasks.length + 1), turn = slot < tasks.length ? tasks[(slot + (state.track === "beginner")) % tasks.length] : list.length, { task } = session.scene ??= { task: list[turn], answer: list[turn] && answers?.get(t.id)?.[turn] }; // The same task after "Not yet, change my prompt".
     show(`${head()}<div id="told">${verdict()}</div><h1 tabindex="-1" class="ask">Write a better prompt with <em>${esc(t.term)}</em></h1><p>${esc(t.def)}</p>${task ? `<p class="task big"><span class="sr">Vague prompt: </span>${esc(task)}</p>` : `<p class="lead">Now for your own work. Think of something you make or want to make, and ask the AI for it with this word.</p>`}<form id="write"><label for="w">Your version</label><textarea id="w" rows="4" aria-describedby="told" autofocus>${esc(session.text ?? "")}</textarea><button class="btn">Compare</button> <button class="link" type="submit" name="skip">Skip writing</button></form>`, { tone }); session.text = "";
   } else reveal();
 }
@@ -714,7 +714,7 @@ document.addEventListener("submit", (e) => {
   }
   if (f.id === "recall") { const q = desk.queue[0]; q.wrote = f.querySelector("textarea").value.trim(); q.named = review(q.wrote, TERMS, []).used.filter((id) => q.order.some(([x]) => x === id)); return drawFix(); }
   if (f.id === "type") { const v = f.querySelector("input").value.trim(); if (e.submitter?.name === "dunno" || /^(?:no idea|(?:i )?don['’]?t know|dunno|idk|\?+)$/i.test(v)) return answer(false, ""); if (v) answer(matches(v, session.t) && (spelled(v, session.t) || !TERMS.some((x) => x !== session.t && spelled(v, x))), v, true); }
-  if (f.id === "write") { const v = f.querySelector("textarea").value.trim(); if (e.submitter?.name !== "skip" && !v) return; session.draft = e.submitter?.name === "skip" ? "" : v; if (session.draft) { if (!session.drafts.has(session.t.id)) session.before = state.mine[session.t.id]; session.drafts.set(session.t.id, v); state.mine[session.t.id] = v; save(); } session.i++; step(); }
+  if (f.id === "write") { const v = f.querySelector("textarea").value.trim(); if (e.submitter?.name !== "skip" && !v) return; session.draft = e.submitter?.name === "skip" ? "" : v; if (session.draft) { if (!session.drafts.has(session.t.id)) session.before = state.mine[session.t.id]; session.drafts.set(session.t.id, v); state.mine[session.t.id] = v; } const card = state.cards[session.t.id]; if (card && !session.wrote) { card.w = (card.w ?? 0) + 1; session.wrote = true; } save(); session.i++; step(); }
 });
 document.addEventListener("input", (e) => { const mine = e.target.closest("#own"); if (mine) ownDrafts[mine.dataset.id] = Object.fromEntries(new FormData(mine)); if (e.target.id === "p") unsent = e.target.value; if (e.target.id === "r") pasted = e.target.value; if (e.target.id === "q") { dict.q = e.target.value; history.replaceState({ ...history.state, open: undefined }, ""); drawDictionary(); } });
 // A tap on the field that is already guessed confirms it. The browser reports no change then.

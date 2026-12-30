@@ -178,7 +178,7 @@ mobile/geofencing|get a message when my kid arrives at school; lights turn on wh
 mobile/process-death|android kills my app and i lose what i typed; switched to camera and came back to a blank screen; app starts from scratch after being in the back
 mobile/deferred-deep-link|invite code should survive going through the app store; new user lands on the shared item after first start; friend had no app yet, still wants to see my playlist
 mobile/certificate-pinning|bank app refuses to talk to a fake server; stop someone in a cafe from spying on my app traffic; app trusts just our own https key, no other
-backend/exponential-backoff|retry after 1, 2, 4, 8 seconds; do not hammer the server when it is down; how long to pause between tries, more every time
+backend/exponential-backoff|retry after 1, 2, 4, 8 seconds; do not hammer the server when it is down; how long to pause between tries, more every time; try again but do not kill the other system
 backend/circuit-breaker|like a fuse, cut the connection when the other side is broken; payment provider is dead and drags my shop down; quit asking for now, check later if it is alive
 backend/graphql|ask the api for just name and photo, nothing more; one endpoint instead of ten rest calls; facebook's way of asking for data
 backend/event-driven-architecture|order placed, then mail and stock each do their thing alone; programs that listen and respond when something happens; shout it out and whoever cares does the work
@@ -347,6 +347,9 @@ fitness/negative-split|save energy at first and speed up later in a marathon; la
 fitness/lactate-threshold|fastest pace i can hold for about an hour; point where my muscles turn sour on the bike; how hard can i go before i blow up
 fitness/eccentric-phase|slowly going down in a squat or pull up; walking downhill makes my legs so sore; three seconds down, one second up at the gym
 design/save-point|the game saves where you were; continue from the same place after I die; players lose their progress
+image/l-cut|voice goes on while we see other pictures; sound of the old scene continues under the new picture; show pictures while he speaks
+image/j-cut|cut where the sound of the next scene starts earlier; hear the new place before you see it; audio comes before the picture
+backend/utc|dates are one day off for users in America; time is wrong by one or two hours; summer time breaks my times; which time zone to save; timezone; GMT; timestamps are off by an hour
 writing/key-message|the one thing people must remember; what is the main point of my talk; everybody understood something else
 people/talent-pool|keep good applicants for later; list of people we could ask next time; second best candidate for the next job
 people/employer-branding|why should somebody want to work for us; look good as a place to work; nobody answers our job ads
@@ -418,12 +421,12 @@ prompting/context|AI has no idea about my situation; explain my company and proj
 prompting/few-shot-examples|here are three samples, make more like these; learn my way from these pairs; I show you several, you continue the same
 prompting/output-format|give it to me as columns, not paragraphs; I wanted bullets and got long text; tell AI how the reply should look
 prompting/reference|make it look like this website; I send you a link, do similar; copy the feeling from this screenshot
-prompting/scope|only fix this, don't touch anything else; AI changed things I did not ask for; what is part of the job and what isn't; it keeps changing files I did not ask for
+prompting/scope|only fix this, don't touch anything else; AI changed things I did not ask for; what is part of the job and what isn't; it keeps changing files I did not ask for; claude changes files I did not ask for
 prompting/decomposition|break this huge job into smaller parts; too much at once, go one by one; divide the project into little tasks
 prompting/edge-case|crashes when user types something weird; what if the name has 300 letters; rare situation nobody thought about
 prompting/trade-off|faster but more expensive, what do I lose; pros and cons of each way; I can't have both, cheap and good
 prompting/grounding|use just the files I gave you; don't answer from your head, quote my PDF; every sentence must be backed by my material; chatbot answers with things that are not in the docs
-prompting/hallucination|ChatGPT makes things up; it gave me a book that isn't real; AI lies and sounds very sure; the AI invents facts and sources; AI says things that are not true; chatbot answers with things that are not in the docs; the model gives me false facts
+prompting/hallucination|ChatGPT makes things up; it gave me a book that isn't real; AI lies and sounds very sure; the AI invents facts and sources; AI says things that are not true; chatbot answers with things that are not in the docs; the model gives me false facts; the bot makes up order numbers
 prompting/rubric|how many points for what, like at school; grade all essays in the same fair way; describe what is a 5 and what a 1; table that says how many points for what; how many points for each part of the essay
 prompting/system-prompt|hidden text that tells the bot how to behave; where do I set permanent rules for my chatbot; main orders the AI gets before users write
 prompting/role-prompting|pretend you are a lawyer; act like a senior developer; tell the AI who it should be
@@ -747,7 +750,7 @@ sound/ambience|the place feels too silent, add background noise; want cafe chatt
 sound/adaptive-music|soundtrack should react to the fight; song gets wilder when boss is nearly dead; score follows what player is doing
 sound/sound-cue|beep so I know it is my turn; let me hear when cooldown is over; audio hint without looking at screen
 sound/ducking|song should go down when narrator talks; background track covers the speech, lower it automatically; make tune step back during dialogue
-sound/reverb|make it sound like in big church; my singing is too dry, add room feeling; voice should ring on like in empty hall
+sound/reverb|make it sound like in big church; my singing is too dry, add room feeling; voice should ring on like in empty hall; voice sounds like in a bathroom; echo in the voice of my video; remove the echo of an empty room
 sound/equalization|too much boom, not enough treble; my mic sounds muddy, fix the tones; turn down lows and raise highs
 sound/compression-audio|I keep reaching for volume knob during movie; make quiet words and screams more even; tame the sudden peaks in my podcast
 sound/loudness-normalization|every song on playlist plays at other volume; make all my videos equally loud; next clip always blasts my ears
@@ -1231,7 +1234,7 @@ cloud/multi-tenancy|many client firms in one installation; customer A saw custom
 writing/target-audience|who am I writing this for; make it for young mothers, not everyone; which readers should we aim at; is my leaflet meant for pensioners or students; what kind of person will be looking at this; who exactly we want to reach
 writing/tone-of-voice|make it sound friendlier, less stiff; text doesn't feel like our brand; should we be funny or serious; email to my boss, polite and nice; our posts sound like a robot, we are a cheerful bakery; how to always speak the same way to customers
 writing/value-proposition|why should anyone choose us; explain our benefit in one sentence; visitors don't understand what we offer; landing page for my game or shop; tell people quickly what they get and why it's worth it; short promise at the top so strangers get why buy here
-writing/hook-writing|catch attention in first seconds; the beginning is dull, nobody continues; start my post with something grabbing; first line so good they can't stop reading; how to begin a video so people don't scroll away
+writing/hook-writing|catch attention in first seconds; the beginning is dull, nobody continues; start my post with something grabbing; first line so good they can't stop reading; how to begin a video so people don't scroll away; first seconds of a video that make people stay; catchy start of a video
 writing/executive-summary|shorten the report for management; one page for busy director; put conclusion first, details later; half page for the owner who won't read all 40; what the big document says and what must be decided
 writing/active-voice|say who did it, not "was done"; sentences sound passive and official; write "we decided" instead of "it was decided"; "the dog bit Tom" not "Tom was bitten"; teacher says I should put the person before the action
 writing/copy-editing|polish my text but keep my style; fix mistakes and strange sentences; proofread this and make it consistent; check spelling and commas before it goes to print; same word spelled two ways, clean up my article

@@ -691,6 +691,9 @@ Spawn point|The arrival gate where all passengers come out.|To spawn is what fis
 Behavior tree|In Halo, small enemies shoot, take cover, and run away in panic when their leader dies.|Drawn on paper, the decisions spread out like the branches of a tree, from one trunk to many small actions.
 Gravity scale|In Super Mario, Mario goes up slowly and drops down fast, because his pull downwards is stronger on the way back.|A kitchen scale shows a bigger number for heavier things. Here you turn the number up, and the body falls as if it were heavier.
 Save point|In Resident Evil you save at a typewriter in a quiet room.|Like a bookmark: close the book, and next time open it at the same page.
+L-cut|A teacher speaks, and we see the faces of the class while the voice goes on.|In the editing program, the sound sticks out to the right under the picture, like the letter L.
+J-cut|A face looks out of the window. You hear waves. One second later you see the sea.|In the editing program, the sound sticks out to the left under the picture, like the letter J.
+UTC|The server saves 21:30Z. The page in Prague shows 23:30, and the one in New York shows 17:30.|Pilots all over the world use one clock. So do servers.
 Key message|"From March, the shop closes at six." The rest of the letter only explains it.|A key opens the door: with this sentence, the rest of the text is easy to understand.
 Talent pool|A hotel keeps the names of 20 summer waiters. In April it writes to them first.|A pool is water that waits. You do not have to dig a new well each time.
 Employer branding|A joiner shows in short videos how an apprentice builds the first table. Next spring, nine people apply instead of two.|A brand sells a product. Here the product is the job.

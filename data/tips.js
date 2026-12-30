@@ -1392,6 +1392,9 @@ Spawn point|They appear in the wrong place.|Check that the place is free first. 
 Behavior tree|Make the enemies smarter.|Start with three branches. A tree with fifty is as hard to understand as the code it replaced.
 Gravity scale|The jump feels floaty, fix it.|Change it only while the character falls. A higher value all the time also makes the jump lower.
 Save point|Do not make players start again.|Never save in the middle of a fall or a fight. The player would load a lost position again and again.
+L-cut|Show something other than the talking head.|If the picture has nothing to do with the words, people stop to listen.
+J-cut|Make the change of scenes softer.|More than two seconds, and people search for the source of the sound.
+UTC|The dates are wrong for some users.|A birthday or an opening hour is no moment in the world. Save it as a date or local time, or it moves by a day.
 Key message|What do I want to say?|One text, one sentence. With three of them, people remember none.
 Talent pool|Keep the good ones for later.|Ask for permission and delete old names. Without an agreement it breaks the data protection law.
 Employer branding|Make people want to work for us.|Ask your own people first. If the promise is not true, new colleagues leave in the probation period.

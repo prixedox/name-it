@@ -690,6 +690,28 @@ b 130 84 60 34 fact
 b 200 84 60 34 fact
 t 160 150 the rest supports it
 
+UTC ?
+s 110 20 100 44 21:30 Z
+> 135 68 85 98
+> 185 68 235 98
+b 30 102 110 40 Prague 23:30
+b 180 102 124 40 New York 17:30
+t 160 166 one moment, two clocks
+
+J-cut ?
+b 30 30 120 36 kitchen
+s 154 30 130 36 station
+b 30 84 80 36 kitchen
+s 114 84 170 36 train sound
+t 160 146 sound first, then picture
+
+L-cut ?
+s 30 30 80 36 face
+b 114 30 170 36 old photos
+s 30 84 170 36 his voice
+b 204 84 80 36 music
+t 160 146 the voice goes on
+
 Save point ?
 - 10 120 310 120
 s 100 84 44 34 save

@@ -1590,6 +1590,9 @@ Spawn point|After losing, you always start again next to the blue flag.
 Behavior tree|The shop owner serves a customer if there is one, otherwise cleans, and at eight in the evening closes the door.
 Gravity scale|A balloon in the game gets 0.1 and sinks slowly, a stone gets 3 and drops at once.
 Save point|The knight sits down at a campfire, and from now on the game always continues there.
+L-cut|A cook explains the dough. After three seconds, only the hands are in the picture, and the voice stays.
+J-cut|In an interview, the answer starts while we still see the person who asks.
+UTC|A shop saves local time. In October, two orders have the same hour 2:15, and nobody knows which came first.
 Key message|A letter about the move has two pages. On page two, at the end, stands the new address.
 Talent pool|Every autumn the firm starts from zero with a new advert and waits eight weeks.
 Employer branding|The advert promises a young dynamic team. The reviews on the internet speak about unpaid evenings.

@@ -354,6 +354,9 @@ design/dynamic-difficulty-adjustment|When someone dies five times in my ninja ga
 design/output-randomness|My soldier aims from one meter with a 95 percent chance and still misses.|In my farming game, you plant perfect seeds and a dice roll destroys the harvest.
 design/save-scumming|In my casino game, people load the file from before each bet until they win.|My spy game loses all tension because players go back in time after every small mistake.
 design/save-point|When my hero dies in the ice cave, he walks twenty minutes from the village again.|My phone game is played on the bus, and people lose everything when they get off.
+image/l-cut|My video is ten minutes of one talking face.|The guest speaks about his first workshop, and I have old photos of it.
+image/j-cut|My travel video jumps from the hotel to the market like a slideshow.|In my interview, each question and answer starts with a hard cut.
+backend/utc|Customers in Canada see the delivery date one day too early.|Our nightly job ran twice in October and not at all in March.
 writing/key-message|I must tell 200 people about the new parking rules, and they read only the first line.|My talk has 20 slides, and my friend asked: so what is it about?
 people/talent-pool|We had three great applicants and only one free place.|Each summer we search for the same 20 waiters again.
 people/employer-branding|We search for a cook since May, and nobody even writes.|Students know our products, but none of them thinks about working here.
