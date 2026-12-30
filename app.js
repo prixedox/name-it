@@ -341,7 +341,7 @@ const realUse = (now) => {
   if (!month.length && learned.length < 5) return "";
   return `<section class="weak"><h2>In your real prompts</h2>${month.length ? `<p>You used ${month.length} of your words in the last 30 days.</p><p class="wordlist">${some(month)}</p>` : `<p>Put one word into a prompt you send today${idle.length ? `, for example ${wordLink(byId.get(idle[Math.floor(now / 864e5) % idle.length]))}` : ""}. Check it here, and the word is counted.</p>`}${month.length && idle.length ? `<h3>Known, but never used</h3><p class="wordlist">${some(idle.slice(0, 10))}</p>` : ""}<p><a class="btn quiet" href="#/improve">Check a prompt I want to send</a></p></section>`;
 };
-let draft = "", reply = "", toGrade = [], chosen = { field: null, ids: [] };
+let draft = "", unsent = null, reply = "", toGrade = [], chosen = { field: null, ids: [] };
 const feedback = (label) => `<p><button class="btn quiet" type="button" data-act="grade">${label}</button></p><div id="done" role="status"></div>`;
 /** Ready answers teach more after an own attempt, so the AI must judge first and show its version last. */
 const gradeRequest = (list) => `I am learning professional terms. Check how I used ${list.length === 1 ? "this one" : "these"} in my own ${list.length === 1 ? "prompt" : "prompts"}. Judge the prompts, do not carry them out.\n\n${list.map(([id, text], i) => { const t = byId.get(id); return `${i + 1}. ${t.term}: ${t.def}\n<my_prompt>\n${text}\n</my_prompt>`; }).join("\n\n")}\n\nFor each prompt, in simple English and at most 5 short lines:\n- Did I use the term correctly? Yes, partly or no, and why. Be strict. Do not praise me to be polite.\n- What would you still have to guess before you could do the work?\n- One question that helps me improve it myself.\nThen wait for my new version. Show me your own version only after that.`;
@@ -353,7 +353,7 @@ const choice = (id) => { const t = byId.get(id); return `<li><label><input type=
 function improve() {
   const sample = byId.get("feel/hitstop");
   show(`<h1 tabindex="-1">Improve my prompt</h1><p class="lead">Paste a prompt you want to send. You see which words are vague and what professionals say instead.</p>
-  <div class="cols"><div><form id="improve"><label for="p">Your prompt</label><textarea id="p" rows="6" placeholder="Make the combat feel better and the page more modern">${esc(draft)}</textarea><button class="btn">Check my prompt</button> <small class="keys">or Ctrl + Enter</small></form><p class="note">It is checked in your browser and not sent anywhere.</p></div><div id="review" tabindex="-1"><section class="daily sample"><div><p class="where">What one word can do</p>${correction(sample)}</div></section></div></div>`);
+  <div class="cols"><div><form id="improve"><label for="p">Your prompt</label><textarea id="p" rows="6" placeholder="Make the combat feel better and the page more modern">${esc(unsent ?? draft)}</textarea><button class="btn">Check my prompt</button> <small class="keys">or Ctrl + Enter</small></form><p class="note">It is checked in your browser and not sent anywhere.</p></div><div id="review" tabindex="-1"><section class="daily sample"><div><p class="where">What one word can do</p>${correction(sample)}</div></section></div></div>`);
   // Better words may arrive late. Then only the lists change, never the text that somebody is typing below.
   helpers().then(() => { if (document.querySelector("#fit") && !document.activeElement?.closest("#fit, #vague")) { const r = review(draft, TERMS, VAGUE, state.areas); drawFit(chosen.field ?? r.fields, r.taken); countTicked(); } });
   if (draft) drawReview();
@@ -415,7 +415,7 @@ function aiRequest() {
   return `Rewrite my prompt so that it is precise. Do not do the task yet.\n\n<prompt>\n${document.querySelector("#p").value.trim() || draft}\n</prompt>\n\n${words.length ? `I mean these terms:\n${words.map((t) => `- ${t.term}: ${t.def}`).join("\n")}\n\n` : ""}First ask me up to 5 short questions about what is missing: numbers, limits, examples, and how we check that it is done. Then write the final prompt in English, and after it list the professional terms you used, one per line, as "- Term: meaning".`;
 }
 /** Is it the same prompt after an edit? Then ticks and the chosen field stay. */
-const edited = (a, b) => { const list = (x) => new Set(x.toLowerCase().match(/[\p{L}\d]+/gu) ?? []), was = list(a), is = list(b); return Math.min(was.size, is.size) > 0 && [...was].filter((w) => is.has(w)).length >= Math.max(was.size, is.size) / 2; };
+const edited = (a, b) => { const list = (x) => new Set(x.toLowerCase().match(/[\p{L}\d]+/gu) ?? []), was = list(a), is = list(b); return Math.min(was.size, is.size) > 0 && [...was].filter((w) => is.has(w)).length >= 0.6 * Math.min(was.size, is.size); };
 let duel = null, sprint = null, desk = null;
 const shuffled = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
 /** Two to four similar words, one case: which is it? Half pairs, half groups. The learner's areas come first, a missed case returns at the end. */
@@ -627,7 +627,7 @@ document.addEventListener("submit", (e) => {
     a.href = URL.createObjectURL(new Blob([["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Name It//EN", "BEGIN:VEVENT", `UID:name-it-${+d}`, `DTSTAMP:${now}`, `DTSTART:${stamp(d)}`, `DTEND:${stamp(end)}`, "RRULE:FREQ=DAILY", `SUMMARY:${title}`, `DESCRIPTION:${page}`, "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${title}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n")], { type: "text/calendar" })); a.click(); URL.revokeObjectURL(a.href); return;
   }
   if (f.id === "note") { const v = f.querySelector("textarea").value.trim(), id = f.dataset.id; state.notes[id] = v; save(); document.querySelector(".remember").outerHTML = remember(byId.get(id)); f.querySelector("#noted").textContent = v ? "Saved." : "Removed."; return; }
-  if (f.id === "improve") { const v = f.querySelector("textarea").value.trim(); if (v !== draft && !edited(draft, v)) { chosen = { field: null, ids: [] }; reply = ""; } if (!v && draft) { draft = ""; route(); document.querySelector("#p").focus(); return; } const again = v === draft; draft = v; if (draft) { if (!again) { state.used = countUsed(state, review(draft, TERMS, []).used, Date.now()); save(); } drawReview(); document.querySelector("#review").focus(); } }
+  if (f.id === "improve") { const v = f.querySelector("textarea").value.trim(); unsent = null; if (v !== draft && !edited(draft, v)) { chosen = { field: null, ids: [] }; reply = ""; } if (!v && draft) { draft = ""; route(); document.querySelector("#p").focus(); return; } const again = v === draft; draft = v; if (draft) { if (!again) { state.used = countUsed(state, review(draft, TERMS, []).used, Date.now()); save(); } drawReview(); document.querySelector("#review").focus(); } }
   if (f.id === "reply") {
     reply = f.querySelector("textarea").value; return drawReply(true);
   }
@@ -640,7 +640,7 @@ document.addEventListener("submit", (e) => {
   if (f.id === "type") { const v = f.querySelector("input").value.trim(); if (e.submitter?.name === "dunno") return answer(false, ""); if (v) answer(matches(v, session.t) && (spelled(v, session.t) || !TERMS.some((x) => x !== session.t && spelled(v, x))), v, true); }
   if (f.id === "write") { const v = f.querySelector("textarea").value.trim(); if (e.submitter?.name !== "skip" && !v) return; session.draft = e.submitter?.name === "skip" ? "" : v; if (session.draft) { if (!session.drafts.has(session.t.id)) session.before = state.mine[session.t.id]; session.drafts.set(session.t.id, v); state.mine[session.t.id] = v; save(); } session.i++; step(); }
 });
-document.addEventListener("input", (e) => { if (e.target.id === "q") { dict.q = e.target.value; drawDictionary(); } });
+document.addEventListener("input", (e) => { if (e.target.id === "p") unsent = e.target.value; if (e.target.id === "q") { dict.q = e.target.value; drawDictionary(); } });
 document.addEventListener("change", async (e) => {
   if (e.target.name === "field") { e.target.form.other.value = ""; return drawFit(chosen.field = e.target.value); }
   if (e.target.name === "other" && e.target.value) { e.target.form.querySelectorAll("[name=field]").forEach((x) => { x.checked = false; }); return drawFit(chosen.field = e.target.value); }

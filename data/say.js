@@ -3,6 +3,7 @@ export default `
 finance/markup|price is what I pay for material plus what I earn
 cloud/cost-alert|deploy it cheaply; tell me before the bill gets big
 backend/server-sent-events|server tells the client when something changes, without asking
+prompting/success-check|it says done but the tests do not even run; it tells me it works and it never tried
 design/save-point|the game saves where you were; continue from the same place after I die; players lose their progress
 feel/object-pooling|too many bullets on screen make the game slow; use the same enemies again instead of making new ones; lag when many things spawn and disappear
 image/atmospheric-perspective|far mountains look blue and pale; make the landscape look deep; distant things fade into the mist
@@ -1117,7 +1118,7 @@ teaching/curriculum|list of all topics for the whole school year; what should 7t
 teaching/classroom-management|kids don't listen and make noise all the time; how to keep discipline without yelling; my class is out of control
 teaching/warm-up-activity|something fun for the beginning of English class; pupils are sleepy at 8 am, get them started; short starter before we open the book
 teaching/gap-fill-exercise|sentences with blanks to complete; put the right word on the empty line; worksheet with holes in the text
-teaching/multiple-choice-question|circle a, b, c or d; quiz where you just tick the correct option; test with wrong answers mixed in
+teaching/multiple-choice-question|circle a, b, c or d; quiz where you just tick the correct option; test with wrong answers mixed in; a question where you choose from a, b, c, d
 teaching/icebreaker|people don't know each other and it's awkward; fun question for start of a workshop; game to learn names in new group
 teaching/role-play|pretend you are the shop assistant and I'm customer; act out a job interview for practice; pupils play characters and make a dialogue
 teaching/concept-map|bubbles with arrows and words on the arrows; picture how all terms of the topic relate; net of notions to see what belongs to what

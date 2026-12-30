@@ -11,7 +11,7 @@ document.addEventListener("click", (e) => {
 document.addEventListener("click", (e) => { if (e.target.closest("[data-go]")) { const l = document.querySelector("#setup legend"); l.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); document.querySelector("#setup input:checked").focus({ preventScroll: true }); } });
 
 const chosenText = (ids) => (ids.length ? `You learn: ${AREAS.filter((a) => ids.includes(a.id)).map((a) => a.name).join(", ")}.` : "");
-document.addEventListener("change", (e) => { if (e.target.name === "area") document.querySelector("#chosen").textContent = chosenText([...e.target.form.querySelectorAll("[name=area]:checked")].map((x) => x.value)); });
+document.addEventListener("change", (e) => { if (e.target.name === "area" && e.target.form?.id === "setup") document.querySelector("#chosen").textContent = chosenText([...e.target.form.querySelectorAll("[name=area]:checked")].map((x) => x.value)); });
 /** The first screen, and the upper part of Settings (`first` is false there). */
 export function setupPage(state, first = true) {
   const groups = [...new Set(AREAS.map((a) => a.group))];

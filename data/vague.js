@@ -25,7 +25,9 @@ export const VAGUE = [
   email: ["How should it sound to the reader? Paste one mail that sounds right.", ["writing/tone-of-voice", "writing/subject-line", "prompting/few-shot-examples"]],
   sound: ["Which recording sounds like that, and what in it do you like?", ["sound/mastering", "sound/mixing", "sound/instrumentation"]],
   interior: ["Which room looks like that? What exactly should be copied from it?", ["look/mood-board", "visuals/focal-point", "interior/ambient-lighting"]] }],
-["clean|cleaner|simple|simpler|minimal|minimalistic", "What should disappear, and what must stay?", ["prompting/scope", "prompting/constraint"], {
+["clean|cleaner|simple|simpler|minimal|minimalistic", "Simple or clean for whom, and which example shows it?", ["prompting/reference", "prompting/constraint"], {
+  ai: ["What should disappear, and what must stay?", ["prompting/scope", "prompting/constraint"]],
+  image: ["What should disappear from the picture, and what must stay?", ["image/negative-space", "image/composition"]],
   [W]: ["What should disappear, and what must stay?", ["look/minimalism", "look/white-space", "ui/visual-hierarchy", "ui/progressive-disclosure"]],
   [E]: ["What makes the code hard to change now, and what must keep working?", ["quality/refactoring", "quality/technical-debt", "quality/regression-test", "backend/separation-of-concerns"]],
   [G]: ["What should disappear from the screen or the rules, and what must stay?", ["design/core-loop", "ui/visual-hierarchy", "ui/progressive-disclosure"]],
@@ -44,9 +46,10 @@ export const VAGUE = [
   image: ["What should people see first, and where does the light come from?", ["image/key-light", "image/depth-of-field", "image/composition"]] }],
 ["dumb|stupid|brainless", "What does it do now, and what should a clever one do instead?", ["prompting/success-check", "prompting/few-shot-examples"], {
   [G]: ["What should an enemy notice, and how should it react?", ["design/behavior-tree", "design/telegraphing", "design/pathfinding"]] }],
-["weak|weaker|no (?:power|punch)", "Compared to what, and how should people notice the strength?", ["prompting/reference", "prompting/success-check"], {
+["weak|weaker|no (?:power|punch)", "Weak in what exactly, and what shows it?", ["prompting/success-check"], {
+  ai: ["Compared to what, and how should people notice the strength?", ["prompting/reference", "prompting/success-check"]],
   [G]: ["What should the player see, hear and feel at the moment of the hit?", ["feel/hitstop", "feel/screen-shake", "feel/knockback"]] }],
-["(?:less )?fake|artificial|plastic", "Which part gives it away: skin, light, hands or background?", ["prompting/reference"], {
+["(?:less )?fake|artificial(?! intelligence)|plastic(?= (?:look|skin|face)\\w*)", "Which part gives it away, and what would a real one look like?", ["prompting/reference"], {
   image: ["Which part gives it away: skin, light, hands or background?", ["image/photorealism", "image/film-grain", "image/negative-prompt"]],
   [G]: ["Which part gives it away: light, movement or surfaces?", ["visuals/global-illumination", "visuals/art-direction"]] }],
 ["(?:keeps?|always|still) (?:forget(?:s|ting)?|ignor(?:es?|ing))", "What exactly does it forget, and after how long?", ["prompting/context", "prompting/constraint"], {
@@ -70,7 +73,8 @@ export const VAGUE = [
   [G]: ["Where does the light come from, and what should the player feel?", ["visuals/global-illumination", "visuals/post-processing", "image/key-light", "visuals/art-direction"]],
   sound: ["Which instruments, how loud, and which film sounds like that?", ["sound/instrumentation", "sound/compression-audio", "sound/reverb"]],
   story: ["What does the character want, and what can they lose?", ["story/stakes", "story/conflict"]] }],
-["fast|faster|quick|slow|slower|laggy|optimize|optimise|performance", "What is slow, how slow is it now, and what number is good enough?", ["quality/bottleneck", "prompting/acceptance-criteria"], {
+["fast|faster|quick|slow|slower|laggy|optimize|optimise|performance", "What should be quicker, and how long may it take?", ["prompting/acceptance-criteria"], {
+  ai: ["What is slow, how slow is it now, and what number is good enough?", ["quality/bottleneck", "prompting/acceptance-criteria"]],
   [G]: ["Is it the picture or the controls, and how many frames per second do you get?", ["quality/profiling", "feel/frame-rate", "frontend/jank", "feel/input-buffering"]],
   [W]: ["Which page, how many seconds now, and on which connection?", ["frontend/core-web-vitals", "frontend/lazy-loading", "ui/skeleton-screen", "quality/bottleneck"]],
   [E]: ["What is slow, how slow is it now, and what number is good enough?", ["quality/profiling", "quality/bottleneck", "quality/p95-latency", "backend/cache"]],
@@ -109,7 +113,13 @@ export const VAGUE = [
   story: ["What bad thing happens, and how does the reader feel after it?", ["story/stakes", "story/conflict", "story/theme"]],
   [G]: ["Is it the light, the colors or the fog?", ["visuals/color-palette", "visuals/tone-mapping", "visuals/global-illumination"]],
   [W]: ["Which colors, and can people still read the text?", ["look/dark-mode", "look/saturation", "look/contrast-ratio"]] }],
-["friendly|polite|warm|formal|human|natural|sound like ai|sounds like ai|like a robot", "Can you paste two samples that sound right?", ["writing/tone-of-voice", "prompting/few-shot-examples"]],
+["warm", "Is it the tone, the light or the temperature?", ["prompting/reference"], {
+  writing: ["Can you paste two samples that sound right?", ["writing/tone-of-voice", "prompting/few-shot-examples"]],
+  email: ["Can you paste two samples that sound right?", ["writing/tone-of-voice", "prompting/few-shot-examples"]],
+  image: ["Which light and which colors make it warm?", ["image/golden-hour", "image/color-grading", "image/key-light"]],
+  interior: ["Which light, colors and materials make it warm?", ["interior/color-temperature", "interior/ambient-lighting", "look/mood-board"]],
+  sound: ["Is it the key, the instruments or the high tones?", ["sound/major-and-minor", "sound/instrumentation", "sound/equalization"]] }],
+["friendly|polite|formal|human|natural|sound like ai|sounds like ai|like a robot", "Can you paste two samples that sound right?", ["writing/tone-of-voice", "prompting/few-shot-examples"]],
 ["fix it|make it work|doesn't work|does not work|not working|broken|bug|works on my computer", "What did you do, what did you expect, and what happened?", ["quality/reproduction-steps", "quality/root-cause", "quality/regression-test"], {
   [J]: ["What exactly is broken, since when, and what should happen now?", ["prompting/context", "sales/service-recovery", "sales/de-escalation"]],
   [H]: ["What exactly is broken, since when, and what did you already try?", ["prompting/context", "prompting/constraint"]] }],

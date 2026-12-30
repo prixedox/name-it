@@ -446,3 +446,13 @@ test("small rules of round 11", async () => {
   assert.deepEqual(listed("Category | Term | Meaning\n---|---|---\nBackend | Idempotency | same result", TERMS), ["backend/idempotency"]);
   assert.equal(fieldsOf("remove the background from this photo", TERMS, ["prompting"])[0], "image");
 });
+
+test("a vague word is read with its neighbours", async () => {
+  const { VAGUE } = await import("./data/vague.js"), found = (text, own = ["prompting", "teaching"]) => review(text, TERMS, VAGUE, own).vague.flatMap((v) => v.found);
+  for (const text of ["explain the present simple", "she gets angry fast", "help a weak pupil", "two small kids", "how many orders came", "a clean joke"]) assert.deepEqual(found(text), [], text);
+  for (const [text, word] of [["the game runs slow", "slow"], ["the menu slides in too fast", "fast"], ["make the code simple", "simple"], ["the hit feels weak", "weak"]]) assert.ok(found(text, ["feel"]).includes(word), text);
+  const used = (text) => review(text, TERMS, VAGUE, []).used;
+  assert.ok(!used("contract for renting the gym").includes("backend/api-contract")); assert.ok(!used("the menu slides in").includes("office/slide-deck")); assert.ok(used("five slides about bees").includes("office/slide-deck"));
+  const term = (name) => TERMS.find((t) => t.term === name);
+  assert.ok(checkPrompt("Shake the screen for 200 ms, at most 6 px", term("Screen shake"))[0].ok); assert.ok(checkPrompt("The enemy gets knocked back 2 tiles", term("Knockback"))[0].ok);
+});
