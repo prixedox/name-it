@@ -709,7 +709,7 @@ document.addEventListener("submit", (e) => {
     a.href = URL.createObjectURL(new Blob([["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Name It//EN", "BEGIN:VEVENT", `UID:name-it-${+d}`, `DTSTAMP:${now}`, `DTSTART:${stamp(d)}`, `DTEND:${stamp(end)}`, "RRULE:FREQ=DAILY", `SUMMARY:${title}`, `DESCRIPTION:${page}`, "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${title}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n")], { type: "text/calendar" })); a.click(); URL.revokeObjectURL(a.href); return;
   }
   if (f.id === "note") { const v = f.querySelector("textarea").value.trim(), id = f.dataset.id; state.notes[id] = v; save(); document.querySelector(".remember").outerHTML = remember(byId.get(id), !session || session.cue.text === byId.get(id).eg2 || known(id)); f.querySelector("#noted").textContent = v ? "Saved." : "Removed."; return; }
-  if (f.id === "improve") { const v = f.querySelector("textarea").value.trim(); f.querySelector("textarea").required = !v; unsent = null; if (v !== draft && !edited(draft, v)) { chosen = { field: null, ids: [] }; reply = ""; pasted = null; } if (!v && draft) { draft = ""; route(); document.querySelector("#p").focus(); return; } const again = v === draft; draft = v; if (draft) { if (!again) { state.used = countUsed(state, review(draft, TERMS, []).used, Date.now()); save(); } drawReview(); document.querySelector("#review").focus(); } }
+  if (f.id === "improve") { const v = f.querySelector("textarea").value.trim(); f.querySelector("textarea").required = !v; unsent = null; if (v !== draft && !edited(draft, v)) { chosen = { field: null, ids: [] }; reply = ""; pasted = null; } if (!v && draft) { draft = ""; route(); document.querySelector("#p").focus(); return; } const again = v === draft; draft = v; if (draft) { if (!again) { state.used = countUsed(state, review(draft, TERMS, []).used, Date.now()); save(); } drawReview(); const box = document.querySelector("#review"); box.focus(); if (box.getBoundingClientRect().top < 0) box.scrollIntoView(); } }
   if (f.id === "reply") {
     reply = f.querySelector("textarea").value; pasted = null; return drawReply(true);
   }
@@ -728,7 +728,7 @@ document.addEventListener("click", (e) => { const row = e.target.closest?.(".vag
 document.addEventListener("click", (e) => { if (e.target.name === "field" && !chosen.field && e.target.checked) toField(e.target); });
 document.addEventListener("change", async (e) => {
   if (e.target.name === "field") { e.target.form.other.value = ""; inSight(); return toField(e.target); }
-  if (e.target.name === "other" && !e.target.value) { chosen.field = null; return drawReview(); }
+  if (e.target.name === "other" && !e.target.value) { const top = e.target.getBoundingClientRect().top; chosen.field = null; drawReview(); const list = document.querySelector("#review [name=other]"); scrollBy({ top: list.getBoundingClientRect().top - top, behavior: "instant" }); return list.focus({ preventScroll: true }); }
   if (e.target.name === "other") { e.target.form.querySelectorAll("[name=field]").forEach((x) => { x.checked = false; }); return toField(e.target); }
   if (e.target.name === "got") { got = [...document.querySelectorAll("[name=got]:checked")].map((x) => x.value); return; }
   if (e.target.name === "use") { document.querySelectorAll(`[name=use][value="${e.target.value}"]`).forEach((x) => { x.checked = e.target.checked; }); chosen.ids = ticked(); countTicked(); return; }

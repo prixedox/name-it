@@ -1,5 +1,6 @@
 // Answers that are right as well, but are not worth showing as another name. "Term|answer,answer"
 export default `
+Regression test|regression
 Affordance|signifier
 Auto memory|memory
 Independent review|adversarial review,independent code review

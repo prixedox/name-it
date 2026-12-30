@@ -2,9 +2,11 @@
 const t = (words, area) => [new RegExp(`(?<![a-z0-9])(?:${words})(?![a-z0-9])`, "gi"), area];
 const make = "(?:write|draft|rewrite|create|make|generate|draw|need|want|plan)(?: (?!and |but )[\\w'-]+){0,4}? ";
 export const TASKS = [
+  [/\badd (?:a|an|the) (?:\w+ )?button (?:to|that|which|for)\b/gi, "frontend", 5],
   [/\b(?:proof ?read\w*|translat(?:e|ion|or)s?|glossar(?:y|ies)|terminology|copy ?edit\w*)\b(?![^]*\b(?:i18n|app|website|component|code|react|api|model|json|strings?|keys?)\b)/gi, "writing", 4],
   [/\b(?:azure|aws|lambda|cloud) functions?\b|\blambdas?\b(?= (?:takes?|times?|costs?|runs?|on aws))|\bapp service\b|\bcontainer apps?\b|\bcold starts?\b/gi, "cloud", 4],
-  [/\b(?:azure|aws|gcp|google cloud|cloud) (?:\w+ )?(?:bill|costs?|invoice)\b/gi, "cloud", 4],
+  [/\b(?:azure|aws|gcp|google cloud|cloud) (?:\w+ )?(?:bill|costs?|invoice)\b|\b(?:bill|costs?|invoice) (?:for|of|from) (?:azure|aws|gcp|google cloud)\b|\bfunction takes\b(?=[^]*\bnobody (?:called|used)\b)/gi, "cloud", 4],
+  [/\bgithub actions?\b|\b(?:build|ci) pipeline\b|\bnpm (?:install|ci)\b/gi, "quality", 4],
   [/\breturns page\b|\breturn(?:ing|s) (?:goods|a parcel|parcels|policy)\b|\bcustomers? (?:still )?ask\b/gi, "sales", 2],
   [/\b(?:release notes|change ?log|announcements?)\b/gi, "writing", 5],
   [/\bacceptance criteria\b|\buser stor(?:y|ies)\b|\bas an? \w+(?: \w+)?,? i (?:want|need)\b/gi, "product", 2],

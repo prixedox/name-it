@@ -469,7 +469,7 @@ agents/skill|teach Claude a procedure it can use later; save my release steps so
 agents/hook|always run the formatter after each edit; automatic script when Claude does something; force it, asking the AI is not reliable
 agents/subagent|send a helper to search and report back; let another Claude do this small thing; keep the mess out of my main chat
 agents/plan-mode|don't code yet, first tell me the approach; Claude starts editing before I agree; look around and propose, touch nothing
-agents/context-window|chat is too long and AI forgets the beginning; how much can it read at one time; my file doesn't fit into the AI; Claude forgets what we said at the start
+agents/context-window|chat is too long and AI forgets the beginning; how much can it read at one time; my file doesn't fit into the AI; Claude forgets what we said at the start; the ai agent runs out of memory in a long chat
 agents/compaction|Claude shortened our chat and lost details; squeeze the old messages to continue; make room by summing up the talk
 agents/mcp-server|connect Claude to Jira; let AI look into my database directly; plug my company system into the AI
 agents/git-worktree|two Claudes fight over the same files; work on two features at once in separate directories; second copy of the project without cloning
@@ -1029,7 +1029,7 @@ backend/rate-limiting|stop bots hammering my server; max 100 calls per minute; I
 backend/cache|remember the answer so it's faster; page shows old data after I changed it; don't ask database every time for same thing; old data shown because it was not refreshed; the exchange rate service is called on every request; do not ask the other api again and again
 backend/webhook|Stripe should ping my server when paid; let other system call me when done; notify my URL about new order
 backend/pagination|give only 20 results, then next 20; page 1, 2, 3 of results; server sends everything in one go, too much; the page with many rows is slow; only 50 orders on one page; load the list in parts, not all at once
-backend/race-condition|works sometimes, fails when two click together; same seat sold twice; bug appears only when timing is unlucky; two requests change the same data at once and one is lost; two players pick up the same item at the same time and both get it; two threads read and write the same value and the result depends on who is first; two processes change the same thing at once and the result is random; old search results come after the new ones
+backend/race-condition|works sometimes, fails when two click together; same seat sold twice; bug appears only when timing is unlucky; two requests change the same data at once and one is lost; two players pick up the same item at the same time and both get it; two threads read and write the same value and the result depends on who is first; two processes change the same thing at once and the result is random; old search results come after the new ones; two requests at the same time overwrite each other
 backend/dependency-injection|how to swap real email sender for fake one; don't write new inside the class; hand over the database through constructor
 backend/api-contract|they send userName, we expect user_name; agree what the JSON looks like beforehand; frontend broke because backend changed a field
 backend/monolith|everything in one big program; one codebase, one deploy, keep it simple; huge old app where all is together
