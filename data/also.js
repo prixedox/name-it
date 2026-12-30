@@ -123,7 +123,6 @@ Attack surface|attack surface reduction
 Cold email|cold outreach
 Exposition|exposition dump
 Topology|edge flow
-Combobox|autocomplete,typeahead
 Color palette|limited palette
 Microcopy|ux writing
 Readability|visual readability,visual clarity

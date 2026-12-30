@@ -285,7 +285,7 @@ function advance() {
 }
 function finish() {
   if (!session.total) { session = null; return home(); }
-  const s = session, here = (id) => byId.has(id); session = null; s.missed = s.missed.filter(here); if (s.drafts.size) { toGrade = [...s.drafts]; copied = false; written = startOfDay(Date.now()); }
+  const s = session, here = (id) => byId.has(id); session = null; s.missed = s.missed.filter(here); if (s.drafts.size) { toGrade = [...toGrade.filter(([id]) => !s.drafts.has(id)), ...[...s.drafts].map(([id, text]) => [id, text, startOfDay(Date.now())])]; copied = false; }
   const met = [...s.boxes.values()].filter((c) => !c).length, back = s.boxes.size - met, knew = [...s.boxes].filter(([id, card]) => !card && here(id) && known(id)).length;
   const now = [...s.boxes].filter(([id, card]) => card && card.box < 4 && !(card.box === 3 && card.n === 1) && here(id) && !isOff(id) && known(id)).map(([id]) => id), sum = active().filter((t) => known(t.id)).length;
   const close = now.length || s.drill ? null : [...s.boxes.keys()].filter((id) => here(id) && !isOff(id) && !known(id) && state.cards[id]?.box === 3)[0];
@@ -310,7 +310,7 @@ function dictionary(arg) {
   drawDictionary(); helpers().then(() => { const list = document.querySelector("#results"); if (dict.q && list && !list.querySelector("details[open]") && !list.contains(document.activeElement)) drawDictionary(); });
 }
 function drawDictionary() {
-  const g = groupOf(dict.filter), q = dict.q.trim(), base = inFilter(dict.filter).filter((t) => (!dict.level || t.level === dict.level) && (!dict.demo || t.demo));
+  const g = groupOf(dict.filter), q = dict.q.trim().replace(/^(?:what(?:'s| is| are| does)?|meaning(?: of)?|define|explain)(?: (?:an?|the))?$/i, ""), base = inFilter(dict.filter).filter((t) => (!dict.level || t.level === dict.level) && (!dict.demo || t.demo));
   const rows = document.querySelector("#filters"), at = new Map([...rows.children].map((r) => [r.ariaLabel, r.scrollLeft]));
   rows.innerHTML = `<div class="tags" role="group" aria-label="Field">${chip("all", "All")}${GROUPS.map((x) => chip(x.id, x.name)).join("")}</div>${g ? `<div class="tags sub" role="group" aria-label="Area in ${esc(g.name)}">${g.areas.map((a) => chip(a.id, a.name)).join("")}</div>` : ""}<div class="tags sub" role="group" aria-label="Level and demo">${["All levels", ...LEVEL.slice(1)].map((n, i) => `<button type="button" class="tag" data-level="${i}" aria-pressed="${dict.level === i}">${n}</button>`).join("")}<button type="button" class="tag" data-demos aria-pressed="${dict.demo}">Only with a demo <small>${inFilter(dict.filter).filter((t) => t.demo && (!dict.level || t.level === dict.level)).length}</small></button></div>`;
   // On a phone each row scrolls sideways: keep its place, and show the chosen filter in a new row.
@@ -388,7 +388,7 @@ const helpers = (() => { let p; return () => (p ??= Promise.all([addPhrases().th
 })), Promise.all([import("./data/scenes.js"), import("./data/situations.js")]).then(([a, b]) => { cases = asCases(a.SCENES, b.SITUATIONS); })]).catch(() => { p = null; })); })();
 /** The advice for the vague words depends on the field. */
 function drawVague(found, field, taken = new Set()) {
-  const problem = problemOf(draft, OPEN, field), offered = new Set(taken), named = problem || !found.length ? [] : described(draft, TERMS, found.flatMap((v) => v.found), [field, ...state.areas], offered), rows = [...[...(problem ? [{ ...problem, found: [] }] : named.length ? [{ question: named.length > 1 ? "One of these may be the word for it." : "This may be the word for it.", ids: named, found: [], named: true }] : []), ...found.map((v) => advise(v, field, !!chosen.field))].reduce((m, v) => m.set(v.question, { ...v, found: [...new Set([...(m.get(v.question)?.found ?? []), ...v.found])] }), new Map()).values()].map((v) => ({ ...v, ids: v.ids.filter((id) => !offered.has(id) && offered.add(id)) })), box = document.querySelector("#vague"); if (!box) return;
+  taken = [...taken]; const problem = found.length ? problemOf(draft, OPEN, field) : null, offered = new Set(taken), named = problem || (!found.length && taken.length) ? [] : described(draft, TERMS, found.flatMap((v) => v.found), [field, ...state.areas], offered), rows = [...[...(problem ? [{ ...problem, found: [] }] : named.length ? [{ question: named.length > 1 ? "One of these may be the word for it." : "This may be the word for it.", ids: named, found: [], named: true }] : []), ...found.map((v) => advise(v, field, !!chosen.field))].reduce((m, v) => m.set(v.question, { ...v, found: [...new Set([...(m.get(v.question)?.found ?? []), ...v.found])] }), new Map()).values()].map((v) => ({ ...v, ids: v.ids.filter((id) => !offered.has(id) && offered.add(id)) })), box = document.querySelector("#vague"); if (!box) return;
   // Rows that the person opened or closed stay so when another field or Back draws them again.
   box.innerHTML = rows.map((v, i) => `<details class="vague-item" data-row="${esc(v.found.join())}" ${chosen.rows?.[v.found.join()] ?? (!i || (i === 1 && rows[0].named)) ? "open" : ""}><summary><span>${v.found.length ? v.found.map((w) => `<s>${esc(w)}</s>`).join(" ") : `<strong>${v.named ? "What you describe" : "The problem itself"}</strong>`}</span><span>${esc(v.question)}</span></summary>${v.ids.length ? `<ul class="choices">${v.ids.map(choice).join("")}</ul>` : `<p class="note">Answer this question in your prompt.</p>`}</details>`).join("");
 }
@@ -399,7 +399,7 @@ function drawFit(field, taken = review(draft, TERMS, VAGUE).taken) {
   if (box) { const open = openAsk(draft, OPEN, START, first), ask = open ?? checkOf(CHECK, field);
     // The general question knows only the field, so the sure words of the prompt itself stand first. Beside a better question they are right too seldom.
     const near = (id) => [first, ...(field.close ?? [])].includes(byId.get(id).area), hits = open ? [] : suggest(draft, TERMS, field, new Set(taken), cases), best = hits.filter((id) => hits.sure.has(id) && near(id)).slice(0, 2);
-     box.innerHTML = `<h2>${open ? "Not vague, but something is missing" : "No vague words found"}</h2>${open ? "" : "<p>Now check if your prompt already says this:</p>"}<p class="lead">${esc(ask.question)}</p><ul class="choices">${[...new Set([...best, ...ask.ids])].filter((id) => !taken.has(id)).slice(0, 4).map(choice).join("")}</ul>`; }
+     box.innerHTML = `<h2>${open ? "Not vague, but something is missing" : "No vague words found"}</h2>${open ? "" : "<p>Now check if your prompt already says this:</p>"}<p class="lead">${esc(ask.question)}</p><ul class="choices">${[...new Set([...best, ...ask.ids])].filter((id) => !taken.has(id) && !document.querySelector(`.vague-item [value="${id}"]`)).slice(0, 4).map(choice).join("")}</ul>`; }
   const above = new Set([...document.querySelectorAll(".vague-item [name=use], #open [name=use]")].map((x) => x.value)), keep = chosen.ids.filter((id) => byId.has(id) && !above.has(id));
   const guesses = suggest(draft, TERMS, field, new Set([...taken, ...keep, ...above]), cases), sure = guesses.filter((id) => guesses.sure.has(id)), list = [...sure, ...guesses.filter((id) => !guesses.sure.has(id)).slice(0, 2)];
   const fit = document.querySelector("#fit"), wide = !fit.dataset.field ? chosen.open ?? !!chosen.field : fit.dataset.field === String(chosen.field) ? fit.querySelector("details")?.open : !!chosen.field; fit.dataset.field = chosen.field;
@@ -419,7 +419,7 @@ function drawReview() {
   vagueNow = vague;
     const found = r.vague.flatMap((v) => v.found).sort((a, b) => b.length - a.length).map((w) => escapeRe(esc(w)));
   const marked = found.length ? esc(draft).replace(new RegExp(`(?<![\\p{L}&#])(?:${found.join("|")})(?![\\p{L};])`, "giu"), "<mark>$&</mark>") : "";
-  document.querySelector("#review").innerHTML = `<div>${!r.english ? `<h2>Is this another language?</h2><p>This page knows only English words. Write the prompt in English, or copy the request below: the AI understands your language and answers with the English terms.</p>` : `${r.vague.length ? `<h2>Vague words</h2><p class="mine marked">${marked}</p><div id="vague"></div>` : `<div id="open"></div>`}
+  document.querySelector("#review").innerHTML = `<div>${!r.english ? `<h2>Is this another language?</h2><p>This page knows only English words. Write the prompt in English, or copy the request below: the AI understands your language and answers with the English terms.</p>` : `${r.vague.length ? `<h2>Vague words</h2><p class="mine marked">${marked}</p><div id="vague"></div>` : `<div id="vague"></div><div id="open"></div>`}
   <form id="field"><fieldset><legend>What is it about?</legend><p class="note">This is a guess. Tap the right field to get better words.</p><div class="chips">${likely.map((id) => `<label class="chip"><input type="radio" name="field" value="${id}" ${id === field ? "checked" : ""}><span>${esc(area(id).name)}</span></label>`).join("")}</div><select name="other" aria-label="Another field"><option value="">Another field…</option>${AREAS.filter((x) => !likely.includes(x.id)).map((x) => `<option value="${x.id}" ${x.id === field ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></fieldset></form>
   <div id="fit"></div>`}
   ${r.used.length ? `<h2>Precise words you already use</h2><p class="wordlist">${r.used.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}
@@ -588,7 +588,7 @@ function keep() {
   const s = session && !session.drill ? halfway() : resumable(), work = {
     practice: s && { ...s, t: { id: s.t.id }, again: [...s.again], ...Object.fromEntries(MAPS.map((k) => [k, [...s[k]]])) },
     prompt: draft || unsent || pasted ? { day: startOfDay(Date.now()), draft, unsent, reply, pasted, chosen } : null,
-    feedback: toGrade.length ? { day: written, toGrade, copied } : null };
+    feedback: toGrade.length ? { day: Math.max(...toGrade.map((x) => x[2])), toGrade, copied } : null };
   // Another tab may have stored its own work: only remove what belongs to this one.
   for (const [k, name] of Object.entries(OPEN_WORK)) try { if (work[k]) { localStorage.setItem(name, JSON.stringify(work[k])); kept.add(k); } else if (kept.delete(k)) localStorage.removeItem(name); } catch { /* it lasts until the tab closes */ }
 }
@@ -598,17 +598,16 @@ function reopenPractice() {
   const p = stored("practice"); paused = null;
   try { if (byId.has(p?.t?.id) && p.queue.length && p.steps.length && p.cue) paused = { ...p, waited: false, again: new Set(p.again), ...Object.fromEntries(MAPS.map((k) => [k, new Map(p[k].map(([id, v]) => [id, v ?? undefined]))])) }; } catch { /* stored by another version: start again */ }
 }
-let written = 0;
 function reopenFeedback() {
   const f = stored("feedback"); toGrade = []; copied = false;
-  if (Array.isArray(f?.toGrade) && f.toGrade.every((x) => Array.isArray(x) && typeof x[1] === "string")) { ({ toGrade, copied } = f); written = f.day; }
+  if (Array.isArray(f?.toGrade) && f.toGrade.every((x) => Array.isArray(x) && typeof x[1] === "string")) { copied = f.copied; toGrade = f.toGrade.map(([id, text, day]) => [id, text, day ?? f.day]).filter((x) => x[2] >= addDays(startOfDay(Date.now()), -DAYS.feedback)); }
 }
 function reopen() {
   reopenPractice(); reopenFeedback(); const w = stored("prompt");
   if (typeof w?.draft === "string" && Array.isArray(w.chosen?.ids)) ({ draft, unsent, reply, pasted, chosen } = w);
 }
 // Another tab went on with the practice or finished it: do not offer the old state here.
-addEventListener("storage", (e) => { const verdict = e.key === OPEN_WORK.feedback; if ((!verdict && e.key !== OPEN_WORK.practice) || session) return; const had = !!paused; if (!e.newValue) kept.delete(verdict ? "feedback" : "practice"); if (verdict) reopenFeedback(); else reopenPractice(); if ((verdict || had || paused) && ["", "#/"].includes(location.hash) && app.querySelector(".today:not(.finished)")) home(); });
+addEventListener("storage", (e) => { const verdict = e.key === OPEN_WORK.feedback; if (!verdict && e.key !== OPEN_WORK.practice) return; if (session) { if (verdict) reopenFeedback(); return; } const had = !!paused; if (!e.newValue) kept.delete(verdict ? "feedback" : "practice"); if (verdict) reopenFeedback(); else reopenPractice(); if ((verdict || had || paused) && ["", "#/"].includes(location.hash) && app.querySelector(".today:not(.finished)")) home(); });
 addEventListener("pagehide", keep);
 document.addEventListener("visibilitychange", () => { if (document.hidden) keep(); });
 function route() {

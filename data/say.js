@@ -263,7 +263,7 @@ analysis/confounding-variable|coffee drinkers get sick, but they also smoke; hid
 analysis/data-dictionary|list explaining every field in our table; what do the codes in this export stand for; new analyst asks what cust_flg is
 analysis/heatmap|red where people click most on my page; calendar with green squares like on github; color the busy hours by day of the week
 analysis/causal-inference|did the ad bring the sales or was it christmas; prove smoking makes ill without forcing people to smoke; real reason or just happened together
-analysis/grain|sums are doubled because rows mean different things; how detailed is this table, per day or per item; one line equals what exactly
+analysis/grain|sums are doubled because rows mean different things; how detailed is this table, per day or per item; one line equals what exactly; one row becomes many rows after the join
 analysis/regression-to-the-mean|player of the month plays normal next month; worst shops improved by themselves, not due to training; very tall parents have less tall kids
 analysis/imputation|people skipped the age question, what do i put there; plug holes in my excel with the average; sensor was off two hours, guess the numbers
 product/non-goal|write down that we will not do a mobile version; stop people adding wishes to the project; what is on purpose out of this release; list what we will not do in this project
@@ -347,6 +347,7 @@ fitness/negative-split|save energy at first and speed up later in a marathon; la
 fitness/lactate-threshold|fastest pace i can hold for about an hour; point where my muscles turn sour on the bike; how hard can i go before i blow up
 fitness/eccentric-phase|slowly going down in a squat or pull up; walking downhill makes my legs so sore; three seconds down, one second up at the gym
 design/save-point|the game saves where you were; continue from the same place after I die; players lose their progress
+ui/autocomplete|search should suggest words while I type; list of ideas under the search box; it guesses the rest of the word
 writing/organic-reach|people who find us for free, without ads; more followers without paying; visitors who did not come from an ad
 writing/influencer-marketing|famous person shows our product for money; pay somebody with many followers to talk about us; youtuber recommends our product
 analysis/reach|how many people saw the post; number of different people who saw the ad; how many persons did we get to
@@ -409,7 +410,7 @@ prompting/context|AI has no idea about my situation; explain my company and proj
 prompting/few-shot-examples|here are three samples, make more like these; learn my way from these pairs; I show you several, you continue the same
 prompting/output-format|give it to me as columns, not paragraphs; I wanted bullets and got long text; tell AI how the reply should look
 prompting/reference|make it look like this website; I send you a link, do similar; copy the feeling from this screenshot
-prompting/scope|only fix this, don't touch anything else; AI changed things I did not ask for; what is part of the job and what isn't
+prompting/scope|only fix this, don't touch anything else; AI changed things I did not ask for; what is part of the job and what isn't; it keeps changing files I did not ask for
 prompting/decomposition|break this huge job into smaller parts; too much at once, go one by one; divide the project into little tasks
 prompting/edge-case|crashes when user types something weird; what if the name has 300 letters; rare situation nobody thought about
 prompting/trade-off|faster but more expensive, what do I lose; pros and cons of each way; I can't have both, cheap and good
@@ -837,14 +838,14 @@ ui/skeleton-screen|gray boxes blinking before the text comes; fake outline of pa
 ui/toast|little popup says Saved and vanishes; short notice at the bottom, no clicking needed; brief info bubble after I send
 ui/modal|popup in the middle, background goes dark; box I must close first; can't click anything behind the window
 ui/accordion|FAQ where questions unfold; click plus sign to see more text; sections that fold open and shut
-ui/sticky-header|menu disappears when I go down; keep the top bar glued up there; I must scroll back up for navigation
+ui/sticky-header|menu disappears when I go down; header stays at the top of the screen when the user scrolls; keep the top bar glued up there; I must scroll back up for navigation
 ui/responsive-layout|page looks broken when I resize the window; everything falls apart on a small screen; same site for phone and big monitor
 ui/inline-validation|show red error right when I type badly; I learn about mistakes only after submit; green tick next to field when password ok
 ui/design-tokens|change brand color in one place only; variables for all colors and spaces; designers and code use different blues
 ui/dropdown|pick your country from the list that unfolds; select box with little arrow; options hidden until I click the field
 ui/tooltip|I don't know what this icon does; little text when mouse stays over; yellow help bubble near the cursor
 ui/popover|little bubble with profile info when I click; mini window attached to the button; small box with options, page stays usable
-ui/side-panel|drawer that comes from the edge; open item info without leaving the list; settings slide in next to content
+ui/side-panel|drawer that comes from the edge; open item info without leaving the list; settings slide in next to content; menu on the phone that slides in from the side
 ui/bottom-sheet|menu comes up from lower edge on mobile; like Google Maps place info I pull up; panel I can drag up with thumb
 ui/tabs|switch between Photos, Reviews and Info; like paper folders with labels on top; click label, other content in same place
 ui/breadcrumbs|I'm deep in the shop and lost; small links showing which category I am in; go back one level up, Home > Shoes
@@ -1021,7 +1022,7 @@ backend/middleware|check login before every route; run something on all requests
 backend/cors|blocked by Access-Control-Allow-Origin; works in Postman but not in browser; localhost:3000 can't call my API
 backend/session|I get logged out all the time; stay signed in while I click around; server knows who I am from cookie; user should stay logged in after closing the browser
 backend/jwt|long string starting with eyJ; token with user id inside; login without saving anything on server
-backend/microservice|split the big app into small independent ones; each team deploys own little program; payments separate from the rest
+backend/microservice|split the big app into small independent ones; each team deploys own little program; payments separate from the rest; move from one big app to smaller services
 backend/message-broker|RabbitMQ or Kafka, thing between services; keep events until other system is ready; services should not call each other directly
 backend/cron-job|do backup each night automatically; run script every Monday morning; what means 0 4 * * *; script that starts by itself every night
 backend/timeout|request hangs, give up after 10 seconds; it loads and loads, never stops; how long to wait before error
@@ -1081,7 +1082,7 @@ data/data-warehouse|big database only for reports; bring sales, stock and financ
 data/audit-log|who touched this record and when; history of all edits by users; prove which employee did it
 data/data-retention|how many years must we store this; erase customer info automatically after five years; we hold old records forever, is it legal
 data/where-clause|select only rows with some condition; my query returns everybody, limit it; add condition to SQL select
-data/one-to-many-relationship|one author, plenty of books; parent with more children in database; each invoice has multiple lines
+data/one-to-many-relationship|one author, plenty of books; parent with more children in database; each invoice has multiple lines; one row becomes many rows after the join, the orders are counted twice
 data/entity-relationship-diagram|draw my database; map of tables with arrows; I need visual overview of the db
 data/uuid|long random id with letters and dashes; id which nobody else can generate; ids that cannot be guessed or collide
 data/auto-increment|id should count up alone; database numbers new records for me; next id plus one automatically
@@ -1108,7 +1109,7 @@ quality/ci-pipeline|run tests automatically after every push; GitHub should chec
 quality/rollback|undo the last release; go back to yesterday's version fast; update broke everything, put previous back
 quality/feature-flag|turn new function on for some users; hide unfinished function in live app; on/off button for new stuff, no redeploy
 quality/observability|we are blind when production has problems; see what happens inside the running system; no idea why server behaves strange
-quality/technical-debt|we did it fast and now we suffer; old hacks make everything harder; code we must repay later
+quality/technical-debt|we did it fast and now we suffer; old hacks make everything harder; code we must repay later; explain to the manager why we must pay for rewriting the old module
 quality/integration-test|check that api and database cooperate; modules fine separately, broken when connected; test with real database, not only functions
 quality/smoke-test|does it even start; five minute check after deploy; just open main pages and see nothing burns
 quality/mock|pretend email service in my tests; don't call real api while testing; verify the function was called with these arguments
@@ -1636,7 +1637,7 @@ fitness/interval-training|sprint one minute, walk one minute, repeat; fast and s
 fitness/rest-interval|how long to pause before lifting again; two minutes or thirty seconds between rounds; I don't wait enough and next round is weak; how long do I sit on the bench before the next go; clock for the pause after each lot of ten
 fitness/training-split|legs Monday, chest Wednesday, back Friday; which body part on which day; push pull legs or full body each time; I go to the gym three times weekly, what on which day; arms today, legs tomorrow, does it make sense
 fitness/circuit-training|stations in gym, go around without pausing; five exercises in a loop, then again from start; sweat and get stronger by moving station to station; PE class, every kid at another spot, change at the whistle; squats, push-ups, rope, sit-ups, then all from the top
-fitness/progressive-overload|add little more weight every week; I train for months and don't get stronger; how do I make workouts harder over time; I've lifted the same 10 kilos for a year, nothing changes; when should I take a heavier dumbbell
+fitness/progressive-overload|add little more weight every week; I train for months and don't get stronger; how do I make workouts harder over time; I've lifted the same 10 kilos for a year, nothing changes; when should I take a heavier dumbbell; start running again after years, slowly more each week
 fitness/one-rep-max|how much can I bench just one time; calculate my top weight from ten lifts; maximum I can lift once; the most I can push off my chest a single time; how strong am I, heaviest bar I can get up
 fitness/rpe|how hard did it feel from 1 to 10; choose weight by feeling, not by percent; my effort was like 8 of 10; coach asks me to say a number for how tough it was; ten means I couldn't do any more, one is like sitting
 fitness/deload|easy week because I'm tired from lifting; should I train lighter every sixth week; body is worn out, lower weights for a while; take it easy at the gym for seven days, then hard again; should I lift less for a week if everything feels heavy

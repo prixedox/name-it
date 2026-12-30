@@ -354,6 +354,7 @@ design/dynamic-difficulty-adjustment|When someone dies five times in my ninja ga
 design/output-randomness|My soldier aims from one meter with a 95 percent chance and still misses.|In my farming game, you plant perfect seeds and a dice roll destroys the harvest.
 design/save-scumming|In my casino game, people load the file from before each bet until they win.|My spy game loses all tension because players go back in time after every small mistake.
 design/save-point|When my hero dies in the ice cave, he walks twenty minutes from the village again.|My phone game is played on the bus, and people lose everything when they get off.
+ui/autocomplete|Users write the names of cities wrong, and the search finds nothing.|Our support staff type full customer names of 30 letters, all day long.
 writing/organic-reach|The ads eat half of our budget, and I want to know what happens without them.|I post every day on Instagram, and since spring fewer and fewer people see it.
 writing/influencer-marketing|Our soap is good, but nobody knows it, and the budget is 600 euros.|A blogger asks for 400 euros for one post, and I do not know if it is worth it.
 analysis/reach|The owner asks after the campaign how many people know our new soap now.|My posts are shown often, but I think it is always the same 50 friends.

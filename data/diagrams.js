@@ -622,6 +622,12 @@ b 180 36 110 40 no ads
 t 85 126 stops with the money
 t 235 126 grows slowly
 
+Autocomplete ?
+b 70 20 180 34 pra|
+s 70 62 180 30 Prague
+b 70 98 180 30 Prairie
+t 160 152 offers while you type
+
 Save point ?
 - 10 120 310 120
 s 100 84 44 34 save

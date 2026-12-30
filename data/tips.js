@@ -1392,6 +1392,7 @@ Spawn point|They appear in the wrong place.|Check that the place is free first. 
 Behavior tree|Make the enemies smarter.|Start with three branches. A tree with fifty is as hard to understand as the code it replaced.
 Gravity scale|The jump feels floaty, fix it.|Change it only while the character falls. A higher value all the time also makes the jump lower.
 Save point|Do not make players start again.|Never save in the middle of a fall or a fight. The player would load a lost position again and again.
+Autocomplete|The search should help me while I write.|It needs a limit and a short wait, or each letter sends a request to the server.
 Organic reach|Get more people without money.|It is not free. It costs time, and the platform can change the rules overnight.
 Influencer marketing|Find somebody famous for our product.|Paid posts must be marked as advertising. And many followers can be bought, so ask for the comments too.
 Reach|Did many people see it?|Impressions count every view, also the fifth one of the same person. Do not mix the two.
