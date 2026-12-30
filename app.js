@@ -636,7 +636,7 @@ document.addEventListener("click", async (e) => {
   else if (b.dataset.pick) { const id = b.dataset.pick, on = state.picked.includes(id); state.picked = on ? state.picked.filter((x) => x !== id) : [...state.picked, id]; state.dropped = [...state.dropped.filter((x) => x !== id), ...(on ? [id] : [])]; save(); b.textContent = on ? "Add to next practice" : "Remove from next practice"; }
   else if (b.dataset.addOwn) { const id = addOwn({ ...JSON.parse(b.dataset.addOwn), area: chosen.field ?? "" }); const next = b.parentElement; b.outerHTML = id ? `<a href="#/own/${id}">Added. Edit</a>` : "<span>Write this word in Latin letters under <a href=\"#/own\">My words</a>.</span>"; next.querySelector(`a[href^="#/own"]`)?.focus(); }
   else if (b.dataset.forget && confirm("Remove your word and its progress?")) {
-    const id = b.dataset.forget; state.own[id] = { gone: true, at: Date.now() }; state = clean(state); withOwn(); save(); location.hash = "#/words";
+    const id = b.dataset.forget; delete ownDrafts[id]; state.own[id] = { gone: true, at: Date.now() }; state = clean(state); withOwn(); save(); location.hash = "#/words";
   }
   else if (b.dataset.off) {
     const id = b.dataset.off, on = isOff(id); state.off[id] = on ? -Date.now() : Date.now(); if (!on) state.picked = state.picked.filter((x) => x !== id); save();
@@ -655,7 +655,7 @@ document.addEventListener("click", async (e) => {
   else if (b.dataset.act === "unlink") { unlink(); settings(); }
   else if (b.dataset.act === "copy-link") { const box = document.querySelector("#synced"), url = `${location.origin}${location.pathname}#/sync/${link.host}/${link.key}`; try { await navigator.clipboard.writeText(url); box.textContent = "Copied. Send it only to yourself."; } catch { box.innerHTML = `Copying is blocked. Select the link: <textarea readonly rows="3" aria-label="Sync link">${esc(url)}</textarea>`; } }
   else if (b.dataset.act === "export") { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(state)], { type: "application/json" })); a.download = "name-it-progress.json"; a.click(); URL.revokeObjectURL(a.href); }
-  else if (b.dataset.act === "reset" && confirm(`Delete all progress in this browser? This cannot be undone.${link ? " Sync is turned off here. The synced copy stays." : ""}`)) { unlink(); state = blank(); withOwn(); paused = null; save(); location.hash = "#/"; route(); }
+  else if (b.dataset.act === "reset" && confirm(`Delete all progress in this browser? This cannot be undone.${link ? " Sync is turned off here. The synced copy stays." : ""}`)) { unlink(); for (const id in ownDrafts) delete ownDrafts[id]; state = blank(); withOwn(); paused = null; save(); location.hash = "#/"; route(); }
 });
 document.addEventListener("submit", (e) => {
   e.preventDefault(); const f = e.target;
@@ -696,7 +696,7 @@ document.addEventListener("change", async (e) => {
   let s; try { s = JSON.parse(await e.target.files[0].text()); } catch { /* reported below */ }
   const ok = valid(s);
   if (ok && (Object.keys(state.cards).length || Object.keys(state.own).length) && !confirm("Replace the progress in this browser with the file? This cannot be undone.")) { e.target.value = ""; return; }
-  if (ok) { state = clean(s); paused = null; withOwn(); save(); settings(); }
+  if (ok) { state = clean(s); for (const id in ownDrafts) if (id) delete ownDrafts[id]; paused = null; withOwn(); save(); settings(); }
   document.querySelector("#msg").textContent = ok ? unsaved ? "Progress loaded, but this browser does not save it. It is lost when you close the tab." : "Progress loaded." : "This file is not a progress file from this app.";
   document.querySelector("#import").focus({ preventScroll: true }); document.querySelector("#msg").scrollIntoView({ block: "center" });
 });

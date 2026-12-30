@@ -1069,7 +1069,7 @@ data/timestamp|remember when exactly it was created; put date and hour to every 
 data/default-value|use this when field stays empty; prefill column if I send nothing; new users should start as active automatically
 data/data-integrity|the records contradict each other; can I trust what is in the database; orphan rows and nonsense values everywhere
 data/upsert|insert or update if already there; avoid duplicate error when saving again; save it, new or old, I don't care
-data/full-table-scan|db goes through everything to find one thing; query ignores my index; it checks each record from start to end
+data/full-table-scan|db goes through everything to find one thing; query ignores my index; it checks each record from start to end; the query plan shows that it reads the whole table
 data/composite-key|id made from two columns; order number plus line number identify it; one column is not enough to be unique
 data/cascade-delete|delete parent and children disappear also; leftover rows after I erase a user; remove everything that belongs to it
 data/common-table-expression|split long select to readable parts; WITH something AS at the beginning; nested selects are unreadable, give them names
@@ -1294,7 +1294,7 @@ product/prioritization|everything is important, what first; too many ideas, help
 product/churn|customers are leaving us; how many people cancelled subscription; we lose users faster than expected; customers who stop paying; how many members of my gym quit each month; people stop their subscription, how do I count that
 product/stakeholder|who has to be asked about this; everyone who has a say in it; people we should keep informed; neighbours, boss, town hall, all the people our project touches; whose opinion matters before we build this
 product/roadmap|plan of features for next year; when will which feature come; show customers where product is heading; big picture of what we will build this year and later; customers ask what's coming, show them in one picture
-product/backlog|pile of things to do someday; where to write all future tasks; endless to-do list of the dev team; all the wishes for the app that nobody has started; waiting list of jobs for the programmers
+product/backlog|pile of things to do someday; where to write all future tasks; endless to-do list of the dev team; all the wishes for the app that nobody has started; waiting list of jobs for the programmers; the list of things we want to build sorted by importance
 product/sprint|what we finish in next two weeks; short work cycle in scrum; fixed period, then we show results; team picks a few jobs and has two weeks for them; why do programmers work in two-week rounds
 product/milestone|big checkpoint in the project; first version done by June, mark it; key dates we must reach; day when the roof is on and we can celebrate; big moments on the way that show we are on time
 product/dependency|I am waiting for other team; can't start until they finish; what blocks this task; painter can't come before the walls are dry; my job hangs on somebody else's job
