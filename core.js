@@ -58,12 +58,14 @@ export function secondsFor(term, card, track, quick = false) {
 }
 
 const BLANK = "_____";
+/** "OEE (overall equipment effectiveness)": in a word of the learner the brackets hold the full name. In the dictionary they only say the field. */
+const full = (t) => (t.own ? [t.term.replace(/ \([^)]*\)/, ""), ...[...t.term.matchAll(/\(([^)]{4,})\)/g)].map((m) => m[1])] : []);
 export const escapeRe = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** Different questions for one word, so that the learner recalls the idea and not one memorised sentence. */
 export function cues(term) {
-  const names = [term.term.replace(/ \([^)]*\)/, ""), term.term, ...term.aka].sort((a, b) => b.length - a.length);
-  const gap = names.reduce((s, n) => s.replace(new RegExp(`(?<![a-z0-9])${escapeRe(n).replace(/[ -]/g, "[ -]")}(?:e?s)?(?: \\([a-z]+\\))?(?![a-z0-9])`, "gi"), BLANK), term.precise);
-  const all = [{ kind: "situation", text: term.plain }];
+  const names = [term.term.replace(/ \([^)]*\)/, ""), term.term, ...full(term), ...term.aka].sort((a, b) => b.length - a.length);
+  const gap = names.reduce((s, n) => s.replace(new RegExp(`(?<![a-z0-9])${escapeRe(n).replace(/[ -]/g, "[ -]")}(?:e?s)?(?: \\([a-z]+\\))?(?![a-z0-9])`, "gi"), BLANK), term.precise), hide = (text) => (term.own ? names.reduce((s, n) => s.replace(new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(n)}(?![\\p{L}\\p{N}])`, "giu"), BLANK), text) : text);
+  const all = [{ kind: "situation", text: hide(term.plain) }];
   if (term.quiz) all.push({ kind: "demo", text: "" });
   if (term.shows) all.push({ kind: "diagram", text: "" });
   if (term.photo?.ask) all.push({ kind: "photo", text: term.photo.ask });
@@ -197,13 +199,14 @@ const plain = (s) => s.trim().replace(/^(?:an?|the)\s+/i, "");
 export function matches(input, term) {
   const a = norm(plain(input));
   if (!a) return false;
-  return [term.term, ...term.aka, ...term.also].map((x) => norm(plain(x))).some((b) =>
-    same(a, b) || (!OTHER.has(a) && swapped(a, b)) || (b.length >= 6 && !OTHER.has(a) && !opposite(a, b) && distance(a, b) <= (b.length >= 11 ? 2 : 1)));
+  const digits = (s) => s.replace(/\D/g, "");
+  return [term.term, ...full(term), ...term.aka, ...term.also].map((x) => norm(plain(x))).some((b) =>
+    same(a, b) || digits(a) === digits(b) && ((!OTHER.has(a) && swapped(a, b)) || (b.length >= 6 && !OTHER.has(a) && !opposite(a, b) && distance(a, b) <= (b.length >= 11 ? 2 : 1))));
 }
 
 /** Is it a name of the word without a typing mistake? */
 const american = (s) => norm(s).replace(/colour/g, "color").replace(/centre/g, "center").replace(/grey/g, "gray").replace(/isation/g, "ization");
-export const spelled = (input, term) => { const a = american(plain(input)); return [term.term, ...term.aka, ...term.also].map((x) => american(plain(x))).some((b) => same(a, b)); };
+export const spelled = (input, term) => { const a = american(plain(input)); return [term.term, ...full(term), ...term.aka, ...term.also].map((x) => american(plain(x))).some((b) => same(a, b)); };
 export function mentions(text, term) {
   const hay = norm(text);
   return [term.term, ...term.aka].some((w) => {
@@ -346,18 +349,20 @@ export function suggest(text, terms, field, taken = new Set(), cases = []) {
   return found;
 }
 /** The line of a heading such as "Professional terms", or -1. */
-const headingAt = (lines) => {
+const headingAt = (all) => {
+  // Other names of the list count only in a line that looks like a heading: "- Keep terminology consistent" belongs to the prompt.
+  const lines = all.map((l) => (/^\s*(?:#+|\*\*|__)?\s*(?:\p{L}+ ){0,2}(?:terminology|key concepts|termíny|pojmy|fachbegriffe)[:*_\s]*$/iu.test(l) ? "Terms:" : l));
   // A row "- Long-tail keywords: more specific search terms" and a closing question are no headings.
-  const row = (l) => /^\s*(?:[-*•|]|\d+[.)])/.test(l), head = (l, i) => lines.slice(i + 1).some((x) => /^\s*(?:[-*•|]|\d+[.)]|[^:.?!]{2,40}: \S)/.test(x)) && l.length < 90 && /\b(terms|vocabulary|glossary|terminology|key concepts|termíny|pojmy|fachbegriffe)\b/i.test(l) && !/^\s*\|?\s*terms?\s*[|\t]/i.test(l) && !/\?[\s*_]*$/.test(l) && !(row(l) && /(?::[*_]*|\s[–—-])\s+\S/.test(l)) && !/^[^:]{2,50}:\s.*\b(?:terms|vocabulary|glossary|terminology|key concepts|termíny|pojmy|fachbegriffe)\b/i.test(l);
+  const row = (l) => /^\s*(?:[-*•|]|\d+[.)])/.test(l), head = (l, i) => lines.slice(i + 1).some((x) => /^\s*(?:[-*•|]|\d+[.)]|[^:.?!]{2,40}: \S)/.test(x)) && l.length < 90 && /\b(terms|vocabulary|glossary)\b/i.test(l) && !/^\s*\|?\s*terms?\s*[|\t]/i.test(l) && !/\?[\s*_]*$/.test(l) && !(row(l) && /(?::[*_]*|\s[–—-])\s+\S/.test(l)) && !/^[^:]{2,50}:\s.*\b(?:terms|vocabulary|glossary)\b/i.test(l);
   let at = lines.findLastIndex(head);
   // Two lists, each with its own heading, belong together.
-  for (let i = at - 1; i >= 0 && (!lines[i].trim() || row(lines[i]) || head(lines[i], i)); i--) if (!row(lines[i]) && /^\W*(?:(?:professional|technical|key|more) )?(?:terms|vocabulary|glossary|terminology|key concepts|termíny|pojmy|fachbegriffe)\b/i.test(lines[i]) && head(lines[i], i)) at = i;
+  for (let i = at - 1; i >= 0 && (!lines[i].trim() || row(lines[i]) || head(lines[i], i)); i--) if (!row(lines[i]) && /^\W*(?:(?:professional|technical|key|more) )?(?:terms|vocabulary|glossary)\b/i.test(lines[i]) && head(lines[i], i)) at = i;
   return at;
 };
 /** Dictionary words that an AI listed, in a list, a table or as headings. Only the beginning of a line counts, because many terms are also everyday words. After a heading such as "Professional terms" only the rest counts, so "Scope:" in the prompt itself does not. */
 /** The lines of an AI answer, without code. A table row becomes "- term: meaning", without the header and the row number. */
 const linesOf = (text) => {
-  const plain = text.replace(/(?<=\b(?:terms|vocabulary|glossary|terminology|key concepts|termíny|pojmy|fachbegriffe)\b[^\n]{0,90}\n\s*)`{3,}\w*\n([\s\S]*?)(?:`{3,}|$)/gi, "$1").replace(/`{3,}[\s\S]*?(?:`{3,}|$)/g, (code) => (headingAt(code.split("\n")) >= 0 ? code.replace(/`{3,}\w*/g, "") : "")), lines = (plain.trim() ? plain : text).replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").split(/\r?\n/);
+  const plain = text.replace(/(?<=\b(?:terms|vocabulary|glossary)\b[^\n]{0,90}\n\s*)`{3,}\w*\n([\s\S]*?)(?:`{3,}|$)/gi, "$1").replace(/`{3,}[\s\S]*?(?:`{3,}|$)/g, (code) => (headingAt(code.split("\n")) >= 0 ? code.replace(/`{3,}\w*/g, "") : "")), lines = (plain.trim() ? plain : text).replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").split(/\r?\n/);
   const rule = (l) => /^[\s|:-]*-{2,}[\s|:-]*$/.test(l ?? "") && l.includes("|"), split = (l) => l.trim().replace(/^\||\|$/g, "").split(l.includes("\t") ? "\t" : "|").map((c) => c.trim());
   let head = null; // The cells of the header while the lines belong to one table.
   return lines.flatMap((line, i) => {
@@ -437,7 +442,7 @@ export function advise(v, field, chosen = false) {
   return { found: v.found, question, ids: own || SOFT.has(groupId(field)) ? ids : ids.filter((id) => !SOFTWARE.has(id.split("/")[0])) };
 }
 /** Words that are vague only sometimes: [word, what stands before it, what stands after it, what must not stand anywhere in the text]. "Two small kids" and "how many orders" need no number. */
-const CLEAR = [[/^fix it$/i, /\b(?:twice|two times)\b|\w(?:error|exception)\b|is not a function|cannot read propert/i, null, null], [/^things?$/i, /\bmak(?:e|es|ing) $/i, /^ up\b/i, null], [/^(?:small|smaller|big|bigger|tiny|huge)$/i, null, /^ (?:web ?sites?|apps?|shops?|business(?:es)?|compan(?:y|ies)|games?|projects?|teams?|agenc(?:y|ies)|startups?)\b/i, null], [/^a few$/i, /\bafter $/i, /^ (?:seconds|minutes|hours|days|weeks)\b/i, null], [/^impact$/i, null, /^ (?:of|on)\b/i], [/^good$/i, null, /^ ?(?:or|and|\/) ?bad\b/i], [/^(?:fast|faster|quick|quickly)$/i, /\b(?:exams?|learn|study)(?: \w+){0,3} $/i, null, /\b(?:apps?|pages?|(?:web)?sites?|screens?|servers?|loads?|loading|quer(?:y|ies))\b/i], [/^(?:strong|stronger|powerful|heavy|heavier|satisfying)$/i, null, null, /\b(?:games?|gameplay|players?|enem(?:y|ies)|boss(?:es)?|combat|hero|swords?|guns?|hits?|jumps?|jumping|punch(?:es)?|attacks?|shots?|shooting|explosions?|weapons?|car|controls)\b/i], [/^(?:faster|slower)$/i, null, /^ than (?:the|my|a|an)\b/i], [/^many$/i, null, /^ of (?:them|these|those)\b/i], [/^some$/i, null, /^ (?:(?:\w+ )?(?:are|is|were|was)|of (?:them|these|those))\b/i], [/^good$/i, /\b(?:english|czech|german|spelling|grammar) is not (?:so |very |that )?$/i, null], [/^(?:fast|quick)$/i, /\b(?:click|press|tap|type)(?:s|ed|ing)? $/i, null], [/^bit$/i, /\ba $/i, /^ (?!of\b|to\b|more\b|less\b|(?!(?:under|over|clever|bitter|tender|sober|eager|after)\b)[a-z]+er\b)[a-z]+/i], [/^(?:fast|quick|slow)$/i, /\b(?:(?:gets?|got|getting) (?:so |very |really |too )?(?:angry|bored|tired|hungry|sick|upset|nervous|cold|dirty)|angry|bored|tired|hungry|finish(?:es|ed)?|learns?|talks?|speaks?|grows?|eats?) (?:so |very |really )?$/i, null, /\b(?:apps?|pages?|(?:web)?sites?|screens?|lists?|quer(?:y|ies)|servers?|apis?|games?|players?|enem(?:y|ies)|characters?|cars?|animations?|videos?|code|scripts?|programs?|tests?|builds?|phones?|laptops?|computers?|wifi|internet|loads?|loading)\b/i], [/^simple$/i, /\b(?:present|past|future) $/i, null], [/^weak$/i, null, /^ (?:pupils?|students?|learners?|readers?|knees?|back|wifi|password|spots?|in )/i], [/^warm$/i, null, /^ (?:welcome|water|clothes|jacket|weather|meal|up)\b/i], [/^clean$/i, null, /^ (?:jokes?|water|clothes|up)\b/i], [/^(?:small|big|tiny)$/i, null, /^ (?:\w+ )?(?:kids?|child(?:ren)?|boys?|girls?|dogs?|cats?|business|company|shop|team|town|village|platformer|games?|studio|bakery)\b/i], [/^(?:many|long)$/i, /\bhow $/i, null], [/^long$/i, null, /^ (?:reports?|texts?|documents?|lists?|articles?|videos?|e-?mails?)\b/i], [/^boring$/i, /\blooks? (?:\w+ and |\w+, )?$/i, null]];
+const CLEAR = [[/^automatically$/i, /\b(?:count|calculat|comput|sum|add)\w*\b[^.!?]{0,40}$/i, null, /\b(?:send|mail|every|daily|weekly|deploy)/i], [/^fix it$/i, /\b(?:twice|two times)\b|\w(?:error|exception)\b|is not a function|cannot read propert/i, null, null], [/^things?$/i, /\bmak(?:e|es|ing) $/i, /^ up\b/i, null], [/^(?:small|smaller|big|bigger|tiny|huge)$/i, null, /^ (?:web ?sites?|apps?|shops?|business(?:es)?|compan(?:y|ies)|games?|projects?|teams?|agenc(?:y|ies)|startups?)\b/i, null], [/^a few$/i, /\bafter $/i, /^ (?:seconds|minutes|hours|days|weeks)\b/i, null], [/^impact$/i, null, /^ (?:of|on)\b/i], [/^good$/i, null, /^ ?(?:or|and|\/) ?bad\b/i], [/^(?:fast|faster|quick|quickly)$/i, /\b(?:exams?|learn|study)(?: \w+){0,3} $/i, null, /\b(?:apps?|pages?|(?:web)?sites?|screens?|servers?|loads?|loading|quer(?:y|ies))\b/i], [/^(?:strong|stronger|powerful|heavy|heavier|satisfying)$/i, null, null, /\b(?:click(?:s|ing)?|taps?|tapping|buttons?|animations?|games?|gameplay|players?|enem(?:y|ies)|boss(?:es)?|combat|hero|swords?|guns?|hits?|jumps?|jumping|punch(?:es)?|attacks?|shots?|shooting|explosions?|weapons?|car|controls)\b/i], [/^(?:faster|slower)$/i, null, /^ than (?:the|my|a|an)\b/i], [/^many$/i, null, /^ of (?:them|these|those)\b/i], [/^some$/i, null, /^ (?:(?:\w+ )?(?:are|is|were|was)|of (?:them|these|those))\b/i], [/^good$/i, /\b(?:english|czech|german|spelling|grammar) is not (?:so |very |that )?$/i, null], [/^(?:fast|quick)$/i, /\b(?:click|press|tap|type)(?:s|ed|ing)? $/i, null], [/^bit$/i, /\ba $/i, /^ (?!of\b|to\b|more\b|less\b|(?!(?:under|over|clever|bitter|tender|sober|eager|after)\b)[a-z]+er\b)[a-z]+/i], [/^(?:fast|quick|slow)$/i, /\b(?:(?:gets?|got|getting) (?:so |very |really |too )?(?:angry|bored|tired|hungry|sick|upset|nervous|cold|dirty)|angry|bored|tired|hungry|finish(?:es|ed)?|learns?|talks?|speaks?|grows?|eats?) (?:so |very |really )?$/i, null, /\b(?:apps?|pages?|(?:web)?sites?|screens?|lists?|quer(?:y|ies)|servers?|apis?|games?|players?|enem(?:y|ies)|characters?|cars?|animations?|videos?|code|scripts?|programs?|tests?|builds?|phones?|laptops?|computers?|wifi|internet|loads?|loading)\b/i], [/^simple$/i, /\b(?:present|past|future) $/i, null], [/^weak$/i, null, /^ (?:pupils?|students?|learners?|readers?|knees?|back|wifi|password|spots?|in )/i], [/^warm$/i, null, /^ (?:welcome|water|clothes|jacket|weather|meal|up)\b/i], [/^clean$/i, null, /^ (?:jokes?|water|clothes|up)\b/i], [/^(?:small|big|tiny)$/i, null, /^ (?:\w+ )?(?:kids?|child(?:ren)?|boys?|girls?|dogs?|cats?|business|company|shop|team|town|village|platformer|games?|studio|bakery)\b/i], [/^(?:many|long)$/i, /\bhow $/i, null], [/^long$/i, null, /^ (?:reports?|texts?|documents?|lists?|articles?|videos?|e-?mails?)\b/i], [/^boring$/i, /\blooks? (?:\w+ and |\w+, )?$/i, null]];
 const clear = (text, at, word) => CLEAR.some(([w, before, after, unless]) => w.test(word) && !unless?.test(text) && (!before || before.test(text.slice(0, at))) && (!after || after.test(text.slice(at + word.length))));
 /** Terms that are everyday words too: an "epic" is planned work only where people plan, and a "warmer" is an exercise only in a class. */
 const ONLY = new Map([["frontend/props", /^(?!.*\bpropert(?:y|ies) of (?:undefined|null))/is], ["prompting/interview-prompt", /\binterview (?:me|prompt)|\bask me\b|questions/i], ["image/white-balance", /photo|picture|image|camera|light|lamp|yellow|blue|orange/i], ["backend/api-contract", /\bapis?\b|endpoint|backend|frontend|json|schema/i], ["office/slide-deck", /presentation|deck|\bslides?\b(?! (?:in|out|up|down|to|across|over|along|under|into)\b)/i], ["product/rice-score", /RICE|\b[Rr]ice score|prioriti[sz]/], ["mobile/cross-platform", /cross.?platform|platforms|android|iphone|ios\b|windows|mac\b|linux|both/i], ["fitness/taper", /\b(?:taper|race|marathon|competition|event|match|tournament)\b/i], ["fitness/personal-best", /\b(?:personal best|run(?:ning)?|race|squat|bench|deadlift|lift(?:ing)?|workout|gym|km|kg|marathon)\b/i], ["office/meeting-minutes", /\bmeetings?\b|\b(?:write|take|the|our) minutes\b/i], ["product/epic", /\b(?:epics|backlog|sprint|jira|user stor(?:y|ies)|stories|tickets?|roadmap)\b/i], ["teaching/warm-up-activity", /\b(?:warm-?up|class|lesson|students?|pupils?|teach\w*)\b/i]]);
@@ -448,7 +453,7 @@ export const LIMIT = /(?<![a-z])\d(?!d\b)|\b(?:so that|must|should|only|at (?:mo
 export function openAsk(typed, rows, start = null, field = "") {
   const text = straight(typed);
   // A reply to a customer needs the rule and an offer, whatever numbers it names.
-  const reply = !/\b(?:offer|instead|voucher|discount|automat\w*|function|api|page|app|table)\b/i.test(text) && rows.find((x) => x[3] === "reply" && new RegExp(`(?<![a-z0-9])(?:${x[0]})(?![a-z0-9])`, "i").test(text));
+  const reply = !/\b(?:offer|instead|voucher|discount|automat\w*|function|api|page|app|table|scripts?|website|contract|invoice|error|crash(?:es)?|bug|password)\b/i.test(text) && rows.find((x) => x[3] === "reply" && new RegExp(`(?<![a-z0-9])(?:${x[0]})(?![a-z0-9])`, "i").test(text));
   if (reply) return { question: reply[1], ids: reply[2] };
   // An error report is long and full of numbers, and still lacks the case that causes it.
   const wish = /^\s*(?:please |can you |could you )?(?:add|build|create|make|write|implement|show|list|design|plan|generate|explain|handle|send)\b|\b(?:i|we|users?|they|customers?|players?) (?:need|want|would like)s?\b/i.test(text);

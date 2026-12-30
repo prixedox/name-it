@@ -380,7 +380,7 @@ prompting/edge-case|crashes when user types something weird; what if the name ha
 prompting/trade-off|faster but more expensive, what do I lose; pros and cons of each way; I can't have both, cheap and good
 prompting/grounding|use just the files I gave you; don't answer from your head, quote my PDF; every sentence must be backed by my material; chatbot answers with things that are not in the docs
 prompting/hallucination|ChatGPT makes things up; it gave me a book that isn't real; AI lies and sounds very sure; the AI invents facts and sources; AI says things that are not true; chatbot answers with things that are not in the docs; the model gives me false facts
-prompting/rubric|how many points for what, like at school; grade all essays in the same fair way; describe what is a 5 and what a 1
+prompting/rubric|how many points for what, like at school; grade all essays in the same fair way; describe what is a 5 and what a 1; table that says how many points for what; how many points for each part of the essay
 prompting/system-prompt|hidden text that tells the bot how to behave; where do I set permanent rules for my chatbot; main orders the AI gets before users write
 prompting/role-prompting|pretend you are a lawyer; act like a senior developer; tell the AI who it should be
 prompting/zero-shot-prompt|just ask, no samples given; request without showing how it should look; let AI try it with no demonstration

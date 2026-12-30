@@ -394,6 +394,8 @@ function drawFit(field, taken = review(draft, TERMS, VAGUE).taken) {
   fit.innerHTML = `${keep.length ? `<ul class="choices">${keep.map(choice).join("")}</ul>` : ""}${list.length ? `<details class="more" ${wide ? "open" : ""}><summary>${list.length === 1 ? "One guess" : `${list.length} guesses`} from the dictionary</summary><p class="note">Guessed from single words of your prompt, so some will not fit. Tick only what you mean.</p><ul class="choices">${list.map(choice).join("")}</ul></details>` : ""}`;
   document.querySelectorAll("#review [name=use]").forEach((x) => { x.checked = chosen.ids.includes(x.value); });
 }
+/** On a phone the fields are one row: the chosen one is moved into sight, without moving the page. */
+const inSight = () => { const row = document.querySelector("#field .chips"), on = row?.querySelector("label:has(:checked)"); if (on) row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2; };
 function drawReview() {
   const r = review(draft, TERMS, VAGUE, state.areas), likely = r.fields.slice(0, 6), field = chosen.field ?? likely[0];
   const text = draft.toLowerCase(), all = r.vague.flatMap((v) => v.found.map((w) => w.toLowerCase()));
@@ -409,7 +411,7 @@ function drawReview() {
   ${r.used.length ? `<h2>Precise words you already use</h2><p class="wordlist">${r.used.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}
   <p>${r.english ? "Tick the words that match what you mean. Then let" : "Let"} the AI ask you for the missing details.</p><p class="row next"><button class="btn" type="button" data-act="ask-ai">Copy request for the AI</button><span id="done" role="status"></span></p>${r.english ? `<p><button class="link" type="button" data-act="learn">Practise ticked words</button></p>` : ""}</div>
   <form id="reply"><h2>Back from the AI?</h2><label for="r">Paste its last answer, with the list of terms. The terms go to your practice.</label><textarea id="r" rows="4"></textarea><button class="btn quiet">Find the words</button><div id="found" role="status"></div></form>`;
-  if (r.english) drawFit(chosen.field ?? r.fields, r.taken);
+  if (r.english) { drawFit(chosen.field ?? r.fields, r.taken); inSight(); }
   countTicked();
   if (pasted ?? reply) document.querySelector("#r").value = pasted ?? reply;
   if (reply && pasted === null) drawReply();
@@ -528,7 +530,7 @@ function build(id) {
   if (!id) return show(`<h1 tabindex="-1">Build guides</h1><p class="lead">The order of steps that saves the most rework, with a prompt for each step.</p><ul class="guides cards pictures">${[...PLAYBOOKS].sort((x, y) => mine(y) - mine(x)).map((x) => `<li><a href="#/build/${x.id}" data-tone="${guideTone(x)}">${diagram(cover(x).term, "")}<strong>${esc(x.name)}</strong><span>${esc(x.for)}</span><small>${x.steps.length} steps</small></a></li>`).join("")}</ul>`);
   if (!p) return missing();
   const tone = guideTone(p), eng = (guideTrack ?? state.track) === "engineer";
-  show(`<p class="where"><a href="#/build">Build guides</a></p><h1 tabindex="-1">${esc(p.name)}</h1><p class="lead">${esc(p.for)}</p><div class="seg" role="group" aria-label="Prompt version"><button data-track="beginner" aria-pressed="${!eng}">New to this</button><button data-track="engineer" aria-pressed="${eng}">Engineer</button></div><ol class="steps">${p.steps.map(([title, why, b, e, w]) => `<li><h2>${esc(title)}</h2><p>${esc(why)}</p><div class="fix"><p class="precise">${esc(eng ? e : b)}</p><button class="link" type="button" data-copy="${esc(eng ? e : b)}">Copy prompt</button></div><p class="wordlist">${w.map((x) => wordLink(byId.get(x))).join(" ")}</p></li>`).join("")}</ol><p class="row next"><button class="btn" data-act="guide" data-id="${p.id}">Practise the words of this guide</button><span id="done" role="status"></span></p>`, { tone });
+  show(`<p class="where"><a href="#/build">Build guides</a></p><h1 tabindex="-1">${esc(p.name)}</h1><p class="lead">${esc(p.for)}</p><div class="seg" role="group" aria-label="Prompt version"><button data-track="beginner" aria-pressed="${!eng}">New to this</button><button data-track="engineer" aria-pressed="${eng}">Experienced</button></div><ol class="steps">${p.steps.map(([title, why, b, e, w]) => `<li><h2>${esc(title)}</h2><p>${esc(why)}</p><div class="fix"><p class="precise">${esc(eng ? e : b)}</p><button class="link" type="button" data-copy="${esc(eng ? e : b)}">Copy prompt</button></div><p class="wordlist">${w.map((x) => wordLink(byId.get(x))).join(" ")}</p></li>`).join("")}</ol><p class="row next"><button class="btn" data-act="guide" data-id="${p.id}">Practise the words of this guide</button><span id="done" role="status"></span></p>`, { tone });
 }
 function setUp(f) {
   const d = new FormData(f), areas = d.getAll("area"); f.querySelector(".error").hidden = !!areas.length; if (!areas.length) return false;
@@ -668,7 +670,7 @@ document.addEventListener("input", (e) => { if (e.target.id === "p") unsent = e.
 // A tap on the field that is already guessed confirms it. The browser reports no change then.
 document.addEventListener("click", (e) => { if (e.target.name === "field" && !chosen.field && e.target.checked) drawFit(chosen.field = e.target.value); });
 document.addEventListener("change", async (e) => {
-  if (e.target.name === "field") { e.target.form.other.value = ""; return drawFit(chosen.field = e.target.value); }
+  if (e.target.name === "field") { e.target.form.other.value = ""; inSight(); return drawFit(chosen.field = e.target.value); }
   if (e.target.name === "other" && !e.target.value) { chosen.field = null; return drawReview(); }
   if (e.target.name === "other") { e.target.form.querySelectorAll("[name=field]").forEach((x) => { x.checked = false; }); return drawFit(chosen.field = e.target.value); }
   if (e.target.name === "use") { document.querySelectorAll(`[name=use][value="${e.target.value}"]`).forEach((x) => { x.checked = e.target.checked; }); chosen.ids = ticked(); countTicked(); return; }

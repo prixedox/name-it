@@ -36,12 +36,15 @@ export const TASKS = [
 const o = (things, ...keys) => [new RegExp(`(?<![a-z0-9])(?:${things})(?![a-z0-9])`, "gi"), keys];
 export const OBJECTS = [
   o("heating|heater|radiator|boiler|fridge|freezer|washing machine|dishwasher|toilet", "interior"),
+  o("(?:a|an|the|my|our|this|short) (?:\\w+ )?(?<!unit |integration |load |usability )(?:test|quiz|exam|worksheet|homework|lesson)(?! (?:app|page|suite|server|data|coverage|runner))", "teaching"),
+  o("(?:million|thousand|\\d{4,}) (?:rows|records|orders|users|entries)", "data"),
   o("cameras?(?= (?:is |should |that |which )*(?:follow|lag|mov|shak|jump|too|feel|to the))", "camera", "feel"),
   o("(?:e-?)?mails?(?! (?:and|or|\\+|&) password| fields?| address)|reply|replies|letter", "email", "writing"),
   o("(?<=\\b(?:texts?|copy|e-?mails?|articles?|posts?|paragraphs?|letter|message|sentence|answer|speech)\\b[^.!?\\n]{0,60} )sounds", "writing"),
   o("buttons?|icons?", "button", "ui"),
   o("(?:faq|help|about(?: us)?|wiki|manual|book|handbook) pages?|faqs?", "writing"),
-  o("(?:rag|chat ?bots?|bots?|llm|ai assistant)\\b(?:[^.!?\\n]{0,80}\\b(?:answers?|repl(?:y|ies)))?", "aiapps"),
+  o("(?:rag|chat ?bots?|bots?|llm|ai assistant)", "aiapps"),
+  o("(?<=\\b(?:rag|chat ?bots?|bots?|llm|ai assistant)\\b[^.!?\\n]{0,80})(?:answers?|repl(?:y|ies))", "aiapps"),
   o("landing pages?|web ?pages?|web ?sites?|home ?pages?|(?<!\\b(?:confluence|wiki|notion|faq|help|about|about us|manual|book|handbook|pdf|of|\\d+) )pages?|layout|header|footer", "look"),
   o("menus?|forms?|pop-?ups?|sidebar|dropdown|settings screen|dashboard", "ui"),
   o("(?:prototypes?|mock-?ups?|wireframes?)(?= (?:of|for) (?:an? |the |my )?(?:\\w+ )?(?:pages?|apps?|screens?|(?:web)?sites?|forms?))", "look"),
