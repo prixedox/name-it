@@ -13,6 +13,7 @@ export const TASKS = [
   t("refactor|(?:make|keep) the code|unit tests?|codebase|(?:slow|down|crash(?:es)?) when (?:many|a lot of|too many) (?:users|people|visitors)|many users(?: \\w+){0,2} at (?:once|the same time)", "quality"),
   // A message to a person is about writing, whatever it asks for.
   [...t("(?:e-?mail|message|letter|note|reply|answer|text)(?: \\w+){0,3}? to (?:my|our|the|a|an|his|her) (?:\\w+ )?(?:boss|manager|colleagues?|co-?workers?|team|teacher|landlord|neighbou?rs?|friends?|parents|doctor|customers?|clients?|guests?)", "writing"), 2],
+  [...t("tests? for (?:my|the|this|our) class (?!about\\b|on\\b|from\\b|and\\b|with\\b|in\\b|of\\b|trip\\b|next\\b|tomorrow\\b|today\\b)[a-z_]\\w+|xunit|nunit|pytest|junit", "quality"), 5],
   [...t("(?:my|our|this|the|a|an|open|review|merge) prs?|pull requests?|merge conflicts?|(?:failing|flaky) tests?", "quality"), 3],
   [...t("(?:angry|unhappy|upset) (?:customer|client|guest)s?|money back|(?:package|parcel|order) (?:came|arrived)|refunds?|complain(?:s|ed|ts?)?", "sales"), 3],
   [...t("job (?:ad|post|offer|description)s?|(?:applicants?|candidates?)", "people"), 2],
@@ -59,7 +60,9 @@ export const OBJECTS = [
   o("(?<!(?:meeting|chat|conference|class|show|waiting) ?)rooms?|living room|bedroom|kitchen|bathroom|hallway|(?:my|our|the|a) (?:\\w+ )?flat(?! \\w)|apartment", "interior"),
   o("fights?|fighting|(?<!(?:my|our|your|his|her|their) )boss|boss fight|bosses|combat|battles?", "fight", "design"),
   o("enemy|enemies|levels?|quests?|puzzles?|gameplay", "design"),
-  o("jumps?|jumping|swords?|punch|punches|guns?|shots?|shooting|explosions?|hits?|attacks?", "feel"),
+  o("jumps?|jumping", "jump", "feel"),
+  o("(?:recipes?|dinners?|lunch(?:es)?|meals?|breakfasts?)(?! (?:\\w+ )?(?:apps?|pages?|(?:web)?sites?|search|shop|list|query|import|service|api)\\b)", "recipe", "cooking"),
+  o("swords?|punch|punches|guns?|shots?|shooting|explosions?|hits?|attacks?", "feel"),
   o("music|songs?|(?<!\\b(?:it|that|this|which|text|copy|page|he|she|still|also|always|just|all) )sounds?(?! (?:so |too |more |less |very |a bit |not |really )*(?:bad|better|worse|boring|wrong|off|strange|weird|stiff|cold|robotic|rude|polite|angry|formal|friendly|professional|natural|nice|good|human|stupid|arrogant|like)\\b)|soundtrack|melody|beat|voice", "sound"),
   o("blog posts?|articles?|posts?|texts?|paragraphs?|headlines?|slogans?|newsletters?|cover letter", "writing"),
   o("(?<!\\bwith (?:the |my |some |big |nice )?)(?:pictures?|photos?|images?)|portraits?|posters?|thumbnails?", "image"),

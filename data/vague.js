@@ -8,14 +8,17 @@ export const VAGUE = [
   writing: ["Which number decides, over what time, and is the difference big enough to be no accident?", ["writing/a-b-test", "analysis/conversion-rate", "analysis/statistical-significance"]],
   analysis: ["Which number decides, over what time, and is the difference big enough to be no accident?", ["analysis/key-performance-indicator", "analysis/statistical-significance", "analysis/conversion-rate"]] }],
 ["better(?= (?:prices?|deals?|conditions|terms|offers?|rates?)\\b)", "Which price or condition do you want, and what can you give for it?", ["sales/negotiation", "sales/quote", "finance/payment-terms"]],
-["(?<!\\b(?:chat ?bot|bot|rag|llm|model|api)\\b[^]*)(?<!\\b(?:show|display|return)s?\\b[^.!?\\n]{0,12})(?:nice|nicer|good|kind)(?= (?:\\w+ ){0,2}(?:answer|reply|response|message|e-?mail|mail|letter|apology)(?! (?:template|list|server|client|address))\\b)(?![^]*\\b(?:chat ?bot|bot|rag|llm|model|api|newsletter)\\b)", "What should the person feel after reading it, and what do you offer or ask for?", ["writing/tone-of-voice", "writing/target-audience", "prompting/few-shot-examples"], {
-  sales: ["What should the customer feel after reading it, and what do you offer?", ["writing/tone-of-voice", "sales/de-escalation", "sales/service-recovery"]] }],
-["(?!(?<=\\bwhich (?:\\w+ ){0,3}(?:is|are|was|works?|performs?) )(?:better|best)|(?<=\\bwhich )(?:better|best))better(?! (?:prices?|deals?|conditions|terms|offers?|rates?)\\b)|improve|improved|(?!(?<!\\b(?:chat ?bot|bot|rag|llm|model|api)\\b[^]*)(?<!\\b(?:show|display|return)s?\\b[^.!?\\n]{0,12})(?:nice|nicer|good|kind)(?= (?:\\w+ ){0,2}(?:answer|reply|response|message|e-?mail|mail|letter|apology)(?! (?:template|list|server|client|address))\\b)(?![^]*\\b(?:chat ?bot|bot|rag|llm|model|api|newsletter)\\b))(?:nicer|nice|good)|great|cool|awesome|amazing|(?<=\\b(?:looks?|feels?|sounds?) (?:so |very |really |too |a bit )?)bad", "Better in what way, and how would a stranger notice?", ["prompting/acceptance-criteria", "prompting/reference", "prompting/success-check"], {
+["(?<!\\b(?:chat ?bot|bot|rag|llm|model|api)\\b[^]*)(?<!\\b(?:show|display|return)s?\\b[^.!?\\n]{0,12})(?:nice|nicer|good|kind)(?= (?:\\w+ ){0,2}(?:answer|reply|response|message|e-?mail|mail|letter|apology)(?! (?:template|list|server|client|address|key|sheet|format)|[^.!?\\n]{0,20} interview)\\b)(?![^]*\\b(?:chat ?bot|bot|rag|llm|model|api|newsletter)\\b)", "What should the person feel after reading it, and what do you offer or ask for?", ["writing/tone-of-voice", "writing/target-audience", "prompting/few-shot-examples"], {
+  sales: ["What should the reader feel, and what do you offer or ask for?", ["writing/tone-of-voice", "sales/de-escalation", "sales/service-recovery"]] }],
+["(?:good|nice|great|friendly|young) (?:company|team|colleagues|atmosphere|salary|pay)(?! (?:name|page|website|photo|picture|logo|sheet|meeting)\\b)", "What exactly do you offer: which pay, which hours, how many people in the team?", ["people/job-description", "prompting/constraint"]],
+["(?!(?<=\\bwhich (?:\\w+ ){0,3}(?:is|are|was|works?|performs?) )(?:better|best)|(?<=\\bwhich )(?:better|best))better(?! (?:prices?|deals?|conditions|terms|offers?|rates?)\\b)|improve|improved|(?!(?<!\\b(?:chat ?bot|bot|rag|llm|model|api)\\b[^]*)(?<!\\b(?:show|display|return)s?\\b[^.!?\\n]{0,12})(?:nice|nicer|good|kind)(?= (?:\\w+ ){0,2}(?:answer|reply|response|message|e-?mail|mail|letter|apology)(?! (?:template|list|server|client|address|key|sheet|format)|[^.!?\\n]{0,20} interview)\\b)(?![^]*\\b(?:chat ?bot|bot|rag|llm|model|api|newsletter)\\b))(?:nicer|nice|good)|great|cool|awesome|amazing|(?<=\\b(?:looks?|feels?|sounds?) (?:so |very |really |too |a bit )?)bad", "Better in what way, and how would a stranger notice?", ["prompting/acceptance-criteria", "prompting/reference", "prompting/success-check"], {
   aiapps: ["What counts as a correct answer, and on which 20 questions will you test it?", ["aiapps/evals", "prompting/grounding", "aiapps/rag", "prompting/acceptance-criteria"]],
+  print: ["What should people see first, from how far away, and what should they do then?", ["ui/visual-hierarchy", "look/typography", "ui/call-to-action"]],
   subject: ["What is in the mail for the reader, and how will you compare two versions?", ["writing/open-rate", "writing/a-b-test", "writing/preheader"]],
   email: ["What should the reader feel, and what should they do next?", ["writing/tone-of-voice", "sales/active-listening", "sales/service-recovery", "ui/call-to-action"]],
   button: ["Is it the shape, the color or what happens when you press it?", ["look/border-radius", "look/accent-colour", "ui/hover-state", "look/micro-interaction"]],
   fight: ["What does the player decide in the fight, and what do they feel when they hit?", ["design/telegraphing", "feel/hitstop", "design/pacing", "design/counterplay"]],
+  jump: ["What is wrong with it: does it start too late, fall too slowly, or miss when you press at the edge?", ["feel/coyote-time", "feel/input-buffering", "feel/variable-jump-height", "feel/air-control"]],
   feel: ["Which moment exactly: the press, the movement or the hit?", ["feel/hitstop", "feel/screen-shake", "feel/anticipation", "feel/follow-through"]],
   interior: ["Is it the light, the colors or where the furniture stands?", ["interior/ambient-lighting", "interior/60-30-10-rule", "interior/zoning", "look/mood-board"]],
   writing: ["For whom, and what should they do after reading?", ["writing/target-audience", "writing/tone-of-voice", "writing/copy-editing"]],
@@ -27,7 +30,7 @@ export const VAGUE = [
   [E]: ["Better means what here: faster, fewer errors or easier to change? What happens now, and what should happen?", ["prompting/acceptance-criteria", "prompting/success-check"]],
   [G]: ["Which part of the game, and how would a player notice?", ["design/playtest", "design/core-loop", "feel/juice"]],
   [W]: ["Is it the look, the order of things or how it reacts?", ["ui/visual-hierarchy", "look/white-space", "look/type-scale", "prompting/acceptance-criteria"]] }],
-["modern|sleek|stylish|attractive|fancy|beautiful|pretty|professional", "Which example looks or sounds like that? What exactly should be copied from it?", ["prompting/reference", "look/style-guide"], {
+["modern|elegant|sleek|stylish|attractive|fancy|beautiful|pretty|professional", "Which example looks or sounds like that? What exactly should be copied from it?", ["prompting/reference", "look/style-guide"], {
   [W]: ["Which site or app looks like that? What exactly should be copied from it?", ["prompting/reference", "look/type-scale", "look/white-space", "look/accent-colour"]],
   [G]: ["Which game looks like that? What exactly should be copied from it?", ["visuals/art-direction", "visuals/color-palette", "visuals/silhouette", "prompting/reference"]],
   image: ["Which picture looks like that? What exactly should be copied from it?", ["image/style-reference", "image/composition", "image/negative-space", "look/mood-board"]],
@@ -72,6 +75,7 @@ export const VAGUE = [
 ["(?<=\\bfeels? (?:more |very |so |really )?)(?:strong|stronger|powerful|heavy|heavier)|(?<!\\b(?:if|when|while) )(?<!\\b(?:when|if|after|every time|each time|i|you|we)\\b[^.!?\\n]{0,30}\\b(?:click|press|tap|submit|open)\\w*\\b[^.!?\\n]{0,40})nothing (?:really )?happens(?! for \\d)", "What should people see, hear or feel then? Name one example.", ["prompting/reference", "prompting/success-check"], {
   [G]: ["What shows the power: a short pause, a shake, a sound or particles?", ["feel/hitstop", "feel/screen-shake", "visuals/particle-system", "sound/sound-effect"]] }],
 ["weak|weaker|no (?:power|punch)", "Weak in what exactly, and what shows it?", ["prompting/success-check"], {
+  teaching: ["What can they do already, and what should they manage at the end?", ["teaching/differentiation", "teaching/scaffolding-learning", "teaching/prior-knowledge"]],
   ai: ["Compared to what, and how should people notice the strength?", ["prompting/reference", "prompting/success-check"]],
   [G]: ["What should the player see, hear and feel at the moment of the hit?", ["feel/hitstop", "feel/screen-shake", "feel/knockback"]] }],
 ["(?:less )?fake|artificial(?! intelligence)|plastic(?= (?:look|skin|face)\\w*)|(?<=\\blooks? (?:like |so |too )?)plastic", "Which part gives it away, and what would a real one look like?", ["prompting/reference"], {
@@ -112,6 +116,7 @@ export const VAGUE = [
   [G]: ["What is too slow or too fast: the picture, the controls or the hero? From which number to which?", ["feel/frame-rate", "feel/input-buffering", "feel/acceleration-curve"]],
   [W]: ["Which page, how many seconds now, and on which connection?", ["frontend/core-web-vitals", "frontend/lazy-loading", "ui/skeleton-screen", "quality/bottleneck"]],
   [E]: ["What is slow, how slow is it now, and what number is good enough?", ["quality/profiling", "quality/bottleneck", "quality/p95-latency", "backend/cache"]],
+  recipe: ["How many minutes at most, and does that include the time in the oven?", ["prompting/constraint"]],
   fight: ["Is there too much waiting, or does every enemy live too long?", ["design/pacing", "design/time-to-kill", "feel/attack-windup", "feel/recovery-frames"]],
   story: ["Which scene is slow, and what is at risk in it?", ["story/pacing-story", "story/stakes", "story/conflict"]],
   sound: ["How many beats per minute now, and how many do you want?", ["sound/tempo"]],
@@ -243,7 +248,7 @@ export const VAGUE = [
 ["automatic|automatically|automate|by itself|deploys itself", "What starts it, how often, and who is told when it fails?", ["office/trigger", "agents/stop-condition"], {
   [E]: ["What starts it, how often, and who is told when it fails?", ["quality/ci-pipeline", "quality/rollback", "backend/background-job", "cloud/environment"]],
   office: ["What starts it, how often, and who is told when it fails?", ["office/trigger", "office/macro", "analysis/pivot-table"]] }],
-["messy|organize|organise|tidy|tidy up", "By which rule should it be sorted, and what happens to duplicates and empty values?", ["office/naming-convention"], {
+["messy|(?<=\\b(?:is|a|are|total|such a|complete|real) )mess|organize|organise|tidy|tidy up", "By which rule should it be sorted, and what happens to duplicates and empty values?", ["office/naming-convention"], {
   image: ["What should disappear from the picture: remove it, blur it or crop it?", ["image/background-removal", "image/depth-of-field", "image/negative-space"]],
   data: ["By which rule should it be sorted, and what happens to duplicates and empty values?", ["data/normalization", "data/deduplication", "analysis/data-cleaning"]],
   analysis: ["By which rule should it be sorted, and what happens to duplicates and empty values?", ["analysis/data-cleaning", "data/deduplication", "office/naming-convention"]],
@@ -267,8 +272,14 @@ export const VAGUE = [
 
 /** Requests without a vague word that still leave the most important thing open: [verb, question, words]. Asked only when nothing vague was found and the prompt sets no limit. */
 export const OPEN = [
+  ["(?:(?:runs?|ran|running) out of memory|out ?of ?memory)(?! cards?)(?<!\\b(?:phone|iphone|tablet|camera)\\b[^]*)(?![^]*\\b(?:photos?|camera)\\b)", "How big is the data, how much memory is there, and must all of it be loaded at once?", ["quality/profiling", "data/backpressure", "quality/memory-leak"], "symptom"],
+  ["overwrit(?:es?|ten|ing)\\b[^.!?\\n]{0,30}\\b(?:first|other|others|changes?|each other|edits?)|(?:edit|change|save|update)\\w*\\b[^.!?\\n]{0,40}(?<!\\b(?:not|don't|dont|never|without) )\\boverwrit\\w+", "Whose change should count, and what should the second person see?", ["data/optimistic-locking", "backend/race-condition"], "symptom"],
+  ["(?:do not|don't|dont|without) break(?:ing)? (?:anything|something|it|other|the rest)", "Which behavior must stay the same, and which tests prove it?", ["quality/regression-test", "quality/refactoring", "quality/rollback"], "symptom"],
+  ["(?:when|if|because)\\b[^.!?\\n]{0,30}\\b(?:api|service|server|supplier|provider|database)\\b[^.!?\\n]{0,15}\\b(?:is|goes|was) (?:down|slow|offline)[^!?\\n]{0,50}\\b(?:hangs?|waits?|freez\\w+|stops? (?:working|responding|loading)|blocks?|fails?|crash\\w*)", "How long may it wait, and what should people see instead?", ["backend/timeout", "backend/circuit-breaker", "aiapps/fallback"], "symptom"],
+  ["(?:make|create|prepare|write|need|want|give)\\b[^.!?\\n]{0,20}(?<!\\b(?:unit|integration|load|smoke|regression|usability|a/b|ab|api) )\\b(?:tests?|quiz(?:zes)?|exams?) (?:from|on|about|for my (?:class(?=\\s*(?:$|[.,;!?\\n]|about\\b|on\\b|from\\b|and\\b|with \\d))|pupils|students|kids))(?![a-z])(?![^]*(?:\\bc#|\\b(?:python|java|javascript|typescript|xunit|nunit|pytest|junit|jest|mocks?)\\b))(?![^]*\\b(?:questions|code|app|function|login|checkout|api|component|page)\\b)", "Which level, how many questions, how much time, and how will you mark it?", ["teaching/learning-objective", "teaching/answer-key", "prompting/rubric"], "task"],
+  ["(?:answer|reply|respond|write)(?: back)? to (?:a |an |the |this |my |our )?(?:customer|client|guest|buyer) (?:that|about|asking|who asks)\\b(?!\\b[^]*\\b(?:returns?|refund|money|orders?|ordered|parcel|package|delivery|complain\\w*|angry|unhappy|upset|broken|damaged?|wrong|late|delay\\w*|cancel\\w*|discount|reviews?|exchange|compensation|pays?|rude)\\b)", "What exactly should the person know, what should they do next, and how should it sound?", ["writing/tone-of-voice", "ui/call-to-action", "prompting/context"], "reply"],
   ["(?:answer|reply|respond) (?:back )?to (?:a |an |the |this )?(?:\\w+ )?(?:woman|man|lady|person|patient|parent|tenant)\\b(?=[^]*\\b(?:complain\\w*|angry|upset|unhappy|rude)\\b)(?![^]*\\b(?:returns?|refund|money|orders?|ordered|parcel|package|exchange|delivery|product|bought|shop|review)\\b)", "What happened from your side, what can you offer, and how should it sound?", ["writing/tone-of-voice", "sales/de-escalation", "prompting/context"], "task"],
-  ["how much (?:should|can|could|do) (?:i|we) (?:ask|charge|take|sell)|(?:what|which) price (?:should|can|could)", "What does one piece cost you with your own hours, what should stay for you, and what do others charge?", ["finance/cost-of-goods-sold", "finance/profit-margin", "finance/break-even-point"], "task"],
+  ["how much (?:should|can|could|do) (?:i|we) (?:ask|charge|sell)\\b(?! (?:my|the|our) (?:\\w+ )?(?:phone|battery|car|laptop|watch|bike))(?![^]*\\b(?:used|old|second[- ]hand)\\b)|(?:what|which) price (?:should|can|could) (?:i|we) (?:set|ask|charge|take)", "What does one piece cost you with your own hours, what should stay for you, and what do others charge?", ["finance/cost-of-goods-sold", "finance/profit-margin", "finance/break-even-point"], "task"],
   ["(?:which|what) (?:\\w+ ){1,4}should (?:i|we)", "What matters most to you here, which numbers do you have, and what have you ruled out?", ["prompting/decision-matrix", "prompting/constraint", "prompting/context"], "task"],
   ["(?:write|make|create|prepare|need|help me with)\\b[^.!?\\n]{0,20}\\b(?:cover letter|motivation letter|job application)(?![^]*\\b(?:advert|ad|job description|words|template)\\b)", "Which advert is it for, what have you done that fits it, and how long may it be?", ["people/job-description", "writing/target-audience", "prompting/constraint"], "task"],
   ["(?:set ?up|add|create|make|configure)\\b[^.!?\\n]{0,20}\\b(?:alerts?|alerting|monitoring)", "Which failure matters, from which number on, and who gets the message?", ["quality/observability", "prompting/constraint", "prompting/acceptance-criteria"], "software"],
@@ -297,6 +308,9 @@ export const OPEN = [
   ["deploy|publish|release|host|install|migrate", "To which place, what may it cost, and how do you go back when it fails?", ["quality/rollback", "cloud/cost-alert", "prompting/constraint"], "software"],
   ["refactor|clean up|rewrite|restructure", "What must stay the same, and what should be easier afterwards?", ["quality/refactoring", "quality/regression-test", "prompting/scope"], "software"],
   ["(?:make|create|write|prepare|need|do|give me)\\b[^.!?\\n]{0,24}\\b(?:table|spreadsheet|formula)(?! (?:tennis|of contents))|excel formula|formula (?:that|which|to)\\b", "Which columns, what stands in one filled row, and how should dates and numbers look?", ["prompting/output-format", "prompting/few-shot-examples", "prompting/constraint"]],
+  ["(?:add|build|create|make|implement|write|need|set ?up)\\b[^.!?\\n]{0,40}\\b(?:sync|synchroni[sz]\\w+|(?:nightly|daily|hourly) (?:import|export|job))\\b", "What happens when it runs twice or stops in the middle, and which side is right when the two differ?", ["backend/idempotency", "finance/reconciliation", "backend/error-handling"], "software"],
+  ["(?:add|build|create|make|implement|write|need)\\b[^.!?\\n]{0,30}\\bendpoints?\\b", "Who may call it, how many rows can it return, and what does it answer when the input is wrong?", ["security/authorization", "backend/pagination", "security/input-validation"], "software"],
+  ["(?:add|create|make|write|need|generate)(?: (?!and |but )[\\w-]+){0,3} tests?(?= for\\b)", "Which cases can go wrong, and may the test use the real database and services?", ["prompting/edge-case", "quality/unit-test", "quality/integration-test", "quality/mock"], "software"],
   ["add|build|create|make|implement|write|generate", "Which parts, for whom, and how will you know that it is done?", ["prompting/acceptance-criteria", "prompting/scope", "prompting/constraint"]],
   ["summari[sz]e|explain|describe|translate", "For whom, how long, and in which form?", ["prompting/output-format", "writing/target-audience", "prompting/constraint"]],
 ];
@@ -306,9 +320,26 @@ export const START = {
   image: ["What should it show, in which style, and where will it be used?", ["image/style-reference", "image/aspect-ratio", "image/composition"]],
   sound: ["Where does it play, how long is it, and which mood should it have?", ["prompting/reference", "prompting/constraint", "prompting/context"]],
   look: ["What is it for, what should a visitor do there, and which page do you like?", ["ui/call-to-action", "prompting/reference", "ui/visual-hierarchy"]],
-  sales: ["What happened, what does the customer want, and what do you offer?", ["prompting/context", "writing/tone-of-voice", "sales/de-escalation"]],
+  sales: ["What happened, what does the other person want, and what do you offer?", ["prompting/context", "writing/tone-of-voice", "sales/de-escalation"]],
   people: ["Who is it about, what happened so far, and what should come out of it?", ["prompting/context", "prompting/role-prompting", "prompting/output-format"]],
   "home-and-hobbies": ["What do you have there, what may it cost, and what should the result look like?", ["prompting/context", "prompting/constraint", "prompting/success-check"]],
   "other-jobs": ["Who gets it, how long may it be, and what should they do afterwards?", ["writing/target-audience", "writing/tone-of-voice", "prompting/output-format"]],
   "": ["What should be there at the end, for whom, and how will you know that it is done?", ["prompting/context", "prompting/constraint", "prompting/acceptance-criteria"]],
+};
+
+/** For a prompt without vague words: what a good prompt of this field usually says. By field, by group, or for all. */
+export const CHECK = {
+  image: ["What is in the picture, in which style and size, and what must not be in it?", ["image/composition", "image/aspect-ratio", "image/negative-prompt"]],
+  sound: ["Where does it play, how long is it, and what should people feel?", ["prompting/reference", "prompting/constraint"]],
+  story: ["Who tells it, how long is it, and what must happen at the end?", ["prompting/constraint", "prompting/reference"]],
+  writing: ["Who reads it, how long may it be, and what should they do afterwards?", ["writing/target-audience", "writing/tone-of-voice", "ui/call-to-action"]],
+  analysis: ["Which decision is it for, over what time, and compared with what?", ["analysis/key-performance-indicator", "analysis/segmentation", "prompting/output-format"]],
+  teaching: ["Which level, how much time, and how will you see that they understood it?", ["teaching/learning-objective", "prompting/rubric", "teaching/differentiation"]],
+  sales: ["What does the other person want, what can you offer, and how should it sound?", ["prompting/context", "writing/tone-of-voice"]],
+  ai: ["What may it use, what must it never do, and how will you check the answer?", ["prompting/context", "prompting/constraint", "prompting/success-check"]],
+  games: ["What does the player do, what do they see or hear, and which number would you change first?", ["design/core-loop", "prompting/acceptance-criteria", "design/playtest"]],
+  "web-and-apps": ["What happens on a small screen, while it loads, and when something goes wrong?", ["ui/responsive-layout", "ui/empty-state", "prompting/acceptance-criteria"]],
+  engineering: ["What must stay as it is, what happens when a step fails, and how will you test it?", ["quality/regression-test", "backend/error-handling", "prompting/acceptance-criteria"]],
+  "home-and-hobbies": ["What do you have there, what may it cost, and how much time is there?", ["prompting/context", "prompting/constraint"]],
+  "": ["Who is it for, what form should the answer have, and how will you know that it is right?", ["prompting/context", "prompting/output-format", "prompting/constraint"]],
 };

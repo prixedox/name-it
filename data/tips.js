@@ -1257,7 +1257,7 @@ Heading styles|Format the titles in my document.|Do not choose a level because o
 Wildcard|Find everything that is similar to this.|To search for a real star or question mark in Excel, put a tilde (~) before it.
 Array formula|I want one formula for the whole list.|In new Excel the results need empty cells below, otherwise you see #SPILL!. Old Excel needs Ctrl+Shift+Enter.
 Goal seek|Which price do I need?|It changes only one cell. For several inputs or limits, use Solver.
-Regular expression|Find all the phone numbers in here.|A pattern that nobody can read is a risk. Ask for an explanation and test cases with it.
+Regular expression|Find all the postcodes in here.|A pattern that nobody can read is a risk. Ask for an explanation and test cases with it.
 Referral|Write something to get new customers.|Ask after a success, not right after the sale. A reward does not repair a bad service.
 Prospecting|Help me find new customers.|It is easy to skip when you are busy. Then there is nobody to sell to three months later.
 CRM|Organise my customer contacts.|It is only as good as the notes in it. Too many required fields and people stop filling it in.

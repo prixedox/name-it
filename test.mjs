@@ -5,7 +5,7 @@ import { apply, current } from "./version.mjs";
 import { OBJECTS } from "./data/tasks.js";
 import { AREAS, TERMS, addPhrases, byId, setOwn, slug } from "./data/index.js";
 import { PLAYBOOKS } from "./data/playbooks.js";
-import { VAGUE } from "./data/vague.js";
+import { VAGUE, CHECK } from "./data/vague.js";
 import second from "./data/second.js";
 import { pairsOf, PAIRS } from "./data/pairs.js";
 import { near, NEAR } from "./data/near.js";
@@ -17,7 +17,7 @@ import tips from "./data/tips.js";
 import also from "./data/also.js";
 import { DEMOS, kit } from "./demos.js";
 import FIRST from "./data/first.js";
-import { weak, words, newToday, LIMIT, openAsk, spelled, norm, fieldsOf, writingTask, sessionSeconds, writesFor, advise, asCases, reindex, unlisted, countUsed, rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
+import { checkOf, weak, words, newToday, LIMIT, openAsk, spelled, norm, fieldsOf, writingTask, sessionSeconds, writesFor, advise, asCases, reindex, unlisted, countUsed, rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
 
@@ -464,7 +464,7 @@ test("a vague word is read with its neighbours", async () => {
   assert.ok(advise(slowPage, "writing").ids.length >= 3);
   // "Hits" belongs to a game only in a text about a game.
   const asks = (text, own) => { const r = review(text, TERMS, VAGUE, own); return r.vague.flatMap((v) => advise(v, r.fields[0]).ids); };
-  for (const [text, own, yes, no] of [["write email to a mother whose son hits other children, be nice but clear", ["teaching", "writing"], "writing/tone-of-voice", "feel/hitstop"], ["draw a hedgehog in cute style for a worksheet", ["teaching", "image"], "image/style-reference", "image/chiaroscuro"], ["Make the hits better", ["feel"], "feel/hitstop", "writing/tone-of-voice"], ["The jump should feel nicer", ["prompting"], "feel/hitstop", "writing/tone-of-voice"]]) { const ids = asks(text, own); assert.ok(ids.includes(yes) && !ids.includes(no), `${text}: ${ids}`); }
+  for (const [text, own, yes, no] of [["write email to a mother whose son hits other children, be nice but clear", ["teaching", "writing"], "writing/tone-of-voice", "feel/hitstop"], ["draw a hedgehog in cute style for a worksheet", ["teaching", "image"], "image/style-reference", "image/chiaroscuro"], ["Make the hits better", ["feel"], "feel/hitstop", "writing/tone-of-voice"], ["The jump should feel nicer", ["prompting"], "feel/coyote-time", "writing/tone-of-voice"]]) { const ids = asks(text, own); assert.ok(ids.includes(yes) && !ids.includes(no), `${text}: ${ids}`); }
   for (const text of ["Make it a bit under 100 words", "Make it a bit clever"]) assert.ok(!found(text, ["writing"]).includes("bit"), text);
   assert.match(ask("Create a presentation about our shop", "office"), /^Who gets it/); assert.match(ask("Create a lesson about fractions", "teaching"), /^Who gets it/);
   assert.ok(!asks("Write a cute story about a fox", ["story"]).includes("visuals/silhouette"));
@@ -577,7 +577,7 @@ test("a vague word is read with its neighbours", async () => {
   assert.ok(asks("clicking the big cookie button should feel more satisfying", ["feel"]).includes("look/micro-interaction")); assert.ok(!found("a satisfying meal", ["cooking"]).includes("satisfying"));
   assert.equal(open("write a complaint to the shop, the sofa came with a scratch", "sales")[0], "prompting/context");
   for (const t of ["Write a customer newsletter", "Write a buyer persona", "Write a customer survey", "Write a guest list for my wedding", "Write a client in Python for the weather service", "Answer customer questions with a bot"]) assert.ok(!open(t, "writing").includes("sales/return-policy"), t);
-  for (const t of ["answer the customer politely", "write to the customer that we are closed", "reply to a client who wants money back"]) assert.ok(open(t, "sales").includes("sales/return-policy"), t);
+  for (const t of ["answer the customer politely", "reply to a client who wants money back"]) assert.ok(open(t, "sales").includes("sales/return-policy"), t);
   for (const t of ["Make a summary of my meetings automatically", "Add new leads to the CRM automatically", "Detect the country automatically and set the language"]) assert.ok(found(t, ["office"]).includes("automatically"), t);
   for (const h of ["Here are the key concepts:", "## 2. Key concepts", "## 📚 Klíčové pojmy", "Hier sind die Fachbegriffe:", "Terminology (new for you):"]) for (const [x, y] of [["", ""], ["```\n", "\n```"]]) assert.deepEqual(listed(`Write a page.\n- Layout: two columns\n- State: saved\n\n${h}\n${x}Debounce: wait until the typing stops\nFoobar: nothing special${y}`, TERMS), ["frontend/debounce"], h + x);
   assert.ok(asks("Make the button click feel more satisfying", ["ui"]).includes("look/micro-interaction") && !asks("Make the button click feel more satisfying", ["ui"]).includes("feel/screen-shake"));
@@ -644,6 +644,29 @@ test("a vague word is read with its neighbours", async () => {
   assert.ok(!open("reply to a parent who complains about the grade of her son", "teaching").includes("sales/return-policy")); assert.ok(open("reply to a parent who complains about the grade of her son", "teaching").includes("sales/de-escalation"));
   assert.equal(open("reply to the person in this thread in 2 sentences", "writing").length, 0); assert.ok(!found("good morning, translate this mail", ["writing"]).includes("good"));
   assert.ok(asks("the bot should give a nice answer when it does not know", ["aiapps"]).includes("aiapps/evals"));
+  for (const t of ["write to the customer that we are closed", "Reply to a customer asking about our opening hours", "Reply to the client that the meeting is moved to Friday"]) assert.equal(open(t, "sales")[1], "ui/call-to-action", t);
+  assert.ok(open("Reply to a customer asking about a refund", "sales").includes("sales/return-policy")); assert.ok(open("write to the client that the parcel is late", "sales").includes("sales/service-recovery"));
+  for (const t of ["How much should I charge my phone each day", "how much should we take with us on a trip to Norway", "What price should I expect for a new roof", "how much should i ask for my old bike"]) assert.notEqual(open(t, "sales")[0], "finance/cost-of-goods-sold", t); assert.equal(open("how much should I charge for a haircut", "sales")[0], "finance/cost-of-goods-sold");
+  for (const t of ["make a good answer key for my maths test", "Give a good answer to the interview question why do you want this job"]) assert.ok(!asks(t, ["teaching"]).includes("sales/de-escalation") && !asks(t, ["teaching"]).includes("prompting/few-shot-examples"), t);
+  for (const id of Object.values(CHECK).flatMap((x) => x[1])) assert.ok(byId.has(id), id); for (const a of AREAS) assert.ok(checkOf(CHECK, a.id).question.endsWith("?"), a.id);
+  assert.equal(open("write a python script that reads 2 GB csv and loads it to sql server, now it runs out of memory", "backend")[0], "quality/profiling"); assert.equal(open("two users edit the same order and the second one overwrites the first", "data")[0], "data/optimistic-locking");
+  assert.equal(open("refactor this 900 line service class but dont break anything", "quality")[0], "quality/regression-test"); assert.notEqual(open("write a story about a vase, dont break it", "story")[0], "quality/regression-test");
+  assert.equal(open("when supplier API is down our whole order page hangs", "backend")[0], "backend/timeout"); assert.ok(!found("when supplier API is down our whole order page hangs", ["backend"]).includes("whole")); assert.ok(found("rewrite the whole page", ["look"]).includes("whole"));
+  assert.equal(open("prepare a test on irregular verbs for class 7", "teaching")[0], "teaching/learning-objective"); for (const t of ["write tests for the checkout", "write a unit test for the login", "make a test page about cats"]) assert.notEqual(open(t, "quality")[0], "teaching/learning-objective", t);
+  assert.ok(asks("make a nice poster for school play, romeo and juliet, 12 may", ["teaching"]).includes("ui/call-to-action"));
+  for (const t of ["Write tests for my class Invoice in C#", "Create a test for my class Calculator in Python", "Create tests for my class PaymentService with xUnit", "write tests for my class Invoice"]) { const f = fieldsOf(t, TERMS)[0]; assert.equal(f, "quality", t); for (const a of [f, "teaching"]) assert.notEqual(open(t, a)[0], "teaching/learning-objective", t + a); }
+  for (const t of ["make a test for my class", "create a quiz for my class about WW2", "write a test for my class, 20 minutes", "make a quiz on fractions for my pupils"]) assert.equal(open(t, "teaching")[0], "teaching/learning-objective", t);
+  const general = CHECK[""][0]; assert.equal(checkOf(CHECK, ["prompting", "writing"]).question, general); assert.equal(checkOf(CHECK, ["data", "teaching"]).question, general);
+  assert.notEqual(checkOf(CHECK, ["backend", "data"]).question, general); assert.notEqual(checkOf(CHECK, "backend").question, general);
+  assert.ok(!found("Everything hangs when I open the settings", ["quality"]).includes("everything")); assert.ok(found("improve everything", ["quality"]).includes("everything"));
+  for (const t of ["My phone is out of memory, which photos can I delete", "We ran out of memory cards for the camera"]) assert.notEqual(open(t, "data")[0], "quality/profiling", t);
+  assert.notEqual(open("Update the config and don't overwrite my comments", "backend")[0], "data/optimistic-locking"); assert.notEqual(open("When the internet service is down my mom stops calling me, write her a letter", "backend")[0], "backend/timeout");
+  assert.equal(open("write a nightly sync of orders from our ERP to the web shop", "backend")[0], "backend/idempotency"); assert.equal(open("add an endpoint for invoices of a customer", "backend")[0], "security/authorization"); assert.equal(open("write tests for the discount calculation", "quality")[0], "prompting/edge-case");
+  assert.notEqual(open("write a test for my English class", "teaching")[0], "prompting/edge-case"); assert.notEqual(open("add login with microsoft", "security")[0], "backend/idempotency");
+  assert.ok(asks("make the jump in my platformer feel better", ["feel"]).includes("feel/coyote-time")); assert.ok(!asks("make the sword feel better", ["feel"]).includes("feel/coyote-time"));
+  assert.ok(!asks("healthy dinner recipes for the week, quick ones", ["cooking"]).includes("quality/bottleneck")); for (const t of ["the recipe page is slow", "the dinner app is slow", "the recipe search is slow"]) assert.ok(asks(t, ["frontend"]).length > 1, t);
+  assert.ok(asks("job ad for a driver, good company, nice team", ["people"]).includes("people/job-description")); assert.ok(!asks("make a nice team page", ["look"]).includes("people/job-description")); assert.ok(found("logo for a bakery, simple and elegant", ["look"]).includes("elegant"));
+  assert.ok(found("this service is a mess and hard to test", ["quality"]).includes("mess")); assert.ok(!found("clean up the mess hall plan", []).includes("mess"));
   const used = (text) => review(text, TERMS, VAGUE, []).used;
   assert.ok(!used("contract for renting the gym").includes("backend/api-contract")); assert.ok(!used("the menu slides in").includes("office/slide-deck")); assert.ok(used("five slides about bees").includes("office/slide-deck"));
   const term = (name) => TERMS.find((t) => t.term === name);
