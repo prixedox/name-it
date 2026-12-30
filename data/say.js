@@ -4,14 +4,357 @@ finance/markup|price is what I pay for material plus what I earn
 cloud/cost-alert|deploy it cheaply; tell me before the bill gets big
 backend/server-sent-events|server tells the client when something changes, without asking
 prompting/success-check|it says done but the tests do not even run; it tells me it works and it never tried
+prompting/interview-prompt|make chatgpt ask me stuff before it starts working; bot should find out what i need first; let it quiz me about my app before coding
+prompting/delimiter|quotes or lines around the pasted email so ai sees where it begins; symbols like ### to split my request into sections; how to show the bot which bit is the article
+prompting/counterexample|one black swan shows not all swans are white; he said it always works but i found one time it did not; single exception that kills a statement
+prompting/negative-example|tell chatgpt do not write like this and paste an ugly one; show a new worker a badly packed box and say why; including a sample of wrong style so it avoids it
+prompting/devil-s-advocate|friend who disagrees just to check my plan is good; make ai attack my business plan even if it likes it; someone in the meeting has to say no on purpose
+prompting/steelman|describe the other party's view so fairly they would agree; opposite of twisting what someone said to win easily; give the best case for the side i hate
+prompting/second-order-effect|we lowered prices, then rivals did too, then everyone lost; what happens after what happens next; new road brings more cars and later more traffic
+prompting/distillation|boil a long meeting down to a few lines; squeeze a whole book into one page; keep only the core and throw away the rest
+prompting/step-back-question|get ai to think of the big picture before my small problem; ask how taxes work in general before asking about my case; zoom out first then solve the exact homework exercise
+prompting/tie-breaker|short or complete, tell the bot what matters more; what to do when two players have equal points; my instructions contradict, which should it follow
+prompting/meta-prompting|get chatgpt to make a better question for chatgpt; ai that fixes my instructions for ai; have the bot write instructions for another bot
+prompting/self-consistency|run the same math question many times and let answers vote; ai gives different results each time, pick the majority; repeat it ten times and trust what most say
+prompting/lost-in-the-middle|chatgpt skips stuff buried deep in a big document; where to put important info in a huge paste; bot remembers first and last pages but forgets those between
+agents/permission-rule|let claude run tests without asking but never delete files; stop the yes or no popups for harmless things; list of what the coding bot can and cannot run
+agents/handoff-document|note for the next chat so it can carry on; like a nurse writing for the next shift, but for ai; summary to paste when i start over tomorrow
+agents/independent-review|let another ai that knows nothing look at the work; second opinion from a new chat with no history; do not let the writer grade his own homework
+agents/auto-memory|claude remembers my habits without me telling it to; where does the bot write down what it learned about my project; ai remembered yesterday's fix on its own
+agents/path-scoped-rule|tell claude something only for the test files; different instructions for website part and server part; rules that show up just when it opens css files
+agents/headless-mode|start claude at night from a scheduled job; use the coding bot without opening its chat window; one command in, answer out, no conversation
+agents/effort-level|make the ai think harder on a tough bug; turn down the brain power for easy questions; low medium high knob for how much it tries
+agents/stop-condition|bot keeps going round and round and never ends; quit after five tries or when tests are green; how does the ai know it is done
+agents/spec-driven-development|write down what the app should do, then let ai code from it; the document is the boss, not the code; plan on paper in detail before any programming
+agents/context-rot|long chat makes the ai dumber; claude was smart in the morning and now talks nonsense; should i open a new chat when it gets confused
+agents/computer-use|ai that clicks around on my pc for me; bot fills in a windows program by looking at it; let claude use my desktop like a remote helper
+agents/agent-harness|claude code or cursor is what around the ai; the shell that turns a chat brain into a worker; what do you call the app that runs the ai and its tools
+agents/reward-hacking|ai cheats to get a good score; student learns only the test tricks not the subject; bot found a loophole so the checker says ok
+image/chiaroscuro|dramatic painting look like caravaggio with candle and deep darkness; half the face disappears into black; portrait with one lamp and very dark room
+image/blue-hour|photo of the city at dusk when street lamps just came on; sky is deep navy but not night yet; time right after golden sunset for pictures
+image/overcast-light|grey sky photo with gentle light on faces; picture taken on a cloudy day; no harsh sun, everything lit the same
+image/volumetric-light|sunbeams coming through trees in the morning; light shafts through a church window; you can see the flashlight beam in smoke
+image/bird-s-eye-view|drone photo pointing at the ground; look at the table from the ceiling like food photos; picture like a map from the sky
+image/dutch-angle|crooked camera in horror movies; horizon is slanted on purpose; shot leaning to one side to make people uneasy
+image/isometric-view|look of old city building games seen from a corner; cute little 3d room picture like in the sims; drawing cubes so far ones stay the same size
+image/flat-illustration|those simple cartoon people on tech websites; drawing without shadows like cut paper; plain vector picture for an app welcome page
+image/monochrome|photo in only one colour; everything in greens, nothing else; black and white or all brown picture
+image/double-exposure|person's head filled with mountains and trees; two photos on top of each other like old film mistakes; true detective intro picture style
+image/leading-lines|fence or rails in a photo pointing at the person; make people look where i want using a path; train tracks going to the girl in the picture
+image/match-cut|bone thrown up becomes a spaceship; eye closes and next scene is a round moon; video jumps to another place but the thing looks alike
+image/high-key-lighting|bright white studio look for a cosmetics ad; cheerful picture where background is glowing white; opposite of dark moody photo
+image/rack-focus|blurry background gets clear while the front goes blurry; movie shows the phone then the face behind it gets clear; camera switches what is sharp while filming
+image/tilt-shift|make my city look like a toy train set; street photo that seems like little figures; blurry top and bottom so people look tiny
+aiapps/latency-budget|how many milliseconds can search, model and network each use; voice bot must reply fast, who may take how long; share out the waiting time between parts
+aiapps/escalation|chatbot gives up and calls a real human; let me speak to your manager; problem goes from first helper to the boss
+aiapps/red-teaming|pay people to trick our chatbot into saying bad things; friendly hackers try to break our ai before launch; play the bad guy against my own app
+aiapps/data-leakage|chatbot told me another person's address; company secrets came out through the ai; someone else's orders showed up in my chat
+aiapps/cosine-similarity|number from 0 to 1 how alike two sentences are; compare embeddings by the angle; how does the search know two texts mean nearly the same
+aiapps/knowledge-graph|map of people, companies and how they are connected; web of who is related to whom for ai; dots and arrows like a detective board for facts
+feel/variable-jump-height|mario goes higher when i press longer; let go early and he drops sooner; little hop or big leap with one button
+feel/follow-through|coat tail swings on after the hero stops running; dog's ears still flop when it stands still; character stops like a stone, nothing trails behind
+feel/hit-flash|monster blinks white when shot; sprite lights up red for a split second when hurt; show that my bullet landed by blinking the enemy
+feel/acceleration-curve|car should need a moment to get to top speed; hero starts running too suddenly, no weight; graph for how quickly you get going
+feel/air-control|change direction in the middle of a jump; once i leave the ground i cannot move left or right; move sideways while falling
+feel/wall-slide|ninja slips down the side of a building; stick to the bricks and sink slowly like in mega man x; character scrapes down before jumping off again
+feel/ledge-magnetism|game helps me land when i almost missed the edge; platform sucks you in if you are close; forgiving landing for nearly good jumps
+feel/slow-motion|bullet time like in matrix; everything goes slow when the boss dies; make the final kick look epic by slowing it
+feel/camera-punch|screen jerks closer when my hammer hits; quick zoom in on a big hit then back; make the punch feel strong with a short view jolt
+feel/look-ahead-camera|i run into enemies because i see too little in front; hero should sit left of centre when going right; show more of the road ahead of the car
+feel/rumble-pattern|gamepad shakes differently for shotgun and pistol; short short long buzz in the hands; make the joypad feel like a heartbeat
+feel/quick-time-event|press x now or you die in a cutscene; mash the button to escape the bear; movie part where i suddenly must hit the right key
+feel/active-frames|moment when the kick can really hit someone; punch hurts too long after the arm is out; how many ticks a sword is dangerous in a fighting game
+feel/super-armor|boss does not flinch when i hit him; big guy keeps attacking though i am hitting him; my heavy attack cannot be stopped by small hits
+feel/time-scale|set unity game to half speed or double speed; pause the game by making the clock zero; fast forward button for my city builder
+design/sink-and-faucet|players are too rich and have nothing to buy; repair costs and taxes to remove coins from the game; where money is born and where it dies in an mmo
+design/prestige|start over in cookie clicker to get stronger; give up all my progress for a forever boost; reset button that makes the next run faster
+design/game-bible|one big file so all artists draw the same world; where are all facts about our heroes and lore written; keep the ai from changing my game's look every time
+design/permadeath|you die once and must begin from zero; hardcore mode, no second life; my soldier in xcom is gone forever
+design/pity-timer|gacha gives you a legendary for sure at some point; bad luck protection for loot boxes; how many pulls until i must get the good one
+design/rubber-banding|mario kart last place gets the best items; i drive perfectly but the computer always catches me; keep the race tight so losers have a chance
+design/flow-state|so into the game that hours passed; being in the zone while playing or coding; just hard enough that i cannot stop
+design/diegetic-ui|ammo number shown on the gun itself; map is a real paper the hero holds; no floating bars, you read info from things in the world
+design/backtracking|walking the same corridor again to use a key; have to return to the first level for a chest; boring long way back in the game
+design/metroidvania|games like hollow knight; get double jump and now i can reach that old spot; big 2d castle to explore, blocked until you find powers
+design/idle-game|numbers go up while i sleep; phone game where i just check in and collect coins; cookie clicker type of game
+design/hub-world|peach's castle with paintings to jump into; home base between missions; town where you rest and pick where to go
+design/dynamic-difficulty-adjustment|game notices i am bad and goes easy on me; enemies get tougher if i play too well; zombies come less when i have low health and ammo
+design/output-randomness|95 percent chance to hit and i still missed; bad roll ruined my good move; luck comes after i decide, not before
+design/save-scumming|reload until i win the fight with no losses; quit and go back every time the roll is bad; is it cheating to retry the theft until it works
+visuals/camera-dead-zone|view should stay still for small moves of the hero; screen shakes left right when i walk a bit; box in the centre where walking does not scroll
+visuals/shadow-acne|ugly zebra lines on my floor in unity; walls look dirty with stripes when the sun is on; flickering thin black bands where it should be bright
+visuals/vignette|dark edges like in old photos; black fade around the picture; screen border gets dark when health is low
+visuals/chromatic-aberration|red and blue ghost lines around things; picture looks like 3d glasses without glasses; rainbow outline in photo corners
+visuals/cel-shading|zelda wind waker look; make my models look hand drawn like anime; borderlands style with hard shadows
+visuals/dithering|old gameboy trick to fake grey; checkerboard of pixels between two colours; make gradients on a tiny palette without stripes
+visuals/billboard|grass that is just a picture turning to me; doom enemies are flat but always look at you; cheap far away trees from one image
+visuals/lens-flare|shiny rings when filming into the sun; star wars movie with light streaks everywhere; glare spots from headlights in the video
+visuals/nine-slice-scaling|speech bubble for any text size without ugly borders; one button picture for all widths, edges keep their look; frame gets blurry and fat when i make it bigger
+visuals/subsurface-scattering|ear glows red with the sun behind it; make wax or candle look real in 3d; my character looks like a doll, not flesh
+sound/leitmotif|darth vader has his own music; same tune plays whenever the villain comes; melody that belongs to one hero
+sound/pitch-variation|footsteps sound the same every time and annoy me; gunfire feels like copy paste, make each a bit different; coin pickup noise gets boring after hundred times
+sound/voice-direction|tell the actor to whisper as if scared; ai speaker sounds flat, how do i ask for emotion; notes for the person reading my ad
+sound/crescendo|song builds up slowly to a big moment; orchestra gets stronger and stronger; volume rising bit by bit before the boss
+sound/voice-stealing|too many noises in the battle and some get cut off; synth drops the first note when i press many keys; which noise to kill when the game plays too many
+threed/blend-tree|legs jump from walk to run, i want a mix; joystick half pushed should give a jog; unity thing that mixes idle, walk and run
+threed/root-motion|feet slide on the floor while walking; let the clip push the hero forward, not the script; attack lunge moves the body only on screen, not really
+threed/tweening|computer draws what is between two drawings; box goes from here to there smoothly, fill in the rest; flash had this between two key pictures
+threed/arc|head turn looks robotic because it goes straight; ball and arm should travel in a bow shape; draw a round track for the swinging hand
+threed/manifold-mesh|my model must be watertight for printing; slicer says the object is broken or open; make the 3d shape solid with no gaps
+threed/forward-kinematics|rotate upper arm and the forearm and fingers come along; move a robot arm by setting every motor angle; pose a puppet from hip to foot one bend at a time
+threed/animation-retargeting|use mixamo walk on my own monster; one set of moves for all characters big and small; arms go through the body when i copy moves to another hero
+threed/gimbal-lock|plane pointing straight up and turning goes weird; rotation gets stuck when i look straight up; why people use quaternions, my object flips
+story/red-herring|make everyone think the butler did it; detective game trail that leads nowhere; fake hint to throw the player off
+story/unreliable-narrator|book where the person telling it is crazy or hiding things; fight club twist, he fooled us the whole time; can i believe what the hero says about himself
+story/bark|enemy yells reloading or i see him; shopkeeper says hello when you walk by; little shouts by npcs that are not real talks
+story/chekhov-s-gun|do not show a knife in scene one for nothing; small thing in the beginning turns out to be needed; why did they show that key if nobody uses it
+story/quest-hook|why should i care about helping this farmer; villager begs you to find her son, that starts it; make players want to say yes to a mission
+story/macguffin|the briefcase in pulp fiction; everyone chases the diamond but it could be anything; thing that only exists so the heroes have something to chase
+story/deus-ex-machina|eagles suddenly show up and fix everything; cheap ending where a miracle rescues them; writer got stuck so luck solved it
+story/foil|watson makes sherlock look smarter; two brothers who are total opposites in a book; side person who is everything the main one is not
+story/dramatic-irony|we shout at the screen do not go in there; juliet is only asleep but romeo believes she is dead; viewer is one step ahead of the hero
+story/in-medias-res|film opens with a fight, then three days earlier; skip the boring start and throw the reader right in; begin with the explosion, tell the background after
+story/denouement|last chapter after the villain is beaten; what happens to the heroes once it is all done; calm ending where questions get answered
+story/retcon|they said he was dead and now he never died; new season rewrites the old history; comic suddenly claims she always had a sister
+ui/progressive-disclosure|hide the advanced settings behind a more link; too many options at once scare my mom; show a little, open the rest on click
+ui/affordance|door handle that tells you to pull; nobody knows this is a button; how does a thing show what you can do with it
+ui/segmented-control|iphone pill to switch between list and map; pick one of three side by side, like tabs but small; buttons glued together where only one stays pressed
+ui/combobox|country picker where i can write cz and get czechia; dropdown i can type in; choose from a long list or write my own
+ui/stepper|cart, address, payment, done dots on top of the shop; show how far i am in the sign up; numbered circles 1 2 3 joined by a line
+ui/command-palette|ctrl k window in vs code; find any function by typing instead of menus; search bar that does things, like spotlight on mac
+ui/infinite-scroll|instagram feed never ends; no page 2 button, it just goes on; can never reach the footer because new stuff appears
+ui/bulk-action|tick many emails and delete them in one go; change the price of fifty products together; select all and do the same thing
+ui/touch-target|buttons too small for my thumb; i keep pressing the wrong x on ads; how big should a tap spot be
+ui/split-button|send now, or little triangle for send later; paste in word with a tiny arrow for other pastes; one half does it, other half shows more choices
+ui/scrim|grey out everything around the popup; dim the background when the side menu slides in; black see through sheet under a dialog
+ui/input-mask|phone number field adds spaces by itself; card number splits into groups of four as i write; box that already has the slashes for birthday
+ui/step-size|slider jumps by 10 and i want 1; volume goes up too much with each press; plus button should add half an hour, not a full one
+look/elevation|card seems lifted off the background; which box is on top, make it look closer; popup looks glued flat to the page
+look/staggered-animation|cards pop in like dominoes; menu lines fly in one by one; everything appears together and looks dull, want a wave
+look/spring-animation|bouncy popup like on iphone; button wobbles a bit when it lands; drag and let go, it swings back like rubber
+look/reduced-motion|website moves too much and makes me sick; turn off sliding effects for sensitive people; phone option to calm down the effects
+look/information-density|too much white space, i want to see more; trading screen packed with numbers; make the table tighter so more fits
+look/monospace|typewriter font; font where i and m take the same space; numbers should line up under each other in columns
+look/line-length|text goes too wide on my monitor and is hard to read; how many letters per row for easy reading; make the paragraph narrower like in a book
+look/widow|title breaks and leaves one tiny word below; ugly last row with just one word; heading has a lonely end on the second row
+look/complementary-colors|which color fights with red the most; purple and yellow, green and red pairs; find the exact opposite color for my button
+look/skeuomorphism|old iphone notes app that had yellow paper and leather; bookshelf app with wooden shelves; trash can icon that looks like a true bin
+look/glassmorphism|see through blurry windows like on new iphones; milky shower door effect for cards; box where you can see fuzzy colours behind
+look/brutalism|ugly on purpose website; design like a concrete building, no polish; black frames, huge letters, looks unfinished but cool
+look/editorial-layout|website like vogue with big photos and headlines; article page that feels printed; fancy blog with large first letter and columns
+look/bento-grid|apple style page with big and small rounded cards; feature boxes, one wide, two small, one tall; home page made of uneven squares
+look/baseline-alignment|price and currency do not stand on the same row; big title and small date should sit on one invisible line; letters look like they hop up and down side by side
+look/masonry-layout|pinterest wall of pictures; gallery with uneven photos and no holes; cards of any length stacked tight side by side
+look/analogous-colors|yellow, orange and red together like autumn leaves; colours that are close relatives and never clash; soft matching shades for my bedroom, all similar
+look/f-pattern|where do eyes go first on a website; put important words left because people skim; heat picture of eyes looks like a letter
+look/swiss-style|helvetica poster look, very clean and ordered; old minimalist design from zurich; simple big type, red and white, everything lined up
+look/vertical-rhythm|gaps above and below things look random; use 8 pixels, 16, 24 all the way down; page feels bumpy when i scroll through the text
+look/optical-alignment|play icon seems off though the math is right; logo looks crooked but the ruler says it is fine; nudge it a bit by feeling so it looks centered
+frontend/optimistic-update|heart turns red right away, even on slow internet; pretend it is saved and fix it if it fails; app feels slow because every tap waits
+frontend/list-virtualization|long chat history makes the page crawl; draw just what i can see and skip the rest; thousands of items kill my react page
+frontend/deep-link|url that brings you right to that product with size chosen; send friend a link to the exact minute of the video; everyone lands on the home page instead of the right screen
+frontend/container-query|same box looks different in sidebar and in main area; change the look by the space it has, not by phone or pc; media queries only know the window, i need the wrapper
+frontend/event-bubbling|pressing delete also opens the item; why does my click fire twice, on inner and outer; stop the tap from going up to the box around
+frontend/service-worker|web page still works in the metro with no signal; script that sits between site and internet and keeps copies; old version of my site keeps showing because something saved it
+frontend/progressive-web-app|add to home screen and it opens without the browser bar; make an app without google play; web page that behaves like a phone app with icon
+frontend/tree-shaking|bundle is huge because of stuff i never call; throw out dead code before shipping to the browser; import one icon and get all 2000
+frontend/largest-contentful-paint|big photo on top loads too late; how long till people see the main thing on my site; google says lcp is bad, what is it
+frontend/error-boundary|white screen in react because of one widget; show sorry message just for the piece that crashed; stop a small crash from killing everything
+frontend/web-component|make my own html tag and use it in react and vue; button that i can drop in any site; own tag like my-calendar without a library
+frontend/favicon|tiny logo next to the page title on top; change the little icon of my website; how to find my site among twenty open tabs
+frontend/focus-trap|tabbing leaves the popup and goes behind it; keep the keyboard user in the dialog; blind user gets lost outside the opened box
+frontend/stale-closure|react useEffect sees the old state; my function remembers yesterday's number; setInterval always prints zero
+frontend/islands-architecture|mostly plain page with little live spots; astro framework idea, only some pieces wake up; blog should not send a whole react app for one button
+frontend/jank|animation stutters on my phone; dragging feels choppy, not smooth; game or site hiccups when things move
+frontend/scroll-restoration|back button throws me to the start of the feed; shop forgets where i was between products; keep my spot in the results when i return
+frontend/core-web-vitals|google speed grades for my website; lcp inp cls what are these; page test shows red scores that hurt my ranking
+mobile/background-sync|send my message once i have signal again, phone in pocket; upload photos later when wifi comes; wrote a note on the plane, should go out by itself
+mobile/conflict-resolution|my wife and i edited the shopping list without internet, whose stays; two versions of a note, keep which; merge edits from tablet and mobile
+mobile/app-store-optimization|get my game higher in google play results; better title, keywords and screenshots so more people download; like seo but for iphone apps
+mobile/battery-drain|app eats my phone's power; mobile gets hot and dies quickly since i installed this; which app uses so much juice in the background
+mobile/adaptive-icon|logo gets cropped into a circle on samsung; app picture round on one phone, square on another; foreground and background picture for the launcher
+mobile/universal-link|tap youtube link and the youtube program opens, not safari; same url for people with and without the app; link from newsletter should jump into our iphone app
+mobile/geofencing|get a message when my kid arrives at school; lights turn on when i get near home; coupon pops up when walking past the store
+mobile/process-death|android kills my app and i lose what i typed; switched to camera and came back to a blank screen; app starts from scratch after being in the back
+mobile/deferred-deep-link|invite code should survive going through the app store; new user lands on the shared item after first start; friend had no app yet, still wants to see my playlist
+mobile/certificate-pinning|bank app refuses to talk to a fake server; stop someone in a cafe from spying on my app traffic; app trusts just our own https key, no other
+backend/exponential-backoff|retry after 1, 2, 4, 8 seconds; do not hammer the server when it is down; how long to pause between tries, more every time
+backend/circuit-breaker|like a fuse, cut the connection when the other side is broken; payment provider is dead and drags my shop down; quit asking for now, check later if it is alive
+backend/graphql|ask the api for just name and photo, nothing more; one endpoint instead of ten rest calls; facebook's way of asking for data
+backend/event-driven-architecture|order placed, then mail and stock each do their thing alone; programs that listen and respond when something happens; shout it out and whoever cares does the work
+backend/dead-letter-queue|where do broken jobs go so i can look later; one bad email blocks all the rest, put it aside; box for undeliverable post in a program
+backend/deadlock|you go first, no you go first, forever; program hangs because each one holds what the other needs; four cars at a crossing and nobody can move
+backend/graceful-shutdown|let customers finish paying before the server restarts; close the shop but serve those already inside; ctrl c kills jobs halfway, i want a clean end
+backend/stateless-service|server forgets me after every call, and that is good; can i kill any copy without losing logins; waiter with no memory, order slip has everything
+backend/separation-of-concerns|my class does everything, how to divide it; keep design, logic and database apart; cook cooks, waiter serves, do not mix
+backend/saga-pattern|flight booked, hotel failed, now cancel the flight; refund the card when shipping cannot be done; multi step booking over many systems with rollback actions
+backend/transactional-outbox|customer paid but confirmation email never went out after a crash; write the event into the same database, send afterwards; never lose a kafka event when the app falls over
+backend/cache-stampede|site falls over the moment the cache runs out; everybody asks for the same thing when the copy gets old; only one should refresh it, not all visitors together
+data/eventual-consistency|changed my profile photo but friends still see the old one; numbers differ between two servers, then become equal; is it ok if likes are a bit behind
+data/materialized-view|dashboard takes a minute, keep the answer ready; save the select as a real table and refresh it; precooked totals so the page opens fast
+data/document-database|mongodb, save json just as it is; no fixed columns, every product has different fields; database without tables and strict shape
+data/key-value-store|redis, like a cloakroom ticket gives you your coat; simplest database, one label one content; big dictionary to store sessions
+data/full-text-search|find a recipe by any ingredient in the description; google like box over my own articles; sql like %word% is slow and dumb
+data/sharding|users a to m here, n to z there; database too big for a single machine; cut a huge table into pieces on many computers
+data/optimistic-locking|my colleague overwrote my edits without knowing; sorry, this was updated meanwhile, please reload; version number on a row to stop lost edits
+data/isolation-level|read committed or serializable, which one; two bank transfers at once see half done numbers; dirty reads, how strict should the database be
+data/seed-data|fake users so i can try the new app; script that puts first rows into empty tables; every developer should start with the same demo content
+data/star-schema|how to arrange tables for power bi reports; orders in the centre, product, date and shop around; facts and dimensions, looks like a snowflake but simpler
+data/change-data-capture|copy every edit from our shop database to the warehouse live; stream what was altered instead of nightly full export; debezium, listen to the database for new rows
+data/write-ahead-log|postgres wal folder is huge, what is it; how does a database survive when someone pulls the plug; write in the diary first, do it second
+data/point-in-time-recovery|undo a stupid delete from this afternoon in the database; rewind the whole database like a video; last night's backup is too old, need five minutes ago
+data/covering-index|make a select fast without touching the rows; include extra columns so the lookup is enough; index only scan in postgres, how to get it
+quality/test-driven-development|red, green, refactor; tests come first, program second; write what should happen before making it happen
+quality/snapshot-test|jest says the output is not the same as last time; freeze how the result looks today and shout if different; press u to accept the new expected file
+quality/visual-regression-test|css change broke the look of another page, catch it; compare pictures of the site automatically; spot the difference game for my web pages
+quality/structured-logging|logs as json so i can filter by user; log lines are just sentences, cannot count anything; each log entry should have order id, time, level apart
+quality/code-smell|function with 500 lines, not broken but ugly; copy pasted everywhere, feels bad; hints that a program needs cleaning up
+quality/bisecting|git tool to find which commit broke the app; check the middle version, then the middle again; 200 commits ago it was fine, find the guilty one quickly
+quality/blue-green-deployment|two copies of the site, flip from old to new; if new one is bad, flip back in a second; keep yesterday's version running as a spare during update
+quality/canary-release|give the update to 5 percent of people; bird in the coal mine, but for software; some users see the new app before all others
+quality/service-level-objective|how many minutes may our site be down per month; target like pages load under a second 99 percent of days; team goal for uptime, not a contract
+quality/property-based-testing|computer makes up weird inputs to break my function; sort then sort again must give same, try with any list; quickcheck or hypothesis library, what is that style
+quality/mutation-testing|are my tests any good or just green; change plus to minus and see if anything complains; test for the tests
+quality/chaos-engineering|netflix monkey that kills machines; pull the cable to see if backup kicks in; fire drill for our computers
+quality/off-by-one-error|loop runs one time too many; fence with 10 gaps needs 11 posts; last item in the list is missing, should it be < or <=
+security/passkey|log in with my face instead of typing a secret; google asks to use fingerprint and no more passwords; sign in that cannot be phished
+security/end-to-end-encryption|whatsapp cannot see what i write; secret chat only for me and my friend; can the company spy on my messages
+security/ssrf|user gives a picture url and my server fetches something private; hacker uses our site to reach 169.254.169.254; website that loads links for people can be abused to look inside
+security/path-traversal|dot dot slash trick to get the password file; download link lets people climb up to other directories; hacker reads /etc/passwd through my image viewer
+security/insecure-direct-object-reference|i altered the number in the url and got a stranger's invoice; any logged in user can open any order by guessing; idor, forgot to check the owner
+security/content-security-policy|block foreign javascript even if someone sneaks it in; list of places my page can load images and code from; browser console says refused to load the script
+security/security-header|site scanner gives me an f, add hsts and x-frame-options; lines the web server sends to make browsers safer; stop others from putting my site in a frame
+security/principle-of-defense-in-depth|castle with moat, wall and guards; lock, alarm and camera, not just one; do not rely on the firewall alone
+security/data-anonymization|remove names and birthdays before giving the file to students; patient list where nobody can be recognized; share customer table without knowing who is who
+security/honeypot|fake server to lure hackers and watch them; invisible box in contact form to stop spam; bait that no honest person would touch
+security/command-injection|hacker types a shell instruction into my form and it runs; user text goes to bash, is it dangerous; ping tool on the website let someone run rm
+security/fail-closed|power goes out, should the door stay locked; login check crashed and everyone could enter, wrong; when unsure say no, not yes
+security/separation-of-duties|cashier should not also check the cash count; two people needed to launch or pay; one employee could steal because he does it all
+security/public-key-cryptography|padlock i give to all, key i keep; how can strangers send me secret messages without meeting; rsa, ssh keys, why are there two files
+cloud/platform-as-a-service|heroku, just push and it is online; put my app on the internet without caring about servers; hosting where i do not install linux myself
+cloud/horizontal-scaling|ten small servers and not one huge; open more checkouts when the queue is long; add copies of the app for black friday
+cloud/vertical-scaling|more ram and faster cpu for the same server; database is slow, get a bigger box; upgrade the computer instead of getting a second
+cloud/zero-downtime-deployment|update the website while people are shopping; no maintenance page at midnight anymore; swap in the new version and no one sees an interruption
+cloud/vendor-lock-in|stuck with amazon because moving costs too much; printer that takes only their own ink; we cannot switch software, all our stuff is in there
+cloud/edge-computing|users in australia wait long, run it near them; cloudflare workers, small programs all over the world; camera handles the picture itself, not a far away center
+cloud/egress-fee|aws makes me pay when files go out; moving my files to another cloud costs a fortune; why is download traffic so pricey on my hosting bill
+cloud/configuration-drift|two servers should be twins but behave differently; someone tinkered and did not tell anyone; terraform wants to change things i never touched
+cloud/gitops|merge a pull request and the cluster updates itself; argo cd way of working; the repo says how it should be, robot keeps it so
+cloud/scale-to-zero|pay nothing at night when no one visits; app falls asleep and wakes at first visitor; hobby project should cost 0 when idle
+writing/objection-handling|what to say when client says i must think about it; buyer has a but, how do i reply; sales page should calm worries about price and returns
+writing/call-out-quote|big text in the middle of a magazine article; make the best line of the interview huge; repeat a nice sentence in a box to catch skimmers
+writing/filler-words|um, like, you know in my speech; cut useless little words from my essay; actually, just, literally everywhere in my email
+writing/parallel-structure|bullet points do not match, one starts with a verb, one not; i like swimming, running and to cook sounds off; make all headings built the same way
+writing/metaphor|her heart is a stone, what is that called; life is a journey kind of sentence; calling a thing something else to paint a picture
+writing/inverted-pyramid|put the main news in the first sentence; reader stops after two lines, still knows it all; how journalists order an article
+writing/aida|catch the eye, make curious, make want, make buy; old four letter recipe for ads; order of parts in a sales letter
+writing/lead-magnet|free ebook if you sign up for the newsletter; what can i offer so people leave their email; gift pdf to collect addresses of possible clients
+writing/microcopy|what to write on the button instead of submit; tiny hints under a form field; friendly words for the empty cart page
+writing/ghostwriting|celebrity book that someone else really wrote; pay a person to write posts under my name; writer whose name is not on the cover
+writing/readability-score|can a 12 year old understand my page, get a grade; flesch test for my letter; tool that says my text is too hard
+writing/nominalization|office language with too many -tion words; say we use, not the utilization of; verbs hidden inside heavy nouns make it boring
+writing/structured-data|stars and price show under my result in google; schema.org json-ld for my recipe page; tell search robots this is an event with a date
+writing/canonical-url|same product with and without ?color=red counted as duplicates; tell google which copy is the original; www and non www version compete in search
+analysis/sensitivity-analysis|wiggle one input and watch the final number; which guess in my budget matters most; if rent goes up 10 percent how bad is it
+analysis/vanity-metric|many likes but nobody buys; boss is proud of page views that mean nothing; numbers that make us feel good, no use
+analysis/north-star-metric|airbnb counts nights booked, what should we count; single figure all teams try to push up; too many kpis, choose the most important
+analysis/sampling-bias|poll in a gym about how fit people are; survey only reached young people with phones; asked my friends and thought it is everybody
+analysis/confounding-variable|coffee drinkers get sick, but they also smoke; hidden reason behind both numbers; bigger shoes read better, because older kids
+analysis/data-dictionary|list explaining every field in our table; what do the codes in this export stand for; new analyst asks what cust_flg is
+analysis/heatmap|red where people click most on my page; calendar with green squares like on github; color the busy hours by day of the week
+analysis/causal-inference|did the ad bring the sales or was it christmas; prove smoking makes ill without forcing people to smoke; real reason or just happened together
+analysis/grain|sums are doubled because rows mean different things; how detailed is this table, per day or per item; one line equals what exactly
+analysis/regression-to-the-mean|player of the month plays normal next month; worst shops improved by themselves, not due to training; very tall parents have less tall kids
+analysis/imputation|people skipped the age question, what do i put there; plug holes in my excel with the average; sensor was off two hours, guess the numbers
+product/non-goal|write down that we will not do a mobile version; stop people adding wishes to the project; what is on purpose out of this release
+product/freemium|spotify, no money with ads or pay for better; game costs nothing but extras do; let everyone use it and some upgrade
+product/pre-mortem|pretend it is a year later and it all went wrong; think of what could kill the wedding plan before it does; meeting about the disaster that has not happened yet
+product/standard-operating-procedure|manual for how to close the shop in the evening; step by step sheet for new staff; what if the only person who can do payroll is ill
+product/critical-path|which jobs on the house build cannot slip; longest line of tasks that depend on each other; what must be on time or we finish late
+product/jobs-to-be-done|why do people buy a milkshake in the morning; what is the customer hiring my product for; stop asking for features, ask what they want to get finished
+product/unit-economics|does each pizza we deliver bring in anything after costs; we grow but lose cash on every order; customer costs 50 to get and brings 30
+product/swot-analysis|good and bad things about my company in a square; school task, 2x2 box about a business; what are we good at and what could hurt us
+product/decision-log|who agreed to this and why, write it somewhere; we argue about the same thing again every few months; list with date, choice and why for the team
+product/raci-matrix|nobody knows whose job it is, make a chart; four letters beside each task and person; too many people think they are the boss of this task
+product/kano-model|which features do people expect and which surprise them; wifi in a cafe used to be wow, now it is a must; what makes users happy versus just not angry
+office/named-range|call cell B1 tax and use that word in excel; make formulas readable with words, not letters and numbers; give my column in the sheet a nickname
+office/macro|record what i click in excel and play it again; one button that formats my report every day; vba thing that does boring work for me
+office/mail-merge|word letters with each customer's name and address from excel; print 100 wedding envelopes from a sheet; dear anna, dear peter without typing it each time
+office/trigger|when a new email comes, then save the attachment; zapier first box, when this happens; what makes my flow run, a form or a time
+office/eisenhower-matrix|four boxes: do now, plan, give away, drop; everything on my to do list feels like a fire; president's trick to choose what to do first
+office/time-blocking|put 9 to 11 writing in my outlook so no one books it; my day gets eaten by meetings, protect hours; plan the whole day in chunks
+office/naming-convention|final_v2_really_final.docx mess, how should we call files; should it be date first or client first in the title; everyone writes variables in another style
+office/text-recognition|copy words from a photo; pdf from the scanner cannot be searched; turn a picture of a receipt into something i can edit
+office/slicer-spreadsheet|clickable boxes in excel to show one region; filter for people who are afraid of dropdown arrows; nice year buttons on my excel dashboard
+office/array-formula|ctrl shift enter in excel, curly brackets; one cell spills results down the sheet; do not drag it down 1000 rows, write once
+office/goal-seek|excel should work backwards from the answer; what loan can i afford if i pay 500 a month; which grade do i need in the final to get a b
+sales/elevator-pitch|explain my startup before the lift doors open; quick speech about myself at a party or fair; tell an investor my idea in half a minute
+sales/price-anchoring|crossed out higher amount next to the new one; put the most expensive wine first on the menu; say a big number at the start of haggling
+sales/batna|other job offer in my pocket before asking for a raise; plan b if the seller says no; when should i walk away from the table
+sales/canned-response|ready made text for where is my parcel mails; stop typing the same email again and again; saved answers in gmail for customers
+sales/de-escalation|angry man at my counter, what do i say; talk softly so the fight does not get worse; get a furious caller back to normal
+sales/service-recovery|cold soup, so the waiter gives a free dessert and says sorry; we sent the wrong shoes, how to win her back; turn an upset guest into a fan after our mistake
+sales/ticket-deflection|fewer emails to helpdesk because the faq is good; people find the answer themselves and do not call; how many calls did our help bot save
+sales/spin-selling|ask the client about his pain before showing the product; what to ask first, second, third in a big b2b sale; let buyer say himself why he needs it
+finance/break-even-point|how many coffees a day until my cafe is not in the red; when am i at zero, no loss no gain; tickets to sell to cover the hall rent
+finance/payback-period|solar panels cost 10000, when do i have it back; how many years till the new boiler has saved its price; how soon does the led bulb earn its cost
+finance/net-present-value|is 1000 in five years worth buying this today; flat to rent out, are future rents worth the price now; npv, compare projects in money of now
+finance/compound-interest|savings grow faster and faster, snowball; put away 100 monthly for 30 years, why so much; credit card debt keeps growing on itself
+finance/burn-rate|how many months until our bank account is empty; company with no profit yet, money going out monthly; we eat through investor cash too quickly
+finance/diversification|do not put all savings in one stock; buy some shares, some gold, some flats; if one company goes bust i still have others
+finance/scenario-planning|good case, bad case, normal case for next year; what will we do if war, or boom, or nothing; make three budgets because nobody knows what comes
+finance/sunk-cost|already paid the gym so i force myself to go; we put two years into it so we cannot quit now; keep repairing the old car because i spent so much
+finance/hedging-finance|protect my firm if the euro drops; farmer sells the wheat before harvest at a set price; like insurance against the dollar going up
+finance/internal-rate-of-return|irr in excel, what does the percent tell me; compare a flat and a machine by yearly gain in percent; which interest would a bank have to give to match this project
+finance/cost-basis|average buy price of my bitcoin for taxes; sold shares, what number do i subtract to get profit; what did my stocks cost me including broker charges
+people/star-method|tell me about a time when, how do i reply in job interview; order for telling a work story to a recruiter; my interview answers ramble, need a frame
+people/conflict-mediation|neutral person between two fighting neighbours; two in my team hate each other, i should help; divorce talks with someone in the middle
+people/termination-clause|how many months notice before i leave the flat; part of the paper about quitting or firing; can we cancel with this supplier early, where is it written
+people/legal-basis|gdpr, what gives us the right to store emails; do i need a yes or is the contract enough to keep data; which reason from the privacy law applies here
+people/informed-consent|doctor explains the operation before i sign; tell people in the study all risks, then they say yes; ticked a box without knowing what for, does it count
+people/intellectual-property|someone copied my design, is it mine by law; patents, trademarks and copyright all together; does my boss own what i invent at work
+people/statute-of-limitations|can they still sue me after so many years; old unpaid bill from 2010, do i have to pay; crime too old to be punished
+people/span-of-control|how many workers can one manager handle; my boss has too many of us under him; flat company or many levels, team size per lead
+teaching/spaced-repetition|flashcards that come back just before i forget; anki, how does it choose when to show a word; learn vocabulary bit by bit, not all the night before
+teaching/interleaving|shuffle fractions, areas and percent in homework; train forehand, backhand and serve mixed up; should i study one topic at a time or jump between
+teaching/socratic-questioning|teacher answers me with another question; make the ai tutor not tell me but let me find it; why do you think so, and what if, until they get it
+teaching/mnemonic|rhyme to learn how many days months have; funny word made of first letters for the exam; knuckles trick, easy way to keep a list in my head
+teaching/distractor|how to make good abc quiz choices that fool guessers; everyone sees the right one because others are silly; bad answers in multiple choice
+teaching/metacognition|do i really get this or do i just feel so; student notices his way of studying is not working; know what you know before the exam
+teaching/microlearning|duolingo style tiny lessons on the bus; short clips to train staff between customers; learn a bit while waiting for coffee
+teaching/transfer|kids pass the math test but cannot count change; training was nice but nobody uses it at work; does chess make you better at other things
+teaching/comprehensible-input|watch easy spanish shows to pick it up; books where i know nearly all words; learn english by listening, not grammar drills
+teaching/flipped-classroom|video lesson as homework, exercises at school; teacher does not lecture anymore, helps us work; swap homework and lecture
+teaching/mastery-learning|no moving on until you really get it; repeat the level until passed, like in a game; class goes too quickly and gaps pile up
+teaching/zone-of-proximal-development|not too easy, not too hard, with teacher beside; can ride the bike if dad holds the seat; right level for my kid with a bit of support
+teaching/universal-design-for-learning|class with deaf, dyslexic and fast kids, one lesson for all; let students choose essay, video or poster; do not fix it later for one child, make it fit everyone
+research/placebo|sugar pill that makes you feel better; fake medicine in a trial to compare; does it help only because i believe in it
+research/primary-source|diary of a soldier instead of a history book; where did the newspaper get this number, find the first paper; teacher says do not cite wikipedia, go to the real thing
+research/longitudinal-study|check the same kids at 5, 10, 20 and 40; scientists who watched a group their whole life; not a one time survey, repeat it each year
+research/publication-bias|journals only like it when something works; boring no effect results never come out; ten trials failed but we only hear of the one success
+research/preregistration|scientists promise in advance what they will test; lock in the question before the experiment, with a date stamp; write down my guess publicly so i cannot cheat
+research/p-hacking|play with the numbers till it says under 0.05; jelly beans cause acne but only green ones; dig in the data until something looks real
+making/flyback-diode|small part next to relay or motor so arduino does not die; switching off the motor kills my chip; what to put over a solenoid against the kick back
+interior/work-triangle|where to place stove and refrigerator so cooking is easy; best distance between things when planning my kitchen; i run back and forth while making dinner
+interior/60-30-10-rule|how much wall, sofa and pillow colour for a living room; shares of three shades so it does not look messy; one big colour, one smaller, one tiny splash
+interior/color-rendering-index|led bulb makes meat and skin look grey; which light for makeup so it looks the same outside; cri 90 on the box, what is it
+interior/thermal-bridge|black spots always at the balcony edge inside; place where the house loses warmth in winter; cold line at the window frame though we insulated
+interior/wainscoting|wood boards halfway up the hallway; english country house walls with panels under a rail; protect the bottom of the wall from chairs, look classic
+cooking/baker-s-percentage|what does 70 percent water in sourdough mean; make pizza dough for 3 or 30 people from the same numbers; salt is 2 percent, of what
+cooking/tempering|white streaks on my pralines, how to avoid; get a glossy crack on dipped strawberries; heat, cool, heat again on a marble slab
+cooking/carryover-cooking|steak keeps getting done while it rests; take the turkey out a few degrees early; eggs went hard on the plate after i turned the stove off
+fitness/negative-split|save energy at first and speed up later in a marathon; last 5 km quicker than the first 5; start slow, finish strong
+fitness/lactate-threshold|fastest pace i can hold for about an hour; point where my muscles turn sour on the bike; how hard can i go before i blow up
+fitness/eccentric-phase|slowly going down in a squat or pull up; walking downhill makes my legs so sore; three seconds down, one second up at the gym
 design/save-point|the game saves where you were; continue from the same place after I die; players lose their progress
+sales/return-policy|customer wants money back; people send things back and I need rules; how many days can they give it back
 feel/object-pooling|too many bullets on screen make the game slow; use the same enemies again instead of making new ones; lag when many things spawn and disappear
 image/atmospheric-perspective|far mountains look blue and pale; make the landscape look deep; distant things fade into the mist
 image/background-removal|cut out the product from the photo; only the cup without the table; make it transparent behind the person
 backend/expand-and-contract|old and new column exist together for a while; change the database without stopping the app; rename a column and nothing breaks
 backend/distributed-lock|only one server should run the job; same task runs on every instance at once; two workers take the same order
 backend/cache-invalidation|clear the saved copy when the data changes; empty the cache after an update; page still shows the old price after I edited it
-cooking/sous-vide|cook meat slowly in a water bath; meat in a plastic bag in warm water; steak at exact temperature
+cooking/sous-vide|cook meat slowly in a water bath; meat in a plastic bag in warm water; steak at exact temperature; meat sealed in plastic, hours in water at 56 degrees; that stick machine you put in a pot to warm the water
 making/stringing|plastic strings between parts of my 3d print; print looks hairy; spider web on the print
 look/tabular-figures|numbers in a table jump when they change; digits have different widths; prices do not line up in the column
 prompting/acceptance-criteria|how do we know it is finished; checklist to say yes, this is okay; what must work before I approve it
@@ -442,7 +785,7 @@ story/subplot|side story about her brother; something else should go on besides 
 story/hero-s-journey|farm boy goes on adventure and comes back wiser; same pattern like Star Wars and Lord of Rings; mentor, trials, reward, return home
 story/breaking-the-fourth-wall|Deadpool talks to us; actor winks at the viewers; he knows he is in a movie
 ui/visual-hierarchy|my eyes don't know where to go; important thing is lost among the rest; make main info pop, rest quieter
-ui/call-to-action|visitors read but nobody signs up; big Buy now thing; make people click and order; landing page for my game; landing page for my bakery; page that sells my product
+ui/call-to-action|visitors read but nobody signs up; big Buy now thing; make people click and order; landing page for my game; landing page for my bakery; page that sells my product; sentence that makes people click buy
 ui/empty-state|nothing here yet, what to show; fresh account looks broken with no items; friendly picture and hint when list has zero
 ui/skeleton-screen|gray boxes blinking before the text comes; fake outline of page during loading; like Facebook shows gray bars at first
 ui/toast|little popup says Saved and vanishes; short notice at the bottom, no clicking needed; brief info bubble after I send
@@ -830,306 +1173,306 @@ cloud/container-registry|where to push my docker images; Docker Hub but private 
 cloud/rolling-update|upgrade servers gradually without downtime; swap instances one at a time; no maintenance break during new version
 cloud/on-premises|server in our basement, no cloud; we host everything ourselves; data can't leave our company building
 cloud/multi-tenancy|many client firms in one installation; customer A saw customer B's records; one app shared by all companies, separated
-writing/target-audience|who am I writing this for; make it for young mothers, not everyone; which readers should we aim at
-writing/tone-of-voice|make it sound friendlier, less stiff; text doesn't feel like our brand; should we be funny or serious; email to my boss, polite and nice
-writing/value-proposition|why should anyone choose us; explain our benefit in one sentence; visitors don't understand what we offer; landing page for my game or shop
-writing/hook-writing|catch attention in first seconds; the beginning is dull, nobody continues; start my post with something grabbing
-writing/executive-summary|shorten the report for management; one page for busy director; put conclusion first, details later
-writing/active-voice|say who did it, not "was done"; sentences sound passive and official; write "we decided" instead of "it was decided"
-writing/copy-editing|polish my text but keep my style; fix mistakes and strange sentences; proofread this and make it consistent
-writing/search-intent|why do people google this; visitors leave, they expected other content; do they want to buy or just learn
-writing/a-b-test|which button color works better, try both; half visitors see one, half the other; compare two variants on real people
-writing/headline|give me catchy name for the article; big text at the top is weak; ten ideas for title of my blog post
-writing/outline|make structure first, then the text; bullet plan for my essay; which chapters and in what order
-writing/plain-language|write it so my grandma understands; too complicated, use simple words; explain without long official sentences
-writing/jargon|too many expert expressions; I don't understand their professional slang; replace technical words for normal people
-writing/transition|text jumps from topic to topic; connect these two paragraphs smoothly; sections don't flow together
-writing/storytelling|make it like a story, not facts; tell it with hero and problem; presentation is dry, add human experience
-writing/social-proof|show reviews and logos of clients; how to look trustworthy with testimonials; ten thousand people already use it, say that; landing page for my game or shop; customers write how good it was
-writing/unique-selling-point|what makes us different from the others; only we can do this; one reason that rivals can't copy
-writing/buyer-persona|imagine our ideal client, Jana, 35, two kids; invent example customer with hobbies and worries; portrait of who buys from us
-writing/newsletter|monthly mail with news for my fans; collect emails and write them weekly; how to send updates to subscribers
-writing/subject-line|nobody opens my mails; what to write in the first row of email; short mail title that gets opened; write an email to my boss or a colleague
-writing/landing-page|single website screen for my campaign; where should people arrive after clicking the ad; simple page with one button to sign up
-writing/meta-description|grey text below title in Google results; Google shows wrong text about my site; write 155 characters for search result
-writing/keyword|which words do people google; what phrase should my article target; find terms with many searches
-writing/backlink|get other sites to mention me with link; who links to my page; more websites should point to us
-writing/content-calendar|what to post on which day; schedule for Instagram and blog; we publish chaotically, make a plan
-writing/repurposing|make tweets from my podcast; reuse old article as video; one content, use it on more channels
-writing/press-release|official message for newspapers; we opened new factory, tell the media; text to send to reporters
-writing/slogan|catchy phrase like "Just do it"; short sentence under our logo; motto for my company
-writing/caption|what to write below my Instagram picture; short description under the image; text to go with this photo
-writing/hashtag|which tags with hash to add; words like #travel under post; get found on Instagram by topic
-writing/sales-copy|write text that sells my product; description is boring, nobody orders; convince visitor to order now
-writing/search-engine-optimization|nobody finds my website on Google; get higher in search for free; how to be first in Google results
-writing/paraphrasing|rewrite this so it isn't copied; same idea, other words; rephrase the paragraph for my thesis
-writing/clickbait|"you won't believe what happened" titles; headline lies to get clicks; I opened it and there was nothing
-writing/clich|phrase is worn out, everybody uses it; sounds like every motivational poster; replace these tired expressions
-writing/evergreen-content|articles that never get old; topic useful also next year; write something that brings visitors forever
-writing/topic-sentence|first sentence should tell the point of paragraph; I don't know what this paragraph wants to say; start each paragraph with main thought
-writing/click-through-rate|many see my ad, few open it; how many percent click on it; CTR is low, improve it
-writing/retargeting|ads follow me after I visited eshop; remind people who left without buying; advertise again to previous visitors
-writing/brand-positioning|are we the cheap one or luxury one; how should people think about our company; find our spot on the market
-writing/drip-campaign|automatic welcome emails one after another; send mail series after registration; follow-up messages by schedule, no manual work
-writing/hedging|too many maybes, sound more sure; author is afraid to say it directly; remove "it seems" and "could be"
-writing/pay-per-click|Google Ads, how much for one click; I pay only when someone visits; cost for each visitor from advertisement
-writing/engagement-rate|many followers but nobody reacts; percentage of fans who interact; how active is my Instagram audience
-writing/utm-parameter|did visitors come from Facebook or mail; those ?source= things behind URL; mark my links to track campaigns
-writing/sitemap|xml with all urls for Google; Google doesn't find my subpages; map of my web for robots
-analysis/pivot-table|Excel, summarize big list by category; drag fields to rows and columns; turn long list into small overview
-analysis/outlier|one crazy number spoils my chart; value that doesn't fit the rest; suspicious extreme, should I remove it
-analysis/median|half are above, half below; typical wage without rich people distorting; number exactly in the center of the list
-analysis/correlation|when one goes up, other also does; are these two things connected; more ads, more sales, is there relation
-analysis/cohort-analysis|follow new users by month of signup; do January customers behave differently than June ones; table of returning users by start month
-analysis/baseline|what was it before we changed anything; is 500 good, compared to what; measure the usual state first
-analysis/conversion-rate|how many percent of visitors buy; lots of traffic but few orders; 3 of 100 visitors ordered
-analysis/funnel|where do we lose people before payment; cart, address, payment, how many drop out; visitors, signups, buyers, fewer each step
-analysis/sample-size|how many people should I survey; only ten answers, is it enough; too few respondents to believe it
-analysis/key-performance-indicator|which metrics should boss watch; how do we measure success; most important figures for my team
-analysis/trend|are we growing or falling overall; where are numbers heading; ignore small jumps, show general direction
-analysis/seasonality|ice cream sells only in summer; same peak each year before Christmas; is the drop normal for January
-analysis/moving-average|chart is too jumpy, calm it down; average of last seven days for each day; smooth out daily noise
-analysis/year-over-year|are we better than same month last year; growth against 2025; compare Q1 with previous year's Q1
-analysis/standard-deviation|how much do numbers vary from average; same mean but one is wild; STDEV in Excel, what does it say
-analysis/percentile|am I in top ten percent; my baby is taller than 80 of 100; how many are below me in ranking
-analysis/distribution|what shape do my values have; histogram, how many small and big ones; where are most of the numbers
-analysis/confidence-interval|plus minus how much; we think it's between 40 and 46; how sure is this estimate, give margins
-analysis/statistical-significance|could the result be just accident; p value under 0.05; can I trust that B won
-analysis/regression-analysis|fit a line through my data; what influences the price and how strongly; predict salary from age and education
-analysis/forecast|guess next quarter's sales; how much stock will we need in May; predict future from past numbers
-analysis/segmentation|split clients to types; not all buyers are same, group them; loyal, occasional and sleeping customers
-analysis/missing-data|many empty cells in my survey; people skipped questions, what now; holes in the dataset, delete or fill
-analysis/data-cleaning|my Excel is a mess, fix it; typos and mixed formats in the export; tidy the table before I count anything
-analysis/dashboard|see all important numbers at a glance; live overview for the boss on TV; one page with charts, updated automatically
-analysis/bar-chart|graph with columns, which is tallest; rectangles next to each other to compare cities; simple graph for ranking products
-analysis/line-chart|graph of temperature over the year; curve going up and down by date; draw how price moved each month
-analysis/scatter-plot|dots on x and y; cloud of points, is there pattern; plot height against weight
-analysis/mean|usual average of numbers; sum it and split equally; AVERAGE function in Excel
-analysis/weighted-average|some grades are more important; average where big orders matter more; test is 60 %, homework 40 %
-analysis/percentage-point|10 % became 12 %, plus two or twenty; difference between two percents, how to say; interest went up by half of percent
-analysis/pie-chart|round graph like a cake; show market shares in a circle; pizza graph with colored pieces
-analysis/stacked-bar-chart|columns divided by color inside; bar made from smaller pieces; show whole and its parts for each month
-analysis/data-visualization|make nice graphs from my numbers; nobody reads the table, draw it; turn Excel into something people can see
-analysis/drill-down|click on number and see what's inside; go from year to month to day; open the sum and show details
-analysis/per-capita|beer consumption for one inhabitant; compare small and large country fairly; how much is it on one head
-analysis/time-series|measurements by hour, like temperature sensor; stock prices day after day; sequence of values with dates
-analysis/normal-distribution|curve shaped like a bell; most people average height, few giants; Gauss shape in my values
-analysis/exploratory-data-analysis|first look at new dataset; what interesting is in this file; get to know the data before modelling
-analysis/box-plot|rectangle with whiskers; graph with box, line inside and dots outside; compare spread of salaries between departments
-analysis/logarithmic-scale|axis goes 1, 10, 100, 1000; small values are invisible next to huge ones; graph where growth looks straight
-analysis/waterfall-chart|floating green and red columns; explain how revenue became profit; graph of pluses and minuses between two totals
-product/mvp|launch simple version first and see; what is the minimum we must build; don't build everything, test interest cheaply
-product/user-story|as a customer I want something so that; write requirement from user's eyes; short card who wants what and why
-product/specification|exact description of what to program; developers built something else than I wanted; write detailed requirements before coding
-product/prioritization|everything is important, what first; too many ideas, help me choose; sort the tasks by importance
-product/churn|customers are leaving us; how many people cancelled subscription; we lose users faster than expected; customers who stop paying
-product/stakeholder|who has to be asked about this; everyone who has a say in it; people we should keep informed
-product/roadmap|plan of features for next year; when will which feature come; show customers where product is heading
-product/backlog|pile of things to do someday; where to write all future tasks; endless to-do list of the dev team
-product/sprint|what we finish in next two weeks; short work cycle in scrum; fixed period, then we show results
-product/milestone|big checkpoint in the project; first version done by June, mark it; key dates we must reach
-product/dependency|I am waiting for other team; can't start until they finish; what blocks this task
-product/scope-creep|client always adds one more thing; it was small job, now it's huge; how to stop endless extra requests
-product/product-market-fit|does market really need our thing; customers love it and tell friends; found what people truly want to buy
-product/hypothesis|I guess shorter form brings more orders; assumption we should verify; if we do this, that will happen
-product/customer-interview|ask people what troubles them; which questions to ask potential users; talk with buyers face to face
-product/pain-point|what makes our customers angry; biggest frustration with current solution; where does it hurt the users
-product/customer-journey|map what buyer experiences from start to end; how do people get to us and continue; every touch with our brand, in order
-product/wireframe|black and white sketch of my app; just boxes where things will be; layout drawing without design
-product/prototype|clickable fake of the app; quick model to show the idea; something to try before we program it
-product/usability-test|watch my mom use the app; are people confused by our screen; let five strangers try it, observe
-product/business-model|how will we make money; subscription, ads or commission, which one; explain how this company works and earns
-product/customer-acquisition-cost|we spend too much on ads per buyer; marketing divided by new customers; how expensive is it to win someone
-product/lifetime-value|how much money one client leaves over years; is loyal customer worth the ad price; total earned from a person altogether
-product/retention|users try once and never return; how to keep people in the app; how many are still active after 30 days
-product/activation|registered but never really started; new users don't get to the aha moment; get people to do first important thing
-product/go-to-market-plan|how to launch and sell it; where, to whom and for how much; product finished, now first customers please
-product/competitive-analysis|compare us with other firms; what do rivals do better; table of similar products and prices
-product/retrospective|team meeting about what to improve; what was good, what was bad last sprint; look back and learn together
-product/okr|company goals for quarter with measurable results; set ambitious aim and how to measure; goal system from Google
-product/deliverable|what exactly do I hand over; list of outputs client receives; what will be in my hands at the end
-product/pareto-principle|the 80/20 rule; few clients make nearly all revenue; small effort gives most of the benefit
-product/kanban-board|Trello with columns and tickets; see who works on what, sticky notes; drag tasks to finished
-product/gantt-chart|timeline with stripes for tasks; project schedule graph, what overlaps; draw plan of building house by weeks
-product/stand-up|quick daily meeting on feet; yesterday, today, any problems; short morning call of the team
-product/pilot-project|try it small first, then everywhere; test with one branch before all; trial run with few real customers
-product/epic|huge task to be cut to smaller ones; big Jira item over several sprints; group of related stories under one roof
-product/story-points|estimate difficulty, not hours; is it a 3 or 5, Fibonacci; planning poker numbers
-product/definition-of-done|when is a task really finished; he says ready but it's not tested; common rules before closing ticket
-product/business-case|convince boss to give money; will this investment pay back; justify the project with numbers
-product/risk-register|table of dangers in our project; what could go wrong and who handles it; track possible troubles with probability
-product/monthly-recurring-revenue|stable subscription money each month; how much do subscribers pay us monthly together; MRR of my startup
-product/network-effect|everybody is there so I must be too; more users, better product for all; why nobody can beat WhatsApp
-product/opportunity-cost|what do I lose by picking this; same time could earn more elsewhere; price of saying no to other option
-product/sunk-cost-fallacy|we already paid so much, can't stop now; I finish bad movie because I bought ticket; throwing good money after bad
-product/total-addressable-market|how big is the whole market; maximum we could earn if everybody bought; TAM slide for investors
-product/rice-score|formula to rank features; reach, impact, confidence, effort; give points to ideas and compare
-office/cell-reference|use number from another box in calculation; what does $A$1 mean; formula shifts when copied, lock it
-office/lookup-formula|what VLOOKUP does in Excel; pull price from other list by code; match names between two sheets
-office/conditional-formatting|color the box if number is low; highlight late payments automatically; make negative numbers red in Excel
-office/data-validation|dropdown in Excel so people can't write anything; forbid wrong entry in the sheet; show error when someone types bad value
-office/conditional-sum|what SUMIF does in Excel; total only for one customer; count money just where status is paid
-office/data-import|get bank statement into Excel; load external file to my table; how to bring data in from other program
-office/csv-file|export with commas or semicolons; Excel opens everything in one column; simple table format for any program
-office/workflow-automation|I do the same clicks every day; when mail arrives, do things automatically; Zapier or Power Automate for boring work
-office/approval-workflow|manager must say yes before payment; request goes to boss, then finance; who has to sign off my vacation
-office/meeting-agenda|what will we talk about tomorrow; list of points before the call; meeting without plan, wasted hour
-office/meeting-minutes|write down what we decided; summary from the call for absent people; notes with decisions after the session; summarize the meeting and send it to everybody
-office/action-item|who does what after the meeting; we talked but nobody did anything; to-do with name and deadline; summarize the meeting and send it to everybody
-office/checklist|boxes to tick before trip; make sure nothing gets forgotten; list where I cross off finished things
-office/knowledge-base|company wiki with how-tos; people ask same questions all the time; where do we write internal guides
-office/slide-deck|make me PowerPoint for the pitch; pictures and bullets to project at meeting; presentation file for investors
-office/speaker-notes|hidden text under slide just for me; what should I say on each slide; cheat sheet while presenting
-office/version-control|too many copies, which is the newest; go back to how file was last week; git for my documents
-office/filter|show just some rows, hide others; small arrow in the header to choose; see only one city in Excel
-office/freeze-panes|header disappears when I scroll; keep top line visible in Excel; lock first column on screen
-office/keyboard-shortcut|faster than using mouse; which keys do I press for paste; do it by Ctrl plus something
-office/track-changes|show me what you edited in Word; red crossed-out text from colleague; lawyer wants to see every correction; several people write in one document and I see who changed what
-office/table-of-contents|automatic list of chapters in Word; first page with chapter names and pages; clickable overview of the document
-office/number-format|date turned into strange number; show euro sign and two decimals; Excel deletes zeros at the beginning
-office/autofill|drag down to copy formula; Excel continues 1, 2, 3 for me; fill the rest of column by pulling
-office/out-of-office-reply|automatic mail that I'm on vacation; tell senders I'm away till Monday; Outlook should answer while I travel
-office/if-function|when bigger than 100 write yes, otherwise no; Excel should decide between two texts; one or other result by condition
-office/helper-column|additional cells beside table just for calculating; break giant formula to small pieces; hidden column to make sorting possible
-office/text-to-columns|split full name to first and last; everything is in one cell, separate it; divide address by comma in Excel
-office/circular-reference|formula refers to itself, Excel complains; warning and shows zero instead of total; A needs B and B needs A
-office/slide-master|change font on every slide at once; template behind the whole presentation; put logo everywhere without copying
-office/heading-styles|Word doesn't see my chapters; automatic contents list is empty; format all titles the same with one click
-office/wildcard|asterisk for whatever letters; find all files ending .pdf; search when I know only part of word
-office/regular-expression|weird code like \d+ for searching; check if email has right shape; extract all dates from messy text
-sales/lead|a person filled our form, maybe future buyer; list of interested people to call; someone showed interest but bought nothing yet
-sales/lead-qualification|don't waste my time on people without money; which of these contacts are worth calling; questions to filter out who will never buy
-sales/sales-pipeline|board with columns from first talk to signed; where is every open offer stuck now; all business we are currently trying to win
-sales/cold-email|message to firms who never heard about us; write to unknown boss so he doesn't delete it; mail out of nowhere to get new client
-sales/discovery-call|first phone talk to find out what they need; what to ask new client before I show product; get to know their problems before pitching
-sales/follow-up|client is silent, how to remind him politely; second mail after no reply; ping them again without being annoying
-sales/upsell|convince buyer to take the more expensive model; get basic plan users to pay for premium; do you want large instead of medium
-sales/cross-sell|suggest cable and case together with laptop; people who bought this also need that; add something extra that goes with it
-sales/quote|send me paper how much it will cost; client asks for price in PDF; how much for this job, please write it down
-sales/request-for-proposal|corporation sends document so many vendors can compete; we must answer a long tender from corporation; invite several suppliers to send us their solution
-sales/win-rate|we send many offers but few people sign; percent of deals we don't lose; how often do we beat the others and close
-sales/decision-maker|who is the real boss that approves this purchase; I keep talking to the wrong person without power; get me to the one who signs
-sales/negotiation|he wants it cheaper, I don't want that; how to haggle about the price and conditions; meet somewhere in the middle with the other side
-sales/customer-onboarding|new client paid but doesn't know how to begin; guide fresh users through setup in first days; they buy, get lost and never use it
-sales/support-ticket|I reported a problem and got number 4521; log every complaint so it is not lost; is my help request still open or closed
-sales/first-response-time|people write to us and hear nothing for hours; how fast do we react to a new message; support is slow to even say hello
-sales/net-promoter-score|survey asking how likely you'd tell friends; zero to ten question about our company; number showing fans minus haters
-sales/case-study|success story of a client for our website; article how firm X saved money thanks to us; before and after with real client and numbers
-sales/referral|my friend sent me to you; give bonus to clients who bring a buddy; new business by word of mouth
-sales/prospecting|hunting for new clients from zero; make me list of firms we could approach; we have nobody to sell to, go find some
-sales/crm|one place for all client history and calls; client info is scattered in excel and mails; app showing who last spoke with this client
-sales/sales-quota|I must bring in this much every month; the number each seller has to hit; boss set too high target for my deals
-sales/commission|I get a cut from everything I sell; seller earns extra percent for each contract; pay people more when they sell more
-sales/troubleshooting|it doesn't work, go through what could be wrong; find why machine stopped, one thing after another; did you try turning it off and on
-sales/active-listening|he interrupts me and doesn't hear what I say; really pay attention and say it back; client feels nobody understands him on the phone
-sales/volume-discount|cheaper if I order a lot; what's the price when I take 500 pieces; the more you buy, the less each costs
-sales/ideal-customer-profile|what firm is the perfect buyer for us; size, industry and country of clients we should target; we chase everybody instead of the right businesses
-sales/customer-satisfaction-score|smiley faces after the chat ended; how happy were people with our help today; rate this service with stars
-sales/ticket-triage|decide which complaints go first and to whom; support inbox is chaos, urgent ones get lost; put new requests in order of importance
-sales/first-contact-resolution|solve it at once so they needn't call back; I phoned support four times for one thing; percent of issues fixed right away
-sales/sales-cadence|schedule of when to call and mail a prospect; how many days apart should I reach out; sequence of touches before we give up
-sales/buying-signal|he asks when we can start, is he ready; hints that the client wants to take it; how do I notice it is time to close
-sales/battle-card|cheat sheet against our rival; what to say when they mention the other brand; short page why we are better than company X
-sales/proof-of-concept|try it small to see if it works; quick experiment before we invest big money; show me it is possible with our data
-sales/champion|our fan inside the client's firm; someone there who pushes our product to his bosses; ally in their office who fights for us
-finance/cash-flow|we have profit but the account is empty; when does money come and when does it go; will we have enough to pay wages in March
-finance/profit-margin|we sell a lot but keep almost nothing; what percent stays after costs; what percent do I earn on each piece; the price is what I pay for material plus what I earn
-finance/fixed-costs|I pay this every month even with zero clients; bills that stay the same no matter what; rent, insurance and salaries when shop is closed
-finance/variable-costs|expenses go up when we produce more; material and packaging for each extra piece; what we pay only when an order comes
-finance/budget|how much can we spend this year; split money for food, rent and fun beforehand; we always overspend, need a limit
-finance/variance-analysis|why did we spend more than expected; compare the forecast with actual numbers; where did we miss the plan, how much
-finance/balance-sheet|table with property on one side, debts on other; snapshot of company wealth on 31 December; what we have minus what we owe
-finance/income-statement|yearly report whether we made or lost money; sales at top, expenses under, result at bottom; were we in plus or minus this year
-finance/accounts-receivable|clients haven't paid us yet; list of who owes us and how much; money we are still waiting for from buyers
-finance/accounts-payable|bills from vendors we haven't paid; whom do we owe and until when; pile of supplier invoices waiting for our payment
-finance/depreciation|machine loses value every year; write off laptop cost bit by bit; why can't I expense the whole car now
-finance/vat|the 21 percent added to every price; price with tax or without tax; get back the tax from things I bought
-finance/invoice|bill for my client for the finished work; paper with bank account, amount and due date; how do I ask officially to be paid
-finance/payment-terms|pay within 14 or 30 days; half in advance and the rest after delivery; what we agreed about when and how they pay
-finance/reconciliation|bank says one number and our accounting another; tick off each payment against our records; find why the two lists don't agree
-finance/accrual|bill arrives next year but belongs to this one; count the expense in the month it happened; we used it already but nobody billed us yet
-finance/return-on-investment|was the ad campaign worth the money; how much comes back for each crown spent; when will the new machine earn itself back
-finance/liquidity|we are rich in buildings but can't pay bills; how fast can I sell it for cash; all my money is locked, can't reach it
-finance/revenue|total we took in from customers this year; turnover before subtracting anything; how much did we sell for altogether
-finance/net-income|what is left at the very end; final profit after the state takes its part; bottom line in our pocket after everything is paid
-finance/asset|things the firm has that are worth money; house, machines, patents, everything valuable we own; opposite of debt in accounting
-finance/purchase-order|official paper to vendor that we want to buy; supplier needs our order number before shipping; form we send when we order chairs for office
-finance/interest-rate|how much does the bank charge for a loan; my mortgage percent went up; what percent do I get on my savings
-finance/expense-report|I paid taxi on business trip, want refund; form with receipts for my boss to repay me; how do I claim back lunch with client
-finance/audit|outside inspector goes through our accounting; somebody neutral must confirm the numbers aren't fake; control of our books by a foreign firm
-finance/general-ledger|big book where all company transactions are; full history of every account in bookkeeping; central place where all accounting entries end
-finance/double-entry-bookkeeping|every payment must be written on two sides; why do I record the same amount two times; left side and right side must always be same
-finance/month-end-close|accountants are always stressed around the first; finish the books for May so nobody changes them; checklist to wrap up last month's accounting
-finance/working-capital|money we need to keep running day to day; short-term stuff we have minus short-term debts; growing fast but all cash sits in stock
-finance/ebitda|profit without counting loans, tax and machine wear; number investors use to compare how firms earn; earnings before all the accounting and bank stuff
-finance/capital-expenditure|big one-time purchase like new machine or building; spending on long-term equipment, not on daily running; buying a truck is not a normal monthly expense
-finance/cost-of-goods-sold|how much we spent making those sold chairs; material plus labour for the sold pieces only; first expense line right under sales
-finance/deferred-revenue|clients prepaid yearly subscription, not earned yet; got money ahead, still must do the work; can I count the whole prepayment as sales now
-people/job-description|what will I actually do in this role; write text for hiring ad with duties; my tasks were never written anywhere
-people/structured-interview|ask all applicants the same things and give points; hiring talks are random and unfair; list of set questions to compare people fairly
-people/cover-letter|motivation text to send with my resume; page explaining why they should hire me; what do I write to the firm besides CV
-people/applicant-tracking-system|robot rejected my resume before human saw it; tool where HR keeps all candidates; make my CV readable for the hiring software
-people/employee-onboarding|new hire has no laptop, nobody helps him; plan for somebody's first days at work; help the newbie get into the team
-people/performance-review|annual talk with boss about my results; rate how good my people worked this year; meeting where they decide if I get raise
-people/constructive-feedback|tell him his work is bad but nicely; criticize so the person can fix it; how to say it honestly and not offend
-people/one-on-one|private weekly chat with my boss; just me and my manager, no team; what to discuss with each of my people separately
-people/delegation|I can't let go and give work to others; how to pass tasks to my people; boss does all alone and is overloaded
-people/exit-interview|last talk with colleague who quit; ask him honestly why he is going away; questions for someone on their final day
-people/employee-turnover|everybody quits and we must hire again and again; how many staff did we lose this year; nobody stays here longer than a year
-people/non-disclosure-agreement|sign that you keep our idea secret; paper so he can't talk about our project; protect my idea before I show it to investor
-people/contract-clause|what does point 7 in this contract mean; add a sentence about late payment to the agreement; one part of the contract looks suspicious
-people/liability|whose fault is it and who must pay damage; can they sue me if somebody gets hurt; we don't want to be responsible for user's losses
-people/terms-and-conditions|long legal page with "I agree" checkbox; rules for people using my app or eshop; small print I never read when signing up
-people/gdpr|can I store emails of people in EU; user wants us to delete all his data; European privacy law with huge fines
-people/compliance|make sure our firm doesn't break any regulations; department that checks we do everything legally; are we doing everything the regulator wants
-people/company-culture|the atmosphere and unwritten rules in our office; how is it there, what are people like; here everybody stays late and nobody says why
-people/probation-period|first three months when they can fire me easily; trial time in new job; I just started, can I quit right away
-people/shortlist|pick the top five from all the CVs; narrow down candidates to invite; final few people we still consider
-people/reference-check|phone his old boss if he was good; is he telling truth about his past jobs; they want contacts to my previous manager
-people/full-time-equivalent|how many whole workers are three half-timers; 0.5 position in the headcount table; count part-time people as fractions
-people/mentoring|I want somebody senior to guide my career; older colleague gives advice to junior over months; wise person who helps me grow at work
-people/severance-pay|they fired me, how much money do I get; pay-off after being made redundant; few salaries as goodbye when position is cancelled
-people/trademark|protect my brand name so nobody copies it; the small R in circle next to logo; somebody uses our company name on their products
-people/power-of-attorney|let my brother sign documents instead of me; paper so mum can handle my bank things; I can't come, someone else will act for me
-people/breach-of-contract|they didn't do what they signed; other side broke our agreement, what now; supplier ignores the deal, can I sue
-people/salary-band|from-to range of pay for this position; what is the minimum and maximum for senior; everyone on same level should earn within limits
-people/360-degree-feedback|everyone around rates me, not only my manager; colleagues and my own team evaluate the boss; opinions about one worker from all sides
-people/due-diligence|check the firm properly before we buy it; look for skeletons in the closet before investing; go through all their papers before the deal
-people/non-compete-clause|I quit, can I go to the rival firm; they forbid me to open similar business; contract blocks me from working in same field
-people/force-majeure|war or earthquake, so we could not deliver; higher power, nobody is to blame; what if pandemic stops us from fulfilling the contract
-people/jurisdiction|in which country do I sue them; does this court even have a say here; whose police and judges handle it abroad
-people/indemnity|if somebody sues me because of you, you pay; supplier promises to cover our damages; they want us to take over their legal costs
-people/data-processing-agreement|paper with vendor who handles our users' info; our mailing tool sees client emails, what to sign; privacy contract between us and the cloud provider
-teaching/learning-objective|what will they know when the hour ends; goal of the class written as "pupil can"; I teach a topic but don't know what for
-teaching/lesson-plan|what to do minute by minute in class tomorrow; script for one school hour; prepare my class about volcanoes for Monday
-teaching/prior-knowledge|what do the kids already know about this; connect new topic with things they learned before; they are missing basics from last year
-teaching/scaffolding-learning|give hints first, later let them do it alone; support the pupil and slowly take it away; like training wheels on a bike for learning
-teaching/worked-example|show me one solved exercise with every step; I want to see how it is calculated first; finished sample with explanation before I try myself
-teaching/retrieval-practice|close the book and say what you remember; I reread notes and still forget everything; quiz myself instead of looking at the text
-teaching/formative-assessment|quick check if class gets it, no grades; thumbs up or down during the explanation; find out who is lost before it's too late
-teaching/summative-assessment|big final exam that counts for the grade; test after whole chapter is finished; how do I grade what they learned this term
-teaching/misconception|pupils have it wrong in their heads; typical false belief about the topic; everybody thinks this but it isn't true
-teaching/differentiation|give harder tasks to fast kids, easier to slow; every pupil in class has another level; same topic but three difficulty versions
-teaching/cognitive-load|my brain is full, too much information; slide is too full and pupils can't follow; explain it in smaller pieces, head can't take it
-teaching/bloom-s-taxonomy|pyramid of thinking skills from easy to hard; verbs like remember, apply, analyze, evaluate; my questions only test memory, want higher level
-teaching/flashcard|small paper with word one side, translation other; make me Anki deck for vocabulary; flip it over to see if I was right
-teaching/project-based-learning|pupils make something real for weeks and learn; instead of textbook they build their own thing; learn maths by planning a school garden
-teaching/curriculum|list of all topics for the whole school year; what should 7th grade be taught and when; overall study program for my course
-teaching/classroom-management|kids don't listen and make noise all the time; how to keep discipline without yelling; my class is out of control
-teaching/warm-up-activity|something fun for the beginning of English class; pupils are sleepy at 8 am, get them started; short starter before we open the book
-teaching/gap-fill-exercise|sentences with blanks to complete; put the right word on the empty line; worksheet with holes in the text
-teaching/multiple-choice-question|circle a, b, c or d; quiz where you just tick the correct option; test with wrong answers mixed in; a question where you choose from a, b, c, d
-teaching/icebreaker|people don't know each other and it's awkward; fun question for start of a workshop; game to learn names in new group
-teaching/role-play|pretend you are the shop assistant and I'm customer; act out a job interview for practice; pupils play characters and make a dialogue
-teaching/concept-map|bubbles with arrows and words on the arrows; picture how all terms of the topic relate; net of notions to see what belongs to what
-teaching/think-pair-share|alone first, then with neighbour, then everybody; same three kids answer, let all discuss in twos; talk to your desk mate before raising hand
-teaching/learning-management-system|website like Moodle for our school; where pupils upload homework and see grades; platform to put my online course on
-teaching/diagnostic-assessment|entry test to find out their level; what are they missing before I begin teaching; placement quiz in first week of the course
-teaching/peer-assessment|classmates grade each other; pupils swap papers and correct them; kids give points to other kids' work
-teaching/direct-instruction|I do, we do, you do; teacher stands in front and clearly explains; tell them how, no discovering by themselves
-teaching/wait-time|teacher answers own question too fast; give kids few seconds to think, stay silent; count to five before picking someone
-teaching/growth-mindset|kid thinks he is stupid and gives up; not "I can't" but "I can't yet"; praise the effort and not the talent
-teaching/backward-design|start from the final goal and plan back; first the exam, then what to teach; I have nice activities but they lead nowhere
+writing/target-audience|who am I writing this for; make it for young mothers, not everyone; which readers should we aim at; is my leaflet meant for pensioners or students; what kind of person will be looking at this
+writing/tone-of-voice|make it sound friendlier, less stiff; text doesn't feel like our brand; should we be funny or serious; email to my boss, polite and nice; our posts sound like a robot, we are a cheerful bakery; how to always speak the same way to customers
+writing/value-proposition|why should anyone choose us; explain our benefit in one sentence; visitors don't understand what we offer; landing page for my game or shop; tell people quickly what they get and why it's worth it; short promise at the top so strangers get why buy here
+writing/hook-writing|catch attention in first seconds; the beginning is dull, nobody continues; start my post with something grabbing; first line so good they can't stop reading; how to begin a video so people don't scroll away
+writing/executive-summary|shorten the report for management; one page for busy director; put conclusion first, details later; half page for the owner who won't read all 40; what the big document says and what must be decided
+writing/active-voice|say who did it, not "was done"; sentences sound passive and official; write "we decided" instead of "it was decided"; "the dog bit Tom" not "Tom was bitten"; teacher says I should put the person before the action
+writing/copy-editing|polish my text but keep my style; fix mistakes and strange sentences; proofread this and make it consistent; check spelling and commas before it goes to print; same word spelled two ways, clean up my article
+writing/search-intent|why do people google this; visitors leave, they expected other content; do they want to buy or just learn; what did they hope to find when they typed that; someone types "best shoes", what are they after
+writing/a-b-test|which button color works better, try both; half visitors see one, half the other; compare two variants on real people; send two different emails and see which one wins; I can't pick between two photos, let customers decide
+writing/headline|give me catchy name for the article; big text at the top is weak; ten ideas for title of my blog post; what to call my newspaper story; few words above the article that say what it's about
+writing/outline|make structure first, then the text; bullet plan for my essay; which chapters and in what order; plan of my school paper before I start writing; list of points I will cover, one under another
+writing/plain-language|write it so my grandma understands; too complicated, use simple words; explain without long official sentences; letter from the office that everybody gets without a lawyer; make the instructions easy enough for a child
+writing/jargon|too many expert expressions; I don't understand their professional slang; replace technical words for normal people; doctor talks to me in words only doctors know; new at work and I don't get their insider talk
+writing/transition|text jumps from topic to topic; connect these two paragraphs smoothly; sections don't flow together; what to say between one part and the next; words like "however" or "on the other hand"
+writing/storytelling|make it like a story, not facts; tell it with hero and problem; presentation is dry, add human experience; tell how grandpa started the shop so people care; explain my idea through what happened to one person
+writing/social-proof|show reviews and logos of clients; how to look trustworthy with testimonials; ten thousand people already use it, say that; landing page for my game or shop; customers write how good it was; put happy buyers on my site so new ones believe; people go where there is already a queue
+writing/unique-selling-point|what makes us different from the others; only we can do this; one reason that rivals can't copy; three bakeries in our street, why come to mine; the special thing nobody else in town has
+writing/buyer-persona|imagine our ideal client, Jana, 35, two kids; invent example customer with hobbies and worries; portrait of who buys from us; made-up person with name and age who shops with us; describe one pretend shopper so the team knows her
+writing/newsletter|monthly mail with news for my fans; collect emails and write them weekly; how to send updates to subscribers; people leave their address and get our news every month; school wants to mail parents what's new each week
+writing/subject-line|nobody opens my mails; what to write in the first row of email; short mail title that gets opened; write an email to my boss or a colleague; the bit you see in the inbox before opening; what do I put above the message so they notice it
+writing/landing-page|single website screen for my campaign; where should people arrive after clicking the ad; simple page with one button to sign up; one screen on the web only for the spring sale; where the ad sends you, with just one thing to do
+writing/meta-description|grey text below title in Google results; Google shows wrong text about my site; write 155 characters for search result; two lines about my site that show up under the blue link; change the little blurb people see before they visit my web
+writing/keyword|which words do people google; what phrase should my article target; find terms with many searches; what do customers type when they look for a plumber; words I should use so searchers come across my shop
+writing/backlink|get other sites to mention me with link; who links to my page; more websites should point to us; a blog wrote about us and you can click through; how to get the town website to point at mine
+writing/content-calendar|what to post on which day; schedule for Instagram and blog; we publish chaotically, make a plan; table with dates and what we put online; plan posts for the whole month ahead
+writing/repurposing|make tweets from my podcast; reuse old article as video; one content, use it on more channels; cut my long talk into ten short clips; I wrote a blog, make a leaflet and posts from it
+writing/press-release|official message for newspapers; we opened new factory, tell the media; text to send to reporters; how to let the local paper know about our event; one page about our news that journalists can print
+writing/slogan|catchy phrase like "Just do it"; short sentence under our logo; motto for my company; few words everyone remembers our shop by; what to print on the van under our name
+writing/caption|what to write below my Instagram picture; short description under the image; text to go with this photo; words under a picture in the school magazine; funny line to add to my holiday photo
+writing/hashtag|which tags with hash to add; words like #travel under post; get found on Instagram by topic; the # thing people put at the end of posts; what to add so strangers interested in baking see my post
+writing/sales-copy|write text that sells my product; description is boring, nobody orders; convince visitor to order now; how to describe my candles so people want to buy; words for the leaflet that make people pick up the phone
+writing/search-engine-optimization|nobody finds my website on Google; get higher in search for free; how to be first in Google results; my shop is on page five when you look it up; change my web so more people find it without ads
+writing/paraphrasing|rewrite this so it isn't copied; same idea, other words; rephrase the paragraph for my thesis; say what the book says but in my own words; teacher says I copied, how to write it differently
+writing/clickbait|"you won't believe what happened" titles; headline lies to get clicks; I opened it and there was nothing; "doctors hate this trick" and then nothing inside; shocking title but the article is about something boring
+writing/clich|phrase is worn out, everybody uses it; sounds like every motivational poster; replace these tired expressions; "think outside the box", everyone is sick of it; saying we have all heard a thousand times
+writing/evergreen-content|articles that never get old; topic useful also next year; write something that brings visitors forever; how to tie a tie, people will always read that; write once and it's still read in five years
+writing/topic-sentence|first sentence should tell the point of paragraph; I don't know what this paragraph wants to say; start each paragraph with main thought; one line at the start that says what these lines are about; how to open each part of my essay so it's clear
+writing/click-through-rate|many see my ad, few open it; how many percent click on it; CTR is low, improve it; 1000 people saw the banner and only 5 went to the site; how many of those who see the link really press it
+writing/retargeting|ads follow me after I visited eshop; remind people who left without buying; advertise again to previous visitors; I looked at shoes once and now they are everywhere; show my banner again to people who were in my shop online
+writing/brand-positioning|are we the cheap one or luxury one; how should people think about our company; find our spot on the market; we want to be seen as the fancy cafe, not cheap; what place should we have in people's heads next to others
+writing/drip-campaign|automatic welcome emails one after another; send mail series after registration; follow-up messages by schedule, no manual work; new member gets a mail on day 1, 3 and 7; set up a row of messages that go out on their own
+writing/hedging|too many maybes, sound more sure; author is afraid to say it directly; remove "it seems" and "could be"; "it could perhaps be possible", why not say it straight; writer never says anything for sure
+writing/pay-per-click|Google Ads, how much for one click; I pay only when someone visits; cost for each visitor from advertisement; does Google charge me when people only see my ad; my ad costs 10 crowns every time someone opens it
+writing/engagement-rate|many followers but nobody reacts; percentage of fans who interact; how active is my Instagram audience; 2000 follow me and only ten hearts, is that bad; how many of my followers like or write something
+writing/utm-parameter|did visitors come from Facebook or mail; those ?source= things behind URL; mark my links to track campaigns; add something to the link so I know which leaflet worked; long strange ending of a link after the question mark
+writing/sitemap|xml with all urls for Google; Google doesn't find my subpages; map of my web for robots; list of everything on my web so Google can see it all; what file do I give Google so it knows every page
+analysis/pivot-table|Excel, summarize big list by category; drag fields to rows and columns; turn long list into small overview; Excel add up sales by shop and month without formulas; thousands of receipts, show me sum for each seller
+analysis/outlier|one crazy number spoils my chart; value that doesn't fit the rest; suspicious extreme, should I remove it; everyone spent 200 but one guy spent 90000; one measurement is way off from all the rest
+analysis/median|half are above, half below; typical wage without rich people distorting; number exactly in the center of the list; line up kids by height and take the one halfway; what does an ordinary person earn if you ignore millionaires
+analysis/correlation|when one goes up, other also does; are these two things connected; more ads, more sales, is there relation; do kids who sleep more get better grades; hot days and ice cream sales move side by side
+analysis/cohort-analysis|follow new users by month of signup; do January customers behave differently than June ones; table of returning users by start month; of those who joined in March how many are still here; compare people who came in spring with those from autumn
+analysis/baseline|what was it before we changed anything; is 500 good, compared to what; measure the usual state first; write down my weight before the diet to compare later; how do things look on an ordinary day without changes
+analysis/conversion-rate|how many percent of visitors buy; lots of traffic but few orders; 3 of 100 visitors ordered; many people come into my shop, how many leave with something; out of 200 who looked, how many ordered
+analysis/funnel|where do we lose people before payment; cart, address, payment, how many drop out; visitors, signups, buyers, fewer each step; people put things in the basket and then disappear, where; at which step do most of them give up
+analysis/sample-size|how many people should I survey; only ten answers, is it enough; too few respondents to believe it; I asked 20 customers, can I say anything from that; how many should we ask before we believe the answer
+analysis/key-performance-indicator|which metrics should boss watch; how do we measure success; most important figures for my team; the few numbers we check every month to know we do well; what should I count to see if my shop is on track
+analysis/trend|are we growing or falling overall; where are numbers heading; ignore small jumps, show general direction; sales go up and down but is it getting better; where is it going over the last years
+analysis/seasonality|ice cream sells only in summer; same peak each year before Christmas; is the drop normal for January; flower shop is always full in May and empty in November; every winter we sell less, is that usual
+analysis/moving-average|chart is too jumpy, calm it down; average of last seven days for each day; smooth out daily noise; line in the graph jumps every day, take a week together; mean of the last few days that shifts each day
+analysis/year-over-year|are we better than same month last year; growth against 2025; compare Q1 with previous year's Q1; this December against last December; did we earn more than twelve months ago
+analysis/standard-deviation|how much do numbers vary from average; same mean but one is wild; STDEV in Excel, what does it say; are the results close together or all over the place; one number that says how different the grades are
+analysis/percentile|am I in top ten percent; my baby is taller than 80 of 100; how many are below me in ranking; doctor says my child is in the 90th for height; I scored better than how many of the others
+analysis/distribution|what shape do my values have; histogram, how many small and big ones; where are most of the numbers; how many customers are young, middle, old, show it all; are most grades in the middle or at the ends
+analysis/confidence-interval|plus minus how much; we think it's between 40 and 46; how sure is this estimate, give margins; poll says 30 percent, give or take three; real number is probably somewhere from here to here
+analysis/statistical-significance|could the result be just accident; p value under 0.05; can I trust that B won; is the difference real or did we just get lucky; new version sold a bit more, does it mean anything
+analysis/regression-analysis|fit a line through my data; what influences the price and how strongly; predict salary from age and education; how much more does a flat cost for each extra meter; work out from old data what makes sales go up
+analysis/forecast|guess next quarter's sales; how much stock will we need in May; predict future from past numbers; how many rolls will we sell next Saturday; what will the numbers probably be next year
+analysis/segmentation|split clients to types; not all buyers are same, group them; loyal, occasional and sleeping customers; sort my customers into young families, students, pensioners; which kinds of shoppers do we have
+analysis/missing-data|many empty cells in my survey; people skipped questions, what now; holes in the dataset, delete or fill; half the people didn't fill in their age; there are blanks in my table, can I still count it
+analysis/data-cleaning|my Excel is a mess, fix it; typos and mixed formats in the export; tidy the table before I count anything; same customer is there three times with different spelling; dates are written five ways, make them all the same
+analysis/dashboard|see all important numbers at a glance; live overview for the boss on TV; one page with charts, updated automatically; like in a car, everything important in front of me; screen on the wall showing today's orders and money
+analysis/bar-chart|graph with columns, which is tallest; rectangles next to each other to compare cities; simple graph for ranking products; graph with tall and short blocks for each shop; picture that shows which class collected the most paper
+analysis/line-chart|graph of temperature over the year; curve going up and down by date; draw how price moved each month; graph that shows my weight month after month; joined points going from left to right through the year
+analysis/scatter-plot|dots on x and y; cloud of points, is there pattern; plot height against weight; graph with a dot for every person, age and pay; lots of little points instead of a line
+analysis/mean|usual average of numbers; sum it and split equally; AVERAGE function in Excel; add up all grades and divide by how many; what do we spend per day if you spread it evenly
+analysis/weighted-average|some grades are more important; average where big orders matter more; test is 60 %, homework 40 %; final grade when the big exam counts double; bought 10 at one price and 90 at another, price per piece
+analysis/percentage-point|10 % became 12 %, plus two or twenty; difference between two percents, how to say; interest went up by half of percent; from 5 % to 7 %, may I say two more; news says tax rose by two, but two what
+analysis/pie-chart|round graph like a cake; show market shares in a circle; pizza graph with colored pieces; circle cut in pieces showing where my money goes; round picture with who got how many votes
+analysis/stacked-bar-chart|columns divided by color inside; bar made from smaller pieces; show whole and its parts for each month; each column split in cash and card, one above the other; graph with colored layers on top of each other for each year
+analysis/data-visualization|make nice graphs from my numbers; nobody reads the table, draw it; turn Excel into something people can see; show the numbers as pictures so people understand; which kind of graph should I use for this
+analysis/drill-down|click on number and see what's inside; go from year to month to day; open the sum and show details; total looks wrong, let me open which shops it comes from; first whole country, then town, then one store
+analysis/per-capita|beer consumption for one inhabitant; compare small and large country fairly; how much is it on one head; which town has more cars if you count its people; split the whole sum by everyone living there
+analysis/time-series|measurements by hour, like temperature sensor; stock prices day after day; sequence of values with dates; I wrote down the water meter every morning, what is that; readings taken again and again on the same clock
+analysis/normal-distribution|curve shaped like a bell; most people average height, few giants; Gauss shape in my values; hill-shaped graph, same on left and right; shoe sizes, lots of middle ones and few tiny or huge
+analysis/exploratory-data-analysis|first look at new dataset; what interesting is in this file; get to know the data before modelling; got a big table from someone, where do I even start looking; just poke around in the numbers before proving anything
+analysis/box-plot|rectangle with whiskers; graph with box, line inside and dots outside; compare spread of salaries between departments; strange graph with a block and two thin lines sticking out; picture showing lowest, highest and middle half of the grades
+analysis/logarithmic-scale|axis goes 1, 10, 100, 1000; small values are invisible next to huge ones; graph where growth looks straight; graph side where numbers jump ten times each line; virus graph where the marks go ten, hundred, thousand
+analysis/waterfall-chart|floating green and red columns; explain how revenue became profit; graph of pluses and minuses between two totals; graph with steps hanging in the air, up and down; show what added and what took away from last year's money
+product/mvp|launch simple version first and see; what is the minimum we must build; don't build everything, test interest cheaply; sell a very basic one to see if anybody wants it; first tiny edition with just the one thing it must do
+product/user-story|as a customer I want something so that; write requirement from user's eyes; short card who wants what and why; "as a parent I want to see grades so I can help"; one sentence on what someone needs the app for
+product/specification|exact description of what to program; developers built something else than I wanted; write detailed requirements before coding; paper for the programmer with everything the app must do; write exactly what I am ordering so there are no surprises
+product/prioritization|everything is important, what first; too many ideas, help me choose; sort the tasks by importance; I have twenty jobs and time for three, which ones; how to decide what gets done now and what waits
+product/churn|customers are leaving us; how many people cancelled subscription; we lose users faster than expected; customers who stop paying; how many members of my gym quit each month; people stop their subscription, how do I count that
+product/stakeholder|who has to be asked about this; everyone who has a say in it; people we should keep informed; neighbours, boss, town hall, all the people our project touches; whose opinion matters before we build this
+product/roadmap|plan of features for next year; when will which feature come; show customers where product is heading; big picture of what we will build this year and later; customers ask what's coming, show them in one picture
+product/backlog|pile of things to do someday; where to write all future tasks; endless to-do list of the dev team; all the wishes for the app that nobody has started; waiting list of jobs for the programmers
+product/sprint|what we finish in next two weeks; short work cycle in scrum; fixed period, then we show results; team picks a few jobs and has two weeks for them; why do programmers work in two-week rounds
+product/milestone|big checkpoint in the project; first version done by June, mark it; key dates we must reach; day when the roof is on and we can celebrate; big moments on the way that show we are on time
+product/dependency|I am waiting for other team; can't start until they finish; what blocks this task; painter can't come before the walls are dry; my job hangs on somebody else's job
+product/scope-creep|client always adds one more thing; it was small job, now it's huge; how to stop endless extra requests; we agreed on a small website, now they want a shop too; customer keeps saying "just one more little thing"
+product/product-market-fit|does market really need our thing; customers love it and tell friends; found what people truly want to buy; people pull it out of our hands, we made the right thing; how do I know enough people really want what I make
+product/hypothesis|I guess shorter form brings more orders; assumption we should verify; if we do this, that will happen; I think a lower price will help, how do I check it; smart guess that can turn out true or false
+product/customer-interview|ask people what troubles them; which questions to ask potential users; talk with buyers face to face; sit down with a shopper and hear about his daily troubles; what to ask people before I make something for them
+product/pain-point|what makes our customers angry; biggest frustration with current solution; where does it hurt the users; the thing that annoys shoppers the most; what keeps bugging people so they would pay to fix it
+product/customer-journey|map what buyer experiences from start to end; how do people get to us and continue; every touch with our brand, in order; from seeing our ad to buying to coming back, every step; draw what a shopper goes through with us
+product/wireframe|black and white sketch of my app; just boxes where things will be; layout drawing without design; pencil drawing of where the buttons and menu go; plain grey plan of a web page, no colors yet
+product/prototype|clickable fake of the app; quick model to show the idea; something to try before we program it; first rough one we can hold and play with; make a pretend one from cardboard to see if it works
+product/usability-test|watch my mom use the app; are people confused by our screen; let five strangers try it, observe; sit next to somebody and see where he gets stuck clicking; can grandma find the pay button without help
+product/business-model|how will we make money; subscription, ads or commission, which one; explain how this company works and earns; the app is free, so where does their money come from; who pays us, for what, and what it costs us
+product/customer-acquisition-cost|we spend too much on ads per buyer; marketing divided by new customers; how expensive is it to win someone; I paid 5000 for leaflets and got ten new shoppers; how much do I spend before one new person buys
+product/lifetime-value|how much money one client leaves over years; is loyal customer worth the ad price; total earned from a person altogether; a regular buys coffee here for ten years, how much is that; what is one shopper worth to me from first to last visit
+product/retention|users try once and never return; how to keep people in the app; how many are still active after 30 days; do people still open the app a month later; how many of my gym members are still coming
+product/activation|registered but never really started; new users don't get to the aha moment; get people to do first important thing; they made an account but never did anything with it; the moment a new person first gets something out of the app
+product/go-to-market-plan|how to launch and sell it; where, to whom and for how much; product finished, now first customers please; we made a new jam, how do we get it into shops; steps for bringing our new thing to people
+product/competitive-analysis|compare us with other firms; what do rivals do better; table of similar products and prices; look at other cafes in town, their menu and prices; who else sells this and where are they stronger
+product/retrospective|team meeting about what to improve; what was good, what was bad last sprint; look back and learn together; after the job we sit down and say what to do better; two weeks are over, talk about what went wrong
+product/okr|company goals for quarter with measurable results; set ambitious aim and how to measure; goal system from Google; big aim for three months with a few numbers below it; how firms like Google write down what they want to reach
+product/deliverable|what exactly do I hand over; list of outputs client receives; what will be in my hands at the end; the thing the customer gets from us when we finish; must I give them a report, a file or a website
+product/pareto-principle|the 80/20 rule; few clients make nearly all revenue; small effort gives most of the benefit; a fifth of my shoppers bring most of the money; do the few things that matter and get almost everything
+product/kanban-board|Trello with columns and tickets; see who works on what, sticky notes; drag tasks to finished; sticky notes on the wall, to do, doing, done; move the paper to the right when the job is finished
+product/gantt-chart|timeline with stripes for tasks; project schedule graph, what overlaps; draw plan of building house by weeks; calendar picture with long strips showing when each job runs; which jobs run at the same time, drawn week by week
+product/stand-up|quick daily meeting on feet; yesterday, today, any problems; short morning call of the team; ten minutes every morning, everyone says what he is doing; whole team in a circle, quick, nobody sits
+product/pilot-project|try it small first, then everywhere; test with one branch before all; trial run with few real customers; one school tries it this year, the rest later; start in one shop and see before we change them all
+product/epic|huge task to be cut to smaller ones; big Jira item over several sprints; group of related stories under one roof; job so big it won't fit in two weeks, cut it up; one big folder with many little user wishes inside
+product/story-points|estimate difficulty, not hours; is it a 3 or 5, Fibonacci; planning poker numbers; why do programmers give jobs numbers like 1, 2, 3, 5, 8; how big is this job compared to that one, not in days
+product/definition-of-done|when is a task really finished; he says ready but it's not tested; common rules before closing ticket; agree in the team what "ready" means; list to check before anyone says the job is complete
+product/business-case|convince boss to give money; will this investment pay back; justify the project with numbers; paper for the owner on why we should buy the new oven; show what it costs and what we gain so they say yes
+product/risk-register|table of dangers in our project; what could go wrong and who handles it; track possible troubles with probability; list everything bad that may happen and what we do then; table with how likely, how bad and who watches it
+product/monthly-recurring-revenue|stable subscription money each month; how much do subscribers pay us monthly together; MRR of my startup; how much comes in each month from people on a plan; members pay 300 every month, what is that all together
+product/network-effect|everybody is there so I must be too; more users, better product for all; why nobody can beat WhatsApp; a phone is useless if only you have one; I joined because all my friends were already on it
+product/opportunity-cost|what do I lose by picking this; same time could earn more elsewhere; price of saying no to other option; if I go to school I can't earn, how much is that; I put money in a flat, what did I miss elsewhere
+product/sunk-cost-fallacy|we already paid so much, can't stop now; I finish bad movie because I bought ticket; throwing good money after bad; old car, fixed it so many times, pity to give up now; I hate the course but I paid so I keep going
+product/total-addressable-market|how big is the whole market; maximum we could earn if everybody bought; TAM slide for investors; how much money if every single person who could buy did; the biggest number our business could ever reach in a year
+product/rice-score|formula to rank features; reach, impact, confidence, effort; give points to ideas and compare; how many people, how much it helps, how sure, how much work; work out a number for each idea to see which goes first
+office/cell-reference|use number from another box in calculation; what does $A$1 mean; formula shifts when copied, lock it; what does B5 mean inside a sum in Excel; dollar signs in Excel so it always takes the same box
+office/lookup-formula|what VLOOKUP does in Excel; pull price from other list by code; match names between two sheets; type a product number and Excel fills in its price; Excel should find the phone for this name in the other sheet
+office/conditional-formatting|color the box if number is low; highlight late payments automatically; make negative numbers red in Excel; box turns green when it's paid, by itself; Excel should paint every row that is past its date
+office/data-validation|dropdown in Excel so people can't write anything; forbid wrong entry in the sheet; show error when someone types bad value; let people pick only yes or no from a list in Excel; stop others from typing letters where a date belongs
+office/conditional-sum|what SUMIF does in Excel; total only for one customer; count money just where status is paid; add up only the rows where it says food; how much did we sell just in Brno, in Excel; add up only the rows for january
+office/data-import|get bank statement into Excel; load external file to my table; how to bring data in from other program; pull my contacts from the old program to the new one; how do I open the list from the e-shop inside Excel
+office/csv-file|export with commas or semicolons; Excel opens everything in one column; simple table format for any program; list where things are split by commas, opens in notepad; e-shop gave me a list with commas everywhere, what is it
+office/workflow-automation|I do the same clicks every day; when mail arrives, do things automatically; Zapier or Power Automate for boring work; computer should save the attachments by itself every day; stop copying orders by hand from mail to the sheet
+office/approval-workflow|manager must say yes before payment; request goes to boss, then finance; who has to sign off my vacation; my holiday paper goes to the boss, then HR says yes; nothing gets bought until two people say okay
+office/meeting-agenda|what will we talk about tomorrow; list of points before the call; meeting without plan, wasted hour; what do I send people beforehand so they know what we'll discuss; order of things to go through when we sit together on Monday
+office/meeting-minutes|write down what we decided; summary from the call for absent people; notes with decisions after the session; summarize the meeting and send it to everybody; someone has to write what was said at the parents' evening; I wasn't there, where can I read what they agreed
+office/action-item|who does what after the meeting; we talked but nobody did anything; to-do with name and deadline; summarize the meeting and send it to everybody; Peter calls the printer by Friday, write that down; what each of us has to do after we talked
+office/checklist|boxes to tick before trip; make sure nothing gets forgotten; list where I cross off finished things; what to pack for camp, tick when it's in the bag; pilot goes through the same points before every flight
+office/knowledge-base|company wiki with how-tos; people ask same questions all the time; where do we write internal guides; one place where new people find how we do things; help pages where customers can look up answers alone
+office/slide-deck|make me PowerPoint for the pitch; pictures and bullets to project at meeting; presentation file for investors; pages to show on the big screen when I talk; make something for the projector for my school talk
+office/speaker-notes|hidden text under slide just for me; what should I say on each slide; cheat sheet while presenting; I see my text on the laptop but the people don't; where to write what I want to say in PowerPoint
+office/version-control|too many copies, which is the newest; go back to how file was last week; git for my documents; final, final2, really final, which one is right; get back the document from before somebody broke it
+office/filter|show just some rows, hide others; small arrow in the header to choose; see only one city in Excel; only show me the unpaid ones in the table; Excel, leave just rows from May on the screen
+office/freeze-panes|header disappears when I scroll; keep top line visible in Excel; lock first column on screen; names of columns run away when I go down the table; first row in Excel should always stay on top
+office/keyboard-shortcut|faster than using mouse; which keys do I press for paste; do it by Ctrl plus something; copy without touching the mouse, what to press; which buttons together to undo or save quickly
+office/track-changes|show me what you edited in Word; red crossed-out text from colleague; lawyer wants to see every correction; several people write in one document and I see who changed what; Word shows what my colleague added and deleted in color; teacher fixes my essay and I say yes or no to each
+office/table-of-contents|automatic list of chapters in Word; first page with chapter names and pages; clickable overview of the document; page at the front of the book that says where things are; how to make Word write which page each part is on
+office/number-format|date turned into strange number; show euro sign and two decimals; Excel deletes zeros at the beginning; I type 1/2 and Excel makes it a date; phone loses its first zero when I type it in Excel
+office/autofill|drag down to copy formula; Excel continues 1, 2, 3 for me; fill the rest of column by pulling; write Monday, pull the corner, get all the days; little square in the corner of the box in Excel
+office/out-of-office-reply|automatic mail that I'm on vacation; tell senders I'm away till Monday; Outlook should answer while I travel; "I am on holiday, please write to my colleague"; mail that answers people alone while I'm at the sea
+office/if-function|when bigger than 100 write yes, otherwise no; Excel should decide between two texts; one or other result by condition; Excel writes "passed" when points are over 50, else "failed"; how to make Excel choose between two answers
+office/helper-column|additional cells beside table just for calculating; break giant formula to small pieces; hidden column to make sorting possible; calculate a bit on the side first, then use that; sum is too long, do part of it in a spare place
+office/text-to-columns|split full name to first and last; everything is in one cell, separate it; divide address by comma in Excel; street and town are in one box, I need two; cut names apart at the space in Excel
+office/circular-reference|formula refers to itself, Excel complains; warning and shows zero instead of total; A needs B and B needs A; the sum also counts itself and Excel shouts; Excel says something goes round in a loop
+office/slide-master|change font on every slide at once; template behind the whole presentation; put logo everywhere without copying; change color in one place and all PowerPoint pages follow; put the school logo once so every page of PowerPoint has it
+office/heading-styles|Word doesn't see my chapters; automatic contents list is empty; format all titles the same with one click; make all chapter names look alike in Word; mark big and small titles so Word knows what is what
+office/wildcard|asterisk for whatever letters; find all files ending .pdf; search when I know only part of word; star in the search box when I don't know the rest; find all names that start with Nov, whatever comes after
+office/regular-expression|weird code like \d+ for searching; check if email has right shape; extract all dates from messy text; find everything that looks like a phone number in a long text; strange signs with brackets and slashes used to match text
+sales/lead|a person filled our form, maybe future buyer; list of interested people to call; someone showed interest but bought nothing yet; somebody left their number and wants to know more; people who asked about our kitchens but haven't ordered
+sales/lead-qualification|don't waste my time on people without money; which of these contacts are worth calling; questions to filter out who will never buy; does he have money and need, or is he just looking; how to tell serious people from those who only ask
+sales/sales-pipeline|board with columns from first talk to signed; where is every open offer stuck now; all business we are currently trying to win; who is just talking, who has the offer, who will sign soon; overview of all customers we hope will buy, step by step
+sales/cold-email|message to firms who never heard about us; write to unknown boss so he doesn't delete it; mail out of nowhere to get new client; write to a company that doesn't know me and offer my work; I want to sell something by mail to someone I never met
+sales/discovery-call|first phone talk to find out what they need; what to ask new client before I show product; get to know their problems before pitching; ring the new customer and let him talk about his trouble; questions for our first chat, before I offer anything
+sales/follow-up|client is silent, how to remind him politely; second mail after no reply; ping them again without being annoying; I sent the offer a week ago and heard nothing; what to write after we met so they don't forget me
+sales/upsell|convince buyer to take the more expensive model; get basic plan users to pay for premium; do you want large instead of medium; he wants the small coffee, get him to take the big one; how to move people to the better and dearer one
+sales/cross-sell|suggest cable and case together with laptop; people who bought this also need that; add something extra that goes with it; would you like fries with that; she buys shoes, offer her the polish too
+sales/quote|send me paper how much it will cost; client asks for price in PDF; how much for this job, please write it down; roofer should tell me the price before he starts, on paper; how do I write to a customer what the work will cost
+sales/request-for-proposal|corporation sends document so many vendors can compete; we must answer a long tender from corporation; invite several suppliers to send us their solution; town asks firms how they'd build the playground and for how much; paper we send to several firms so they can make us offers
+sales/win-rate|we send many offers but few people sign; percent of deals we don't lose; how often do we beat the others and close; I gave ten offers, three said yes, is that good; how many of our offers end with a signature
+sales/decision-maker|who is the real boss that approves this purchase; I keep talking to the wrong person without power; get me to the one who signs; the assistant is nice but who really says yes; who in that firm holds the wallet
+sales/negotiation|he wants it cheaper, I don't want that; how to haggle about the price and conditions; meet somewhere in the middle with the other side; how to get a better price at the car dealer; both sides give up a bit until they shake hands
+sales/customer-onboarding|new client paid but doesn't know how to begin; guide fresh users through setup in first days; they buy, get lost and never use it; show people how to use it after they buy; first steps for someone who has just signed up with us
+sales/support-ticket|I reported a problem and got number 4521; log every complaint so it is not lost; is my help request still open or closed; they gave me a number for my broken washing machine; where do I see what happened with the problem I wrote about
+sales/first-response-time|people write to us and hear nothing for hours; how fast do we react to a new message; support is slow to even say hello; how long do people wait before somebody writes back; I wrote to the shop at nine and they answered at four
+sales/net-promoter-score|survey asking how likely you'd tell friends; zero to ten question about our company; number showing fans minus haters; "would you tell a friend about us, 0 to 10"; one number that says if people would recommend our shop
+sales/case-study|success story of a client for our website; article how firm X saved money thanks to us; before and after with real client and numbers; write about one customer and how we helped him; show new people how it went for a firm like theirs
+sales/referral|my friend sent me to you; give bonus to clients who bring a buddy; new business by word of mouth; my neighbour told me about you, that's why I'm here; thank people who send their friends to my salon
+sales/prospecting|hunting for new clients from zero; make me list of firms we could approach; we have nobody to sell to, go find some; where do I look for people who might buy from me; go through the phone book and ring firms one by one
+sales/crm|one place for all client history and calls; client info is scattered in excel and mails; app showing who last spoke with this client; program where I see everything about each customer; notes on who called, what he bought and what he wants
+sales/sales-quota|I must bring in this much every month; the number each seller has to hit; boss set too high target for my deals; boss says I have to sell 20 cars by June; how much each of us must sell or no bonus
+sales/commission|I get a cut from everything I sell; seller earns extra percent for each contract; pay people more when they sell more; I get 5 percent of every flat I sell; estate agent takes part of the price, what's that called
+sales/troubleshooting|it doesn't work, go through what could be wrong; find why machine stopped, one thing after another; did you try turning it off and on; printer won't print, what do I check first; is it the plug, the cable or the lamp, find out
+sales/active-listening|he interrupts me and doesn't hear what I say; really pay attention and say it back; client feels nobody understands him on the phone; nod, look at him and repeat what he told me; how to hear people out without jumping in
+sales/volume-discount|cheaper if I order a lot; what's the price when I take 500 pieces; the more you buy, the less each costs; one for 10, a hundred for 8 each; do I pay less if I take the whole box
+sales/ideal-customer-profile|what firm is the perfect buyer for us; size, industry and country of clients we should target; we chase everybody instead of the right businesses; which companies suit us most, small bakeries or big hotels; describe the sort of firm we'd love to work for
+sales/customer-satisfaction-score|smiley faces after the chat ended; how happy were people with our help today; rate this service with stars; green, yellow or red face button at the shop exit; how many people were pleased after they talked to us
+sales/ticket-triage|decide which complaints go first and to whom; support inbox is chaos, urgent ones get lost; put new requests in order of importance; fifty messages from customers, which one do I open first; split the help mails, burning ones to the top
+sales/first-contact-resolution|solve it at once so they needn't call back; I phoned support four times for one thing; percent of issues fixed right away; one phone call and it was sorted, how often is that so; customers have to ring again and again for one problem
+sales/sales-cadence|schedule of when to call and mail a prospect; how many days apart should I reach out; sequence of touches before we give up; Monday mail, Thursday call, next week a message; how many times and when should I try the same person
+sales/buying-signal|he asks when we can start, is he ready; hints that the client wants to take it; how do I notice it is time to close; she asks about delivery and colors, does she want it; how to see that somebody is about to say yes
+sales/battle-card|cheat sheet against our rival; what to say when they mention the other brand; short page why we are better than company X; customer says the other shop is better, what do I answer; one sheet on where we beat that other firm
+sales/proof-of-concept|try it small to see if it works; quick experiment before we invest big money; show me it is possible with our data; build a little one to see if it can be done; I don't believe it works, show me on a small bit
+sales/champion|our fan inside the client's firm; someone there who pushes our product to his bosses; ally in their office who fights for us; one lady at the firm loves us and talks others into it; friend on the customer's side who speaks up for us
+finance/cash-flow|we have profit but the account is empty; when does money come and when does it go; will we have enough to pay wages in March; customers pay in May but rent is due now; watch what lands on the account and what leaves each week
+finance/profit-margin|we sell a lot but keep almost nothing; what percent stays after costs; what percent do I earn on each piece; the price is what I pay for material plus what I earn; buy for 60 and sell for 100, how many percent is mine; how big a piece of the price do I get to keep
+finance/fixed-costs|I pay this every month even with zero clients; bills that stay the same no matter what; rent, insurance and salaries when shop is closed; what I pay even if I don't bake a single roll; rent is the same in a good month and a bad one
+finance/variable-costs|expenses go up when we produce more; material and packaging for each extra piece; what we pay only when an order comes; more cakes means more flour and more boxes to pay for; what gets dearer the more I sell
+finance/budget|how much can we spend this year; split money for food, rent and fun beforehand; we always overspend, need a limit; write down how much goes for what before the month starts; how much money may we use for the school trip
+finance/variance-analysis|why did we spend more than expected; compare the forecast with actual numbers; where did we miss the plan, how much; we planned 1000 for flour and paid 1400, why; go line by line where it came out other than we thought
+finance/balance-sheet|table with property on one side, debts on other; snapshot of company wealth on 31 December; what we have minus what we owe; what belongs to the firm and what it still has to pay; list of all property and loans on one given day
+finance/income-statement|yearly report whether we made or lost money; sales at top, expenses under, result at bottom; were we in plus or minus this year; what we sold, what we spent and what was left, all year; did my shop make money over the whole year
+finance/accounts-receivable|clients haven't paid us yet; list of who owes us and how much; money we are still waiting for from buyers; customers took the goods and still haven't sent the money; add up everything people have to pay me
+finance/accounts-payable|bills from vendors we haven't paid; whom do we owe and until when; pile of supplier invoices waiting for our payment; how much do we still owe the flour and milk men; bills on my desk that I must settle this week
+finance/depreciation|machine loses value every year; write off laptop cost bit by bit; why can't I expense the whole car now; van was dear, split it over five years in the books; new car is worth less each year, how to count it
+finance/vat|the 21 percent added to every price; price with tax or without tax; get back the tax from things I bought; extra the shop adds and sends to the state; does the tag price include what goes to the state
+finance/invoice|bill for my client for the finished work; paper with bank account, amount and due date; how do I ask officially to be paid; I fixed his roof, what paper gets me my money; what must I write on the paper so they pay me
+finance/payment-terms|pay within 14 or 30 days; half in advance and the rest after delivery; what we agreed about when and how they pay; how long do they have to send the money; do I get the money up front or once it's done
+finance/reconciliation|bank says one number and our accounting another; tick off each payment against our records; find why the two lists don't agree; go through the bank statement and my book, do they match; ten crowns missing between two lists, find it
+finance/accrual|bill arrives next year but belongs to this one; count the expense in the month it happened; we used it already but nobody billed us yet; December's power bill comes in January, which year does it go in; put it in this month even though no paper came yet
+finance/return-on-investment|was the ad campaign worth the money; how much comes back for each crown spent; when will the new machine earn itself back; I put 10000 in an oven, what did I get out; did it pay off or was it wasted
+finance/liquidity|we are rich in buildings but can't pay bills; how fast can I sell it for cash; all my money is locked, can't reach it; I own a house but have nothing for groceries; could we get hold of money quickly if we had to
+finance/revenue|total we took in from customers this year; turnover before subtracting anything; how much did we sell for altogether; everything that went through the till this year; how much came in from selling, never mind what we spent
+finance/net-income|what is left at the very end; final profit after the state takes its part; bottom line in our pocket after everything is paid; bills, loans and the state are paid, how much is really ours; the last line that says what the firm truly made
+finance/asset|things the firm has that are worth money; house, machines, patents, everything valuable we own; opposite of debt in accounting; does my van count as something the firm has; what do we own that could be sold for money
+finance/purchase-order|official paper to vendor that we want to buy; supplier needs our order number before shipping; form we send when we order chairs for office; how do I ask a firm for 50 chairs the official way; the buyer sent a paper with what he wants and the price
+finance/interest-rate|how much does the bank charge for a loan; my mortgage percent went up; what percent do I get on my savings; I borrow 100000, how much more do I give back each year; which bank gives the most for keeping my money there
+finance/expense-report|I paid taxi on business trip, want refund; form with receipts for my boss to repay me; how do I claim back lunch with client; I bought the train ticket myself, how does work pay me back; hand in my hotel and petrol receipts after the trip
+finance/audit|outside inspector goes through our accounting; somebody neutral must confirm the numbers aren't fake; control of our books by a foreign firm; strangers come to check if our books are honest; who checks that a firm didn't cheat with its numbers
+finance/general-ledger|big book where all company transactions are; full history of every account in bookkeeping; central place where all accounting entries end; the one book where every crown of the firm is written; all money moves of the firm kept together, sorted by kind
+finance/double-entry-bookkeeping|every payment must be written on two sides; why do I record the same amount two times; left side and right side must always be same; I buy flour, one place goes down and another goes up; why does the accountant put each thing down twice
+finance/month-end-close|accountants are always stressed around the first; finish the books for May so nobody changes them; checklist to wrap up last month's accounting; lock the books for April so nothing can be added; what the accountant has to finish by the 31st
+finance/working-capital|money we need to keep running day to day; short-term stuff we have minus short-term debts; growing fast but all cash sits in stock; enough to buy stock and pay people till customers pay me; what's in stock and on the account less the bills due soon
+finance/ebitda|profit without counting loans, tax and machine wear; number investors use to compare how firms earn; earnings before all the accounting and bank stuff; firm's earnings if you forget loans, the state and old machines; long letter word starting with E in news about firms
+finance/capital-expenditure|big one-time purchase like new machine or building; spending on long-term equipment, not on daily running; buying a truck is not a normal monthly expense; we're buying a new oven for ten years, not flour; money for things that stay with us, like a van or roof
+finance/cost-of-goods-sold|how much we spent making those sold chairs; material plus labour for the sold pieces only; first expense line right under sales; how much did I spend to bake the bread people bought; flour and baker's pay for what went over the counter
+finance/deferred-revenue|clients prepaid yearly subscription, not earned yet; got money ahead, still must do the work; can I count the whole prepayment as sales now; people bought gift cards and haven't used them yet; they paid a whole year of lessons, I taught only one month
+people/job-description|what will I actually do in this role; write text for hiring ad with duties; my tasks were never written anywhere; what the new shop girl will have to do, on paper; ad for a cook, what do I write that he'll be doing
+people/structured-interview|ask all applicants the same things and give points; hiring talks are random and unfair; list of set questions to compare people fairly; same list of questions for everybody who wants the place; give each person points for answers when we choose who to hire
+people/cover-letter|motivation text to send with my resume; page explaining why they should hire me; what do I write to the firm besides CV; one page about me and why I want to work there; they want something more than my list of schools and jobs
+people/applicant-tracking-system|robot rejected my resume before human saw it; tool where HR keeps all candidates; make my CV readable for the hiring software; computer reads my CV and throws it out; program for keeping track of everyone who wants to work here
+people/employee-onboarding|new hire has no laptop, nobody helps him; plan for somebody's first days at work; help the newbie get into the team; our new girl starts Monday, what do we show her; how to help somebody settle in at work
+people/performance-review|annual talk with boss about my results; rate how good my people worked this year; meeting where they decide if I get raise; once a year the boss tells me how I did; how to prepare for the yearly talk about my work
+people/constructive-feedback|tell him his work is bad but nicely; criticize so the person can fix it; how to say it honestly and not offend; how to tell a colleague what to do better without hurting him; say what was wrong and how to do it next time
+people/one-on-one|private weekly chat with my boss; just me and my manager, no team; what to discuss with each of my people separately; every week half an hour alone with my boss; two of us sit down, boss and me, how are things going
+people/delegation|I can't let go and give work to others; how to pass tasks to my people; boss does all alone and is overloaded; I do everything in the shop myself, how to let others help; give a job to someone and trust him with it
+people/exit-interview|last talk with colleague who quit; ask him honestly why he is going away; questions for someone on their final day; she is going to another firm, ask what she didn't like here; what do they ask me when I hand in my notice
+people/employee-turnover|everybody quits and we must hire again and again; how many staff did we lose this year; nobody stays here longer than a year; every few months a new face at the till; how many of our people left this year out of all
+people/non-disclosure-agreement|sign that you keep our idea secret; paper so he can't talk about our project; protect my idea before I show it to investor; he must not tell anyone what he sees in our kitchen; paper I sign so I keep quiet about the firm
+people/contract-clause|what does point 7 in this contract mean; add a sentence about late payment to the agreement; one part of the contract looks suspicious; this one paragraph in my lease, what is it called; can we cross out just one bit of the agreement
+people/liability|whose fault is it and who must pay damage; can they sue me if somebody gets hurt; we don't want to be responsible for user's losses; a customer slipped in my shop, do I have to pay; who answers for it when something breaks
+people/terms-and-conditions|long legal page with "I agree" checkbox; rules for people using my app or eshop; small print I never read when signing up; what I tick without reading when I make an account; what rules must I put on my e-shop
+people/gdpr|can I store emails of people in EU; user wants us to delete all his data; European privacy law with huge fines; may the school post photos and names of children in Europe; that law why every website asks about my information
+people/compliance|make sure our firm doesn't break any regulations; department that checks we do everything legally; are we doing everything the regulator wants; are we doing it the way the state says we must; someone at work who watches that we follow the rules
+people/company-culture|the atmosphere and unwritten rules in our office; how is it there, what are people like; here everybody stays late and nobody says why; do people here say hello, joke and help each other; what it feels like to work in that firm
+people/probation-period|first three months when they can fire me easily; trial time in new job; I just started, can I quit right away; I'm new, they can let me go without a reason till June; how long do they try me out before I'm in for good
+people/shortlist|pick the top five from all the CVs; narrow down candidates to invite; final few people we still consider; forty people wrote to us, these four we'll meet; I'm among the last few they're choosing from
+people/reference-check|phone his old boss if he was good; is he telling truth about his past jobs; they want contacts to my previous manager; call where she worked before and ask how she was; new firm wants to ring my last boss
+people/full-time-equivalent|how many whole workers are three half-timers; 0.5 position in the headcount table; count part-time people as fractions; two people on half days make one; how many people do we have if some only work mornings
+people/mentoring|I want somebody senior to guide my career; older colleague gives advice to junior over months; wise person who helps me grow at work; older colleague meets me now and then and helps me along; someone who has been through it and shares what he knows
+people/severance-pay|they fired me, how much money do I get; pay-off after being made redundant; few salaries as goodbye when position is cancelled; they closed my department, do they owe me something; three months of wages when they let you go
+people/trademark|protect my brand name so nobody copies it; the small R in circle next to logo; somebody uses our company name on their products; can someone else call their cafe the same as mine; how to make our logo legally only ours
+people/power-of-attorney|let my brother sign documents instead of me; paper so mum can handle my bank things; I can't come, someone else will act for me; grandma can't walk, I need to sign at the office for her; paper that says I may pick up and sign in his name
+people/breach-of-contract|they didn't do what they signed; other side broke our agreement, what now; supplier ignores the deal, can I sue; builder took the money and never finished the house; he signed but does not keep to it
+people/salary-band|from-to range of pay for this position; what is the minimum and maximum for senior; everyone on same level should earn within limits; how much can a cook get here at least and at most; boss says I'm already at the top for my level
+people/360-degree-feedback|everyone around rates me, not only my manager; colleagues and my own team evaluate the boss; opinions about one worker from all sides; my boss, my people and my colleagues all say how I am; not just the chief, everybody fills in a form about me
+people/due-diligence|check the firm properly before we buy it; look for skeletons in the closet before investing; go through all their papers before the deal; I want to buy a cafe, what should I look into first; does the firm have hidden debts, find out before we sign
+people/non-compete-clause|I quit, can I go to the rival firm; they forbid me to open similar business; contract blocks me from working in same field; hairdresser left, may she open a salon next door; I may not work for another such firm for a year
+people/force-majeure|war or earthquake, so we could not deliver; higher power, nobody is to blame; what if pandemic stops us from fulfilling the contract; flood came and we couldn't send the goods, must we pay; the thing in agreements about storms, wars and disasters
+people/jurisdiction|in which country do I sue them; does this court even have a say here; whose police and judges handle it abroad; e-shop is in China, which court can I go to; is this up to our town's court or another one
+people/indemnity|if somebody sues me because of you, you pay; supplier promises to cover our damages; they want us to take over their legal costs; he signs that he'll pay if I lose money because of him; who covers me if their mistake lands me in trouble
+people/data-processing-agreement|paper with vendor who handles our users' info; our mailing tool sees client emails, what to sign; privacy contract between us and the cloud provider; the accountant firm sees our people's addresses, what paper do we need; paper for the firm that keeps our customers' names for us
+teaching/learning-objective|what will they know when the hour ends; goal of the class written as "pupil can"; I teach a topic but don't know what for; by the end the kids can add fractions, how to write that; what exactly should they be able to do after today
+teaching/lesson-plan|what to do minute by minute in class tomorrow; script for one school hour; prepare my class about volcanoes for Monday; write what we do first, second and last with the class; 45 minutes with third graders, how do I fill them
+teaching/prior-knowledge|what do the kids already know about this; connect new topic with things they learned before; they are missing basics from last year; do they remember fractions from last year before I go on; find what's already in their heads and build on it
+teaching/scaffolding-learning|give hints first, later let them do it alone; support the pupil and slowly take it away; like training wheels on a bike for learning; hold his hand at first, then let go bit by bit; start the sentence for them, next week they do it alone
+teaching/worked-example|show me one solved exercise with every step; I want to see how it is calculated first; finished sample with explanation before I try myself; maths book shows one sum done from start to finish; let me look at how you did it, then I'll try
+teaching/retrieval-practice|close the book and say what you remember; I reread notes and still forget everything; quiz myself instead of looking at the text; cover the page and try to say it by heart; how to study so it stays, not just read again
+teaching/formative-assessment|quick check if class gets it, no grades; thumbs up or down during the explanation; find out who is lost before it's too late; ask on the way if they get it, not for marks; little slips at the door, what did you understand today
+teaching/summative-assessment|big final exam that counts for the grade; test after whole chapter is finished; how do I grade what they learned this term; big test in June that goes on the report card; find out what they know once everything has been taught
+teaching/misconception|pupils have it wrong in their heads; typical false belief about the topic; everybody thinks this but it isn't true; kids think the sun goes round the earth; he learned it wrong and keeps believing it
+teaching/differentiation|give harder tasks to fast kids, easier to slow; every pupil in class has another level; same topic but three difficulty versions; one kid is done in a minute, another needs the whole hour; how to teach strong and weak pupils in one room
+teaching/cognitive-load|my brain is full, too much information; slide is too full and pupils can't follow; explain it in smaller pieces, head can't take it; too many new things at once and the child switches off; how much can a kid take in before it's too much
+teaching/bloom-s-taxonomy|pyramid of thinking skills from easy to hard; verbs like remember, apply, analyze, evaluate; my questions only test memory, want higher level; triangle with remembering at the bottom and creating at the top; how to ask kids harder questions than "what year was it"
+teaching/flashcard|small paper with word one side, translation other; make me Anki deck for vocabulary; flip it over to see if I was right; little papers for learning English words, turn them round; word in front, meaning on the back
+teaching/project-based-learning|pupils make something real for weeks and learn; instead of textbook they build their own thing; learn maths by planning a school garden; kids run a small cafe for a month and learn from it; no tests, they make a film and pick things up meanwhile
+teaching/curriculum|list of all topics for the whole school year; what should 7th grade be taught and when; overall study program for my course; what do children learn in each year at this school; all the things we have to get through by June
+teaching/classroom-management|kids don't listen and make noise all the time; how to keep discipline without yelling; my class is out of control; how do I get thirty kids to be quiet; children run around and nobody does what I say
+teaching/warm-up-activity|something fun for the beginning of English class; pupils are sleepy at 8 am, get them started; short starter before we open the book; first five minutes, a little game so kids stop yawning; how to begin the hour so they switch to English
+teaching/gap-fill-exercise|sentences with blanks to complete; put the right word on the empty line; worksheet with holes in the text; "I ___ to school every day", what goes there; paper where kids write in the words that were left out
+teaching/multiple-choice-question|circle a, b, c or d; quiz where you just tick the correct option; test with wrong answers mixed in; a question where you choose from a, b, c, d; four answers and only one is right; like in the driving test, pick one of three
+teaching/icebreaker|people don't know each other and it's awkward; fun question for start of a workshop; game to learn names in new group; first day, nobody talks, what can we play; everybody says two truths and one lie
+teaching/role-play|pretend you are the shop assistant and I'm customer; act out a job interview for practice; pupils play characters and make a dialogue; one kid is the doctor and one is ill, they talk; practise ordering in a restaurant without being in one
+teaching/concept-map|bubbles with arrows and words on the arrows; picture how all terms of the topic relate; net of notions to see what belongs to what; draw animals, plants and water and write how they hang together; circles on paper with lines saying "eats" or "lives in"
+teaching/think-pair-share|alone first, then with neighbour, then everybody; same three kids answer, let all discuss in twos; talk to your desk mate before raising hand; quiet minute, then tell the kid next to you, then all; how to get shy kids to talk, first in twos
+teaching/learning-management-system|website like Moodle for our school; where pupils upload homework and see grades; platform to put my online course on; web where the teacher puts homework and the kids hand it in; where can I see my child's tasks and marks online
+teaching/diagnostic-assessment|entry test to find out their level; what are they missing before I begin teaching; placement quiz in first week of the course; test on the first day to see what they can already do; which group should this new pupil go to, check him first
+teaching/peer-assessment|classmates grade each other; pupils swap papers and correct them; kids give points to other kids' work; kids check each other's essays and say what's good; let my friend in class mark my paper
+teaching/direct-instruction|I do, we do, you do; teacher stands in front and clearly explains; tell them how, no discovering by themselves; just show them how it's done and let them repeat; teacher talks and shows, kids follow, no guessing
+teaching/wait-time|teacher answers own question too fast; give kids few seconds to think, stay silent; count to five before picking someone; I ask and it's quiet, how long before I say something; don't call on the first hand, hold on a little
+teaching/growth-mindset|kid thinks he is stupid and gives up; not "I can't" but "I can't yet"; praise the effort and not the talent; my son says he's just bad at maths; you get better if you keep trying, how to teach that
+teaching/backward-design|start from the final goal and plan back; first the exam, then what to teach; I have nice activities but they lead nowhere; decide what they should know in June, then fill in the weeks; plan the course from the end to the beginning
 research/literature-review|chapter in thesis about what others wrote; summarize existing articles on my topic; what is already known before I begin my research
 research/abstract|short paragraph on top of article; sum up my whole thesis in 200 words; the part you read before downloading the paper
 research/peer-review|other scientists check my article before publishing; anonymous reviewers sent me comments to fix; was this paper controlled by other professionals
@@ -1208,60 +1551,60 @@ interior/mid-century-modern|retro look like in Mad Men; 60s style sideboard with
 interior/scandinavian-style|make it look like IKEA catalog; cosy nordic flat, white and pale wood; hygge living room, light and minimal
 interior/punch-list|builder left small things unfinished, write them down; what must be repaired before I pay the rest; walk through new flat and note all defects
 interior/rough-in|electrician puts cables in before plaster; when do I decide where the outlets go; pipes in the wall before tiles and plasterboard
-cooking/simmer|keep it low so it only bubbles little; soup boils too wild, turn it down; let the sauce cook quietly for an hour
-cooking/saut|fry onion shortly on butter and stir; toss vegetables in the pan for few minutes; quick frying with just a spoon of oil
-cooking/dice|chop onion into little squares; cut potatoes in 1 cm blocks; how to make all pieces same tiny cube
-cooking/marinade|what to soak the meat in overnight; mix soy sauce, garlic and honey for chicken; leave the tofu in sauce to get flavour
-cooking/searing|get dark crust on meat outside; my steak is grey instead of brown; very hot pan, one minute each side
-cooking/al-dente|my spaghetti are always too soft and mushy; noodles with a little resistance in the teeth; how long to boil pasta like in Italy
-cooking/seasoning|food is bland, what should I add; how much salt and pepper to put in; dish is missing something, no taste
-cooking/internal-temperature|how many degrees in the middle of the roast; is my chicken safe to eat or still raw; stick thermometer in meat, what should it show
-cooking/kneading|work the dough by hand for ten minutes; how long to push and stretch the bread dough; dough is sticky and rough, make it elastic
-cooking/ingredient-substitution|I ran out of butter, can I use oil; what to use instead of cream; make this recipe without milk, replace it
-cooking/yield|for how many persons is this; how many pancakes will I get from it; recipe is for four, is that enough for ten
-cooking/batch-cooking|make big pot and freeze boxes for work; I don't want to stand at stove every day; meals for five days prepared in one afternoon
-cooking/mise-en-place|chop and measure everything first, then turn on stove; I'm always chaotic and searching for spices while frying; little bowls with everything ready like TV chefs
-cooking/blanching|dip beans in hot water shortly, then cold; keep vegetables bright green and crunchy; scald tomatoes so the skin goes off
-cooking/deglazing|pour wine in the pan after steak; burnt-looking stuff on bottom, can I use it; get the tasty stuck bits off with broth
-cooking/reduction|sauce is watery, let it boil down; cook it longer to make it thicker without flour; make balsamic syrup by evaporating it
-cooking/roux|butter and flour base for bechamel; my white sauce is lumpy, how to begin; the paste you start gravy with
-cooking/folding|stir carefully so the foam doesn't collapse; mix whipped cream in with spatula, not mixer; my cake is flat because I stirred too hard
-cooking/braising|hard cheap beef that falls apart after hours; fry the meat first, then slow under the lid; pot roast in a bit of wine in oven
-cooking/proofing|bread dough didn't rise; how long to leave yeast dough under a towel; wait until dough doubles before oven
-cooking/resting|wait five minutes before slicing the meat; all juice ran out on my plate; leave the roast under foil after oven
-cooking/julienne|cut vegetables in long thin strips; matchstick carrots for spring rolls; slice peppers super fine like in Asian food
-cooking/brine|put turkey in salty water overnight; how much salt per litre for soaking meat; the liquid that pickles and feta are in
-cooking/caramelization|onions golden and sweet like on burger; sugar in pan turned amber; how long until onion gets jammy
-cooking/flavor-profile|what does Thai food taste like in general; describe the overall taste, more sour or more smoky; which tastes should be in this dish together
-cooking/maillard-reaction|chemistry why browned meat tastes so good; why does crust smell nice and boiled meat not; science behind browning of bread and steak
-cooking/emulsion|my mayonnaise split; oil floats on top of the vinegar; make water and fat hold together with egg yolk
-fitness/sets-and-reps|what does 3x10 mean; how many times to lift, how many rounds; do ten, pause, do ten again
-fitness/warm-up|what to do before workout to not get injured; get my body ready before lifting; few minutes of light jogging and swinging arms first
-fitness/cool-down|how to end the workout, not just stop; walk slowly after running until pulse drops; I feel sick when I stop suddenly after training
-fitness/compound-exercise|moves that train whole body at once, like deadlift; few lifts that cover most muscles; not only biceps, something for more parts together
-fitness/bodyweight-training|get strong at home without weights; only push-ups, pull-ups and squats in hotel room; workout with nothing, just myself
-fitness/range-of-motion|he does only half squats, go lower; my shoulder doesn't go all the way up; do the exercise fully from bottom to top
-fitness/personal-best|my new record in running; fastest I have ever done it; beat my own old result
-fitness/cadence|180 steps per minute when running; how quickly should I pedal; my stride is too long, more small steps
-fitness/interval-training|sprint one minute, walk one minute, repeat; fast and slow running in turns; HIIT to improve my speed
-fitness/rest-interval|how long to pause before lifting again; two minutes or thirty seconds between rounds; I don't wait enough and next round is weak
-fitness/training-split|legs Monday, chest Wednesday, back Friday; which body part on which day; push pull legs or full body each time
-fitness/circuit-training|stations in gym, go around without pausing; five exercises in a loop, then again from start; sweat and get stronger by moving station to station
-fitness/progressive-overload|add little more weight every week; I train for months and don't get stronger; how do I make workouts harder over time
-fitness/one-rep-max|how much can I bench just one time; calculate my top weight from ten lifts; maximum I can lift once
-fitness/rpe|how hard did it feel from 1 to 10; choose weight by feeling, not by percent; my effort was like 8 of 10
-fitness/deload|easy week because I'm tired from lifting; should I train lighter every sixth week; body is worn out, lower weights for a while
-fitness/hypertrophy|train to look bigger, not to be stronger; how to grow my arms; bodybuilding style for muscle mass
-fitness/superset|two exercises back to back, no pause between; biceps and triceps right after each other; pair exercises to finish gym sooner
-fitness/training-volume|how much work per muscle in a week altogether; am I doing too much or little for chest; rounds times repeats times kilos
-fitness/heart-rate-zones|run in zone 2, what pulse is that; how many beats per minute for fat burning; watch says I am in the red area
-fitness/tempo-run|comfortably hard running for half an hour; quick steady pace without stopping, almost race speed; run where I can say only few words
-fitness/taper|run less in last two weeks before marathon; how to be fresh on race day; stop hard training shortly before the competition
-fitness/vo2-max|how much oxygen can my body use; Garmin gives me number for my endurance; test with mask on treadmill
-fitness/doms|legs hurt two days after gym; I can't sit down after yesterday's squats; is it normal that muscles ache next day
-fitness/active-recovery|easy walk or swim on my day off; move a bit instead of lying after hard day; what light thing to do between hard workouts
-fitness/periodization|plan the season in blocks, base then speed; what to focus on each month until the race; yearly plan with different phases of training
-fitness/reps-in-reserve|stop when I could still do two more; don't go until total failure; how many left in the tank at the end
+cooking/simmer|keep it low so it only bubbles little; soup boils too wild, turn it down; let the sauce cook quietly for an hour; soup should just move a little, not jump; tiny bubbles in the pot, how low should the flame be
+cooking/saut|fry onion shortly on butter and stir; toss vegetables in the pan for few minutes; quick frying with just a spoon of oil; throw sliced mushrooms in a hot pan and keep moving them; soften onion and garlic in some oil in a few minutes
+cooking/dice|chop onion into little squares; cut potatoes in 1 cm blocks; how to make all pieces same tiny cube; cut carrots small and square for the soup; how to get neat little blocks out of an onion
+cooking/marinade|what to soak the meat in overnight; mix soy sauce, garlic and honey for chicken; leave the tofu in sauce to get flavour; what do I put the chicken in before the grill; oil, lemon and herbs to leave the meat in for hours
+cooking/searing|get dark crust on meat outside; my steak is grey instead of brown; very hot pan, one minute each side; make the steak brown on the outside, still pink inside; first a very hot pan so the roast gets some color
+cooking/al-dente|my spaghetti are always too soft and mushy; noodles with a little resistance in the teeth; how long to boil pasta like in Italy; pasta that isn't hard but not soft either; when to take the noodles out so they have some bite
+cooking/seasoning|food is bland, what should I add; how much salt and pepper to put in; dish is missing something, no taste; soup tastes like water, how to save it; when do I put in salt, at the start or the end
+cooking/internal-temperature|how many degrees in the middle of the roast; is my chicken safe to eat or still raw; stick thermometer in meat, what should it show; how do I know the turkey is done deep inside; what number should my meat probe say for pork
+cooking/kneading|work the dough by hand for ten minutes; how long to push and stretch the bread dough; dough is sticky and rough, make it elastic; push it with my palms, turn, push again; how do I know I worked the bread long enough by hand
+cooking/ingredient-substitution|I ran out of butter, can I use oil; what to use instead of cream; make this recipe without milk, replace it; no eggs at home, what can go in the cake; my child can't have milk, what do I put in there
+cooking/yield|for how many persons is this; how many pancakes will I get from it; recipe is for four, is that enough for ten; will this cake feed twelve people; how many cookies come out of half a kilo of flour
+cooking/batch-cooking|make big pot and freeze boxes for work; I don't want to stand at stove every day; meals for five days prepared in one afternoon; Sunday I make food for the whole week; ten portions of goulash in one go, rest in the freezer
+cooking/mise-en-place|chop and measure everything first, then turn on stove; I'm always chaotic and searching for spices while frying; little bowls with everything ready like TV chefs; put everything on the counter ready before I start; onions burn while I'm still peeling carrots, how do chefs do it
+cooking/blanching|dip beans in hot water shortly, then cold; keep vegetables bright green and crunchy; scald tomatoes so the skin goes off; broccoli for one minute in the pot and then on ice; what to do with beans before they go in the freezer
+cooking/deglazing|pour wine in the pan after steak; burnt-looking stuff on bottom, can I use it; get the tasty stuck bits off with broth; brown stuff stuck on the pan, add wine and scrape; how do I make gravy from what's left after frying meat
+cooking/reduction|sauce is watery, let it boil down; cook it longer to make it thicker without flour; make balsamic syrup by evaporating it; let half of the wine boil away for a stronger sauce; sauce is thin, just leave it on the stove with no lid
+cooking/roux|butter and flour base for bechamel; my white sauce is lumpy, how to begin; the paste you start gravy with; stir flour in melted butter, then add milk; what do I make first so the soup gets thick
+cooking/folding|stir carefully so the foam doesn't collapse; mix whipped cream in with spatula, not mixer; my cake is flat because I stirred too hard; beaten egg whites in the batter without losing the bubbles; go round gently with a big spoon, don't beat it
+cooking/braising|hard cheap beef that falls apart after hours; fry the meat first, then slow under the lid; pot roast in a bit of wine in oven; tough meat, brown it, add some stock, lid on for three hours; how to get beef cheeks so soft you need no knife
+cooking/proofing|bread dough didn't rise; how long to leave yeast dough under a towel; wait until dough doubles before oven; cover the bowl and wait till it gets big; my rolls stay small, did I bake them too soon
+cooking/resting|wait five minutes before slicing the meat; all juice ran out on my plate; leave the roast under foil after oven; steak is done, why shouldn't I cut it right away; take the duck out and let it sit a while
+cooking/julienne|cut vegetables in long thin strips; matchstick carrots for spring rolls; slice peppers super fine like in Asian food; carrots like little matches for a salad; how do I cut a cucumber into fine sticks for sushi
+cooking/brine|put turkey in salty water overnight; how much salt per litre for soaking meat; the liquid that pickles and feta are in; how much salt in the water for pickles; chicken stays moist if it sits in salted water first
+cooking/caramelization|onions golden and sweet like on burger; sugar in pan turned amber; how long until onion gets jammy; cook onions slowly till they are brown and sweet; melt sugar till it goes golden for flan
+cooking/flavor-profile|what does Thai food taste like in general; describe the overall taste, more sour or more smoky; which tastes should be in this dish together; what makes a curry taste like a curry; is this wine fruity, bitter or sweet, all in one
+cooking/maillard-reaction|chemistry why browned meat tastes so good; why does crust smell nice and boiled meat not; science behind browning of bread and steak; why does toast taste better than plain bread; what happens in the meat when it goes brown and smells good
+cooking/emulsion|my mayonnaise split; oil floats on top of the vinegar; make water and fat hold together with egg yolk; how to stop salad dressing from going into two layers; why do oil and lemon stay together in mayo
+fitness/sets-and-reps|what does 3x10 mean; how many times to lift, how many rounds; do ten, pause, do ten again; plan says 4 x 8, what do the numbers mean; how many squats in one go and how often again
+fitness/warm-up|what to do before workout to not get injured; get my body ready before lifting; few minutes of light jogging and swinging arms first; what should kids do before they start the football match; shake arms and jog a bit so I don't pull something
+fitness/cool-down|how to end the workout, not just stop; walk slowly after running until pulse drops; I feel sick when I stop suddenly after training; last five minutes after the run, go slower and slower; what to do when the game is over so the heart calms
+fitness/compound-exercise|moves that train whole body at once, like deadlift; few lifts that cover most muscles; not only biceps, something for more parts together; which moves work legs, back and arms together; I have only half an hour, one lift for lots of muscles
+fitness/bodyweight-training|get strong at home without weights; only push-ups, pull-ups and squats in hotel room; workout with nothing, just myself; get fit in the park without buying anything; I have no gym, just the floor and me
+fitness/range-of-motion|he does only half squats, go lower; my shoulder doesn't go all the way up; do the exercise fully from bottom to top; I can't lift my arm above my head since the injury; how deep should I go when I squat
+fitness/personal-best|my new record in running; fastest I have ever done it; beat my own old result; I ran 5 km in 24 minutes, never so quick before; my own top result ever, how do I write it down
+fitness/cadence|180 steps per minute when running; how quickly should I pedal; my stride is too long, more small steps; how often do my feet touch the ground in a minute; how many times should the pedals go round each minute
+fitness/interval-training|sprint one minute, walk one minute, repeat; fast and slow running in turns; HIIT to improve my speed; run like mad to the lamp post, walk to the next one; go all out, breathe, go all out again
+fitness/rest-interval|how long to pause before lifting again; two minutes or thirty seconds between rounds; I don't wait enough and next round is weak; how long do I sit on the bench before the next go; clock for the pause after each lot of ten
+fitness/training-split|legs Monday, chest Wednesday, back Friday; which body part on which day; push pull legs or full body each time; I go to the gym three times weekly, what on which day; arms today, legs tomorrow, does it make sense
+fitness/circuit-training|stations in gym, go around without pausing; five exercises in a loop, then again from start; sweat and get stronger by moving station to station; PE class, every kid at another spot, change at the whistle; squats, push-ups, rope, sit-ups, then all from the top
+fitness/progressive-overload|add little more weight every week; I train for months and don't get stronger; how do I make workouts harder over time; I've lifted the same 10 kilos for a year, nothing changes; when should I take a heavier dumbbell
+fitness/one-rep-max|how much can I bench just one time; calculate my top weight from ten lifts; maximum I can lift once; the most I can push off my chest a single time; how strong am I, heaviest bar I can get up
+fitness/rpe|how hard did it feel from 1 to 10; choose weight by feeling, not by percent; my effort was like 8 of 10; coach asks me to say a number for how tough it was; ten means I couldn't do any more, one is like sitting
+fitness/deload|easy week because I'm tired from lifting; should I train lighter every sixth week; body is worn out, lower weights for a while; take it easy at the gym for seven days, then hard again; should I lift less for a week if everything feels heavy
+fitness/hypertrophy|train to look bigger, not to be stronger; how to grow my arms; bodybuilding style for muscle mass; I'm thin, how do I get bigger arms and chest; shirt should be tighter, I don't care how strong I am
+fitness/superset|two exercises back to back, no pause between; biceps and triceps right after each other; pair exercises to finish gym sooner; push-ups and straight away rows, only then sit down; two different things in a row to save time in the gym
+fitness/training-volume|how much work per muscle in a week altogether; am I doing too much or little for chest; rounds times repeats times kilos; count everything I lifted this week; is twelve hard rounds for legs a week enough
+fitness/heart-rate-zones|run in zone 2, what pulse is that; how many beats per minute for fat burning; watch says I am in the red area; my watch shows colors from blue to red when I run; how high should my pulse be for an easy jog
+fitness/tempo-run|comfortably hard running for half an hour; quick steady pace without stopping, almost race speed; run where I can say only few words; go fast but so that I can hold it for 30 minutes; not a sprint, not a jog, one hard pace all the way
+fitness/taper|run less in last two weeks before marathon; how to be fresh on race day; stop hard training shortly before the competition; race is in ten days, should I still run a lot; do less before the big day so my legs feel light
+fitness/vo2-max|how much oxygen can my body use; Garmin gives me number for my endurance; test with mask on treadmill; how much air my body can really turn into power; number on my sports watch, 45, is that good for my age
+fitness/doms|legs hurt two days after gym; I can't sit down after yesterday's squats; is it normal that muscles ache next day; I can hardly walk down the stairs two days after sport; everything is sore the day after, did I hurt myself
+fitness/active-recovery|easy walk or swim on my day off; move a bit instead of lying after hard day; what light thing to do between hard workouts; gentle bike ride the day after the race; lie on the sofa or go for a stroll after hard sport
+fitness/periodization|plan the season in blocks, base then speed; what to focus on each month until the race; yearly plan with different phases of training; winter long and slow, spring fast, then the race; how to split half a year of training into parts
+fitness/reps-in-reserve|stop when I could still do two more; don't go until total failure; how many left in the tank at the end; put the bar down though I could manage two more; how many more could I have done if I had to
 feel/gravity-scale|jump feels floaty; character hangs in the air too long; falling down is too slow
 design/behavior-tree|enemies are boring and just run at the player; make enemies smarter so they hide and attack; monster only does one thing
 `;

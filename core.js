@@ -27,8 +27,8 @@ export function grade(card, ok, track, now, hinted = false) {
   return { n, miss, box, due: addDays(now, INTERVALS[box]) };
 }
 
-/** The AI judged the learner's prompt as wrong or half right: the word comes back in three days with the writing task. */
-export const rewrite = (card, now) => ({ ...card, box: 2, due: Math.min(card.due, addDays(now, 3)) });
+/** The AI judged the learner's prompt as wrong or half right: the word comes back in three days at the latest, from level 2 with the writing task. */
+export const rewrite = (card, now) => ({ ...card, box: Math.min(card.box, 2), due: Math.min(card.due, addDays(now, 3)) });
 
 /** Most prompts to write in one practice. Writing takes a minute, so without a limit a short practice has no time left for new words. */
 export const writesFor = (minutes) => Math.max(1, Math.floor(minutes / 5));
@@ -226,7 +226,7 @@ export function checkPrompt(text, term) {
 }
 
 const STOP = new Set("a an the and or but of to in on at for with is are was were be been it its i my me you your they them their that this these those so not do does did when what which who how want wants like have has had just very too more most make makes making made should would can cannot could from by as if then than there here some thing things something someone somebody people one get gets got no we us our he she his her him will about into out up also only every each all any go goes let lets need needs use used using put because while where call called".split(" "));
-const words = (s) => s.toLowerCase().replace(/['’]s\b/g, "").replace(/n['’]t\b/g, "").replace(/[^a-z0-9+ ]/g, " ").split(/\s+/).filter((w) => w.length > 1 && !STOP.has(w));
+export const words = (s) => s.toLowerCase().replace(/['’]s\b/g, "").replace(/n['’]t\b/g, "").replace(/[^a-z0-9+ ]/g, " ").split(/\s+/).filter((w) => w.length > 1 && !STOP.has(w));
 const stem = (form) => {
   const w = FORMS.get(form) ?? form;
   let s = w.length > 4 ? w.replace(/ies$/, "y").replace(/(ss|sh|ch|x)es$/, "$1").replace(/([^s])s$/, "$1") : w.length === 4 ? w.replace(/([^su])s$/, "$1") : w;
@@ -394,11 +394,11 @@ export function advise(v, field, chosen = false) {
   const [question, ids] = own ?? v.by?.[field] ?? v.by?.[groupId(field)] ?? [v.question, v.ids];
   return { found: v.found, question, ids: SOFT.has(groupId(field)) ? ids : ids.filter((id) => !SOFTWARE.has(id.split("/")[0])) };
 }
-/** Words that are vague only sometimes: [word, what stands before it, what stands after it]. "Two small kids" and "how many orders" need no number. */
-const CLEAR = [[/^(?:fast|quick|slow)$/i, /\b(?:gets? \w+|got \w+|angry|bored|tired|hungry|finish(?:es|ed)?|learns?|talks?|speaks?|grows?|walks?|eats?) $/i, /^(?!.*\b(?:pages?|app|site|quer(?:y|ies)|server|game|player|enem(?:y|ies)|character|car|animation|code|tests?|build)\b)/is], [/^simple$/i, /\b(?:present|past|future) $/i, null], [/^weak$/i, null, /^ (?:pupils?|students?|learners?|readers?|knees?|back|wifi|password|spots?|in )/i], [/^warm$/i, null, /^ (?:welcome|water|clothes|jacket|weather|meal|up)\b/i], [/^clean$/i, null, /^ (?:jokes?|water|clothes|up)\b/i], [/^(?:small|big|tiny)$/i, null, /^ (?:\w+ )?(?:kids?|child(?:ren)?|boys?|girls?|dogs?|cats?|business|company|shop|team|town|village|platformer|games?|studio|bakery)\b/i], [/^(?:many|long)$/i, /\bhow $/i, null], [/^long$/i, null, /^ (?:reports?|texts?|documents?|lists?|articles?|videos?|e-?mails?)\b/i], [/^boring$/i, /\blooks? (?:\w+ and |\w+, )?$/i, null]];
-const clear = (text, at, word) => CLEAR.some(([w, before, after]) => w.test(word) && (!before || before.test(text.slice(0, at))) && (!after || after.test(text.slice(at + word.length))));
+/** Words that are vague only sometimes: [word, what stands before it, what stands after it, what must not stand anywhere in the text]. "Two small kids" and "how many orders" need no number. */
+const CLEAR = [[/^(?:fast|quick)$/i, /\b(?:click|press|tap|type)(?:s|ed|ing)? $/i, null], [/^bit$/i, /\ba $/i, /^ (?!of\b|more\b|less\b|(?:long|short|bigg|small|fast|slow|high|low|loud)er\b)[a-z]+/i], [/^(?:fast|quick|slow)$/i, /\b(?:(?:gets?|got|getting) (?:so |very |really |too )?(?:angry|bored|tired|hungry|sick|upset|nervous|cold|dirty)|angry|bored|tired|hungry|finish(?:es|ed)?|learns?|talks?|speaks?|grows?|eats?) (?:so |very |really |too )?$/i, null, /\b(?:apps?|pages?|(?:web)?sites?|screens?|lists?|quer(?:y|ies)|servers?|apis?|games?|players?|enem(?:y|ies)|characters?|cars?|animations?|videos?|code|scripts?|programs?|tests?|builds?|phones?|laptops?|computers?|wifi|internet|loads?|loading)\b/i], [/^simple$/i, /\b(?:present|past|future) $/i, null], [/^weak$/i, null, /^ (?:pupils?|students?|learners?|readers?|knees?|back|wifi|password|spots?|in )/i], [/^warm$/i, null, /^ (?:welcome|water|clothes|jacket|weather|meal|up)\b/i], [/^clean$/i, null, /^ (?:jokes?|water|clothes|up)\b/i], [/^(?:small|big|tiny)$/i, null, /^ (?:\w+ )?(?:kids?|child(?:ren)?|boys?|girls?|dogs?|cats?|business|company|shop|team|town|village|platformer|games?|studio|bakery)\b/i], [/^(?:many|long)$/i, /\bhow $/i, null], [/^long$/i, null, /^ (?:reports?|texts?|documents?|lists?|articles?|videos?|e-?mails?)\b/i], [/^boring$/i, /\blooks? (?:\w+ and |\w+, )?$/i, null]];
+const clear = (text, at, word) => CLEAR.some(([w, before, after, unless]) => w.test(word) && !unless?.test(text) && (!before || before.test(text.slice(0, at))) && (!after || after.test(text.slice(at + word.length))));
 /** Terms that are everyday words too: an "epic" is planned work only where people plan, and a "warmer" is an exercise only in a class. */
-const ONLY = new Map([["backend/api-contract", /\bapis?\b|endpoint|backend|frontend|json|schema/i], ["office/slide-deck", /presentation|deck|\bslides?\b(?! (?:in|out|up|down|to|across|over|along|under|into)\b)/i], ["product/rice-score", /RICE|\b[Rr]ice score|prioriti[sz]/], ["mobile/cross-platform", /cross.?platform|platforms|android|iphone|ios\b|windows|mac\b|linux|both/i], ["fitness/taper", /\b(?:taper|race|marathon|competition|event|match|tournament)\b/i], ["fitness/personal-best", /\b(?:personal best|run(?:ning)?|race|squat|bench|deadlift|lift(?:ing)?|workout|gym|km|kg|marathon)\b/i], ["office/meeting-minutes", /\bmeetings?\b|\b(?:write|take|the|our) minutes\b/i], ["product/epic", /\b(?:epics|backlog|sprint|jira|user stor(?:y|ies)|stories|tickets?|roadmap)\b/i], ["teaching/warm-up-activity", /\b(?:warm-?up|class|lesson|students?|pupils?|teach\w*)\b/i]]);
+const ONLY = new Map([["image/white-balance", /photo|picture|image|camera|light|lamp|yellow|blue|orange/i], ["backend/api-contract", /\bapis?\b|endpoint|backend|frontend|json|schema/i], ["office/slide-deck", /presentation|deck|\bslides?\b(?! (?:in|out|up|down|to|across|over|along|under|into)\b)/i], ["product/rice-score", /RICE|\b[Rr]ice score|prioriti[sz]/], ["mobile/cross-platform", /cross.?platform|platforms|android|iphone|ios\b|windows|mac\b|linux|both/i], ["fitness/taper", /\b(?:taper|race|marathon|competition|event|match|tournament)\b/i], ["fitness/personal-best", /\b(?:personal best|run(?:ning)?|race|squat|bench|deadlift|lift(?:ing)?|workout|gym|km|kg|marathon)\b/i], ["office/meeting-minutes", /\bmeetings?\b|\b(?:write|take|the|our) minutes\b/i], ["product/epic", /\b(?:epics|backlog|sprint|jira|user stor(?:y|ies)|stories|tickets?|roadmap)\b/i], ["teaching/warm-up-activity", /\b(?:warm-?up|class|lesson|students?|pupils?|teach\w*)\b/i]]);
 /** "Because of big pictures" and "the menu covers everything" describe a cause or a fault. They need no question about size or scope. */
 const EXACT = /\b(?:big|huge|large) (?:pictures?|images?|photos?|files?|videos?)\b|\b(?:covers?|hides?|breaks?|blocks?|deletes?|loses?|forgets?) (?:everything|the whole|the full)\b/i;
 export const LIMIT = /\d|\b(?:so that|must|should|only|at (?:most|least)|until|without|except|instead|because|never|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w{3,5}teen|twenty|thirty|forty|fifty|sixty|hundred|dozen|up to|(?:no )?(?:longer|more|less|fewer|shorter) than|by (?:\w+day|tomorrow|tonight|noon|the end)|half|max(?:imum)?|min(?:imum)?|do not|don['’]t|done when|under|within)\b/i;
@@ -406,9 +406,11 @@ export const LIMIT = /\d|\b(?:so that|must|should|only|at (?:most|least)|until|w
 export function openAsk(text, rows, start = null, field = "") {
   if (LIMIT.test(text.replace(/\b\d+ (?:lines|files)\b/g, "")) || text.split(/\s+/).length > 25 || /^\s*(?:why|what|how|when|where|which|who|does|do|did|is|are|was)\b/i.test(text)) return null;
   const hits = rows.filter((x) => !x[3] || !field || (SOFT.has(groupId(field)) && !["image", "sound", "story"].includes(field))).map(([verb, question, ids]) => ({ at: text.search(new RegExp(`(?<![a-z0-9])(?:${verb})(?![a-z0-9])`, "i")), question, ids })).filter((x) => x.at >= 0).sort((a, b) => a.at - b.at);
+  const row = start && (start[field] ?? start[groupId(field)] ?? start[""]), ofField = row && { question: row[0], ids: row[1] };
+  // "Write a newsletter" needs a reader, not a list of parts.
+  if (hits[0]?.ids[0] === "prompting/acceptance-criteria" && ofField && field && field !== "prompting" && !SOFTWARE.has(field) && row !== start[""]) return ofField;
   if (hits[0] || !start || text.trim().split(/\s+/).length > 12) return hits[0] ?? null;
-  const [question, ids] = start[field] ?? start[groupId(field)] ?? start[""];
-  return { question, ids };
+  return ofField;
 }
 /** Look through a real prompt: vague words, dictionary words already used, and the fields it may be about. */
 export function review(text, terms, vagueRows, own = []) {
@@ -420,14 +422,14 @@ export function review(text, terms, vagueRows, own = []) {
   });
   const used = terms.filter((t) => nameRe(t).test(text) && (ONLY.get(t.id)?.test(text) ?? true)).map((t) => t.id);
   // "Better" says the least, so its advice stands last.
-  vague.sort((x, y) => GENERAL.test(x.found[0]) - GENERAL.test(y.found[0]));
+  const says = (v) => GENERAL.test(v.found[0]) || /^(?:fix it|make it work)$/.test(v.found[0]); vague.sort((x, y) => says(x) - says(y));
   return { vague: vague.map((v) => (used.includes("product/epic") ? { ...v, found: v.found.filter((w) => w !== "epic") } : v)).filter((v) => v.found.length), used, taken: new Set(used), fields: fieldsOf(text, terms, own), english: english(text, terms) };
 }
 
-/** Find the proper word from a plain-language description. `only` limits the answers to some of the words. */
-export function search(query, terms, limit = 40, only = null) {
+/** Find the proper word from a plain-language description. `only` limits the answers to some of the words. Words from the `own` fields come first when it is close. */
+export function search(query, terms, limit = 40, only = null, own = []) {
   const typed = norm(query), found = new Map(); if (!typed) return [];
-  for (const { d, s } of rank(query, terms)) found.set(d, s);
+  for (const { d, s } of rank(query, terms)) found.set(d, own.includes(d.t.area) ? s * 1.15 : s);
   // A typed name wins over a description: exact, then beginning of a name.
   for (const d of indexOf(terms).docs) { const bonus = d.names[0] === typed ? 2000 : d.names.includes(typed) ? 1000 : d.rel.includes(typed) ? 700 : d.names.some((n) => n.startsWith(typed)) ? 500 : 0; if (bonus) found.set(d, (found.get(d) ?? 0) + bonus); }
   return [...found].filter(([d]) => !only || only(d.t)).sort((a, b) => b[1] - a[1]).slice(0, limit).map(([d]) => d.t);

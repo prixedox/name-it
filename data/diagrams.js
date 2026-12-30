@@ -246,6 +246,15 @@ t 162 58 take one
 t 162 130 give it back
 t 160 164 nothing is made or deleted
 
+Return policy ?
+b 16 56 84 50 customer
+b 220 56 84 50 shop
+> 104 68 216 68
+t 160 58 goods back
+> 216 94 104 94
+t 160 114 money back
+t 160 150 14 days, unused, with receipt
+
 Save point ?
 - 10 120 310 120
 s 100 84 44 34 save

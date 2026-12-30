@@ -49,7 +49,7 @@ export const VAGUE = [
 ["weak|weaker|no (?:power|punch)", "Weak in what exactly, and what shows it?", ["prompting/success-check"], {
   ai: ["Compared to what, and how should people notice the strength?", ["prompting/reference", "prompting/success-check"]],
   [G]: ["What should the player see, hear and feel at the moment of the hit?", ["feel/hitstop", "feel/screen-shake", "feel/knockback"]] }],
-["(?:less )?fake|artificial(?! intelligence)|plastic(?= (?:look|skin|face)\\w*)", "Which part gives it away, and what would a real one look like?", ["prompting/reference"], {
+["(?:less )?fake|artificial(?! intelligence)|plastic(?= (?:look|skin|face)\\w*)|(?<=\\blooks? (?:like |so |too )?)plastic", "Which part gives it away, and what would a real one look like?", ["prompting/reference"], {
   image: ["Which part gives it away: skin, light, hands or background?", ["image/photorealism", "image/film-grain", "image/negative-prompt"]],
   [G]: ["Which part gives it away: light, movement or surfaces?", ["visuals/global-illumination", "visuals/art-direction"]] }],
 ["(?:keeps?|always|still) (?:forget(?:s|ting)?|ignor(?:es?|ing))", "What exactly does it forget, and after how long?", ["prompting/context", "prompting/constraint"], {

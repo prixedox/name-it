@@ -1392,6 +1392,7 @@ Spawn point|They appear in the wrong place.|Check that the place is free first. 
 Behavior tree|Make the enemies smarter.|Start with three branches. A tree with fifty is as hard to understand as the code it replaced.
 Gravity scale|The jump feels floaty, fix it.|Change it only while the character falls. A higher value all the time also makes the jump lower.
 Save point|Do not make players start again.|Never save in the middle of a fall or a fight. The player would load a lost position again and again.
+Return policy|Write something about returns for my shop.|Online shops must often allow more by law. Ask for the rule in your country, and check it.
 Object pooling|The game lags when I shoot a lot.|Reset everything when an object comes back: speed, damage and color. Otherwise an old bullet flies on with its old values.
 Atmospheric perspective|Give the landscape more depth.|It fades color and contrast, not sharpness. A blurred background is depth of field.
 Background removal|Only the cup, please.|Hair, glass and thin handles get rough edges. Zoom in on them before you use the picture.
