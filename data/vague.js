@@ -101,11 +101,17 @@ export const VAGUE = [
 ["aggressive|pushy|harsh|rude", "Which words or actions feel too strong, and to whom?", ["writing/tone-of-voice", "prompting/few-shot-examples"], {
   sound: ["Is it too loud, or are the high tones too strong?", ["sound/equalization", "sound/low-pass-filter", "sound/compression-audio"]],
   [G]: ["How close, how often and how hard does the enemy attack?", ["design/difficulty-curve", "feel/cooldown", "design/telegraphing", "design/behavior-tree"]] }],
-["scary|scarier|creepy|spooky|tense|mysterious|cute|cuter|dangerous|alive|lively|magical", "What should people see or hear in that moment?", ["prompting/reference"], {
+["scary|scarier|creepy|spooky|tense|mysterious|dangerous|alive|lively|magical", "What should people see or hear in that moment?", ["prompting/reference"], {
   [G]: ["What should the player see or hear, and what do they not know yet?", ["sound/ambience", "design/telegraphing", "visuals/silhouette", "visuals/fog"]],
   sound: ["Which sounds, how loud, and what comes after the silence?", ["sound/ambience", "sound/stinger", "sound/reverb"]],
   story: ["What does the reader know that the hero does not?", ["story/foreshadowing", "story/dramatic-irony", "story/stakes"]],
   image: ["Where does the light come from, and what stays hidden?", ["image/key-light", "image/chiaroscuro", "image/color-grading", "image/composition"]] }],
+["cute|cuter|adorable", "What should people see or read that makes it cute? Name one example.", ["prompting/reference"], {
+  story: ["What does the character do or say that is cute?", ["story/character-arc", "writing/tone-of-voice", "prompting/reference"]],
+  writing: ["How does it sound: playful, warm or funny?", ["writing/tone-of-voice", "prompting/few-shot-examples"]],
+  [G]: ["What makes it cute: the proportions, the face or the way it moves?", ["visuals/silhouette", "feel/squash-and-stretch", "sound/sound-effect"]],
+  image: ["What makes it cute: big eyes, round shapes or soft colors?", ["image/style-reference", "image/flat-illustration", "look/pastel-colors"]],
+  look: ["What makes it cute: round corners, soft colors or small pictures?", ["look/border-radius", "look/pastel-colors", "look/mood-board"]] }],
 ["warmer|colder|darker|brighter|too dark|too bright|gloomy", "Is it the light or the colors, and how much?", ["prompting/reference"], {
   interior: ["Is it the lamps, the walls or the daylight?", ["interior/color-temperature", "interior/ambient-lighting", "interior/dimmer", "interior/accent-wall"]],
   image: ["Where does the light come from, and which colors should win?", ["image/color-grading", "image/key-light", "image/golden-hour"]],

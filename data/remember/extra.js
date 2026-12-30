@@ -691,6 +691,10 @@ Spawn point|The arrival gate where all passengers come out.|To spawn is what fis
 Behavior tree|In Halo, small enemies shoot, take cover, and run away in panic when their leader dies.|Drawn on paper, the decisions spread out like the branches of a tree, from one trunk to many small actions.
 Gravity scale|In Super Mario, Mario goes up slowly and drops down fast, because his pull downwards is stronger on the way back.|A kitchen scale shows a bigger number for heavier things. Here you turn the number up, and the body falls as if it were heavier.
 Save point|In Resident Evil you save at a typewriter in a quiet room.|Like a bookmark: close the book, and next time open it at the same page.
+Merged cells|One wide field "Monday" stands above the three columns for morning, noon and evening.|To merge is to flow together, like two lanes of a road that become one.
+Answer key|The second page says: 1 b, 2 a, 3 c. The teacher checks 25 papers in 5 minutes.|A key opens a lock, and this one opens every task on the page.
+Reading comprehension|After a story about a fox the pupils answer: where did he sleep, and why was he afraid?|To comprehend is to grasp: the reader holds the idea, not only the letters.
+Jigsaw method|Four groups read about four animals. Then one pupil from each group sits at a new table and tells the rest.|Like a puzzle: nobody has the whole picture until all pieces lie together.
 Testimonial|On the page of a plumber: "He came at 7 pm on a Sunday and fixed it in 20 minutes. Jana, Brno".|It comes from the Latin word for witness: somebody tells what they saw themselves.
 Open rate|800 people got the email, and 200 opened it. That is 25 %.|Think of real letters: it counts the opened envelopes, not the read pages.
 Return policy|A clothes shop takes back a dress within 30 days, with the label still on it.|Return means to come back, and a policy is a rule for everybody. So nobody has to argue about each case.

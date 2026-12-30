@@ -455,10 +455,17 @@ test("a vague word is read with its neighbours", async () => {
   const { OPEN, START } = await import("./data/vague.js"), ask = (text, field) => openAsk(text, OPEN, START, field).question;
   for (const [text, field] of [["Build a website for my bakery", "sales"], ["Create a training plan", "fitness"], ["Write a small app for my shop", "writing"]]) assert.match(ask(text, field), /^Which parts/, text);
   assert.match(ask("Write a newsletter for our autumn sale", "writing"), /^Who gets it/);
+  assert.doesNotMatch(ask("my tomato leaves are yellow what to do", "look"), /visitor/); assert.match(ask("A page for my bakery", "look"), /visitor/);
   assert.notEqual(review("Rewrite the text from the handbook", TERMS, VAGUE, ["prompting", "writing"]).fields[0], "aiapps");
   // The page is slow, whatever the rest of the text is about: the words for a page stay.
   const slowPage = review("The page is slow and the email is boring", TERMS, VAGUE, ["writing"]).vague.find((v) => v.found.some((w) => /slow/i.test(w)));
   assert.ok(advise(slowPage, "writing").ids.length >= 3);
+  // "Hits" belongs to a game only in a text about a game.
+  const asks = (text, own) => { const r = review(text, TERMS, VAGUE, own); return r.vague.flatMap((v) => advise(v, r.fields[0]).ids); };
+  for (const [text, own, yes, no] of [["write email to a mother whose son hits other children, be nice but clear", ["teaching", "writing"], "writing/tone-of-voice", "feel/hitstop"], ["draw a hedgehog in cute style for a worksheet", ["teaching", "image"], "image/style-reference", "image/chiaroscuro"], ["Make the hits better", ["feel"], "feel/hitstop", "writing/tone-of-voice"], ["The jump should feel nicer", ["prompting"], "feel/hitstop", "writing/tone-of-voice"]]) { const ids = asks(text, own); assert.ok(ids.includes(yes) && !ids.includes(no), `${text}: ${ids}`); }
+  for (const text of ["Make it a bit under 100 words", "Make it a bit clever"]) assert.ok(!found(text, ["writing"]).includes("bit"), text);
+  assert.match(ask("Create a presentation about our shop", "office"), /^Who gets it/); assert.match(ask("Create a lesson about fractions", "teaching"), /^Who gets it/);
+  assert.ok(!asks("Write a cute story about a fox", ["story"]).includes("visuals/silhouette"));
   const used = (text) => review(text, TERMS, VAGUE, []).used;
   assert.ok(!used("contract for renting the gym").includes("backend/api-contract")); assert.ok(!used("the menu slides in").includes("office/slide-deck")); assert.ok(used("five slides about bees").includes("office/slide-deck"));
   const term = (name) => TERMS.find((t) => t.term === name);

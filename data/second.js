@@ -1590,8 +1590,12 @@ Spawn point|After losing, you always start again next to the blue flag.
 Behavior tree|The shop owner serves a customer if there is one, otherwise cleans, and at eight in the evening closes the door.
 Gravity scale|A balloon in the game gets 0.1 and sinks slowly, a stone gets 3 and drops at once.
 Save point|The knight sits down at a campfire, and from now on the game always continues there.
+Merged cells|In a printed timetable the lunch break is one long box across all five days.
+Answer key|A crossword book has all the solutions on its last pages.
+Reading comprehension|Somebody reads the manual of a washing machine and can then say in their own words what the red light means.
+Jigsaw method|At a training day every table studies one rule, and then each person explains theirs to three strangers.
 Testimonial|A gym shows a photo of Petr and his sentence about how he can climb the stairs again.
-Open rate|The school sends 60 letters by email, and 45 parents look at them. That is 75 %.
+Open rate|A gym mails its new hours to 60 members, and 45 of them look at the mail. That is 75 %.
 Return policy|The sign at the cash desk says: 14 days, only with the receipt, no underwear.
 Object pooling|A bowling alley does not buy new pins for each throw. It puts the same ten back.
 Atmospheric perspective|From the tower you see the near roofs in strong red, and the last village is only a pale stripe.

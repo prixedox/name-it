@@ -1392,6 +1392,10 @@ Spawn point|They appear in the wrong place.|Check that the place is free first. 
 Behavior tree|Make the enemies smarter.|Start with three branches. A tree with fifty is as hard to understand as the code it replaced.
 Gravity scale|The jump feels floaty, fix it.|Change it only while the character falls. A higher value all the time also makes the jump lower.
 Save point|Do not make players start again.|Never save in the middle of a fall or a fight. The player would load a lost position again and again.
+Merged cells|Make one big box over the table.|Do not merge inside the data: sorting and filtering stop working there.
+Answer key|Make a worksheet with answers.|Check it yourself: an AI can make a mistake in its own solutions.
+Reading comprehension|Make a text with questions for my class.|Questions that can be answered by copying a sentence do not show understanding.
+Jigsaw method|Make a group activity about animals.|Plan time for the second round. Without it the pupils know only their own part.
 Testimonial|Put something nice from customers on my page.|Never invent one, and ask the person before you publish the name or photo.
 Open rate|Make more people look at my newsletter.|Some mail apps load pictures by themselves and count as opened. Compare it with the clicks.
 Return policy|Write something about returns for my shop.|Online shops must often allow more by law. Ask for the rule in your country, and check it.

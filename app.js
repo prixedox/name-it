@@ -105,7 +105,7 @@ const correction = (t) => !t.precise ? "" : `<div class="fix">${t.vague ? `<p cl
 const names = (t) => `${t.aka.length ? `<p class="note">Also called: ${esc(t.aka.join(", "))}</p>` : ""}${t.rel.length ? `<p class="note">Related, not the same: ${esc(t.rel.join(", "))}</p>` : ""}`;
 const trap = (t) => (t.trap ? `<h2>Watch out</h2><p>${esc(t.trap)}</p>` : "");
 const inPrompt = (t) => (t.precise ? `<h2>In a prompt</h2>${correction(t)}` : "");
-const remember = (t) => (!t.eg && !t.why && !state.notes[t.id] ? `<dl class="remember" hidden></dl>` : `<dl class="remember">${t.eg ? `<dt>${t.eg2 ? "Examples" : "Example"}</dt><dd>${esc(t.eg)}</dd>` : ""}${t.eg2 ? `<dd>${esc(t.eg2)}</dd>` : ""}${t.why ? `<dt>Remember it</dt><dd>${esc(t.why)}</dd>` : ""}${state.notes[t.id] ? `<dt>Your own</dt><dd class="own">${esc(state.notes[t.id])}</dd>` : ""}</dl>`);
+const remember = (t, both = true) => (!t.eg && !t.why && !state.notes[t.id] ? `<dl class="remember" hidden></dl>` : `<dl class="remember">${t.eg ? `<dt>${t.eg2 && both ? "Examples" : "Example"}</dt><dd>${esc(t.eg)}</dd>` : ""}${t.eg2 && both ? `<dd>${esc(t.eg2)}</dd>` : ""}${t.why ? `<dt>Remember it</dt><dd>${esc(t.why)}</dd>` : ""}${state.notes[t.id] ? `<dt>Your own</dt><dd class="own">${esc(state.notes[t.id])}</dd>` : ""}</dl>`);
 const noteForm = (t) => `<form id="note" data-id="${t.id}"><label for="n">Your own way to remember it</label><textarea id="n" rows="2" placeholder="A person, a place or a project where you saw this">${esc(state.notes[t.id] ?? "")}</textarea><button class="btn quiet">Save</button> <span id="noted" role="status"></span></form>`;
 /** `link` is off during practice, where leaving the page would end the session. */
 const mine = (t) => (state.mine[t.id] ? `<h2>Your last prompt</h2><p class="mine">${esc(state.mine[t.id])}</p>` : "");
@@ -222,10 +222,10 @@ const gaps = (text) => esc(text).replace(/_____/g, `<span class="gap"><span clas
 const ask = () => { const { cue, t } = session; return cue.kind === "gap" ? `<h1 tabindex="-1" class="ask">Complete the prompt</h1><p class="precise">${gaps(cue.text)}</p>` : cue.kind === "example" ? `<h1 tabindex="-1" class="ask">What is this an example of?</h1><p class="lead eg">${esc(cue.text)}</p>` : cue.kind === "diagram" ? `<h1 tabindex="-1" class="ask">What does this diagram show?</h1>${diagram(t.term, t.plain)}` : cue.kind === "photo" ? `<h1 tabindex="-1" class="ask">${esc(cue.text)}</h1>${photo(t, true)}` : cue.kind === "demo" ? `<h1 tabindex="-1" class="ask">Move the slider and watch</h1>${demo(t, true, t.plain)}` : `<h1 tabindex="-1" class="ask">${esc(cue.text)}</h1>${cue.kind === "situation" && !t.quiz ? demo(t, false) : ""}`; };
 /** The pair behind a wrong answer: the learner gave the similar word. */
 const mixUp = () => { const { ok, answer, t } = session; return ok === false && answer ? pairsOf(t).find((p) => matches(answer, p.a === t ? p.b : p.a)) ?? null : null; };
-function verdict(name = true) {
+function verdict(name = true, versus = name) {
   const { ok, answer, t, typed } = session; if (ok === null) return "";
   if (ok) return `<p class="verdict good" role="status">Correct${session.hinted ? ", with a hint" : ""}.${typed && !session.accepted && !spelled(answer, t) ? ` Mind the spelling: ${esc(t.term)}.` : ""}</p>`;
-  return `<p class="verdict bad" role="status">${answer ? `Not “${esc(answer)}”.` : ""} The word is${name ? ` ${esc(t.term)}.` : ":"}</p>${name ? contrast() : ""}`;
+  return `<p class="verdict bad" role="status">${answer ? `Not “${esc(answer)}”.` : ""} The word is${name ? ` ${esc(t.term)}.` : ":"}</p>${versus ? contrast() : ""}`;
 }
 /** What the learner answered instead. It stands below the right word, so that the right one is read first. */
 function contrast() {
@@ -236,7 +236,7 @@ function contrast() {
 /** The learner's prompt between its task and a good answer to the same task. Only the learner or an AI can judge the meaning, so the page asks instead of approving. */
 function compared() {
   const { t, draft, scene, before } = session, ask = answers?.get(t.id)?.[2], [used] = checkPrompt(draft, t), good = scene?.answer;
-  return `${scene?.task ? `<h2>The task</h2><p class="vague big"><s>${esc(scene.task)}</s></p>` : ""}<h2>Your prompt</h2><p class="mine">${esc(draft)}</p>${used.ok ? "" : `<p class="note">You did not use the word <strong>${esc(t.term.replace(/ \([^)]*\)/, ""))}</strong>. That is fine if you described exactly what it means.</p>`}${draft.trim().split(/\s+/).length < 5 ? "<p>This is very short. Add what it is for, and a number, a place or a limit.</p>" : draft.trim().split(/\s+/).length < 13 && !LIMIT.test(draft) && /\d/.test(good || t.precise) ? "<p>There is no number or limit in it yet. How much, how long, or until when?</p>" : ""}
+  return `${scene?.task ? `<h2>The task</h2><p class="task big">${esc(scene.task)}</p>` : ""}<h2>Your prompt</h2><p class="mine">${esc(draft)}</p>${used.ok ? "" : `<p class="note">You did not use the word <strong>${esc(t.term.replace(/ \([^)]*\)/, ""))}</strong>. That is fine if you described exactly what it means.</p>`}${draft.trim().split(/\s+/).length < 5 ? "<p>This is very short. Add what it is for, and a number, a place or a limit.</p>" : draft.trim().split(/\s+/).length < 13 && !LIMIT.test(draft) && /\d/.test(good || t.precise) ? "<p>There is no number or limit in it yet. How much, how long, or until when?</p>" : ""}
   ${good || t.precise ? `<h2>${good ? "A good answer to this task" : "A good prompt for another task"}</h2><div class="fix"><p class="precise">${esc(good || t.precise)}</p></div>` : ""}
   <div class="judge"><p><strong>Check yourself:</strong> ${esc(ask ?? "Could someone else tell when it is done?")}</p><p><button class="link" type="button" data-act="again">Not yet, change my prompt</button></p></div>${before && before !== draft ? `<h3>What you wrote last time</h3><p class="mine">${esc(before)}</p>` : ""}${feedback("Copy for feedback from the AI")}`;
 }
@@ -244,8 +244,8 @@ function reveal() {
   // Recalled words need less help. A new or missed word shows everything, and so does a comparison with the learner's own prompt.
   const { t, draft } = session, short = session.ok && session.typed && (session.prev || session.retry), fold = (html) => (short ? `<details class="more"><summary>${t.demo ? "Demo, prompt" : t.diagram ? "Diagram, prompt" : t.photo ? "Photo, prompt" : "Prompt"} and common mistake</summary>${demo(t, true)}${html}</details>` : html);
   const more = `${trap(t)}${twins(t, false, mixUp())}`;
-  const top = draft ? `<div class="answer">${verdict(false)}</div><h1 tabindex="-1" class="compare">Compare your prompt</h1>${compared()}<div class="answer"><h2 class="pop">${esc(t.term)}</h2>` : `<div class="answer">${verdict(false)}<h1 tabindex="-1" class="pop">${esc(t.term)}</h1>`;
-  show(`${head()}${top}<p class="where">${esc(areaName(t))} ${listen(t, false)}</p><p class="lead">${esc(t.def)}</p>${session.cue.kind !== "situation" || session.retry ? (t.plain === t.def ? "" : `<p>${esc(t.plain)}</p>`) : ""}</div>${contrast()}${remember(t)}${short ? "" : demo(t, true)}
+  const top = draft ? `<div class="answer">${verdict(true, false)}</div><h1 tabindex="-1" class="compare">Compare your prompt</h1>${compared()}<div class="answer"><h2 class="pop">${esc(t.term)}</h2>` : `<div class="answer">${verdict(false)}<h1 tabindex="-1" class="pop">${esc(t.term)}</h1>`;
+  show(`${head()}${top}<p class="where">${esc(areaName(t))} ${listen(t, false)}</p><p class="lead">${esc(t.def)}</p>${session.cue.kind !== "situation" || session.retry ? (t.plain === t.def ? "" : `<p>${esc(t.plain)}</p>`) : ""}</div>${contrast()}${remember(t, session.cue.text === t.eg2 || known(t.id))}${short ? "" : demo(t, true)}
   
   ${short ? fold(`${draft ? "" : inPrompt(t)}${more}`) : `${draft ? "" : inPrompt(t)}${more ? `<details class="more"><summary>${[t.trap && "Common mistake", pairsOf(t).some((p) => p !== mixUp()) && "similar words"].filter(Boolean).join(" and ").replace(/^s/, "S")}</summary>${more}</details>` : ""}`}${state.cards[t.id]?.miss >= 2 ? `<h2>Still hard?</h2><p>You have missed this word ${state.cards[t.id].miss} times. Link it to something you know.</p>${noteForm(t)}` : ""}<p class="next"><button class="btn" data-act="next">Continue</button> ${session.retry ? "" : offButton(t)}</p>`, { tone: toneOf(t.area) });
 }
@@ -311,7 +311,7 @@ function drawDictionary() {
   // The filter may hide a better answer.
   const elsewhere = best && !list.includes(best) ? `<p>The best match is outside this filter: ${wordLink(best)}. ${wide}</p>` : "";
   const start = q || dict.level || dict.demo ? [] : base.filter((t) => t.first >= 0 && t.area === dict.filter).sort((a, b) => a.first - b.first);
-  document.querySelector("#results").innerHTML = `${start.length ? `<h2>Learn these first</h2><p class="wordlist">${start.map(wordLink).join(" ")}</p><p class="note">The most useful words here, in the order you get them in practice.${state.track === "engineer" ? " Basic words come last for you." : ""}</p>` : ""}<div class="count-row"><p class="note" role="status">${q && list.length > 5 ? "The five best matches" : `${list.length} ${list.length === 1 ? "word" : "words"}`}${q ? "" : dict.az ? "" : ". The order is our estimate of how often people in the field say them."}</p>${q || !list.length ? "" : `<div class="seg" role="group" aria-label="Order"><button type="button" data-sort="use" aria-pressed="${!dict.az}">Most used</button><button type="button" data-sort="az" aria-pressed="${dict.az}">A to Z</button></div>`}</div>${!list.length ? none : q ? `${elsewhere}${list.slice(0, 5).map(row).join("")}<p class="note">Not what you mean? ${askAi}</p>${list.length > 5 ? `<details class="more others"><summary>${list.length - 5} more, less likely</summary>${list.slice(5).map(row).join("")}</details>` : ""}` : dict.az ? `<div class="letters" role="group" aria-label="Jump to letter">${letters.map((l) => `<button type="button" data-letter="${l}">${l}</button>`).join("")}</div>${letters.map((l) => `<section><h2 id="letter-${l}" tabindex="-1">${l}</h2>${list.filter((t) => letter(t) === l).map(row).join("")}</section>`).join("")}` : [5, 4, 3, 2, 1].filter((u) => list.some((t) => t.use === u)).map((u) => `<section><h2>${USE[u]}</h2>${list.filter((t) => t.use === u).map(row).join("")}</section>`).join("")}`;
+  document.querySelector("#results").innerHTML = `${start.length ? `<h2>Learn these first</h2><p class="wordlist">${start.map(wordLink).join(" ")}</p><p class="note">The most useful words here, in the order you get them in practice.${state.track === "engineer" ? " Basic words come last for you." : ""}</p>` : ""}<div class="count-row"><p class="note" role="status">${q && list.length > 5 ? "The five best matches" : `${list.length} ${list.length === 1 ? "word" : "words"}`}${q ? "" : dict.az ? "" : ". The order is our estimate of how often people in the field say them."}</p>${q || !list.length ? "" : `<div class="seg" role="group" aria-label="Order"><button type="button" data-sort="use" aria-pressed="${!dict.az}">Most used</button><button type="button" data-sort="az" aria-pressed="${dict.az}">A to Z</button></div>`}</div>${!list.length ? none : q ? `${elsewhere}${list.slice(0, 5).map(row).join("")}<p class="note">Not what you mean? ${askAi}</p>${list.length > 5 ? `<details class="more others" ${history.state?.more === q ? "open" : ""}><summary>${list.length - 5} more, less likely</summary>${list.slice(5).map(row).join("")}</details>` : ""}` : dict.az ? `<div class="letters" role="group" aria-label="Jump to letter">${letters.map((l) => `<button type="button" data-letter="${l}">${l}</button>`).join("")}</div>${letters.map((l) => `<section><h2 id="letter-${l}" tabindex="-1">${l}</h2>${list.filter((t) => letter(t) === l).map(row).join("")}</section>`).join("")}` : [5, 4, 3, 2, 1].filter((u) => list.some((t) => t.use === u)).map((u) => `<section><h2>${USE[u]}</h2>${list.filter((t) => t.use === u).map(row).join("")}</section>`).join("")}`;
   history.replaceState(history.state, "", `#/words/${dict.filter}/${dict.level}${dict.demo ? "d" : ""}${dict.az ? "a" : ""}${q ? `/${encodeURIComponent(q)}` : ""}`);
 }
 function wordView(id) {
@@ -418,10 +418,12 @@ function aiRequest() {
   return `Rewrite my prompt so that it is precise. Do not do the task yet.\n\n<prompt>\n${document.querySelector("#p").value.trim() || draft}\n</prompt>\n\n${words.length ? `I mean these terms:\n${words.map((t) => `- ${t.term}: ${t.def}`).join("\n")}\n\n` : ""}First ask me up to 5 short questions about what is missing: numbers, limits, examples, and how we check that it is done. Then write the final prompt in English, and after it list the professional terms you used, one per line, as "- Term: meaning".`;
 }
 /** Is it the same prompt after an edit? Then ticks and the chosen field stay. */
+const VERBS = new Set("create write improve make build design draw plan add change update generate rewrite give show fix new better nice".split(" "));
 const edited = (a, b) => {
-  const was = new Set(wordsOf(a)), is = new Set(wordsOf(b)), small = Math.min(was.size, is.size), kept = [...was].filter((w) => is.has(w)).length; let i = 0; while (i < a.length && a[i] === b[i]) i++;
-  // A short prompt has few words to compare, so the same beginning and one common word are enough.
-  return kept > 0 && (kept >= (Math.max(was.size, is.size) > 2 * small ? 1 : 0.6) * small || (small < 3 && i >= 0.5 * Math.min(a.length, b.length)));
+  const about = (x) => new Set(wordsOf(x).filter((w) => !VERBS.has(w))), was = about(a), is = about(b), small = Math.min(was.size, is.size), kept = [...was].filter((w) => is.has(w)).length; let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  let end = 0; while (end < Math.min(a.length, b.length) - i && a.at(-1 - end) === b.at(-1 - end)) end++;
+  // A short prompt has few words to compare, so one common word is enough when most of the letters stayed.
+  return kept > 0 && (kept >= (Math.max(was.size, is.size) > 2 * small ? 1 : 0.6) * small || (small < 3 && i + end >= 0.5 * Math.min(a.length, b.length)));
 };
 let duel = null, sprint = null, desk = null;
 const shuffled = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
@@ -429,9 +431,13 @@ const shuffled = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b
 function pairs() {
   const mine = (words) => (words.every((t) => state.areas.includes(t.area)) ? 2 : words.some((t) => state.areas.includes(t.area)) ? 1 : 0) + (words.some((t) => state.cards[t.id]) ? 0.5 : 0);
   const rank = (p) => (state.mixed.includes(pairKey(p)) ? 3 : mine([p.a, p.b]));
-  const groups = shuffled(SETS).sort((x, y) => mine(y.words) - mine(x.words)).slice(0, 10 - Math.min(10, Math.max(5, state.mixed.length)));
-  const list = shuffled(PAIRS).sort((x, y) => rank(y) - rank(x)).slice(0, 10 - groups.length).map((p) => ({ p, words: [p.a, p.b], cases: p.cases, notes: [p.a.def, p.b.def] }));
-  duel = { queue: shuffled([...list, ...groups]).map((x) => ({ ...x, i: Math.floor(Math.random() * x.words.length) })), total: 10, right: 0, picked: null, missed: [] };
+  // One round never asks for the same word twice, and never sets the same two words against each other again.
+  const asked = new Set(), sets = [], pick = (list, n) => { const out = []; for (const x of list) { if (out.length === n) break; const free = shuffled([...x.words.keys()]).find((i) => !asked.has(x.words[i])); if (free === undefined || sets.some((s) => x.words.filter((w) => s.includes(w)).length > 1)) continue; asked.add(x.words[free]); sets.push(x.words); out.push({ ...x, i: free }); } return out; };
+  const couples = shuffled(PAIRS).sort((x, y) => rank(y) - rank(x)).map((p) => ({ p, words: [p.a, p.b], cases: p.cases, notes: [p.a.def, p.b.def] })), again = couples.filter((x) => state.mixed.includes(pairKey(x.p)));
+  // What the learner mixed up comes before everything else.
+  const list = pick(again, 10), groups = pick(shuffled(SETS).sort((x, y) => mine(y.words) - mine(x.words)), 10 - Math.max(5, list.length));
+  list.push(...pick(couples.filter((x) => !again.includes(x)), 10 - groups.length - list.length));
+  duel = { queue: shuffled([...list, ...groups]), total: list.length + groups.length, right: 0, picked: null, missed: [] };
   drawPair();
 }
 function drawPair() {
@@ -634,7 +640,7 @@ document.addEventListener("submit", (e) => {
     const a = document.createElement("a"), now = new Date().toISOString().replace(/[-:]|\.\d+/g, ""); a.download = "name-it-reminder.ics";
     a.href = URL.createObjectURL(new Blob([["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Name It//EN", "BEGIN:VEVENT", `UID:name-it-${+d}`, `DTSTAMP:${now}`, `DTSTART:${stamp(d)}`, `DTEND:${stamp(end)}`, "RRULE:FREQ=DAILY", `SUMMARY:${title}`, `DESCRIPTION:${page}`, "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${title}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n")], { type: "text/calendar" })); a.click(); URL.revokeObjectURL(a.href); return;
   }
-  if (f.id === "note") { const v = f.querySelector("textarea").value.trim(), id = f.dataset.id; state.notes[id] = v; save(); document.querySelector(".remember").outerHTML = remember(byId.get(id)); f.querySelector("#noted").textContent = v ? "Saved." : "Removed."; return; }
+  if (f.id === "note") { const v = f.querySelector("textarea").value.trim(), id = f.dataset.id; state.notes[id] = v; save(); document.querySelector(".remember").outerHTML = remember(byId.get(id), !session || session.cue.text === byId.get(id).eg2 || known(id)); f.querySelector("#noted").textContent = v ? "Saved." : "Removed."; return; }
   if (f.id === "improve") { const v = f.querySelector("textarea").value.trim(); unsent = null; if (v !== draft && !edited(draft, v)) { chosen = { field: null, ids: [] }; reply = ""; } if (!v && draft) { draft = ""; route(); document.querySelector("#p").focus(); return; } const again = v === draft; draft = v; if (draft) { if (!again) { state.used = countUsed(state, review(draft, TERMS, []).used, Date.now()); save(); } drawReview(); document.querySelector("#review").focus(); } }
   if (f.id === "reply") {
     reply = f.querySelector("textarea").value; return drawReply(true);
@@ -661,6 +667,8 @@ document.addEventListener("change", async (e) => {
 });
 // Entries fill in when opened, so 900 closed rows stay light.
 document.addEventListener("toggle", (e) => {
+  // After Back the folded results are open again, as they were left.
+  if (e.target.matches?.(".others")) history.replaceState({ ...history.state, more: e.target.open ? dict.q.trim() : undefined }, "");
   const d = e.target, t = d.dataset?.id && byId.get(d.dataset.id), box = d.querySelector?.(".entry");
   if (t && d.open && !box.innerHTML) box.innerHTML = `<p>${esc(t.plain)}</p>${t.diagram ? diagram(t.term, `Diagram: ${t.def}`) : photo(t)}${remember(t)}${correction(t)}${t.trap ? `<p><strong>Watch out:</strong> ${esc(t.trap)}</p>` : ""}${names(t)}<p class="row"><a class="link" href="#/word/${t.id}">${t.demo ? "Try the live demo" : "Open its page"}</a> ${pick(t)}</p>`;
 }, true);

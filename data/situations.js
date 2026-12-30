@@ -354,8 +354,12 @@ design/dynamic-difficulty-adjustment|When someone dies five times in my ninja ga
 design/output-randomness|My soldier aims from one meter with a 95 percent chance and still misses.|In my farming game, you plant perfect seeds and a dice roll destroys the harvest.
 design/save-scumming|In my casino game, people load the file from before each bet until they win.|My spy game loses all tension because players go back in time after every small mistake.
 design/save-point|When my hero dies in the ice cave, he walks twenty minutes from the village again.|My phone game is played on the bus, and people lose everything when they get off.
+office/merged-cells|The word Lunch should go across all days in my timetable.|My price list needs one heading above three columns.
+teaching/answer-key|I need sums for my class and no time to solve them all first.|My quiz about Europe should be quick to correct.
+teaching/reading-comprehension|My pupils read the page nicely and then cannot tell me what happened.|I need a text about bees and something that shows who got it.
+teaching/jigsaw-method|My class should read a long text about volcanoes, but it is too much for one child.|25 pupils, five planets, and I do not want to talk all the time.
 writing/testimonial|A bride sent me a lovely mail about her cake.|My page for guitar lessons needs proof that people like them.
-writing/open-rate|My newsletter for the pottery studio goes to 500 people and few look at it.|Did the parents see our mail about the school trip?
+writing/open-rate|My newsletter for the pottery studio goes to 500 people and few look at it.|Did the members look at our mail with the new gym hours?
 sales/return-policy|People keep asking me if they can send candles back.|A buyer wants the money for a lamp that he used for two months.
 feel/object-pooling|My space shooter stutters when I hold the fire button.|Each coin that appears in my endless runner makes a tiny pause.
 image/atmospheric-perspective|My painted mountains look like paper glued on the sky, all equally dark.|The city in my game looks tiny, although it should reach to the horizon.

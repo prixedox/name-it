@@ -273,6 +273,39 @@ o 60 124 12
 t 126 130 Jana, Brno
 t 160 164 real words, real name
 
+Jigsaw method ?
+b 14 30 60 34 A A
+b 14 74 60 34 B B
+b 14 118 60 34 C C
+t 44 172 learn one part
+> 86 92 150 92
+s 160 30 80 34 A B C
+s 160 118 80 34 A B C
+t 200 172 teach each other
+
+Reading comprehension ?
+b 20 30 110 100 text
+t 75 150 what it says
+> 136 80 180 80
+o 226 80 34 Why?
+t 226 150 what it means
+
+Answer key ?
+b 24 34 100 110 1  __
+t 74 160 for pupils
+~ 130 88 180 88
+s 186 34 100 110 1  b
+t 236 160 for the teacher
+
+Merged cells ?
+b 20 40 40 34
+b 60 40 40 34
+b 100 40 40 34
+> 146 57 180 57
+s 186 40 120 34 Title
+t 80 100 three cells
+t 246 100 one cell
+
 Save point ?
 - 10 120 310 120
 s 100 84 44 34 save
