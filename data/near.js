@@ -84,7 +84,6 @@ Graceful shutdown|connection draining|Draining is one part: no new requests, fin
 Load test|stress testing,stress test|A stress test goes on until something breaks. A load test checks the traffic you expect.
 Observability|monitoring|Monitoring watches for problems you know. Observability lets you ask about those nobody expected.
 Backup and restore|snapshot|A snapshot is one copy at one moment. The restore is the half that people forget to test.
-Service level objective|sla,service level agreement|The SLA is a contract with a penalty. The objective is your own target, usually a stricter one.
 Cost alert|spending cap|A cap stops the service. An alert only tells you.
 Copy editing|proofreading|Proofreading is the last look for typos. Copy editing comes earlier and also repairs style and unclear sentences.
 Income statement|cash flow forecast|The forecast says when money will come and go. The income statement says whether you earned in the past period.

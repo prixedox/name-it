@@ -2,6 +2,8 @@
 const t = (words, area) => [new RegExp(`(?<![a-z0-9])(?:${words})(?![a-z0-9])`, "gi"), area];
 const make = "(?:write|draft|rewrite|create|make|generate|draw|need|want|plan)(?: (?!and |but )[\\w'-]+){0,4}? ";
 export const TASKS = [
+  [/\b(?:release notes|change ?log|announcements?)\b/gi, "writing", 5],
+  [/\bacceptance criteria\b|\buser stor(?:y|ies)\b|\bas an? \w+(?: \w+)?,? i (?:want|need)\b/gi, "product", 2],
   [...t("answers? (?:are|is) (?:sometimes |often )?(?:made up|wrong|invented)|(?:bot|assistant|ai|answers?|it)\\b[^.!?]{0,60}\\b(?:uses?|from|reads?) (?:only )?(?:our|my|the) (?:own )?(?:docs|documents|documentation|handbook)", "aiapps"), 2],
   [...t("rewrite (?:this|it|my)(?! (?:code|function|class|script|app|service))|sounds? (?:so |too |more |less |very |a bit |not |really )*(?:rude|polite|angry|formal|friendly|professional|natural|nice|good|human|stupid|arrogant|like)", "writing"), 3],
   t(`${make}(?:blog post|article|e-?mail|newsletter|post|slogan|headline|product description|press release|caption|advert|ad)`, "writing"),
@@ -43,6 +45,8 @@ export const TASKS = [
 // Things a vague word can describe, and where its advice comes from: the first key that the row in vague.js knows. The thing nearest to the vague word in the same sentence counts.
 const o = (things, ...keys) => [new RegExp(`(?<![a-z0-9])(?:${things})(?![a-z0-9])`, "gi"), keys];
 export const OBJECTS = [
+  [/\b(?:release notes|change ?log)\b/gi, ["writing"]],
+  [/\b(?:acceptance criteria|user stor(?:y|ies))\b/gi, ["userstory", "product"]],
   o("(?<!\\b(?:songs?|music|mix|track|audio|guitar|drums?|voice|vocals?|podcast|recording)\\b[^.!?\\n]{0,80})(?<=\\b(?:it|this|that|should|must|to|which|we) )sounds?(?! (?:effects?|design|track|file|on|off))", "writing"),
   o("(?<=\\b(?:nice|nicer|good|better|great|modern|elegant|beautiful|pretty|cool|friendly|natural|professional) (?:\\w+ )?)colou?rs?(?! (?:blind|picker|printer))", "colors", "look"),
   o("logos?|wordmarks?", "logo", "image", "look"),

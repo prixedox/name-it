@@ -183,7 +183,7 @@ backend/circuit-breaker|like a fuse, cut the connection when the other side is b
 backend/graphql|ask the api for just name and photo, nothing more; one endpoint instead of ten rest calls; facebook's way of asking for data
 backend/event-driven-architecture|order placed, then mail and stock each do their thing alone; programs that listen and respond when something happens; shout it out and whoever cares does the work
 backend/dead-letter-queue|where do broken jobs go so i can look later; one bad email blocks all the rest, put it aside; box for undeliverable post in a program
-backend/deadlock|you go first, no you go first, forever; program hangs because each one holds what the other needs; four cars at a crossing and nobody can move
+backend/deadlock|you go first, no you go first, forever; program hangs because each one holds what the other needs; four cars at a crossing and nobody can move; queries wait for each other and rows stay locked
 backend/graceful-shutdown|let customers finish paying before the server restarts; close the shop but serve those already inside; ctrl c kills jobs halfway, i want a clean end
 backend/stateless-service|server forgets me after every call, and that is good; can i kill any copy without losing logins; waiter with no memory, order slip has everything
 backend/separation-of-concerns|my class does everything, how to divide it; keep design, logic and database apart; cook cooks, waiter serves, do not mix
@@ -347,6 +347,7 @@ fitness/negative-split|save energy at first and speed up later in a marathon; la
 fitness/lactate-threshold|fastest pace i can hold for about an hour; point where my muscles turn sour on the bike; how hard can i go before i blow up
 fitness/eccentric-phase|slowly going down in a squat or pull up; walking downhill makes my legs so sore; three seconds down, one second up at the gym
 design/save-point|the game saves where you were; continue from the same place after I die; players lose their progress
+people/service-level-agreement|the promise how fast support answers; contract says how quickly they must react; what we get back when the service is down
 ui/autocomplete|search should suggest words while I type; list of ideas under the search box; it guesses the rest of the word
 writing/organic-reach|people who find us for free, without ads; more followers without paying; visitors who did not come from an ad
 writing/influencer-marketing|famous person shows our product for money; pay somebody with many followers to talk about us; youtuber recommends our product
@@ -1004,7 +1005,7 @@ mobile/over-the-air-update|fix bug without waiting for Apple; phone downloads ne
 mobile/forced-update|users with ancient version must upgrade; block the app until they install newest; can't continue until I get newer version
 mobile/app-not-responding|Android says wait or close; app hangs and taps do nothing; ANR in Play Console
 backend/endpoint|which URL do I call to get users; make /orders on the server for my app; address where I send the data
-backend/idempotency|customer was charged two times; safe to retry without doing it again; double click made two orders; message processed twice when the consumer retries; same request sent twice should not do it twice; running the same import twice should not make duplicates
+backend/idempotency|customer was charged two times; safe to retry without doing it again; double click made two orders; message processed twice when the consumer retries; same request sent twice should not do it twice; running the same import twice should not make duplicates; two workers process the same message and the customer gets two emails
 backend/background-job|don't make user wait, do it later; big export blocks the website; send mails behind the scenes
 backend/rate-limiting|stop bots hammering my server; max 100 calls per minute; I get 429 too many requests
 backend/cache|remember the answer so it's faster; page shows old data after I changed it; don't ask database every time for same thing; old data shown because it was not refreshed
@@ -1231,7 +1232,7 @@ writing/search-intent|why do people google this; visitors leave, they expected o
 writing/a-b-test|which button color works better, try both; half visitors see one, half the other; compare two variants on real people; send two different emails and see which one wins; I can't pick between two photos, let customers decide
 writing/headline|give me catchy name for the article; big text at the top is weak; ten ideas for title of my blog post; what to call my newspaper story; few words above the article that say what it's about
 writing/outline|make structure first, then the text; bullet plan for my essay; which chapters and in what order; plan of my school paper before I start writing; list of points I will cover, one under another
-writing/plain-language|write it so my grandma understands; too complicated, use simple words; explain without long official sentences; letter from the office that everybody gets without a lawyer; make the instructions easy enough for a child
+writing/plain-language|write it so my grandma understands; too complicated, use simple words; explain without long official sentences; letter from the office that everybody gets without a lawyer; make the instructions easy enough for a child; explain it with simple words
 writing/jargon|too many expert expressions; I don't understand their professional slang; replace technical words for normal people; doctor talks to me in words only doctors know; new at work and I don't get their insider talk
 writing/transition|text jumps from topic to topic; connect these two paragraphs smoothly; sections don't flow together; what to say between one part and the next; words like "however" or "on the other hand"
 writing/storytelling|make it like a story, not facts; tell it with hero and problem; presentation is dry, add human experience; tell how grandpa started the shop so people care; explain my idea through what happened to one person

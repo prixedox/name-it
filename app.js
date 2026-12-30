@@ -631,7 +631,7 @@ document.addEventListener("click", async (e) => {
   else if (b.dataset.sort) { dict.az = b.dataset.sort === "az"; drawDictionary(); document.querySelector(`[data-sort=${b.dataset.sort}]`).focus({ preventScroll: true }); }
   else if ("demos" in b.dataset) { dict.demo = !dict.demo; drawDictionary(); document.querySelector("#filters [data-demos]").focus({ preventScroll: true }); }
   else if (b.dataset.letter) { const h = document.getElementById(`letter-${b.dataset.letter}`); h.scrollIntoView(); h.focus({ preventScroll: true }); }
-  else if (b.dataset.track) { guideTrack = b.dataset.track; route(); }
+  else if (b.dataset.track) { guideTrack = b.dataset.track; route(); document.querySelector(`[data-track="${guideTrack}"]`)?.focus(); }
   else if (b.dataset.duel) { const d = duel, q = d.queue[0]; d.picked = Number(b.dataset.duel); const pair = q.p ?? pairsOf(q.words[q.i]).find((p) => [p.a, p.b].includes(q.words[d.picked]) && d.picked !== q.i); if (d.picked === q.i && !q.missed) { d.right++; if (q.p) unmix(q.p); } if (d.picked !== q.i) { q.missed = q.again = true; d.missed = [...new Set([...d.missed, q.words[q.i].id, q.words[d.picked].id])]; if (pair) mix(pair); } save(); drawPair(); }
   else if (b.dataset.act === "pair-next") { const q = duel.queue.shift(); if (q.again) { const order = shuffled([...q.words.keys()]); duel.queue.push({ ...q, again: false, i: order.indexOf(q.i), words: order.map((n) => q.words[n]), cases: order.map((n) => q.cases[n]), notes: order.map((n) => q.notes[n]) }); } duel.picked = null; drawPair(); }
   else if (b.dataset.act === "pairs") pairs();
@@ -706,7 +706,7 @@ document.addEventListener("submit", (e) => {
     reply = f.querySelector("textarea").value; pasted = null; return drawReply(true);
   }
   if (f.id === "own") {
-    const d = Object.fromEntries([...new FormData(f)].map(([k, x]) => [k, k === "precise" ? x.trim() : x.replace(/\s+/g, " ").trim()])), plainName = (x) => x.toLowerCase().replace(/\s+/g, " ").trim(), same = TERMS.find((t) => t.id !== f.dataset.id && [t.term, ...t.aka].some((x) => plainName(x) === plainName(d.term)))?.id, error = f.querySelector(".error");
+    const d = Object.fromEntries([...new FormData(f)].map(([k, x]) => [k, k === "precise" ? x.trim() : x.replace(/\s+/g, " ").trim()])), plainName = (x) => x.toLowerCase().replace(/[\s-]+/g, ""), same = TERMS.find((t) => t.id !== f.dataset.id && [t.term, ...t.aka].some((x) => plainName(x) === plainName(d.term)))?.id, error = f.querySelector(".error");
     if (same) { error.hidden = false; error.innerHTML = `This word is already here: ${wordLink(byId.get(same))}.`; f.querySelector("#ot").focus(); error.scrollIntoView({ block: "center" }); return; }
     const id = d.term && d.def && addOwn(d, f.dataset.id); if (id) delete ownDrafts[f.dataset.id]; if (id) location.hash = `#/word/${id}`; else { error.hidden = false; error.textContent = "Write the word in Latin letters, and what it means."; } return;
   }
