@@ -1590,6 +1590,9 @@ Spawn point|After losing, you always start again next to the blue flag.
 Behavior tree|The shop owner serves a customer if there is one, otherwise cleans, and at eight in the evening closes the door.
 Gravity scale|A balloon in the game gets 0.1 and sinks slowly, a stone gets 3 and drops at once.
 Save point|The knight sits down at a campfire, and from now on the game always continues there.
+Price elasticity|The city raises the price of parking by a third. The street is as full as before, so drivers have no other choice.
+Gross domestic product|An island bakes 1,000 loaves and catches 500 fish a year. Price times amount, added up, gives its number.
+Inflation|A cinema keeps its ticket at 8 euros for ten years. In truth, the ticket got cheaper every year.
 Consumer lag|You watch a series a month after your friends. They talk about episode 9, you are at 3.
 Backpressure|On the motorway, a traffic light lets one car per green onto the full road.
 Page margin|A photo in a frame has a white border of cardboard around it, so the glass touches no face.

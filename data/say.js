@@ -347,6 +347,9 @@ fitness/negative-split|save energy at first and speed up later in a marathon; la
 fitness/lactate-threshold|fastest pace i can hold for about an hour; point where my muscles turn sour on the bike; how hard can i go before i blow up
 fitness/eccentric-phase|slowly going down in a squat or pull up; walking downhill makes my legs so sore; three seconds down, one second up at the gym
 design/save-point|the game saves where you were; continue from the same place after I die; players lose their progress
+finance/price-elasticity|how many customers do I lose if I raise the price; do people buy less when it costs more; how strongly demand reacts to price
+finance/gross-domestic-product|value of everything a country makes in one year; number that says if the economy grows; how rich is a country in total
+finance/inflation|everything gets more expensive every year; money buys less than before; why prices in the shop go up
 data/consumer-lag|kafka consumer is behind; how many messages wait to be read; stream reader does not keep up with new events
 data/backpressure|the consumer is slower than producer; stop the sender when the receiver is full; memory grows because data comes in faster than it goes out
 office/page-margin|white space at the edge of the paper when printing; empty border around the text on the page; printer cuts off the end of the lines
@@ -720,7 +723,7 @@ sound/equalization|too much boom, not enough treble; my mic sounds muddy, fix th
 sound/compression-audio|I keep reaching for volume knob during movie; make quiet words and screams more even; tame the sudden peaks in my podcast
 sound/loudness-normalization|every song on playlist plays at other volume; make all my videos equally loud; next clip always blasts my ears
 sound/seamless-loop|background tune has a gap when it restarts; make the music go round forever without noticing; I hear where the song begins again
-sound/tempo|song is too slow for dancing; speed up the beat; how many beats in one minute
+sound/tempo|song is too slow for dancing; speed up the beat; how many beats in one minute; how many bpm should the song have
 sound/instrumentation|replace guitar with piano and violins; which band members should play here; I want only flute and cello
 sound/major-and-minor|make this tune sound sad instead of cheerful; why is this song so gloomy; switch the mood from bright to dark notes
 sound/chord-progression|which guitar grips come after each other; same four piano harmonies as every pop song; what harmony should follow G and C
@@ -980,7 +983,7 @@ mobile/over-the-air-update|fix bug without waiting for Apple; phone downloads ne
 mobile/forced-update|users with ancient version must upgrade; block the app until they install newest; can't continue until I get newer version
 mobile/app-not-responding|Android says wait or close; app hangs and taps do nothing; ANR in Play Console
 backend/endpoint|which URL do I call to get users; make /orders on the server for my app; address where I send the data
-backend/idempotency|customer was charged two times; safe to retry without doing it again; double click made two orders; message processed twice when the consumer retries
+backend/idempotency|customer was charged two times; safe to retry without doing it again; double click made two orders; message processed twice when the consumer retries; same request sent twice should not do it twice
 backend/background-job|don't make user wait, do it later; big export blocks the website; send mails behind the scenes
 backend/rate-limiting|stop bots hammering my server; max 100 calls per minute; I get 429 too many requests
 backend/cache|remember the answer so it's faster; page shows old data after I changed it; don't ask database every time for same thing; old data shown because it was not refreshed
@@ -1307,7 +1310,7 @@ product/usability-test|watch my mom use the app; are people confused by our scre
 product/business-model|how will we make money; subscription, ads or commission, which one; explain how this company works and earns; the app is free, so where does their money come from; who pays us, for what, and what it costs us
 product/customer-acquisition-cost|we spend too much on ads per buyer; marketing divided by new customers; how expensive is it to win someone; I paid 5000 for leaflets and got ten new shoppers; how much do I spend before one new person buys
 product/lifetime-value|how much money one client leaves over years; is loyal customer worth the ad price; total earned from a person altogether; a regular buys coffee here for ten years, how much is that; what is one shopper worth to me from first to last visit
-product/retention|users try once and never return; how to keep people in the app; how many are still active after 30 days; do people still open the app a month later; how many of my gym members are still coming
+product/retention|users try once and never return; how to keep people in the app; how many are still active after 30 days; do people still open the app a month later; how many of my gym members are still coming; number of players who come back next day
 product/activation|registered but never really started; new users don't get to the aha moment; get people to do first important thing; they made an account but never did anything with it; the moment a new person first gets something out of the app
 product/go-to-market-plan|how to launch and sell it; where, to whom and for how much; product finished, now first customers please; we made a new jam, how do we get it into shops; steps for bringing our new thing to people
 product/competitive-analysis|compare us with other firms; what do rivals do better; table of similar products and prices; look at other cafes in town, their menu and prices; who else sells this and where are they stronger

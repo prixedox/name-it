@@ -434,6 +434,27 @@ t 105 124 62,000
 t 229 124 28,000
 t 160 160 how far the reader is behind
 
+Inflation ?
+s 30 40 100 70 20 euros
+b 190 40 100 70 21 euros
+> 134 75 186 75
+t 160 140 the same basket, one year later
+
+Gross domestic product ?
+s 16 30 80 40 goods
+s 16 90 80 40 services
+> 100 50 160 74
+> 100 110 160 88
+b 164 58 136 44 one sum
+t 160 160 one country, one year
+
+Price elasticity ?
+t 80 20 price + 10 %
+s 20 40 120 34 salt: - 1 %
+b 20 90 120 34 ice: - 50 %
+t 230 62 hardly reacts
+t 230 112 reacts strongly
+
 Save point ?
 - 10 120 310 120
 s 100 84 44 34 save

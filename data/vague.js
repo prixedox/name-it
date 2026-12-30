@@ -35,6 +35,7 @@ export const VAGUE = [
   interior: ["Which room looks like that? What exactly should be copied from it?", ["look/mood-board", "visuals/focal-point", "interior/ambient-lighting"]] }],
 ["(?<!\\b(?:a|an|more|very|so|looks?|be|is|nice|simple|modern) )clean(?:(?= (?:up )?(?:(?!code|kitchen|dining|coffee|wooden|pool)\\w+ ){0,3}(?:tables?|data|datasets?|csv|columns?|rows?|values?|records?|spreadsheets?|excel|export)\\b(?! (?:design|layout|page|structure)))|(?<=\\b(?:data|datasets?|csv|rows?|values|records|columns?|spreadsheets?|excel|duplicates?)\\b[^!?\\n]{0,60})(?= (?:it|them)\\b))", "Which errors are in it, and what should happen to a bad row: fix, remove or mark?", ["analysis/data-cleaning", "analysis/missing-data", "data/deduplication", "analysis/outlier"]],
 ["(?!(?<!\\b(?:a|an|more|very|so|looks?|be|is|nice|simple|modern) )clean(?:(?= (?:up )?(?:(?!code|kitchen|dining|coffee|wooden|pool)\\w+ ){0,3}(?:tables?|data|datasets?|csv|columns?|rows?|values?|records?|spreadsheets?|excel|export)\\b(?! (?:design|layout|page|structure)))|(?<=\\b(?:data|datasets?|csv|rows?|values|records|columns?|spreadsheets?|excel|duplicates?)\\b[^!?\\n]{0,60})(?= (?:it|them)\\b)))clean|cleaner|(?!(?<=\\b(?:recipes?|(?:i|we|to) cook)\\b(?! (?:app|page|website|site|blog))[^!?\\n]{0,80})(?:easy|easier|simple)(?! to read| (?:\\w+ )?(?:app|page|website|web|site|shop|blog|event|text|form|logo|menu|list)s?\\b)|(?:easy|easier|simple)(?= (?:\\w+ ){0,2}(?:recipes?|dinners?|lunch(?:es)?|meals?|cakes?|bread|dish(?:es)?)\\b(?! (?:\\w+ )?(?:app|page|website|web|site|shop|blog|event|text|form|logo|menu|list)s?\\b)))simple|simpler|minimal|minimalistic", "Simple or clean for whom, and which example shows it?", ["prompting/reference", "prompting/constraint"], {
+  explain: ["Simple for whom, and what do they already know?", ["writing/target-audience", "writing/plain-language", "prompting/output-format"]],
   contract: ["Which points must stand in it, who signs it, and what can stay out?", ["people/contract-clause", "writing/plain-language", "prompting/constraint"]],
   ai: ["What should disappear, and what must stay?", ["prompting/scope", "prompting/constraint"]],
   image: ["What should disappear from the picture, and what must stay?", ["image/negative-space", "image/composition"]],
@@ -44,6 +45,7 @@ export const VAGUE = [
   agents: ["What makes the code hard to change now, and what must keep working?", ["quality/refactoring", "quality/regression-test", "agents/independent-review"]],
   writing: ["For whom, and which words or sentences should go?", ["writing/plain-language", "writing/target-audience", "writing/active-voice"]] }],
 ["smooth|smoother|fluid|stutters|jerky|choppy", "Is it about movement, or about waiting?", ["quality/profiling", "quality/reproduction-steps"], {
+  scroll: ["How many rows does it have, and does it jerk only while somebody scrolls?", ["frontend/list-virtualization", "frontend/jank", "feel/frame-rate"]],
   [G]: ["Is the movement wrong, or are pictures missing?", ["feel/easing", "feel/frame-rate", "feel/linear-interpolation", "frontend/jank"]],
   [W]: ["Is it about movement, or about loading?", ["feel/easing", "look/spring-animation", "ui/skeleton-screen", "frontend/jank"]],
   cooking: ["Where are the lumps from, and how thick should it be?", ["cooking/emulsion", "cooking/deglazing"]] }],
@@ -131,8 +133,12 @@ export const VAGUE = [
   sound: ["Is it too loud, or are the high tones too strong?", ["sound/equalization", "sound/low-pass-filter", "sound/compression-audio"]],
   [G]: ["How close, how often and how hard does the enemy attack?", ["design/difficulty-curve", "feel/cooldown", "design/telegraphing", "design/behavior-tree"]] }],
 ["(?:dangerous|risky)(?=[^]*\\b(?:contracts?|agreements?|offers?|leases?)\\b)|(?<=\\b(?:contracts?|agreements?|offers?|leases?)\\b[^]*)(?:dangerous|risky)", "Which risk do you mean: money, dates, duties, or how to get out of it?", ["people/liability", "people/termination-clause", "people/contract-clause", "product/risk-register"]],
-["(?<!\\b(?:contracts?|agreements?|offers?|leases?)\\b[^]*)risky(?![^]*\\b(?:contracts?|agreements?|offers?|leases?)\\b)", "What could go wrong, how likely is it, and what would you do then?", ["product/risk-register", "prompting/constraint"]],
-["(?<!\\b(?:contracts?|agreements?|offers?|leases?)\\b[^]*)dangerous(?![^]*\\b(?:contracts?|agreements?|offers?|leases?)\\b)|scary|scarier|creepy|spooky|tense|mysterious|alive|lively|magical", "What should people see or hear in that moment?", ["prompting/reference"], {
+["(?<!\\b(?:contracts?|agreements?|offers?|leases?)\\b[^]*)(?:risky|dangerous)(?![^]*\\b(?:contracts?|agreements?|offers?|leases?)\\b)", "What could go wrong, how likely is it, and what would you do then?", ["product/risk-register", "prompting/constraint"], {
+  [G]: ["What should the player see or hear, and what do they not know yet?", ["sound/ambience", "design/telegraphing", "visuals/silhouette", "visuals/fog"]],
+  sound: ["Which sounds, how loud, and what comes after the silence?", ["sound/ambience", "sound/stinger", "sound/reverb"]],
+  story: ["What does the reader know that the hero does not?", ["story/foreshadowing", "story/dramatic-irony", "story/stakes"]],
+  image: ["Where does the light come from, and what stays hidden?", ["image/key-light", "image/chiaroscuro", "image/color-grading", "image/composition"]] }],
+["scary|scarier|creepy|spooky|tense|mysterious|alive|lively|magical", "What should people see or hear in that moment?", ["prompting/reference"], {
   [G]: ["What should the player see or hear, and what do they not know yet?", ["sound/ambience", "design/telegraphing", "visuals/silhouette", "visuals/fog"]],
   sound: ["Which sounds, how loud, and what comes after the silence?", ["sound/ambience", "sound/stinger", "sound/reverb"]],
   story: ["What does the reader know that the hero does not?", ["story/foreshadowing", "story/dramatic-irony", "story/stakes"]],
@@ -160,7 +166,7 @@ export const VAGUE = [
 ["(?<=\\b(?:deploy|updat|releas|migrat|upgrad|publish|server|production)[^.!?\\n]{0,80})nothing (?:breaks|goes down)|(?:without|no) (?:any )?downtime", "What may people notice while it changes, and how do you go back when it fails?", ["prompting/success-check", "prompting/constraint"], {
   [E]: ["May it stop at all, for how long, and how do you go back when it fails?", ["cloud/zero-downtime-deployment", "quality/blue-green-deployment", "quality/rollback"]],
   [W]: ["May it stop at all, for how long, and how do you go back when it fails?", ["cloud/zero-downtime-deployment", "quality/blue-green-deployment", "quality/rollback"]] }],
-["fix it|make it work|doesn't work|does not work|not working|(?<!\\b(?:know|tell|alerts?|alerted|notify|warn|see|check)\\b[^.!?\\n]{0,60}\\b(?:when|if|whether) (?:\\w+ ){1,4})broken|bug|works on my computer", "What did you do, what did you expect, and what happened?", ["quality/reproduction-steps", "quality/root-cause", "quality/regression-test"], {
+["fix it|make it work|doesn't work|does not work|not working|(?<!\\b(?:know|tell|send|e-?mail|message|alerts?|alerted|notify|warn|see|check)\\b[^.!?\\n]{0,60}\\b(?:when|if|whether) (?:\\w+ ){1,4})broken|bug|works on my computer", "What did you do, what did you expect, and what happened?", ["quality/reproduction-steps", "quality/root-cause", "quality/regression-test"], {
   [J]: ["What exactly is broken, since when, and what should happen now?", ["prompting/context", "sales/service-recovery", "sales/de-escalation"]],
   [H]: ["What exactly is broken, since when, and what did you already try?", ["prompting/context", "prompting/constraint"]] }],
 ["(?<!\\b(?:deploy|updat|releas|migrat|upgrad|publish|server|production)[^.!?\\n]{0,80})nothing breaks(?! (?:when|if) i move)|don't break|do not break|without breaking|don't change anything else|keep everything", "How will you know that nothing broke?", ["quality/regression-test", "prompting/scope", "prompting/success-check"]],
@@ -198,7 +204,7 @@ export const VAGUE = [
   story: ["Which scene, and what does not make sense in it?", ["story/plot-hole", "story/exposition", "story/point-of-view"]],
   [E]: ["What makes it hard to change now, and what must keep working?", ["quality/refactoring", "quality/technical-debt", "quality/regression-test"]],
   sound: ["Which sound, and at which second?", ["sound/clipping", "sound/equalization", "sound/mixing"]] }],
-["not too (?:much|many|long|complicated|far|spicy)|some|a few|several|many|a lot|lots|bit|slightly|short|long", "How many, or how much? Give a number.", ["prompting/constraint"]],
+["not too (?:much|many|long|far|spicy)|some|a few|several|many|a lot|lots|bit|slightly|short|long", "How many, or how much? Give a number.", ["prompting/constraint"]],
 ["etc|and so on|or something|whatever|stuff|things|somehow", "What else belongs here? If you do not know, ask the AI to list it.", ["prompting/interview-prompt", "prompting/open-question", "prompting/assumption"]],
 ["properly|correctly|best practice|best practices|high quality|perfect", "Which rule or check decides that?", ["prompting/acceptance-criteria", "prompting/success-check", "agents/independent-review"]],
 ["animation|animations|animated|effects", "What moves, when, for how long?", ["feel/easing"], {
@@ -257,6 +263,7 @@ export const VAGUE = [
 
 /** Requests without a vague word that still leave the most important thing open: [verb, question, words]. Asked only when nothing vague was found and the prompt sets no limit. */
 export const OPEN = [
+  ["(?:write|make|create|prepare|need|help me with)\\b[^.!?\\n]{0,20}\\b(?:cover letter|motivation letter|job application)(?![^]*\\b(?:advert|ad|job description|words|template)\\b)", "Which advert is it for, what have you done that fits it, and how long may it be?", ["people/job-description", "writing/target-audience", "prompting/constraint"], "task"],
   ["(?:set ?up|add|create|make|configure)\\b[^.!?\\n]{0,20}\\b(?:alerts?|alerting|monitoring)", "Which failure matters, from which number on, and who gets the message?", ["quality/observability", "prompting/constraint", "prompting/acceptance-criteria"], "software"],
   ["(?:marketing|advertising|ad|promo\\w*) campaign\\b(?![^]*\\b(?:audience|budget|goal)\\b)|(?:campaign|ads?|advert\\w*)\\b(?![^]*\\b(?:audience|budget|goal|games?|missions?|quests?|levels?|d&d|dnd|dungeons?|players?|story|heroes|rpg)\\b)(?<!\\b(?:game|games|d&d|dnd|rpg|player|players|story)\\b[^]*)(?<=\\b(?:need|want|make|create|plan|write|prepare)\\b[^.!?\\n]{0,30})", "Who should see it, what should they do, and what may it cost?", ["writing/target-audience", "ui/call-to-action", "analysis/key-performance-indicator", "finance/budget"], "task"],
   ["(?:chat ?bot|assistant|bot)\\b(?![^]*\\b(?:rag|cites?|sources?)\\b)[^!?\\n]{0,40}\\b(?:answers?|answering|replies|explains?|knows|based on|questions)\\b[^!?\\n]{0,40}\\b(?:wiki|docs|documents|documentation|handbook|manual|faq|files|pdfs?|knowledge base)", "Which texts may it use, should it show its source, and what does it say when it finds nothing?", ["aiapps/rag", "prompting/grounding", "aiapps/guardrails", "aiapps/evals"], "task"],

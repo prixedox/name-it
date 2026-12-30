@@ -691,6 +691,9 @@ Spawn point|The arrival gate where all passengers come out.|To spawn is what fis
 Behavior tree|In Halo, small enemies shoot, take cover, and run away in panic when their leader dies.|Drawn on paper, the decisions spread out like the branches of a tree, from one trunk to many small actions.
 Gravity scale|In Super Mario, Mario goes up slowly and drops down fast, because his pull downwards is stronger on the way back.|A kitchen scale shows a bigger number for heavier things. Here you turn the number up, and the body falls as if it were heavier.
 Save point|In Resident Evil you save at a typewriter in a quiet room.|Like a bookmark: close the book, and next time open it at the same page.
+Price elasticity|Salt gets twice as expensive, and you still buy one packet. Strawberries get twice as expensive, and you take apples.|An elastic band gives way when you pull. Buyers give way when the price pulls.
+Gross domestic product|Every bread, haircut and car made in the country this year goes on one long bill. The sum at the bottom is the number.|Domestic means "at home": it counts what is made inside the borders, no matter who owns the factory.
+Inflation|Grandfather paid 5 crowns for an ice cream. The same scoop costs 45 today, and it is no bigger.|A balloon gets bigger, but there is no more rubber in it. So it is with prices.
 Consumer lag|The queue at the counter gets longer: 40 people hold a number, and the screen shows 12.|To lag is to walk behind the group. Count the steps between you and the first one.
 Backpressure|The dishwasher holds up a hand: no more plates. The waiters keep them on their trays until there is room.|The pressure goes back: from the one who is full to the one who pushes.
 Page margin|On the left, 3 cm of the sheet stay empty. That is where the holes for the folder go.|The margin is where a teacher writes the red notes.

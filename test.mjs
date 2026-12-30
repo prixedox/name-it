@@ -623,6 +623,13 @@ test("a vague word is read with its neighbours", async () => {
   assert.ok(!found("write to the mother of a small patient", ["writing"]).includes("small")); assert.equal(open("make a table with holidays of our doctors", "office")[0], "prompting/output-format");
   for (const q of ["loyalty card", "how to remove a stain", "wedding ring"]) assert.ok(weak(q, TERMS), q);
   for (const q of ["mail that goes to many people but they dont see each other", "bcc", "email signature", "hitst", "the consumer is slower than producer", "white space at the edge of the paper when printing"]) assert.ok(!weak(q, TERMS), q);
+  for (const q of ["ci/cd", "pressure"]) assert.ok(!weak(q, TERMS), q); assert.equal(search("bpm", TERMS, 1)[0].term, "Tempo");
+  assert.ok(asks("We have a dangerous query in production that deletes rows", ["data"]).includes("product/risk-register")); assert.ok(!asks("make the cave more dangerous", ["design"]).includes("product/risk-register"));
+  assert.ok(!found("Send me an email if the build is broken", ["backend"]).includes("broken")); assert.ok(!found("Make a small poster for my shop", ["writing"]).includes("small")); assert.ok(found("Make a small button", ["ui"]).includes("small"));
+  assert.ok(asks("explain elasticity of demand in a simple way", ["finance"]).includes("writing/target-audience")); assert.ok(!asks("make the page simple", ["look"]).includes("writing/target-audience"));
+  assert.equal(open("write a cover letter for an internship at Deloitte, i study economics in 2nd year and have no experience", "people")[0], "people/job-description"); assert.notEqual(open("write a cover letter from this advert, 200 words", "people")[0], "people/job-description");
+  assert.ok(asks("the list with 5000 rows is laggy when scrolling, make it smooth", ["frontend"]).includes("frontend/list-virtualization")); assert.ok(asks("make the jump smooth", ["feel"]).includes("feel/easing"));
+  assert.equal(search("number of players who come back next day", TERMS, 1)[0].id, "product/retention"); assert.ok(!found("a logo for a small cafe", ["look"]).includes("small"));
   const used = (text) => review(text, TERMS, VAGUE, []).used;
   assert.ok(!used("contract for renting the gym").includes("backend/api-contract")); assert.ok(!used("the menu slides in").includes("office/slide-deck")); assert.ok(used("five slides about bees").includes("office/slide-deck"));
   const term = (name) => TERMS.find((t) => t.term === name);

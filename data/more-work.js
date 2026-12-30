@@ -171,7 +171,7 @@ Diversification|1|Not all eggs in one basket.|Spreading money to lower the risk.
 Scenario planning|2|What if sales fall, stay, or grow?|Preparing for several possible futures.|Do scenario planning with 3 versions of next year, and one early sign for each.|scenario analysis
 `,
 people: `
-Job description|1|You write down the tasks, responsibilities and requirements of a position.|A text about a position.|Write a job description: 5 real tasks, 4 must-haves, salary, and what the first 3 months look like.|role description|job ad,job posting
+Job description|1|You write down the tasks, responsibilities and requirements of a position.|A text that lists the tasks, the requirements and the conditions of a job.|Write a job description: 5 real tasks, 4 must-haves, salary, and what the first 3 months look like.|role description|job ad,job posting
 Structured interview|2|Each candidate gets the same questions and the same scoring.|An interview with fixed questions and scoring.|Prepare a structured interview for a warehouse lead: 6 questions, and what a weak and a strong answer looks like.|
 STAR method|1|You answer by situation, task, action and result.|A way to tell an example in four steps.|Rework my 3 experiences by the STAR method, 90 seconds each. Ask me for missing numbers.|star technique
 Cover letter|1|You add a short text to your CV about why you want the job.|A letter that goes with a CV.|Write a cover letter of 150 words: one reason for them, one proof from my CV, no phrases.|motivation letter
