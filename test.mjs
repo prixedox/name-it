@@ -552,7 +552,7 @@ test("a vague word is read with its neighbours", async () => {
   const adv = (t) => asks(t, ["prompting"]);
   assert.ok(adv("Create a website for my shop, the photos of the products should look better").includes("image/composition"));
   assert.ok(adv("Write an email to my boss, the report about the last quarter should look better").includes("writing/executive-summary"));
-  assert.ok(adv("Create a landing page for my bakery and write an email to my customers, it should sound better").includes("sales/active-listening"));
+  assert.ok(adv("Create a landing page for my bakery and write an email to my customers, it should sound better").includes("writing/tone-of-voice"));
   for (const h of ["**Použité odborné termíny:**", "Verwendete Fachbegriffe:", "## Terminology", "Key concepts:"]) assert.deepEqual(listed(`Write a mail.\n- **Audience:** new customers\n- **Tone:** friendly\n- **Constraints:** 100 words\n\n${h}\n- Hero section: the top\n- Call to action: the button`, TERMS), ["ui/hero-section", "ui/call-to-action"], h);
   assert.ok(asks("build a rag over our confluence pages, answers must be good", ["aiapps"]).includes("aiapps/evals")); assert.ok(!asks("make our faq page better", ["sales"]).includes("look/white-space"));
   assert.ok(asks("make the page better", ["ui"]).includes("look/white-space"));
@@ -667,6 +667,13 @@ test("a vague word is read with its neighbours", async () => {
   assert.ok(!asks("healthy dinner recipes for the week, quick ones", ["cooking"]).includes("quality/bottleneck")); for (const t of ["the recipe page is slow", "the dinner app is slow", "the recipe search is slow"]) assert.ok(asks(t, ["frontend"]).length > 1, t);
   assert.ok(asks("job ad for a driver, good company, nice team", ["people"]).includes("people/job-description")); assert.ok(!asks("make a nice team page", ["look"]).includes("people/job-description")); assert.ok(found("logo for a bakery, simple and elegant", ["look"]).includes("elegant"));
   assert.ok(found("this service is a mess and hard to test", ["quality"]).includes("mess")); assert.ok(!found("clean up the mess hall plan", []).includes("mess"));
+  for (const [t, f, id] of [["query takes 40 seconds on the orders table, 20 million rows", "data", "data/database-index"], ["loads the csv from sftp every night into postgres, sometimes the file comes twice", "data", "backend/idempotency"], ["add login with company accounts", "security", "security/authentication"], ["add login with company accounts so people do not need another password", "security", "security/authentication"]]) assert.equal(open(t, f)[0], id, t);
+  for (const t of ["water the plants twice a week", "send the newsletter email twice a month", "make a nice login page", "the meeting takes 40 minutes", "read the message twice"]) assert.ok(!["data/database-index", "backend/idempotency", "security/authentication"].includes(open(t, "writing")[0]), t);
+  assert.ok(!found("sometimes the file comes twice", ["data"]).includes("sometimes")); assert.ok(found("sometimes the page is blank", ["frontend"]).includes("sometimes"));
+  { const x = review("the dashboard is slow, make it faster", TERMS, VAGUE, ["frontend"]); assert.ok(!x.used.includes("analysis/dashboard") || !x.vague.some((v) => v.found.includes("dashboard"))); }
+  assert.ok(!asks("write mail to collegues that they must not park in front of the building anymore, but nice", ["office"]).includes("sales/service-recovery"));
+  assert.notEqual(open("i sent the message twice and she did not reply", "backend")[0], "backend/idempotency"); assert.ok(found("sometimes people book the same room twice", ["data"]).includes("sometimes"));
+  assert.ok(!found("our sql report runs 12 minutes", ["data"]).includes("report")); assert.equal(open("our sql report runs 12 minutes", "data")[0], "data/database-index"); assert.ok(found("make a report for my boss", ["office"]).includes("report"));
   const used = (text) => review(text, TERMS, VAGUE, []).used;
   assert.ok(!used("contract for renting the gym").includes("backend/api-contract")); assert.ok(!used("the menu slides in").includes("office/slide-deck")); assert.ok(used("five slides about bees").includes("office/slide-deck"));
   const term = (name) => TERMS.find((t) => t.term === name);

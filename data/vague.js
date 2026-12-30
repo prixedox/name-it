@@ -15,7 +15,7 @@ export const VAGUE = [
   aiapps: ["What counts as a correct answer, and on which 20 questions will you test it?", ["aiapps/evals", "prompting/grounding", "aiapps/rag", "prompting/acceptance-criteria"]],
   print: ["What should people see first, from how far away, and what should they do then?", ["ui/visual-hierarchy", "look/typography", "ui/call-to-action"]],
   subject: ["What is in the mail for the reader, and how will you compare two versions?", ["writing/open-rate", "writing/a-b-test", "writing/preheader"]],
-  email: ["What should the reader feel, and what should they do next?", ["writing/tone-of-voice", "sales/active-listening", "sales/service-recovery", "ui/call-to-action"]],
+  email: ["What should the reader feel, and what should they do next?", ["writing/tone-of-voice", "writing/target-audience", "ui/call-to-action"]],
   button: ["Is it the shape, the color or what happens when you press it?", ["look/border-radius", "look/accent-colour", "ui/hover-state", "look/micro-interaction"]],
   fight: ["What does the player decide in the fight, and what do they feel when they hit?", ["design/telegraphing", "feel/hitstop", "design/pacing", "design/counterplay"]],
   jump: ["What is wrong with it: does it start too late, fall too slowly, or miss when you press at the edge?", ["feel/coyote-time", "feel/input-buffering", "feel/variable-jump-height", "feel/air-control"]],
@@ -272,6 +272,9 @@ export const VAGUE = [
 
 /** Requests without a vague word that still leave the most important thing open: [verb, question, words]. Asked only when nothing vague was found and the prompt sets no limit. */
 export const OPEN = [
+  ["(?:quer(?:y|ies)|select|sql)\\b[^.!?\\n]{0,30}\\b(?:takes?|needs?|runs?(?: for)?) (?:\\w+ ){0,2}\\d+ ?(?:s|sec\\w*|min\\w*|hours?)\\b", "Which columns does it filter and sort by, and does it read the whole table?", ["data/database-index", "data/full-table-scan", "quality/profiling"], "symptom"],
+  ["(?<!\\b(?:i|he|she|we|they) (?:have |already )?(?:sent|wrote|got|read|send|write)\\b[^.!?\\n]{0,20})(?:file|message|event|order|invoice|request|row|record|webhook|payment|e-?mail)s?\\b[^.!?\\n]{0,20}\\b(?:twice|two times|again and again|duplicated)\\b(?! (?:a|per|every|each) )", "How do you recognize the same one, and what should happen when it comes again?", ["backend/idempotency", "data/deduplication"], "symptom"],
+  ["(?:add|build|create|make|implement|need|set ?up)\\b[^.!?\\n]{0,20}\\b(?:log ?in|sign ?in|login)\\b(?! (?:page|screen|button|form|image|picture))", "Who logs in, with which account, and how long do they stay logged in?", ["security/authentication", "security/single-sign-on", "security/oauth", "backend/session"], "symptom"],
   ["(?:(?:runs?|ran|running) out of memory|out ?of ?memory)(?! cards?)(?<!\\b(?:phone|iphone|tablet|camera)\\b[^]*)(?![^]*\\b(?:photos?|camera)\\b)", "How big is the data, how much memory is there, and must all of it be loaded at once?", ["quality/profiling", "data/backpressure", "quality/memory-leak"], "symptom"],
   ["overwrit(?:es?|ten|ing)\\b[^.!?\\n]{0,30}\\b(?:first|other|others|changes?|each other|edits?)|(?:edit|change|save|update)\\w*\\b[^.!?\\n]{0,40}(?<!\\b(?:not|don't|dont|never|without) )\\boverwrit\\w+", "Whose change should count, and what should the second person see?", ["data/optimistic-locking", "backend/race-condition"], "symptom"],
   ["(?:do not|don't|dont|without) break(?:ing)? (?:anything|something|it|other|the rest)", "Which behavior must stay the same, and which tests prove it?", ["quality/regression-test", "quality/refactoring", "quality/rollback"], "symptom"],

@@ -394,7 +394,10 @@ let vagueNow = [];
 /** `field` is one chosen area, or all of them, ranked, while it is only a guess. */
 function drawFit(field, taken = review(draft, TERMS, VAGUE).taken) {
   const first = [field].flat()[0], box = document.querySelector("#open"); drawVague(vagueNow, first, taken);
-  if (box) { const open = openAsk(draft, OPEN, START, first), ask = open ?? checkOf(CHECK, field); box.innerHTML = `<h2>${open ? "Not vague, but something is missing" : "No vague words found"}</h2>${open ? "" : "<p>Now check if your prompt already says this:</p>"}<p class="lead">${esc(ask.question)}</p><ul class="choices">${ask.ids.filter((id) => !taken.has(id)).map(choice).join("")}</ul>`; }
+  if (box) { const open = openAsk(draft, OPEN, START, first), ask = open ?? checkOf(CHECK, field);
+    // The general question knows only the field, so the sure words of the prompt itself stand first. Beside a better question they are right too seldom.
+    const near = (id) => [first, ...(field.close ?? [])].includes(byId.get(id).area), hits = open ? [] : suggest(draft, TERMS, field, new Set(taken), cases), best = hits.filter((id) => hits.sure.has(id) && near(id)).slice(0, 2);
+     box.innerHTML = `<h2>${open ? "Not vague, but something is missing" : "No vague words found"}</h2>${open ? "" : "<p>Now check if your prompt already says this:</p>"}<p class="lead">${esc(ask.question)}</p><ul class="choices">${[...new Set([...best, ...ask.ids])].filter((id) => !taken.has(id)).slice(0, 4).map(choice).join("")}</ul>`; }
   const above = new Set([...document.querySelectorAll(".vague-item [name=use], #open [name=use]")].map((x) => x.value)), keep = chosen.ids.filter((id) => byId.has(id) && !above.has(id));
   const guesses = suggest(draft, TERMS, field, new Set([...taken, ...keep, ...above]), cases), sure = guesses.filter((id) => guesses.sure.has(id)), list = [...sure, ...guesses.filter((id) => !guesses.sure.has(id)).slice(0, 2)];
   const fit = document.querySelector("#fit"), wide = !fit.dataset.field ? chosen.open ?? !!chosen.field : fit.dataset.field === String(chosen.field) ? fit.querySelector("details")?.open : !!chosen.field; fit.dataset.field = chosen.field;
