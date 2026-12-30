@@ -178,7 +178,7 @@ const twin = (t) => { const p = shuffled(pairsOf(t))[0]; return p ? (p.a === t ?
 function learn(ids) {
   const add = ids.filter((id) => !state.cards[id] && !state.picked.includes(id) && !isOff(id)), most = newPerDay(state.minutes); state.picked.push(...add); state.dropped = state.dropped.filter((id) => !add.includes(id)); save();
   const off = ids.filter(isOff), told = !add.length ? (ids.every(isOff) ? "You marked this as not useful to you. Open the word to practise it again." : "You are already learning these.") : state.picked.length > most ? `${add.length} added. They come before other new words, up to ${most} a day and fewer on days with many repeats.` : `${add.length} added to your next practice.`;
-  return off.length && off.length < ids.length ? `${told} Not added, because you marked them as not useful: ${off.map((id) => esc(byId.get(id).term)).join(", ")}.` : told;
+  return off.length && off.length < ids.length ? `${told} Not added, because you marked them as not useful: ${off.map((id) => byId.get(id).term).join(", ")}.` : told;
 }
 let situations = null, answers = null;
 /** Vague prompts for the writing steps. They are large, so they load with the first practice. */
@@ -412,7 +412,7 @@ function drawReview() {
 /** What the AI answered: its words go to the practice. */
 function drawReply(fresh = false) {
   const f = document.querySelector("#reply"), text = reply, ids = listed(text, TERMS), inside = ids.length ? [] : review(text, TERMS, []).used, news = unlisted(text, TERMS);
-  f.querySelector("#found").innerHTML = ids.length ? `<p>${fresh ? learn(ids) : "These words were in the answer."}</p><p class="wordlist">${ids.map((id) => wordLink(byId.get(id))).join(" ")}</p>${longer(text, TERMS).map((x) => `<p class="note">${esc(x.term)} stands here as <strong>${esc(x.t.term)}</strong>.</p>`).join("")}`
+  f.querySelector("#found").innerHTML = ids.length ? `<p>${fresh ? esc(learn(ids)) : "These words were in the answer."}</p><p class="wordlist">${ids.map((id) => wordLink(byId.get(id))).join(" ")}</p>${longer(text, TERMS).map((x) => `<p class="note">${esc(x.term)} stands here as <strong>${esc(x.t.term)}</strong>.</p>`).join("")}`
     : inside.length ? `<p>This answer has no list of terms, but these words are in it. Tick those you want to learn.</p><ul class="choices">${inside.map(choice).join("")}</ul><p><button class="btn quiet" type="button" data-act="learn">Practise ticked words</button> <span role="status"></span></p>` : news.length ? "" : "<p>No words from the dictionary found in this text.</p>";
   if (news.length) f.querySelector("#found").insertAdjacentHTML("beforeend", `<p><strong>Not in the dictionary yet:</strong></p><ul class="choices">${news.map((n) => `<li><span><strong>${esc(n.term)}</strong> ${esc(n.def)}</span><button class="link" type="button" data-add-own="${esc(JSON.stringify(n))}">Add as my word</button></li>`).join("")}</ul>`);
 }

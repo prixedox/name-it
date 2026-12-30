@@ -135,13 +135,13 @@ export const VAGUE = [
   interior: ["Which light, colors and materials make it warm?", ["interior/color-temperature", "interior/ambient-lighting", "look/mood-board"]],
   sound: ["Is it the key, the instruments or the high tones?", ["sound/major-and-minor", "sound/instrumentation", "sound/equalization"]] }],
 ["friendly|polite|formal|human|natural|sound like ai|sounds like ai|like a robot", "Can you paste two samples that sound right?", ["writing/tone-of-voice", "prompting/few-shot-examples"]],
-["nothing (?:breaks|goes down)|(?:without|no) (?:any )?downtime", "What may people notice while it changes, and how do you go back when it fails?", ["prompting/success-check", "prompting/constraint"], {
+["(?<=\\b(?:deploy|updat|releas|migrat|upgrad|publish|server|production)[^.!?\\n]{0,80})nothing (?:breaks|goes down)|(?:without|no) (?:any )?downtime", "What may people notice while it changes, and how do you go back when it fails?", ["prompting/success-check", "prompting/constraint"], {
   [E]: ["May it stop at all, for how long, and how do you go back when it fails?", ["cloud/zero-downtime-deployment", "quality/blue-green-deployment", "quality/rollback"]],
   [W]: ["May it stop at all, for how long, and how do you go back when it fails?", ["cloud/zero-downtime-deployment", "quality/blue-green-deployment", "quality/rollback"]] }],
 ["fix it|make it work|doesn't work|does not work|not working|broken|bug|works on my computer", "What did you do, what did you expect, and what happened?", ["quality/reproduction-steps", "quality/root-cause", "quality/regression-test"], {
   [J]: ["What exactly is broken, since when, and what should happen now?", ["prompting/context", "sales/service-recovery", "sales/de-escalation"]],
   [H]: ["What exactly is broken, since when, and what did you already try?", ["prompting/context", "prompting/constraint"]] }],
-["don't break|do not break|without breaking|don't change anything else|keep everything", "How will you know that nothing broke?", ["quality/regression-test", "prompting/scope", "prompting/success-check"]],
+["(?<!\\b(?:deploy|updat|releas|migrat|upgrad|publish|server|production)[^.!?\\n]{0,80})nothing breaks(?! (?:when|if) i move)|don't break|do not break|without breaking|don't change anything else|keep everything", "How will you know that nothing broke?", ["quality/regression-test", "prompting/scope", "prompting/success-check"]],
 ["do something(?: with (?:it|this|that))?", "Which result do you want to see at the end?", ["prompting/acceptance-criteria", "prompting/success-check"]],
 ["everything|whole|all of it|complete|completely|full", "What is in, and what is out?", ["prompting/scope", "product/non-goal", "prompting/decomposition"]],
 ["sometimes|from time to time|randomly", "When exactly? What is the same each time it happens?", [], {
@@ -235,7 +235,7 @@ export const VAGUE = [
 /** Requests without a vague word that still leave the most important thing open: [verb, question, words]. Asked only when nothing vague was found and the prompt sets no limit. */
 export const OPEN = [
   ["(?:write|make|need|have|help me)\\b[^.!?]{0,40}\\b(?:essay|term paper|seminar paper)s?", "Which position do you take, how long may it be, and which evidence must be in it?", ["writing/thesis-statement", "writing/counterargument", "research/primary-source"]],
-  ["prepare me(?![^!?]*\\b(?:exam|test|quiz|class|course|lesson))|help me (?:to )?prepare(?![^!?]*\\b(?:exam|test|quiz|class|course|lesson))", "What do you want to reach, who sits on the other side, and what is your limit?", ["prompting/context", "prompting/role-prompting", "teaching/role-play"]],
+  ["(?:prepare me|help me (?:to )?prepare)(?=[^!?]*\\b(?:interview|negotiat\\w+|talk|meeting|conversation|call|date|discussion|boss|manager)\\b)", "What do you want to reach, who sits on the other side, and what is your limit?", ["prompting/context", "prompting/role-prompting", "teaching/role-play"]],
   ["help me (?:to )?(?:learn|study|understand)|learn for|study for|prepare me", "What do you know already, which topics do you need, and how many days are left?", ["teaching/prior-knowledge", "teaching/retrieval-practice", "teaching/spaced-repetition"]],
   ["review|check|look (?:at|over|through)", "Review for what: mistakes, safety, speed or style? And what should the answer look like?", ["prompting/scope", "prompting/output-format", "prompting/acceptance-criteria"]],
   ["fix|repair|solve|debug", "What happens now, what should happen, and what is the exact error text?", ["quality/root-cause", "quality/reproduction-steps", "prompting/context"], "software"],

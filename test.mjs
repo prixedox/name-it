@@ -497,6 +497,12 @@ test("a vague word is read with its neighbours", async () => {
   assert.match(ask("prepare me for a job interview", "people"), /other side/); assert.match(ask("prepare me for the biology exam", "teaching"), /how many days/);
   assert.ok(!asks("write a message to my landlord that the heating does not work and he ignores me", ["writing"]).includes("quality/regression-test"));
   assert.ok(asks("deploy it to azure so that nothing breaks for users during update", ["backend"]).includes("cloud/zero-downtime-deployment"));
+  assert.deepEqual(listed("Write a landing page.\n- Avoid technical terms\n- Tone of voice: friendly\n- Scope: one page\n\n**Professional terms:**\n- Hero section: the top\n- Call to action: the button", TERMS), ["ui/hero-section", "ui/call-to-action"]);
+  assert.deepEqual(listed("Professional terms\nCall to action: the main button\nSocial proof: quotes\nLong-tail keywords: more specific search terms\nSearch intent: what the person wants", TERMS).slice(0, 2), ["ui/call-to-action", "writing/social-proof"]);
+  assert.ok(!asks("refactor this so nothing breaks", ["backend"]).includes("quality/blue-green-deployment") && asks("refactor this so nothing breaks", ["backend"]).includes("quality/regression-test"));
+  assert.match(ask("write an essay about the impact of tourism", "writing"), /^Which position/); assert.ok(!found("write an essay about the impact of tourism", ["writing"]).includes("impact"));
+  assert.doesNotMatch(String(openAsk("help me prepare a presentation about bees", OPEN, START, "office")?.question), /other side/);
+  assert.ok(found("make the study app load fast", ["frontend"]).includes("fast")); assert.match(ask("make a 2d platformer", "design"), /^Which parts/);
   const used = (text) => review(text, TERMS, VAGUE, []).used;
   assert.ok(!used("contract for renting the gym").includes("backend/api-contract")); assert.ok(!used("the menu slides in").includes("office/slide-deck")); assert.ok(used("five slides about bees").includes("office/slide-deck"));
   const term = (name) => TERMS.find((t) => t.term === name);
