@@ -691,6 +691,11 @@ Spawn point|The arrival gate where all passengers come out.|To spawn is what fis
 Behavior tree|In Halo, small enemies shoot, take cover, and run away in panic when their leader dies.|Drawn on paper, the decisions spread out like the branches of a tree, from one trunk to many small actions.
 Gravity scale|In Super Mario, Mario goes up slowly and drops down fast, because his pull downwards is stronger on the way back.|A kitchen scale shows a bigger number for heavier things. Here you turn the number up, and the body falls as if it were heavier.
 Save point|In Resident Evil you save at a typewriter in a quiet room.|Like a bookmark: close the book, and next time open it at the same page.
+Consumer lag|The queue at the counter gets longer: 40 people hold a number, and the screen shows 12.|To lag is to walk behind the group. Count the steps between you and the first one.
+Backpressure|The dishwasher holds up a hand: no more plates. The waiters keep them on their trays until there is room.|The pressure goes back: from the one who is full to the one who pushes.
+Page margin|On the left, 3 cm of the sheet stay empty. That is where the holes for the folder go.|The margin is where a teacher writes the red notes.
+Email signature|"Eva Mala, reception, 555 0134, open Mon to Fri 7:00 to 15:00" stands under every mail of the clinic.|You sign a letter at the end. Here the program signs for you.
+Bcc|The club writes to all 60 members. Each of them sees only their own address.|B is for blind: the others are blind to this address.
 Contingency|Behind the old tiles, the pipe is rusty. The owner opens the envelope with the note "in case".|It is money for "what if". Without a "what if", you give it back.
 Deadline|The post office closes at 18:00. At 17:58 somebody runs across the square with a parcel.|A line on the calendar: behind it, the work is dead.
 Change order|The client points at the wall: "A door here, please." The builder takes out a form before the drill.|An order to change. No signature, no change.

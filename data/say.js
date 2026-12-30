@@ -347,6 +347,11 @@ fitness/negative-split|save energy at first and speed up later in a marathon; la
 fitness/lactate-threshold|fastest pace i can hold for about an hour; point where my muscles turn sour on the bike; how hard can i go before i blow up
 fitness/eccentric-phase|slowly going down in a squat or pull up; walking downhill makes my legs so sore; three seconds down, one second up at the gym
 design/save-point|the game saves where you were; continue from the same place after I die; players lose their progress
+data/consumer-lag|kafka consumer is behind; how many messages wait to be read; stream reader does not keep up with new events
+data/backpressure|the consumer is slower than producer; stop the sender when the receiver is full; memory grows because data comes in faster than it goes out
+office/page-margin|white space at the edge of the paper when printing; empty border around the text on the page; printer cuts off the end of the lines
+office/email-signature|my name and phone under every mail; contact at the bottom of my emails; text that is added to the end of each message
+office/bcc|mail that goes to many people but they dont see each other; hide the addresses of the others; send one email to all clients secretly
 finance/contingency|money aside for surprises; extra percent in the budget if something goes wrong; reserve for unexpected costs
 product/deadline|last day when it must be finished; until when do I have to send it; date by which the work must be done
 product/change-order|extra work that was not in the contract; client wants something else after we signed; paper for additional work and money

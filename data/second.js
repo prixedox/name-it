@@ -1590,6 +1590,11 @@ Spawn point|After losing, you always start again next to the blue flag.
 Behavior tree|The shop owner serves a customer if there is one, otherwise cleans, and at eight in the evening closes the door.
 Gravity scale|A balloon in the game gets 0.1 and sinks slowly, a stone gets 3 and drops at once.
 Save point|The knight sits down at a campfire, and from now on the game always continues there.
+Consumer lag|You watch a series a month after your friends. They talk about episode 9, you are at 3.
+Backpressure|On the motorway, a traffic light lets one car per green onto the full road.
+Page margin|A photo in a frame has a white border of cardboard around it, so the glass touches no face.
+Email signature|A carpenter burns the same small stamp with name and phone into the bottom of each chair.
+Bcc|A teacher hands every pupil a note in a closed envelope. Nobody knows who else got one.
 Contingency|A family drives to the sea. In the glove box lie 200 euros that nobody talks about.
 Deadline|A baker needs the cake at 15:00, so the cream must be ready at 13:00.
 Change order|A wedding couple adds 20 guests a week before the day. The caterer sends one page with the new sum, and they sign.

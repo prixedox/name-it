@@ -354,6 +354,11 @@ design/dynamic-difficulty-adjustment|When someone dies five times in my ninja ga
 design/output-randomness|My soldier aims from one meter with a 95 percent chance and still misses.|In my farming game, you plant perfect seeds and a dice roll destroys the harvest.
 design/save-scumming|In my casino game, people load the file from before each bet until they win.|My spy game loses all tension because players go back in time after every small mistake.
 design/save-point|When my hero dies in the ice cave, he walks twenty minutes from the village again.|My phone game is played on the bus, and people lose everything when they get off.
+data/consumer-lag|The dashboard shows orders from 40 minutes ago, although the events arrive at once.|After the deploy, more and more messages wait, and nobody gets an alert.
+data/backpressure|Our import reads a file of 20 GB faster than the database can write, and the process dies.|The websocket sends prices faster than the browser can draw them.
+office/page-margin|The holes of the folder go through the first letters of each line.|My table is 1 cm too wide for the sheet.
+office/email-signature|Patients ask for our phone number, although we write to them every day.|Eight people in the office end their mails in eight different ways.
+office/bcc|A clinic writes to 200 patients, and all addresses stand at the top of the mail.|I want my boss to get a copy, and the client must not notice.
 finance/contingency|Under the old floor we found water, and the budget was already empty.|Our move to a new office costs 30,000, and nobody knows what will break.
 product/deadline|I asked for the drawings "soon", and they came three weeks later.|Five people write one report, and each believes that there is still time.
 product/change-order|During the bathroom job, the client asks for a second sink.|The customer wants a login with Google, but the signed offer has only e-mail.

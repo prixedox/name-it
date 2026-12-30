@@ -398,6 +398,42 @@ s 30 50 200 50 budget 10,000
 b 234 50 56 50 + 10 %
 t 160 140 for what nobody can foresee
 
+Bcc ?
+s 20 60 80 50 mail
+> 104 70 176 40
+> 104 85 176 85
+> 104 100 176 130
+b 180 22 120 34 only Ana
+b 180 68 120 34 only Ben
+b 180 114 120 34 only Eva
+
+Email signature ?
+s 60 16 200 74 text of the mail
+t 160 122 Eva Mala, reception
+t 160 142 555 0134
+t 160 166 the same under every mail
+
+Page margin ?
+b 90 14 140 130
+s 112 36 96 86 text
+t 160 168 the strip around the text
+
+Backpressure ?
+s 16 50 80 50 fast
+b 120 50 80 50 full
+s 224 50 80 50 slow
+> 98 65 118 65
+> 202 75 222 75
+> 120 120 60 120 slow down
+t 160 160 the receiver sets the speed
+
+Consumer lag ?
+s 30 60 150 40 read
+b 184 60 90 40 waiting
+t 105 124 62,000
+t 229 124 28,000
+t 160 160 how far the reader is behind
+
 Save point ?
 - 10 120 310 120
 s 100 84 44 34 save

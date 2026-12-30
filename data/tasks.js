@@ -37,6 +37,8 @@ export const TASKS = [
 // Things a vague word can describe, and where its advice comes from: the first key that the row in vague.js knows. The thing nearest to the vague word in the same sentence counts.
 const o = (things, ...keys) => [new RegExp(`(?<![a-z0-9])(?:${things})(?![a-z0-9])`, "gi"), keys];
 export const OBJECTS = [
+  o("posters?|flyers?|leaflets?|brochures?", "print", "image", "look"),
+  o("(?:contracts?|agreements?|leases?)(?! (?:app|page|tool|test|api))", "contract", "people"),
   o("(?:unity|unreal|godot|blender|3d|game|js) scenes?|scenes? in (?:my |the |our |a )?(?:unity|unreal|godot|blender|3d|three)", "visuals"),
   o("subject lines?", "subject", "writing"),
   o("heating|heater|radiator|boiler|fridge|freezer|washing machine|dishwasher|toilet", "interior"),
@@ -52,7 +54,7 @@ export const OBJECTS = [
   o("landing pages?|web ?pages?|web ?sites?|home ?pages?|(?<!\\b(?:confluence|wiki|notion|faq|help|about|about us|manual|book|handbook|pdf|of|\\d+) )pages?|layout|header|footer", "look"),
   o("menus?|forms?|pop-?ups?|sidebar|dropdown|settings screen|dashboard", "ui"),
   o("(?:prototypes?|mock-?ups?|wireframes?)(?= (?:of|for) (?:an? |the |my )?(?:\\w+ )?(?:pages?|apps?|screens?|(?:web)?sites?|forms?))", "look"),
-  o("(?<!(?:meeting|chat|conference|class|show) ?)rooms?|living room|bedroom|kitchen|bathroom|hallway|(?:my|our|the|a) (?:\\w+ )?flat(?! \\w)|apartment", "interior"),
+  o("(?<!(?:meeting|chat|conference|class|show|waiting) ?)rooms?|living room|bedroom|kitchen|bathroom|hallway|(?:my|our|the|a) (?:\\w+ )?flat(?! \\w)|apartment", "interior"),
   o("fights?|fighting|(?<!(?:my|our|your|his|her|their) )boss|boss fight|bosses|combat|battles?", "fight", "design"),
   o("enemy|enemies|levels?|quests?|puzzles?|gameplay", "design"),
   o("jumps?|jumping|swords?|punch|punches|guns?|shots?|shooting|explosions?|hits?|attacks?", "feel"),

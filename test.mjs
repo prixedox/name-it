@@ -17,7 +17,7 @@ import tips from "./data/tips.js";
 import also from "./data/also.js";
 import { DEMOS, kit } from "./demos.js";
 import FIRST from "./data/first.js";
-import { words, newToday, LIMIT, openAsk, spelled, norm, fieldsOf, writingTask, sessionSeconds, writesFor, advise, asCases, reindex, unlisted, countUsed, rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
+import { weak, words, newToday, LIMIT, openAsk, spelled, norm, fieldsOf, writingTask, sessionSeconds, writesFor, advise, asCases, reindex, unlisted, countUsed, rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
 
@@ -615,6 +615,14 @@ test("a vague word is read with its neighbours", async () => {
   assert.ok(asks("what should i cook for 6 people on saturday, something easy", ["cooking"]).includes("cooking/mise-en-place"));
   assert.ok(!asks("Summarize this contract and tell me what is dangerous for us", ["people"]).includes("prompting/reference")); assert.ok(asks("the forest should be dangerous", ["design"]).length);
   assert.deepEqual(unlisted("Terms:\n- Idempotency key: a unique id for a request", TERMS), []);
+  for (const t of ["Write a 300-word blog post", "Write a 2-page summary", "make a 12-slide presentation", "make a two-page flyer", "plan a 5-step warm-up"]) assert.equal(open(t, "writing").length, 0, t); assert.ok(open("write a mail to 3 clients", "writing").length);
+  for (const t of ["Avoid risky deploys on Friday", "Is it risky to take ibuprofen with alcohol"]) assert.ok(!asks(t, []).includes("people/liability"), t); assert.ok(asks("which parts of this contract are risky", []).includes("people/liability"));
+  assert.ok(asks("Make a simple contract for renting my flat", []).includes("people/contract-clause")); assert.ok(!asks("make the menu of my game simple", ["design"]).includes("people/contract-clause"));
+  assert.ok(!asks("I need poster for waiting room about flu vaccination, make it nice", ["writing", "office"]).some((id) => id.startsWith("interior/"))); assert.ok(asks("make my bedroom nice", []).some((id) => id.startsWith("interior/")));
+  assert.equal(open("set up alerts for the data pipeline so we know when something is broken", "data")[0], "quality/observability"); assert.ok(!found("set up alerts for the data pipeline so we know when something is broken", ["data"]).includes("broken")); assert.ok(found("the pipeline is broken", ["data"]).includes("broken"));
+  assert.ok(!found("write to the mother of a small patient", ["writing"]).includes("small")); assert.equal(open("make a table with holidays of our doctors", "office")[0], "prompting/output-format");
+  for (const q of ["loyalty card", "how to remove a stain", "wedding ring"]) assert.ok(weak(q, TERMS), q);
+  for (const q of ["mail that goes to many people but they dont see each other", "bcc", "email signature", "hitst", "the consumer is slower than producer", "white space at the edge of the paper when printing"]) assert.ok(!weak(q, TERMS), q);
   const used = (text) => review(text, TERMS, VAGUE, []).used;
   assert.ok(!used("contract for renting the gym").includes("backend/api-contract")); assert.ok(!used("the menu slides in").includes("office/slide-deck")); assert.ok(used("five slides about bees").includes("office/slide-deck"));
   const term = (name) => TERMS.find((t) => t.term === name);

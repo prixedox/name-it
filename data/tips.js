@@ -1392,6 +1392,11 @@ Spawn point|They appear in the wrong place.|Check that the place is free first. 
 Behavior tree|Make the enemies smarter.|Start with three branches. A tree with fifty is as hard to understand as the code it replaced.
 Gravity scale|The jump feels floaty, fix it.|Change it only while the character falls. A higher value all the time also makes the jump lower.
 Save point|Do not make players start again.|Never save in the middle of a fall or a fight. The player would load a lost position again and again.
+Consumer lag|Kafka is slow, fix it.|A high number is not always bad. Watch if it grows.
+Backpressure|Make the pipeline not crash with much data.|A queue without a limit only hides the problem, until the memory is full.
+Page margin|The paper looks too full.|A margin of 0 looks fine on the screen, but most printers cannot print to the edge.
+Email signature|Make something nice for the end of my mails.|Five logos and a long legal text make a mail of one line look like a leaflet.
+Bcc|Send this to all customers.|With Cc, everybody sees every address, and in a clinic that already tells too much.
 Contingency|Add some extra money to be safe.|Show it as its own row. Hidden in each price, it is spent without anybody noticing.
 Deadline|Do it soon.|"By the end of the week" can be Friday or Sunday. Give a day and an hour.
 Change order|Tell the client that the extra work costs more.|Send it before the work starts. Afterwards nobody remembers who agreed to what.
