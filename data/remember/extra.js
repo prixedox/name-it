@@ -691,6 +691,11 @@ Spawn point|The arrival gate where all passengers come out.|To spawn is what fis
 Behavior tree|In Halo, small enemies shoot, take cover, and run away in panic when their leader dies.|Drawn on paper, the decisions spread out like the branches of a tree, from one trunk to many small actions.
 Gravity scale|In Super Mario, Mario goes up slowly and drops down fast, because his pull downwards is stronger on the way back.|A kitchen scale shows a bigger number for heavier things. Here you turn the number up, and the body falls as if it were heavier.
 Save point|In Resident Evil you save at a typewriter in a quiet room.|Like a bookmark: close the book, and next time open it at the same page.
+Test data|Anna Test, born on 29 February, with a name of 120 letters and an apostrophe in it.|Crash test dummies: they look like people, so that no person gets hurt.
+Equivalence partitioning|Under 18, 18 to 64, 65 and over, and no number at all: four values are enough.|One spoon tells you how the whole pot of soup tastes.
+Locator|Find the button with the name "Pay" works after a new design. Find div 4, button 3 does not.|To locate: say where it is. "The man in the red coat" is safer than "the third from the left".
+Test fixture|Before each test, a small database with 3 products stands ready. After the test, it is gone.|A cook puts everything on the table before the show starts, for each show again.
+Severity|A crash that deletes an order is a blocker. A button that is 2 pixels too low is cosmetic.|A doctor asks two things: how bad is it, and who goes first?
 Data contract|The file says: price is a number with two decimals and never empty. A change that breaks it does not pass the build.|A contract has two sides: one may not surprise, the other may trust.
 Directed acyclic graph|Two files load at the same time. The join waits for both.|Directed: arrows. Acyclic: no way leads back to the start.
 Slowly changing dimension|Row 1: Brno, until 3 May. Row 2: Prague, from 3 May.|The customer changes slowly, once in some years. But the old sales must not move house.

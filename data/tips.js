@@ -1392,6 +1392,11 @@ Spawn point|They appear in the wrong place.|Check that the place is free first. 
 Behavior tree|Make the enemies smarter.|Start with three branches. A tree with fifty is as hard to understand as the code it replaced.
 Gravity scale|The jump feels floaty, fix it.|Change it only while the character falls. A higher value all the time also makes the jump lower.
 Save point|Do not make players start again.|Never save in the middle of a fall or a fight. The player would load a lost position again and again.
+Test data|Give me some customers.|Fifty nice rows find nothing. The ugly ones find the bugs.
+Equivalence partitioning|Test all the ages.|Do not forget the groups of wrong inputs: empty, text, below zero.
+Locator|Make the tests find the button.|Two buttons with the same name? Say in which part of the page to look.
+Test fixture|Do not repeat the setup.|If two tests share one and one of them changes it, the order of the tests decides the result.
+Severity|Which bugs are bad?|It is not the same as priority. Damage and order of work are two columns.
 Data contract|Tell them not to change the table.|Without an automatic test, it is only a nice document.
 Directed acyclic graph|Run the steps in the right order.|If A waits for B and B waits for A, nothing ever starts.
 Slowly changing dimension|Keep the history of the customer.|Join on the date too, not only on the customer number, or each sale counts twice.

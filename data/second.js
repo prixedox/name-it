@@ -331,7 +331,7 @@ Seed data|After one command, the new programmer's empty database has three users
 Audit log|A salary was changed, and one table shows that Petr did it on 3 May at 14:20.
 Data retention|Server logs are erased after 90 days, and invoices are kept for ten years.
 Root cause|The site falls over each Monday. It is not the server, but a report that somebody set for Monday at eight.
-Regression test|In June, orders with a zero price broke the invoice. Since then, one automatic check tries exactly that.
+Regression test|You add gift cards to the shop. Before the release, 30 old checks run again: login, cart, payment, invoice.
 End-to-end test|A robot opens the browser, signs up, buys a shirt and waits for the confirmation email.
 Profiling|You think the database is slow, but the measurement says that 80% goes into resizing pictures.
 CI pipeline|You push a commit, and GitHub installs, builds and tests everything before a colleague looks at it.
@@ -1590,6 +1590,11 @@ Spawn point|After losing, you always start again next to the blue flag.
 Behavior tree|The shop owner serves a customer if there is one, otherwise cleans, and at eight in the evening closes the door.
 Gravity scale|A balloon in the game gets 0.1 and sinks slowly, a stone gets 3 and drops at once.
 Save point|The knight sits down at a campfire, and from now on the game always continues there.
+Test data|A tester copies the real customers. One wrong click, and 3,000 people get a mail.
+Equivalence partitioning|A tester types 20, 30, 40 and 50. All four check the same line of code.
+Locator|The designer renamed a class, and 60 tests were red, although nothing was broken.
+Test fixture|Test 7 changes the customer, and test 8 fails, but only when both run.
+Severity|The company name is wrong on the first page. Little damage, yet it is repaired today: low here, but first in the queue.
 Data contract|The supplier promises the file until 5:00, with these 12 columns, and names a person for questions.
 Directed acyclic graph|Socks come before shoes, but the shirt does not wait for the socks.
 Slowly changing dimension|In April, the seller worked in team North, now in team South. The April report must still say North.

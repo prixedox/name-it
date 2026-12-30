@@ -855,6 +855,39 @@ s 122 44 76 62 promise
 b 220 50 86 50 data team
 t 160 146 columns, types, notice
 
+Severity ?
+s 30 24 260 36 order is lost
+b 30 66 180 36 slow page
+b 30 108 100 36 typo
+t 220 166 longer means more damage
+
+Test fixture ?
+s 16 50 90 50 set up
+> 110 75 126 75
+b 130 50 60 50 test
+> 194 75 210 75
+b 214 50 92 50 clean up
+t 160 142 the same start each time
+
+Locator ?
+b 30 30 80 40 Back
+b 120 30 80 40 Save
+s 210 30 80 40 Pay
+> 250 118 250 76
+t 160 140 button with the name Pay
+
+Equivalence partitioning ?
+b 14 50 92 50 0 to 17
+s 114 50 92 50 18 to 64
+b 214 50 92 50 65 to 120
+t 160 134 one value from each
+
+Test data ?
+b 40 24 240 32 Anna, 34, Brno
+b 40 62 240 32 O'Neil, 29, Cork
+d 40 100 240 32 empty, 200, ?
+t 160 156 the ugly row finds the bug
+
 Save point ?
 - 10 120 310 120
 s 100 84 44 34 save

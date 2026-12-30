@@ -347,6 +347,11 @@ fitness/negative-split|save energy at first and speed up later in a marathon; la
 fitness/lactate-threshold|fastest pace i can hold for about an hour; point where my muscles turn sour on the bike; how hard can i go before i blow up
 fitness/eccentric-phase|slowly going down in a squat or pull up; walking downhill makes my legs so sore; three seconds down, one second up at the gym
 design/save-point|the game saves where you were; continue from the same place after I die; players lose their progress
+quality/test-data|fake customers for trying the form; make 50 rows to test it; invented orders and not real ones
+quality/equivalence-partitioning|one value from each group is enough; which values should I test when there are thousands; split the inputs in groups
+quality/locator|how the test finds the button; tests break when the design changes; third div on the page
+quality/test-fixture|same setup code in every test; prepare the customer before the test starts; clean the database after each test
+quality/severity|how bad is the bug; blocker, major or minor; damage of an error and not how soon we fix it
 data/data-contract|agreement with the other team about the table; they change columns without telling us; promise what the file looks like
 data/directed-acyclic-graph|steps of the pipeline in the right order; which job waits for which; run two loads at the same time and then the join
 data/slowly-changing-dimension|table that keeps old versions of customer address; keep the history when a value changes; report must show the old team for old sales
@@ -480,7 +485,7 @@ agents/skill|teach Claude a procedure it can use later; save my release steps so
 agents/hook|always run the formatter after each edit; automatic script when Claude does something; force it, asking the AI is not reliable
 agents/subagent|send a helper to search and report back; let another Claude do this small thing; keep the mess out of my main chat
 agents/plan-mode|don't code yet, first tell me the approach; Claude starts editing before I agree; look around and propose, touch nothing
-agents/context-window|chat is too long and AI forgets the beginning; how much can it read at one time; my file doesn't fit into the AI; Claude forgets what we said at the start; the ai agent runs out of memory in a long chat
+agents/context-window|chat is too long and AI forgets the beginning; how much can it read at one time; my file doesn't fit into the AI; Claude forgets what we said at the start; the ai agent runs out of memory in a long chat; it forgot everything we said before
 agents/compaction|Claude shortened our chat and lost details; squeeze the old messages to continue; make room by summing up the talk
 agents/mcp-server|connect Claude to Jira; let AI look into my database directly; plug my company system into the AI
 agents/git-worktree|two Claudes fight over the same files; work on two features at once in separate directories; second copy of the project without cloning
@@ -1085,7 +1090,7 @@ data/database-index|make lookup in big table fast; search by surname is super sl
 data/n-1-query|page hits the db again for every item; hundreds of tiny selects in the log; why so many db calls for one list; query runs once per row; one more database call for every item in the list; it loads each customer one by one and the endpoint is slow
 data/migration|change table structure without breaking existing records; script to update db layout between versions; my database is behind the new code
 data/transaction|do all steps or nothing; half of the changes got saved; undo everything if one step fails
-data/normalization|same info repeated in many tables; I must update the phone number everywhere; split big table so nothing repeats
+data/normalization|same info repeated in many tables; I must update the phone number everywhere; split big table so nothing repeats; table design without repeated data
 data/foreign-key|stop deleting parent while children use it; column which points to other table's id; db should refuse nonexistent user id
 data/primary-key|main id of the table; what makes each record different; I need one field to recognise every entry
 data/schema|plan how my database looks; list of all fields and their kinds; blueprint for storing the information
@@ -1129,7 +1134,7 @@ data/backfill|old records are empty in the new field; compute the past days that
 data/data-lake|dump everything unprocessed in one storage; giant pile of original files for later; keep data now, structure it someday
 quality/reproduction-steps|how do I trigger the bug again; tell me exactly what you clicked before; works for me, how did you break it
 quality/root-cause|why does it really happen; stop fixing symptoms only; error returns because we don't know the reason
-quality/regression-test|old bug came back again; make sure it never breaks again; new change broke something that worked before
+quality/regression-test|old bug came back again; make sure it never breaks again; new change broke something that worked before; check that old features still work after change
 quality/unit-test|check one function alone; tiny check for a single method; verify that function returns correct number
 quality/end-to-end-test|simulate real user from login to payment; script that opens browser and clicks everything; check whole app like a customer would
 quality/refactoring|clean up my ugly code; rewrite it nicer but same behaviour; code is spaghetti, make it readable; split a class with 2000 lines
@@ -1168,7 +1173,7 @@ quality/workaround|temporary trick until it's fixed; how to get around this bug;
 quality/acceptance-test|client must approve it before launch; does it match what customer ordered; final sign-off by real users
 quality/throughput|how many requests per second it can do; process more items per hour; system is quick but handles too few jobs
 quality/performance-budget|page must stay under 200 KB; fail the build if site gets too heavy; set maximum loading time for team
-quality/boundary-value-analysis|check the edge numbers, minimum and maximum; off by one error at the limit; test zero, one, max and max plus one
+quality/boundary-value-analysis|check the edge numbers, minimum and maximum; off by one error at the limit; test zero, one, max and max plus one; try the smallest and biggest allowed value
 quality/big-o-notation|O(n) or O(n squared), what is it; does it get much slower with more items; how to describe algorithm speed in theory
 quality/bug-triage|too many bugs, which to fix first; go over bug list and set priority; decide what is critical and what can wait
 quality/distributed-tracing|which microservice is the slow one; track one request across all services; see the path of call between servers
@@ -1176,7 +1181,7 @@ quality/release-candidate|almost final version, last check; RC1 before we ship; 
 quality/exploratory-testing|just play with it and find bugs; test freely without a plan; poke around the app and try to break
 security/authentication|check that user is really him; add login to my app; is it really Peter who signs in
 security/authorization|normal user can see admin stuff; who is allowed to delete this; logged in but should not have access here
-security/secret-management|I pushed my password to git; where to store tokens for production; hide credentials from the source; somebody committed the password to git
+security/secret-management|I pushed my password to git; where to store tokens for production; hide credentials from the source; somebody committed the password to git; secret storage in azure
 security/sql-injection|hacker writes DROP TABLE in the form; apostrophe in login field breaks my db; user text gets glued into the query
 security/cross-site-scripting|someone put javascript in his nickname; strange popup appears from a user's post; stop people inserting code tags to posts
 security/input-validation|users type nonsense in the form; reject wrong email or negative number; never trust what comes from the client

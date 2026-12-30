@@ -354,6 +354,11 @@ design/dynamic-difficulty-adjustment|When someone dies five times in my ninja ga
 design/output-randomness|My soldier aims from one meter with a 95 percent chance and still misses.|In my farming game, you plant perfect seeds and a dice roll destroys the harvest.
 design/save-scumming|In my casino game, people load the file from before each bet until they win.|My spy game loses all tension because players go back in time after every small mistake.
 design/save-point|When my hero dies in the ice cave, he walks twenty minutes from the village again.|My phone game is played on the bus, and people lose everything when they get off.
+quality/test-data|I test our invoice page, and my list has only two invoices.|The new import must be tried before our partner sends the first real file.
+quality/equivalence-partitioning|Our shipping price depends on the weight: up to 2 kg, up to 10 kg, up to 30 kg.|The form for the tax number accepts numbers from 27 countries.
+quality/locator|After the new design, 60 of our browser tests are red, but the shop works.|My test presses the wrong "Edit" when the list has more rows.
+quality/test-fixture|My tests pass one by one and fail when all of them run together.|Half of each test file is code that creates users and products.
+quality/severity|We have 14 open bugs and one day before the release.|Every bug report from our users says "urgent".
 data/data-contract|His table change broke our report for the second time.|We get a file from a partner, and every few months something in it is new.
 data/directed-acyclic-graph|Our seven scripts start by the clock, and when one is late, the next one reads old data.|The nightly run takes 4 hours, and all steps wait in one long line.
 data/slowly-changing-dimension|When a product changes its category, all our old reports change as well.|A seller changed the team in May, and the April numbers moved with him.
@@ -985,7 +990,7 @@ data/point-in-time-recovery|Someone ran a bad UPDATE at 14:32, I want the databa
 data/covering-index|My query reads only email and name, but Postgres still visits the table for the name.|The price list query finds rows quickly, then loses time fetching two more columns.
 quality/reproduction-steps|My camera app sometimes saves a black photo, help me write this to the developers.|A tester wrote only that the cart is broken, tell me what to ask him for.
 quality/root-cause|We restart the mail server every Friday and it dies again the next Friday.|I added a check for the empty price, but it should never be empty at all.
-quality/regression-test|The leap year mistake in our calendar came back for the third time.|You fixed the double discount today, now make sure no later change brings it back.
+quality/regression-test|The leap year mistake in our calendar came back for the third time.|Tomorrow we release a new checkout, and login, search and invoices must work as before.
 quality/unit-test|I want to check my function that turns Celsius into Fahrenheit, nothing else.|The tax calculation has ten small rules, check each one in milliseconds without a database.
 quality/end-to-end-test|Let a robot open the shop, choose shoes, pay and check the email.|Each part of our booking site works alone, but nobody checks the whole trip.
 quality/refactoring|My game loop is one function of 900 lines, sort it out without changing the game.|The invoice code works, but nobody can read it, and customers must not notice anything.

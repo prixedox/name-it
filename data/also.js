@@ -1,5 +1,6 @@
 // Answers that are right as well, but are not worth showing as another name. "Term|answer,answer"
 export default `
+Smoke test|sanity check,sanity test
 React hook|hook,hooks
 Regression test|regression
 Affordance|signifier
