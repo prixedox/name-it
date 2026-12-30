@@ -691,6 +691,18 @@ Spawn point|The arrival gate where all passengers come out.|To spawn is what fis
 Behavior tree|In Halo, small enemies shoot, take cover, and run away in panic when their leader dies.|Drawn on paper, the decisions spread out like the branches of a tree, from one trunk to many small actions.
 Gravity scale|In Super Mario, Mario goes up slowly and drops down fast, because his pull downwards is stronger on the way back.|A kitchen scale shows a bigger number for heavier things. Here you turn the number up, and the body falls as if it were heavier.
 Save point|In Resident Evil you save at a typewriter in a quiet room.|Like a bookmark: close the book, and next time open it at the same page.
+Event log|3:11 update installed. 3:12 restart, asked for by the update service.|The black box of a plane: it records all, and you read it after the crash.
+Service account|The report program logs in as "svc-report" and can only read.|A robot gets its own badge, not a copy of yours.
+DHCP|A guest opens the laptop, and after two seconds it has an address. Nobody typed it.|The hotel desk: you arrive, get a room number, and give it back when you go.
+Subnet|10.0.1.0/24 means: all from 10.0.1.0 to 10.0.1.255 belong together.|A street in the town of addresses: the first part is the street, the last part is the house.
+VLAN|The guest's laptop and the till hang on the same box, yet cannot see each other.|One house, several flats: same walls, own doors.
+Patch management|First two test PCs, three days later the office, last the servers, each with a way back.|Patch the roof in rings: first the shed, then the house.
+Group policy|One rule at noon, and in the evening all 80 PCs have the new printer.|A house rule on the board: written once, true for all rooms.
+Active Directory|One account opens the PC, the mail and the shared folder. When the person leaves, one click closes all.|A telephone book that also holds the keys.
+Restore test|Every three months, the admin takes last night's copy and builds the server again on an empty machine.|A parachute is not checked in the air.
+Incremental backup|On Sunday, 2 TB are copied. On Monday, only the 3 GB that are new.|Increment means one small step more. Add the steps to the big one.
+Recovery time objective|The till must work again in 30 minutes, the archive in three days.|It looks forward from the accident: at what time do we work again?
+Recovery point objective|The last copy is one hour old, so at most one hour of work must be typed again.|It looks back from the accident: to which point can we return?
 Test data|Anna Test, born on 29 February, with a name of 120 letters and an apostrophe in it.|Crash test dummies: they look like people, so that no person gets hurt.
 Equivalence partitioning|Under 18, 18 to 64, 65 and over, and no number at all: four values are enough.|One spoon tells you how the whole pot of soup tastes.
 Locator|Find the button with the name "Pay" works after a new design. Find div 4, button 3 does not.|To locate: say where it is. "The man in the red coat" is safer than "the third from the left".

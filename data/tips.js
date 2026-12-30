@@ -1392,6 +1392,18 @@ Spawn point|They appear in the wrong place.|Check that the place is free first. 
 Behavior tree|Make the enemies smarter.|Start with three branches. A tree with fifty is as hard to understand as the code it replaced.
 Gravity scale|The jump feels floaty, fix it.|Change it only while the character falls. A higher value all the time also makes the jump lower.
 Save point|Do not make players start again.|Never save in the middle of a fall or a fight. The player would load a lost position again and again.
+Event log|Look why it crashed.|Red lines are there on healthy servers too. Look at what is new since yesterday.
+Service account|Run it with my login.|It lives for years and nobody looks. Give it few rights and a person who owns it.
+DHCP|Give each PC an address.|Two of these services in one network give out the same numbers twice.
+Subnet|Give the servers addresses.|The number after the slash says how much is fixed: a bigger number is a smaller street.
+VLAN|Separate the networks.|It only separates. Who may pass between them is said by the firewall.
+Patch management|Keep the servers updated.|Too early breaks things, and too late opens the door. Write down both limits in days.
+Group policy|Set it on all computers.|Try it on a test group first. A wrong one locks out everybody at once.
+Active Directory|Make accounts for the new people.|Scripts here hit real people. Ask for a dry run with -WhatIf first.
+Restore test|Check that the backups are fine.|Never try it over the living system. Use another place.
+Incremental backup|Copy the files every night.|To go back, you need the full copy and every step after it. One bad step breaks the chain.
+Recovery time objective|Fix it as fast as possible.|Measure it once for real. The first try usually takes three times as long.
+Recovery point objective|Make regular backups.|A copy every night means that you accept to lose a day. Say it aloud to the owner.
 Test data|Give me some customers.|Fifty nice rows find nothing. The ugly ones find the bugs.
 Equivalence partitioning|Test all the ages.|Do not forget the groups of wrong inputs: empty, text, below zero.
 Locator|Make the tests find the button.|Two buttons with the same name? Say in which part of the page to look.

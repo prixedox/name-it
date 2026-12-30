@@ -56,7 +56,6 @@ World-building|lore|Lore is the history and legends you invent. World-building i
 Call to action|primary button|The primary button is the strongest button in the design. A call to action is the invitation itself, and it can also be a sentence.
 Widow|orphan|Books disagree about which is which. In design a widow is usually the lonely last word, and an orphan is a lonely first line.
 Z-index|stacking context|The stacking context is the group in which layers are compared. The z-index is the number inside it.
-Overflow|horizontal overflow|Horizontal overflow is one direction: the content is too wide. Overflow is the general word, for content too wide or too tall.
 Elevation|drop shadow|The shadow is the means. Elevation is the idea: how high above the page a thing seems to be.
 ARIA label|accessible name|The accessible name is what the screen reader says. The ARIA label is one way to give it.
 Type scale|typographic hierarchy|The hierarchy says what is more important. The type scale is the row of sizes you use for it.

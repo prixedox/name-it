@@ -4,6 +4,10 @@ const make = "(?:write|draft|rewrite|create|make|generate|draw|need|want|plan)(?
 export const TASKS = [
   [/\badd (?:a|an|the) (?:\w+ )?button (?:to|that|which|for)\b/gi, "frontend", 5],
   [/\b(?:proof ?read\w*|translat(?:e|ion|or)s?|glossar(?:y|ies)|terminology|copy ?edit\w*)\b(?![^]*\b(?:i18n|app|website|component|code|react|api|model|json|strings?|keys?)\b)/gi, "writing", 4],
+  [/\b(?:no|out of) (?:disk |free )*space\b(?=[^]*\b(?:left|server|disk)\b)|\b(?:hard drive|hard disk|disk)\b(?=[^]*\b(?:full|logs?|server)\b)/gi, "cloud", 6],
+  [/\b(?:make|prepare|write|create|need|do)\b[^.!?\n]{0,15}\bslides?\b(?= (?:for|about|to|on))(?![^]*\b(?:player|crouch\w*|hero|enemy|ground|swipe|carousel|images?)\b)|^\s*slides? (?:for|about)\b/gi, "office", 12],
+  [/\b(?:active directory|group polic\w+|windows (?:server|updates?)|vlans?|dhcp|subnets?|domain controller|file server|print server|event log|powershell)\b|\bserver (?:does(?: not|n.?t) (?:boot|start)|room)\b/gi, "cloud", 5],
+  [/\b(?:can|could|should|may) (?:not |only )?(?:see|read|open|access) (?:too much|too many|all|every|other|everything|only)\b(?=[^.!?\n]*\b(?:data|customers?|patients?|salar\w+|records?)\b)|\bwho (?:opened|read|viewed) (?:a|the|which) (?:\w+ )?(?:records?|files?|data)\b/gi, "security", 8],
   [/\b(?:azure|aws|lambda|cloud) functions?\b|\blambdas?\b(?= (?:takes?|times?|costs?|runs?|on aws))|\bapp service\b|\bcontainer apps?\b|\bcold starts?\b/gi, "cloud", 4],
   [/\b(?:azure|aws|gcp|google cloud|cloud) (?:\w+ )?(?:bill|costs?|invoice)\b|\b(?:bill|costs?|invoice) (?:for|of|from) (?:azure|aws|gcp|google cloud)\b|\bfunction takes\b(?=[^]*\bnobody (?:called|used)\b)/gi, "cloud", 4],
   [/\bgithub actions?\b|\b(?:build|ci) pipeline\b|\bnpm (?:install|ci)\b/gi, "quality", 4],

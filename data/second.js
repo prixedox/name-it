@@ -1590,6 +1590,18 @@ Spawn point|After losing, you always start again next to the blue flag.
 Behavior tree|The shop owner serves a customer if there is one, otherwise cleans, and at eight in the evening closes the door.
 Gravity scale|A balloon in the game gets 0.1 and sinks slowly, a stone gets 3 and drops at once.
 Save point|The knight sits down at a campfire, and from now on the game always continues there.
+Event log|40,000 lines a day, and the one that matters is yellow, not red.
+Service account|An admin left the company. His account was closed, and with it eleven jobs stopped.
+DHCP|The printer got a new address over the weekend, and on Monday nobody could print.
+Subnet|Two company sites both used 10.0.1.x. When they were joined, nothing found its way.
+VLAN|A cheap camera was hacked, and from it the attacker reached the accounts.
+Patch management|A hole was closed in March. The attack in June went through the one server that nobody had updated.
+Group policy|The rule was meant for the sales team, but it hung at the top, and the servers got it too.
+Active Directory|Somebody left in March, and in September the account still works.
+Restore test|The report said OK each night. It had saved an empty folder.
+Incremental backup|The disk is full after five nights, as each night stores everything again.
+Recovery time objective|The copy is perfect, but reading it back takes 11 hours. The shop opens in two.
+Recovery point objective|For the photo archive, one day is fine. For payments, even one minute hurts.
 Test data|A tester copies the real customers. One wrong click, and 3,000 people get a mail.
 Equivalence partitioning|A tester types 20, 30, 40 and 50. All four check the same line of code.
 Locator|The designer renamed a class, and 60 tests were red, although nothing was broken.

@@ -19,7 +19,7 @@ export const AREAS = [
   { id: "data", group: "Engineering", name: "Databases" },
   { id: "quality", group: "Engineering", name: "Testing, speed and release" },
   { id: "security", group: "Engineering", name: "Security" },
-  { id: "cloud", group: "Engineering", name: "Cloud and hosting" },
+  { id: "cloud", group: "Engineering", name: "Cloud, servers and networks" },
   { id: "writing", group: "Other jobs", name: "Writing and marketing" },
   { id: "analysis", group: "Other jobs", name: "Data analysis" },
   { id: "product", group: "Other jobs", name: "Product and business" },

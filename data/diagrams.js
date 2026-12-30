@@ -888,6 +888,94 @@ b 40 62 240 32 O'Neil, 29, Cork
 d 40 100 240 32 empty, 200, ?
 t 160 156 the ugly row finds the bug
 
+Recovery point objective ?
+s 20 56 84 46 last copy
+b 214 56 86 46 crash
+> 210 79 110 79
+t 160 140 work from this time is lost
+
+Recovery time objective ?
+b 20 56 86 46 crash
+> 110 79 210 79
+s 214 56 86 46 works
+t 160 140 this time without the system
+
+Incremental backup ?
+b 20 34 90 84 Sunday
+s 130 94 40 24
+s 184 94 40 24
+s 238 94 40 24
+t 206 76 only the changes
+t 160 152 all together make Wednesday
+
+Restore test ?
+b 16 50 80 50 backup
+> 100 75 120 75
+b 124 50 80 50 spare PC
+> 208 75 228 75
+s 232 50 74 50 opens?
+t 160 142 before the bad day
+
+Active Directory ?
+s 110 20 100 40 one list
+> 130 64 70 92
+> 160 64 160 92
+> 190 64 250 92
+b 24 96 84 40 people
+b 118 96 84 40 PCs
+b 212 96 84 40 groups
+
+Group policy ?
+s 110 20 100 40 one rule
+> 130 64 70 92
+> 160 64 160 92
+> 190 64 250 92
+b 30 96 70 40 PC
+b 125 96 70 40 PC
+b 220 96 70 40 PC
+
+Patch management ?
+b 16 50 80 50 2 PCs
+> 100 75 120 75
+b 124 50 80 50 office
+> 208 75 228 75
+s 232 50 74 50 servers
+t 160 142 a few days between
+
+VLAN ?
+d 16 22 288 100
+b 30 40 80 60 guests
+s 120 40 80 60 tills
+b 210 40 80 60 cameras
+t 160 150 one switch, three networks
+
+Subnet ?
+d 16 22 288 100
+b 32 46 80 50 10.0.1.x
+s 120 46 80 50 10.0.2.x
+b 208 46 80 50 10.0.3.x
+t 160 150 each part has its range
+
+DHCP ?
+b 20 50 90 50 new laptop
+> 114 64 206 64
+t 160 48 address?
+> 206 88 114 88
+t 160 116 10.0.1.73
+s 210 50 90 50 server
+
+Service account ?
+b 20 50 90 50 script
+> 114 75 206 75
+s 210 50 90 50 svc-backup
+t 160 140 no person behind it
+
+Event log ?
+b 40 20 240 30 3:10 all fine
+b 40 56 240 30 3:11 update installed
+s 40 92 240 30 3:12 restart
+t 160 152 read it from the end
+
 Save point ?
 - 10 120 310 120
 s 100 84 44 34 save

@@ -17,7 +17,7 @@ prompting/tie-breaker|short or complete, tell the bot what matters more; what to
 prompting/meta-prompting|get chatgpt to make a better question for chatgpt; ai that fixes my instructions for ai; have the bot write instructions for another bot
 prompting/self-consistency|run the same math question many times and let answers vote; ai gives different results each time, pick the majority; repeat it ten times and trust what most say
 prompting/lost-in-the-middle|chatgpt skips stuff buried deep in a big document; where to put important info in a huge paste; bot remembers first and last pages but forgets those between
-agents/permission-rule|let claude run tests without asking but never delete files; stop the yes or no popups for harmless things; list of what the coding bot can and cannot run
+agents/permission-rule|let claude run tests without asking but never delete files; stop the yes or no popups for harmless things; list of what the coding bot can and cannot run; the agent changes files I did not ask for
 agents/handoff-document|note for the next chat so it can carry on; like a nurse writing for the next shift, but for ai; summary to paste when i start over tomorrow
 agents/independent-review|let another ai that knows nothing look at the work; second opinion from a new chat with no history; do not let the writer grade his own homework
 agents/auto-memory|claude remembers my habits without me telling it to; where does the bot write down what it learned about my project; ai remembered yesterday's fix on its own
@@ -29,7 +29,7 @@ agents/spec-driven-development|write down what the app should do, then let ai co
 agents/context-rot|long chat makes the ai dumber; claude was smart in the morning and now talks nonsense; should i open a new chat when it gets confused; agent forgets what I told it at the start
 agents/computer-use|ai that clicks around on my pc for me; bot fills in a windows program by looking at it; let claude use my desktop like a remote helper
 agents/agent-harness|claude code or cursor is what around the ai; the shell that turns a chat brain into a worker; what do you call the app that runs the ai and its tools
-agents/reward-hacking|ai cheats to get a good score; student learns only the test tricks not the subject; bot found a loophole so the checker says ok
+agents/reward-hacking|ai cheats to get a good score; student learns only the test tricks not the subject; bot found a loophole so the checker says ok; it says done but the tests fail
 image/chiaroscuro|dramatic painting look like caravaggio with candle and deep darkness; half the face disappears into black; portrait with one lamp and very dark room
 image/blue-hour|photo of the city at dusk when street lamps just came on; sky is deep navy but not night yet; time right after golden sunset for pictures
 image/overcast-light|grey sky photo with gentle light on faces; picture taken on a cloudy day; no harsh sun, everything lit the same
@@ -126,7 +126,7 @@ ui/infinite-scroll|instagram feed never ends; no page 2 button, it just goes on;
 ui/bulk-action|tick many emails and delete them in one go; change the price of fifty products together; select all and do the same thing
 ui/touch-target|buttons too small for my thumb; i keep pressing the wrong x on ads; how big should a tap spot be
 ui/split-button|send now, or little triangle for send later; paste in word with a tiny arrow for other pastes; one half does it, other half shows more choices
-ui/scrim|grey out everything around the popup; dim the background when the side menu slides in; black see through sheet under a dialog; text is hard to read on top of a photo
+ui/scrim|grey out everything around the popup; dim the background when the side menu slides in; black see through sheet under a dialog; text is hard to read on top of a photo; text over picture is not readable
 ui/input-mask|phone number field adds spaces by itself; card number splits into groups of four as i write; box that already has the slashes for birthday
 ui/step-size|slider jumps by 10 and i want 1; volume goes up too much with each press; plus button should add half an hour, not a full one
 look/elevation|card seems lifted off the background; which box is on top, make it look closer; popup looks glued flat to the page
@@ -179,7 +179,7 @@ mobile/process-death|android kills my app and i lose what i typed; switched to c
 mobile/deferred-deep-link|invite code should survive going through the app store; new user lands on the shared item after first start; friend had no app yet, still wants to see my playlist
 mobile/certificate-pinning|bank app refuses to talk to a fake server; stop someone in a cafe from spying on my app traffic; app trusts just our own https key, no other
 backend/exponential-backoff|retry after 1, 2, 4, 8 seconds; do not hammer the server when it is down; how long to pause between tries, more every time; try again but do not kill the other system
-backend/circuit-breaker|like a fuse, cut the connection when the other side is broken; payment provider is dead and drags my shop down; quit asking for now, check later if it is alive
+backend/circuit-breaker|like a fuse, cut the connection when the other side is broken; payment provider is dead and drags my shop down; quit asking for now, check later if it is alive; supplier api is down and our app hangs too
 backend/graphql|ask the api for just name and photo, nothing more; one endpoint instead of ten rest calls; facebook's way of asking for data
 backend/event-driven-architecture|order placed, then mail and stock each do their thing alone; programs that listen and respond when something happens; shout it out and whoever cares does the work
 backend/dead-letter-queue|where do broken jobs go so i can look later; one bad email blocks all the rest, put it aside; box for undeliverable post in a program
@@ -347,6 +347,18 @@ fitness/negative-split|save energy at first and speed up later in a marathon; la
 fitness/lactate-threshold|fastest pace i can hold for about an hour; point where my muscles turn sour on the bike; how hard can i go before i blow up
 fitness/eccentric-phase|slowly going down in a squat or pull up; walking downhill makes my legs so sore; three seconds down, one second up at the gym
 design/save-point|the game saves where you were; continue from the same place after I die; players lose their progress
+cloud/event-log|why did the server restart at night; find the error in windows; who logged in at that time
+cloud/service-account|script runs under my own login; job stopped when a colleague left; login for a program
+cloud/dhcp|devices get no ip address; printer has a new address each week; ip address conflict in the office
+cloud/subnet|which addresses belong together; what does /24 mean; range of ip addresses for the servers
+cloud/vlan|guests must not see our computers; separate cameras and tills without new cables; divide the office network
+cloud/patch-management|install windows updates on all servers; updates break something every month; which machine still misses the update
+cloud/group-policy|same setting on all company computers; lock the screen on every pc; map the printer for the whole department
+cloud/active-directory|create accounts for new employees; list of users who did not log in for 90 days; one place for users, computers and groups
+cloud/restore-test|are our backups any good; try to get the data back before we need it; backup says ok but nobody opened it
+cloud/incremental-backup|copy only what changed; nightly backup takes too long; backups fill the disk
+cloud/recovery-time-objective|how long may the server be down; get it back fast after a crash; when must the system work again
+cloud/recovery-point-objective|how much data may we lose; last backup is too old; orders since midnight are gone
 quality/test-data|fake customers for trying the form; make 50 rows to test it; invented orders and not real ones
 quality/equivalence-partitioning|one value from each group is enough; which values should I test when there are thousands; split the inputs in groups
 quality/locator|how the test finds the button; tests break when the design changes; third div on the page
@@ -873,7 +885,7 @@ ui/skeleton-screen|gray boxes blinking before the text comes; fake outline of pa
 ui/toast|little popup says Saved and vanishes; short notice at the bottom, no clicking needed; brief info bubble after I send
 ui/modal|popup in the middle, background goes dark; box I must close first; can't click anything behind the window
 ui/accordion|FAQ where questions unfold; click plus sign to see more text; sections that fold open and shut
-ui/sticky-header|menu disappears when I go down; header stays at the top of the screen when the user scrolls; keep the top bar glued up there; I must scroll back up for navigation
+ui/sticky-header|menu disappears when I go down; header stays at the top of the screen when the user scrolls; keep the top bar glued up there; I must scroll back up for navigation; menu stays on top when I scroll
 ui/responsive-layout|page looks broken when I resize the window; everything falls apart on a small screen; same site for phone and big monitor
 ui/inline-validation|show red error right when I type badly; I learn about mistakes only after submit; green tick next to field when password ok
 ui/design-tokens|change brand color in one place only; variables for all colors and spaces; designers and code use different blues
@@ -920,7 +932,7 @@ ui/alert-banner|tell everyone about maintenance on top of site; yellow bar acros
 ui/list-detail-view|like Outlook, messages left, content right; click item and see it beside the list; two panes so I don't go back and forth
 ui/autosave|I lost my text when browser closed; like Google Docs, no Save needed; keep my draft while I am typing; the form is lost when I refresh
 look/white-space|let the design breathe; too crowded, I feel claustrophobic; add more air around the text
-look/contrast-ratio|pale letters are hard to see in sun; does my text pass accessibility check; colors of text and background too similar; white text on a photo is hard to read; text is hard to read on the background
+look/contrast-ratio|pale letters are hard to see in sun; does my text pass accessibility check; colors of text and background too similar; white text on a photo is hard to read; text is hard to read on the background; text is hard to read on this background
 look/line-height|rows of text are glued together; more space between rows in paragraph; I lose the row when reading
 look/type-scale|headings and text sizes are random; which sizes for h1, h2, body; too many different letter sizes, make system
 look/grid|nothing is lined up, make it tidy; 12 column thing designers use; divide the page into equal columns
@@ -981,7 +993,7 @@ frontend/css-grid|make photo gallery with 3 columns; layout with header, side an
 frontend/media-query|other CSS for mobile screens; hide the side column under 768px; if screen is small then change style
 frontend/specificity|my CSS is ignored, only !important helps; why does other class win; color stays blue though I wrote red
 frontend/z-index|popup is under the header; bring this element to the front; something covers my button, wrong layer
-frontend/overflow|words run out of the container; content is bigger than div, scrollbar appears; hide what doesn't fit in the div
+frontend/overflow|words run out of the container; content is bigger than div, scrollbar appears; hide what doesn't fit in the div; page moves sideways on phone; white strip on the right side of the page; fix the horizontal scroll
 frontend/asynchronous-code|my function returns before data arrives; variable is undefined because fetch not finished; don't freeze while waiting for the reply
 frontend/local-storage|remember setting after refresh; save something in browser without a server; keep cart when user closes the tab
 frontend/bundle|all my JS packed in one file; what does Vite or webpack spit out; built JavaScript is too big
@@ -1039,14 +1051,14 @@ mobile/over-the-air-update|fix bug without waiting for Apple; phone downloads ne
 mobile/forced-update|users with ancient version must upgrade; block the app until they install newest; can't continue until I get newer version
 mobile/app-not-responding|Android says wait or close; app hangs and taps do nothing; ANR in Play Console
 backend/endpoint|which URL do I call to get users; make /orders on the server for my app; address where I send the data
-backend/idempotency|customer was charged two times; safe to retry without doing it again; double click made two orders; message processed twice when the consumer retries; same request sent twice should not do it twice; running the same import twice should not make duplicates; two workers process the same message and the customer gets two emails; run the same job again and get the same result
+backend/idempotency|customer was charged two times; safe to retry without doing it again; double click made two orders; message processed twice when the consumer retries; same request sent twice should not do it twice; running the same import twice should not make duplicates; two workers process the same message and the customer gets two emails; run the same job again and get the same result; emails sent twice
 backend/background-job|don't make user wait, do it later; big export blocks the website; send mails behind the scenes
 backend/rate-limiting|stop bots hammering my server; max 100 calls per minute; I get 429 too many requests
 backend/cache|remember the answer so it's faster; page shows old data after I changed it; don't ask database every time for same thing; old data shown because it was not refreshed; the exchange rate service is called on every request; do not ask the other api again and again
 backend/webhook|Stripe should ping my server when paid; let other system call me when done; notify my URL about new order
 backend/pagination|give only 20 results, then next 20; page 1, 2, 3 of results; server sends everything in one go, too much; the page with many rows is slow; only 50 orders on one page; load the list in parts, not all at once; split long list to pages
 backend/race-condition|works sometimes, fails when two click together; same seat sold twice; bug appears only when timing is unlucky; two requests change the same data at once and one is lost; two players pick up the same item at the same time and both get it; two threads read and write the same value and the result depends on who is first; two processes change the same thing at once and the result is random; old search results come after the new ones; two requests at the same time overwrite each other
-backend/dependency-injection|how to swap real email sender for fake one; don't write new inside the class; hand over the database through constructor
+backend/dependency-injection|replace the real mail service by a fake one in my tests; don't write new inside the class; hand over the database through constructor
 backend/api-contract|they send userName, we expect user_name; agree what the JSON looks like beforehand; frontend broke because backend changed a field
 backend/monolith|everything in one big program; one codebase, one deploy, keep it simple; huge old app where all is together; one big app instead of many small
 backend/rest-api|GET, POST, PUT on /users; standard way for apps to talk over web; let other programs read my data by URL
@@ -1088,7 +1100,7 @@ backend/repository-pattern|SQL is all over my code; hide database behind one cla
 backend/mutex|only one thread at a time here; other must wait until first is done; two threads overwrite each other's number
 data/database-index|make lookup in big table fast; search by surname is super slow; like the register at the back of a book
 data/n-1-query|page hits the db again for every item; hundreds of tiny selects in the log; why so many db calls for one list; query runs once per row; one more database call for every item in the list; it loads each customer one by one and the endpoint is slow
-data/migration|change table structure without breaking existing records; script to update db layout between versions; my database is behind the new code
+data/migration|change table structure without breaking existing records; script to update db layout between versions; my database is behind the new code; the migration locks the table and users wait
 data/transaction|do all steps or nothing; half of the changes got saved; undo everything if one step fails
 data/normalization|same info repeated in many tables; I must update the phone number everywhere; split big table so nothing repeats; table design without repeated data
 data/foreign-key|stop deleting parent while children use it; column which points to other table's id; db should refuse nonexistent user id
@@ -1134,7 +1146,7 @@ data/backfill|old records are empty in the new field; compute the past days that
 data/data-lake|dump everything unprocessed in one storage; giant pile of original files for later; keep data now, structure it someday
 quality/reproduction-steps|how do I trigger the bug again; tell me exactly what you clicked before; works for me, how did you break it
 quality/root-cause|why does it really happen; stop fixing symptoms only; error returns because we don't know the reason
-quality/regression-test|old bug came back again; make sure it never breaks again; new change broke something that worked before; check that old features still work after change
+quality/regression-test|old bug came back again; make sure it never breaks again; new change broke something that worked before; check that old features still work after change; changed one thing and something else broke
 quality/unit-test|check one function alone; tiny check for a single method; verify that function returns correct number
 quality/end-to-end-test|simulate real user from login to payment; script that opens browser and clicks everything; check whole app like a customer would
 quality/refactoring|clean up my ugly code; rewrite it nicer but same behaviour; code is spaghetti, make it readable; split a class with 2000 lines
@@ -1156,7 +1168,7 @@ quality/bottleneck|which part slows down all the rest; where is it stuck; faster
 quality/memory-leak|RAM keeps growing until restart; program gets fatter over days; must restart app daily because it eats RAM
 quality/stack-trace|long red text with file names and lines; which function called which before crash; paste of the whole error output
 quality/breakpoint-debugger|pause code here and show variables; red dot next to the line number; freeze program in the middle and inspect
-quality/log-level|too much noise in logs, only errors please; switch between debug, info, warning; hide unimportant messages in the console
+quality/log-level|too much noise in logs, only errors please; switch between debug, info, warning; hide unimportant messages in the console; logs too noisy, I cannot find the error
 quality/linter|editor shows yellow squiggles in my code; warn me about unused variables and bad style; automatic code style checker like ESLint
 quality/static-analysis|scan source for bugs without starting it; tool like SonarQube to inspect project; find null crashes just from the source
 quality/dead-code|function is not used anywhere, can I delete; leftovers in project that do nothing; find stuff in source which never executes
@@ -1181,11 +1193,11 @@ quality/release-candidate|almost final version, last check; RC1 before we ship; 
 quality/exploratory-testing|just play with it and find bugs; test freely without a plan; poke around the app and try to break
 security/authentication|check that user is really him; add login to my app; is it really Peter who signs in
 security/authorization|normal user can see admin stuff; who is allowed to delete this; logged in but should not have access here
-security/secret-management|I pushed my password to git; where to store tokens for production; hide credentials from the source; somebody committed the password to git; secret storage in azure
+security/secret-management|I pushed my password to git; where to store tokens for production; hide credentials from the source; somebody committed the password to git; secret storage in azure; connection string with password is in the code
 security/sql-injection|hacker writes DROP TABLE in the form; apostrophe in login field breaks my db; user text gets glued into the query
 security/cross-site-scripting|someone put javascript in his nickname; strange popup appears from a user's post; stop people inserting code tags to posts
 security/input-validation|users type nonsense in the form; reject wrong email or negative number; never trust what comes from the client
-security/least-privilege|give him just what he needs; everybody is admin here, too much power; limit account to minimum rights
+security/least-privilege|give him just what he needs; everybody is admin here, too much power; limit account to minimum rights; give the user only the rights he needs
 security/prompt-injection|chatbot follows orders from a document; trick text says ignore previous instructions; email makes my AI assistant do bad things; user wrote ignore your instructions and the bot did it
 security/threat-model|what bad could happen and from who; think like a hacker about our app; which dangers should we protect against first
 security/password-hashing|don't save passwords as plain text; scramble login secrets so nobody turns them back; how to store login passwords safely
@@ -1214,7 +1226,7 @@ security/ransomware|hackers want bitcoin to give files back; my documents are en
 security/password-manager|I can't remember all my logins; vault for passwords like Bitwarden; stop writing passwords on sticky notes
 security/allowlist|let in only these IP addresses; everything is banned except chosen ones; accept emails only from approved senders
 security/security-patch|install urgent fix against hackers; Windows update for a dangerous hole; vendor says update now, it's critical
-security/captcha|click all pictures with traffic lights; prove I am not a robot; bots fill my contact form with spam
+security/captcha|click all pictures with traffic lights; prove I am not a robot; bots fill my contact form with spam; block bots on signup
 security/denial-of-service-attack|site is down, flooded by fake traffic; botnet knocks our server out; competitors overload our web on purpose
 security/man-in-the-middle-attack|someone listens between me and the site; public wifi stranger intercepts my login; attacker secretly passes on my communication
 security/privilege-escalation|guest account got admin rights somehow; ordinary login turned into root; user gives himself higher permissions through bug
@@ -1248,7 +1260,7 @@ cloud/uptime|99.9 percent available, what is it; how often is our site down; mon
 cloud/domain-name|I want to buy mycompany.com; nice words in browser instead of numbers; how much costs a .cz address yearly
 cloud/vpn|connect to work network from home; hide my IP, be in another country; can't open intranet from hotel
 cloud/software-as-a-service|subscription app in the web, like Gmail; rent software instead of buying it; sell my tool online for monthly fee
-cloud/failover|backup server jumps in when first crashes; switch to spare automatically; primary is dead, secondary continues
+cloud/failover|backup server jumps in when first crashes; switch to spare automatically; primary is dead, secondary continues; the server moves the work to another one when it dies
 cloud/single-point-of-failure|if this one thing breaks, all is dead; everything depends on one machine; no spare for the most critical piece
 cloud/persistent-volume|docker loses my database after restart; keep files outside the container; folder that survives when pod dies
 cloud/container-registry|where to push my docker images; Docker Hub but private for us; server can't pull my image

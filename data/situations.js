@@ -354,6 +354,18 @@ design/dynamic-difficulty-adjustment|When someone dies five times in my ninja ga
 design/output-randomness|My soldier aims from one meter with a 95 percent chance and still misses.|In my farming game, you plant perfect seeds and a dice roll destroys the harvest.
 design/save-scumming|In my casino game, people load the file from before each bet until they win.|My spy game loses all tension because players go back in time after every small mistake.
 design/save-point|When my hero dies in the ice cave, he walks twenty minutes from the village again.|My phone game is played on the bus, and people lose everything when they get off.
+cloud/event-log|A PC turns itself off twice a week.|Somebody deleted a shared folder, and nobody says anything.
+cloud/service-account|Four nightly jobs run with my personal password.|The new program asks for an account with admin rights.
+cloud/dhcp|Every Monday, some laptops have no network until a restart.|The printer changes its address, and all PCs lose it.
+cloud/subnet|In Azure, I must fill in "address space" and have no idea what is good.|We join two offices, and both use 10.0.1.x.
+cloud/vlan|We want wifi for guests, but our server is in the same network.|The insurance company asks that the cameras have their own network.
+cloud/patch-management|After each second Tuesday of the month, something does not work.|We have 12 servers, and no one knows which have the last updates.
+cloud/group-policy|The auditor wants a locked screen after 10 minutes on every PC.|Each new laptop needs the same nine settings, made by hand.
+cloud/active-directory|On Monday, 14 new people start, and each needs an account.|The auditor asks which accounts nobody has used this year.
+cloud/restore-test|Nobody in the company has ever read one of our backups back.|The backup program changed in May, and all lights are green.
+cloud/incremental-backup|Our nightly copy is not finished when people come to work.|The backup disk holds only five days, and we want a month.
+cloud/recovery-time-objective|A server does not start after the update, and 40 people wait.|We have backups, but nobody knows how long the way back takes.
+cloud/recovery-point-objective|Our database is copied each night, and the shop takes 300 orders a day.|The boss asks if one backup per day is enough.
 quality/test-data|I test our invoice page, and my list has only two invoices.|The new import must be tried before our partner sends the first real file.
 quality/equivalence-partitioning|Our shipping price depends on the weight: up to 2 kg, up to 10 kg, up to 30 kg.|The form for the tax number accepts numbers from 27 countries.
 quality/locator|After the new design, 60 of our browser tests are red, but the shop works.|My test presses the wrong "Edit" when the list has more rows.
