@@ -691,6 +691,8 @@ Spawn point|The arrival gate where all passengers come out.|To spawn is what fis
 Behavior tree|In Halo, small enemies shoot, take cover, and run away in panic when their leader dies.|Drawn on paper, the decisions spread out like the branches of a tree, from one trunk to many small actions.
 Gravity scale|In Super Mario, Mario goes up slowly and drops down fast, because his pull downwards is stronger on the way back.|A kitchen scale shows a bigger number for heavier things. Here you turn the number up, and the body falls as if it were heavier.
 Save point|In Resident Evil you save at a typewriter in a quiet room.|Like a bookmark: close the book, and next time open it at the same page.
+Swimlane diagram|Kitchen, waiter and guest each have their own row, and the order jumps from row to row until the food is on the table.|Like a swimming pool: everybody stays in their own lane.
+Flowchart|On the wall by the printer: "Paper empty? Yes: tray 2. No: call Eva." Arrows show where to go next.|The work flows along the arrows, like water through pipes.
 Merged cells|One wide field "Monday" stands above the three columns for morning, noon and evening.|To merge is to flow together, like two lanes of a road that become one.
 Answer key|The second page says: 1 b, 2 a, 3 c. The teacher checks 25 papers in 5 minutes.|A key opens a lock, and this one opens every task on the page.
 Reading comprehension|After a story about a fox the pupils answer: where did he sleep, and why was he afraid?|To comprehend is to grasp: the reader holds the idea, not only the letters.

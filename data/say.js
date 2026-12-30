@@ -347,6 +347,8 @@ fitness/negative-split|save energy at first and speed up later in a marathon; la
 fitness/lactate-threshold|fastest pace i can hold for about an hour; point where my muscles turn sour on the bike; how hard can i go before i blow up
 fitness/eccentric-phase|slowly going down in a squat or pull up; walking downhill makes my legs so sore; three seconds down, one second up at the gym
 design/save-point|the game saves where you were; continue from the same place after I die; players lose their progress
+office/swimlane-diagram|process picture with a row for each department; who does which step and when it goes to the next person; steps sorted by team in stripes
+office/flowchart|picture of a process with boxes and arrows; draw the steps and where yes or no leads; diagram that shows what happens after what
 office/merged-cells|join several boxes in excel into one; one title over more columns; make one big cell from five small ones
 teaching/answer-key|right answers on a separate page; solutions for the worksheet; page for the teacher with the results
 teaching/reading-comprehension|text with questions for the class; check if the kids understood the story; short story and questions about it
@@ -791,7 +793,7 @@ story/subplot|side story about her brother; something else should go on besides 
 story/hero-s-journey|farm boy goes on adventure and comes back wiser; same pattern like Star Wars and Lord of Rings; mentor, trials, reward, return home
 story/breaking-the-fourth-wall|Deadpool talks to us; actor winks at the viewers; he knows he is in a movie
 ui/visual-hierarchy|my eyes don't know where to go; important thing is lost among the rest; make main info pop, rest quieter
-ui/call-to-action|visitors read but nobody signs up; big Buy now thing; make people click and order; landing page for my game; landing page for my bakery; page that sells my product; sentence that makes people click buy; the line at the end of a post that tells people what to do; sentence at the end of a letter which says what the parents should do
+ui/call-to-action|visitors read but nobody signs up; big Buy now thing; make people click and order; landing page for my game; landing page for my bakery; page that sells my product; sentence that makes people click buy; the line at the end of a post that tells people what to do; sentence at the end of a letter which says what the parents should do; button text that says what to do
 ui/empty-state|nothing here yet, what to show; fresh account looks broken with no items; friendly picture and hint when list has zero
 ui/skeleton-screen|gray boxes blinking before the text comes; fake outline of page during loading; like Facebook shows gray bars at first
 ui/toast|little popup says Saved and vanishes; short notice at the bottom, no clicking needed; brief info bubble after I send

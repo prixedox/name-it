@@ -306,6 +306,27 @@ s 186 40 120 34 Title
 t 80 100 three cells
 t 246 100 one cell
 
+Flowchart ?
+b 14 70 70 36 Start
+> 84 88 116 88
+o 150 88 32 Yes?
+> 182 88 214 88
+s 218 70 76 36 Done
+> 150 120 150 146
+b 112 148 76 30 Fix it
+
+Swimlane diagram ?
+- 10 68 310 68
+- 10 126 310 126
+t 40 44 Sales
+t 40 102 Store
+t 40 160 Office
+b 76 22 64 32 order
+> 140 40 166 84
+s 150 84 64 32 pack
+> 214 102 238 144
+b 224 144 72 32 invoice
+
 Save point ?
 - 10 120 310 120
 s 100 84 44 34 save

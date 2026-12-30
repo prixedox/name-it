@@ -1590,6 +1590,8 @@ Spawn point|After losing, you always start again next to the blue flag.
 Behavior tree|The shop owner serves a customer if there is one, otherwise cleans, and at eight in the evening closes the door.
 Gravity scale|A balloon in the game gets 0.1 and sinks slowly, a stone gets 3 and drops at once.
 Save point|The knight sits down at a campfire, and from now on the game always continues there.
+Swimlane diagram|A relay race drawn from above: every runner stays between two lines, and the baton crosses them.
+Flowchart|A first aid poster asks "Is the person breathing?" and sends you left or right to the next box.
 Merged cells|In a printed timetable the lunch break is one long box across all five days.
 Answer key|A crossword book has all the solutions on its last pages.
 Reading comprehension|Somebody reads the manual of a washing machine and can then say in their own words what the red light means.

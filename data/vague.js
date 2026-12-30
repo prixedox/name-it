@@ -3,7 +3,7 @@
 // The same vague word means different things in a game, on a page or in code. The third part is for fields without an own entry, so it must fit everywhere.
 const G = "games", W = "web-and-apps", E = "engineering", J = "other-jobs", H = "home-and-hobbies";
 export const VAGUE = [
-["better|improve|improved|nicer|nice|good|great|cool|awesome|amazing", "Better in what way, and how would a stranger notice?", ["prompting/acceptance-criteria", "prompting/reference", "prompting/success-check"], {
+["better|improve|improved|nicer|nice|good|great|cool|awesome|amazing|(?<=\\b(?:looks?|feels?|sounds?) (?:so |very |really |too |a bit )?)bad", "Better in what way, and how would a stranger notice?", ["prompting/acceptance-criteria", "prompting/reference", "prompting/success-check"], {
   email: ["What should the reader feel, and what should they do next?", ["writing/tone-of-voice", "sales/active-listening", "sales/service-recovery", "ui/call-to-action"]],
   button: ["Is it the shape, the color or what happens when you press it?", ["look/border-radius", "look/accent-colour", "ui/hover-state", "look/micro-interaction"]],
   fight: ["What does the player decide in the fight, and what do they feel when they hit?", ["design/telegraphing", "feel/hitstop", "design/pacing", "design/counterplay"]],
@@ -46,7 +46,7 @@ export const VAGUE = [
   image: ["What should people see first, and where does the light come from?", ["image/key-light", "image/depth-of-field", "image/composition"]] }],
 ["dumb|stupid|brainless", "What does it do now, and what should a clever one do instead?", ["prompting/success-check", "prompting/few-shot-examples"], {
   [G]: ["What should an enemy notice, and how should it react?", ["design/behavior-tree", "design/telegraphing", "design/pathfinding"]] }],
-["(?<=\\bfeels? (?:more |very |so |really )?)(?:strong|stronger|powerful|heavy|heavier|satisfying)|nothing (?:really )?happens", "What should people see, hear or feel then? Name one example.", ["prompting/reference", "prompting/success-check"], {
+["(?<=\\bfeels? (?:more |very |so |really )?)(?:strong|stronger|powerful|heavy|heavier|satisfying)|(?<!\\b(?:if|when|while) )nothing (?:really )?happens(?! for \\d)", "What should people see, hear or feel then? Name one example.", ["prompting/reference", "prompting/success-check"], {
   [G]: ["What shows the power: a short pause, a shake, a sound or particles?", ["feel/hitstop", "feel/screen-shake", "visuals/particle-system", "sound/sound-effect"]] }],
 ["weak|weaker|no (?:power|punch)", "Weak in what exactly, and what shows it?", ["prompting/success-check"], {
   ai: ["Compared to what, and how should people notice the strength?", ["prompting/reference", "prompting/success-check"]],

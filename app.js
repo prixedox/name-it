@@ -380,9 +380,10 @@ function drawFit(field, taken = review(draft, TERMS, VAGUE).taken) {
   const first = [field].flat()[0], box = document.querySelector("#open"); drawVague(vagueNow, first, taken);
   if (box) { const ask = openAsk(draft, OPEN, START, first); box.innerHTML = ask ? `<h2>Not vague, but something is missing</h2><p class="lead">${esc(ask.question)}</p><ul class="choices">${ask.ids.filter((id) => !taken.has(id)).map(choice).join("")}</ul>` : `<h2>No vague words found</h2><p>Check yourself: could someone else tell when it is done?</p>`; }
   const above = new Set([...document.querySelectorAll(".vague-item [name=use], #open [name=use]")].map((x) => x.value)), keep = chosen.ids.filter((id) => byId.has(id) && !above.has(id));
-  const guesses = suggest(draft, TERMS, field, new Set([...taken, ...keep, ...above]), cases), sure = [...keep, ...guesses.filter((id) => guesses.sure.has(id))], rest = guesses.filter((id) => !guesses.sure.has(id)).slice(0, 2);
-  const fit = document.querySelector("#fit"), wide = fit.querySelector("details")?.open;
-  fit.innerHTML = `${sure.length ? `<ul class="choices">${sure.map(choice).join("")}</ul>` : `<p>No word fits surely. Copy the request below, and the AI finds the right ones.</p>`}${rest.length ? `<details class="more" ${wide ? "open" : ""}><summary>More guesses, less sure</summary><ul class="choices">${rest.map(choice).join("")}</ul></details>` : ""}`;
+  const guesses = suggest(draft, TERMS, field, new Set([...taken, ...keep, ...above]), cases), sure = guesses.filter((id) => guesses.sure.has(id)), list = [...sure, ...guesses.filter((id) => !guesses.sure.has(id)).slice(0, 2)];
+  const fit = document.querySelector("#fit"), wide = fit.dataset.field === String(chosen.field) ? fit.querySelector("details")?.open : !!chosen.field; fit.dataset.field = chosen.field;
+  // Single words cannot tell what a sentence means, so guesses stay folded until somebody asks for them or has named the field.
+  fit.innerHTML = `${keep.length ? `<ul class="choices">${keep.map(choice).join("")}</ul>` : ""}${list.length ? `<details class="more" ${wide ? "open" : ""}><summary>${list.length === 1 ? "One guess" : `${list.length} guesses`} from the dictionary</summary><p class="note">Guessed from single words of your prompt, so some will not fit. Tick only what you mean.</p><ul class="choices">${list.map(choice).join("")}</ul></details>` : ""}`;
   document.querySelectorAll("#review [name=use]").forEach((x) => { x.checked = chosen.ids.includes(x.value); });
 }
 function drawReview() {
@@ -396,7 +397,7 @@ function drawReview() {
   const marked = found.length ? esc(draft).replace(new RegExp(`(?<![\\p{L}&#])(?:${found.join("|")})(?![\\p{L};])`, "giu"), "<mark>$&</mark>") : "";
   document.querySelector("#review").innerHTML = `<div>${!r.english ? `<h2>Is this another language?</h2><p>This page knows only English words. Write the prompt in English, or copy the request below: the AI understands your language and answers with the English terms.</p>` : `${r.vague.length ? `<h2>Vague words</h2><p class="mine marked">${marked}</p><div id="vague"></div>` : `<div id="open"></div>`}
   <form id="field"><fieldset><legend>What is it about?</legend><p class="note">This is a guess. Tap the right field to get better words.</p>${likely.map((id) => `<label class="chip"><input type="radio" name="field" value="${id}" ${id === field ? "checked" : ""}><span>${esc(area(id).name)}</span></label>`).join("")}<select name="other" aria-label="Another field"><option value="">Another field…</option>${AREAS.filter((x) => !likely.includes(x.id)).map((x) => `<option value="${x.id}" ${x.id === field ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></fieldset></form>
-  <h2>Words that may fit</h2><p class="note">Guessed from single words of your prompt. Tick only what you mean. The AI finds the rest.</p><div id="fit"></div>`}
+  <div id="fit"></div>`}
   ${r.used.length ? `<h2>Precise words you already use</h2><p class="wordlist">${r.used.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}
   <p>${r.english ? "Tick the words that match what you mean. Then let" : "Let"} the AI ask you for the missing details.</p><p class="row next"><button class="btn" type="button" data-act="ask-ai">Copy request for the AI</button><span id="done" role="status"></span></p>${r.english ? `<p><button class="link" type="button" data-act="learn">Practise ticked words</button></p>` : ""}</div>
   <form id="reply"><h2>Back from the AI?</h2><label for="r">Paste its last answer, with the list of terms. The terms go to your practice.</label><textarea id="r" rows="4"></textarea><button class="btn quiet">Find the words</button><div id="found" role="status"></div></form>`;
@@ -550,7 +551,7 @@ function pause() {
   if (session.drill) { session = null; return; } // Extra practice must not hide the daily one.
   paused = { ...session, text: document.querySelector("#w")?.value ?? "", day: startOfDay(Date.now()) }; session = null;
 }
-const resumable = () => (paused?.queue.length && paused.day === startOfDay(Date.now()) ? paused : null);
+const resumable = () => (paused?.queue.length && sameDay(paused.day, startOfDay(Date.now())) ? paused : null);
 function route() {
   pause(); duel = null; sprint = null; desk = null;
   const [, page = "", ...rest] = location.hash.split("/"), arg = decode(rest.join("/"));
@@ -665,7 +666,7 @@ document.addEventListener("change", async (e) => {
   const ok = valid(s);
   if (ok && (Object.keys(state.cards).length || Object.keys(state.own).length) && !confirm("Replace the progress in this browser with the file? This cannot be undone.")) { e.target.value = ""; return; }
   if (ok) { state = clean(s); paused = null; withOwn(); save(); settings(); }
-  document.querySelector("#msg").textContent = ok ? "Progress loaded." : "This file is not a progress file from this app.";
+  document.querySelector("#msg").textContent = ok ? unsaved ? "Progress loaded, but this browser does not save it. It is lost when you close the tab." : "Progress loaded." : "This file is not a progress file from this app.";
 });
 // Entries fill in when opened, so 900 closed rows stay light.
 document.addEventListener("toggle", (e) => {

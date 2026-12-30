@@ -234,10 +234,10 @@ export const DEMOS = {
 
 /** Mount a demo. Returns a stop function. Sliders are shown only when `controls` is true. */
 export function mount(root, id, { controls = true, label = "Demo" } = {}) {
-  const d = DEMOS[id], p = Object.fromEntries(d.p.map((x) => [x[0], x[5]]));
-  root.innerHTML = `<canvas role="img" aria-label="${label}"></canvas>${d.dur ? `<button class="demo-play" type="button"></button>` : ""}${controls ? `<p class="demo-task">${d.task}</p>${d.p.map(([key, name, min, max, step, val]) => `<label class="slider"><span>${name}</span><input type="range" data-k="${key}" min="${min}" max="${max}" step="${step}" value="${val}"><output></output></label>`).join("")}` : ""}`;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches, d = DEMOS[id], p = Object.fromEntries(d.p.map((x) => [x[0], x[5]]));
+  root.innerHTML = `<canvas role="img" aria-label="${label}"></canvas>${d.dur ? `<button class="demo-play" type="button"></button>` : ""}${controls ? `<p class="demo-task">${d.task}${d.dur && still ? " Press Play to see it move." : ""}</p>${d.p.map(([key, name, min, max, step, val]) => `<label class="slider"><span>${name}</span><input type="range" data-k="${key}" min="${min}" max="${max}" step="${step}" value="${val}"><output></output></label>`).join("")}` : ""}`;
   const cv = root.querySelector("canvas"), g = cv.getContext("2d"), btn = root.querySelector(".demo-play");
-  let raf = 0, last = 0, t = 0, playing = !!d.dur && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let raf = 0, last = 0, t = 0, playing = !!d.dur && !still;
   const colors = () => { const s = getComputedStyle(root); return Object.fromEntries(["ink", "mute", "line", "soft", "card", "blue", "red"].map((n) => [n, s.getPropertyValue(`--${n}`).trim()])); };
   const paint = () => {
     const s = (cv.clientWidth / W) * devicePixelRatio, w = Math.round(W * s), h = Math.round(H * s); if (!w) return;
@@ -247,7 +247,7 @@ export function mount(root, id, { controls = true, label = "Demo" } = {}) {
   const sync = () => { if (btn) btn.textContent = playing ? "Pause" : "Play"; cancelAnimationFrame(raf); last = 0; if (playing) raf = requestAnimationFrame(loop); else paint(); };
   btn?.addEventListener("click", () => { playing = !playing; sync(); });
   root.querySelectorAll("input").forEach((el) => { const unit = d.p.find((x) => x[0] === el.dataset.k)[6], show = () => { el.nextElementSibling.textContent = `${el.value}${unit && unit !== "°" && unit !== "%" && unit !== "x" ? " " : ""}${unit}`; }; show(); el.addEventListener("input", () => { p[el.dataset.k] = Number(el.value); show(); if (!playing) paint(); }); });
-  const ro = new ResizeObserver(paint); ro.observe(cv);
+  const ro = new ResizeObserver(paint), dark = matchMedia("(prefers-color-scheme: dark)"); ro.observe(cv); dark.addEventListener("change", paint);
   document.fonts?.ready.then(paint); sync();
-  return () => { playing = false; cancelAnimationFrame(raf); ro.disconnect(); };
+  return () => { playing = false; cancelAnimationFrame(raf); ro.disconnect(); dark.removeEventListener("change", paint); };
 }

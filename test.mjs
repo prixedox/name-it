@@ -17,7 +17,7 @@ import tips from "./data/tips.js";
 import also from "./data/also.js";
 import { DEMOS, kit } from "./demos.js";
 import FIRST from "./data/first.js";
-import { newToday, LIMIT, openAsk, spelled, norm, fieldsOf, writingTask, sessionSeconds, writesFor, advise, asCases, reindex, unlisted, countUsed, rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
+import { words, newToday, LIMIT, openAsk, spelled, norm, fieldsOf, writingTask, sessionSeconds, writesFor, advise, asCases, reindex, unlisted, countUsed, rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
 
@@ -474,6 +474,10 @@ test("a vague word is read with its neighbours", async () => {
   assert.ok(asks("camera is following my hero too hard", G18).includes("visuals/camera-dead-zone"));
   for (const [text, word] of [["the background should move slower than the front", "slower"], ["he should pick up many of them", "many"], ["Choose a strong password", "strong"]]) assert.ok(!found(text, G18).includes(word), text);
   assert.ok(!asks("My camera is hard to clean", ["image"]).includes("visuals/camera-dead-zone")); assert.ok(!asks("nothing happens when I press save", ["backend", "ui"]).includes("feel/hitstop"));
+  for (const [text, word, yes] of [["The jump feels bad", "bad", true], ["My website looks bad", "bad", true], ["Plan a trip for bad weather", "bad", false], ["If nothing happens for 5 seconds, show a spinner", "nothing happens", false], ["The coffee should feel stronger", "stronger", false], ["The hit should feel stronger", "stronger", true]]) assert.equal(found(text, G18).includes(word), yes, text);
+  assert.ok(words("it makes things up").includes("invents") && words("make up a story").includes("invents")); for (const text of ["make up tutorial for beginners", "make up a team", "women make up half of the users", "the team is made up of 5 people"]) assert.ok(!words(text).includes("invents"), text);
+  assert.ok(asks("Our order is late and the customer is angry. Write a nice mail and offer something.", ["office"]).includes("writing/tone-of-voice"));
+  assert.ok(!found("in my list some customers are twice", ["office"]).includes("some"));
   const used = (text) => review(text, TERMS, VAGUE, []).used;
   assert.ok(!used("contract for renting the gym").includes("backend/api-contract")); assert.ok(!used("the menu slides in").includes("office/slide-deck")); assert.ok(used("five slides about bees").includes("office/slide-deck"));
   const term = (name) => TERMS.find((t) => t.term === name);

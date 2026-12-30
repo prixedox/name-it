@@ -354,6 +354,8 @@ design/dynamic-difficulty-adjustment|When someone dies five times in my ninja ga
 design/output-randomness|My soldier aims from one meter with a 95 percent chance and still misses.|In my farming game, you plant perfect seeds and a dice roll destroys the harvest.
 design/save-scumming|In my casino game, people load the file from before each bet until they win.|My spy game loses all tension because players go back in time after every small mistake.
 design/save-point|When my hero dies in the ice cave, he walks twenty minutes from the village again.|My phone game is played on the bus, and people lose everything when they get off.
+office/swimlane-diagram|Orders get stuck between sales and the warehouse, and each side blames the other.|Four people organize our summer party and two of them buy the same drinks.
+office/flowchart|New colleagues always ask what to do with an invoice that came by mail.|I want to show my parents what to do when the internet does not work.
 office/merged-cells|The word Lunch should go across all days in my timetable.|My price list needs one heading above three columns.
 teaching/answer-key|I need sums for my class and no time to solve them all first.|My quiz about Europe should be quick to correct.
 teaching/reading-comprehension|My pupils read the page nicely and then cannot tell me what happened.|I need a text about bees and something that shows who got it.
