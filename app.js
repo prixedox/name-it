@@ -4,7 +4,7 @@ import { OPEN, START, CHECK, VAGUE } from "./data/vague.js";
 import { PAIRS, pairsOf } from "./data/pairs.js";
 import { near } from "./data/near.js";
 import { SETS } from "./data/groups.js";
-import { CRAFT, fieldsOf, described, problemOf, checkOf, weak as unlikely, LIMIT, norm, openAsk, writingTask, sessionSeconds, writesFor, countToday, logAnswer, addDays, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, listed, unlisted, longer, countUsed, reindex, merge, rewrite, matches, newPerDay, spelled, startOfDay, sameDay, picture, review, search, stepsFor, suggest, unsorted, advise, asCases, words as wordsOf } from "./core.js";
+import { ownWords, CRAFT, fieldsOf, described, problemOf, checkOf, weak as unlikely, LIMIT, norm, openAsk, writingTask, sessionSeconds, writesFor, countToday, logAnswer, addDays, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, listed, unlisted, longer, countUsed, reindex, merge, rewrite, matches, newPerDay, spelled, startOfDay, sameDay, picture, review, search, stepsFor, suggest, unsorted, advise, asCases, words as wordsOf } from "./core.js";
 import { MINUTES } from "./data/areas.js";
 import { setupPage } from "./setup.js";
 import { mount } from "./demos.js";
@@ -418,7 +418,7 @@ function drawReview() {
   const vague = r.vague.map((v) => ({ ...v, found: v.found.filter((w) => alone(w.toLowerCase())) })).filter((v) => v.found.length);
   vagueNow = vague;
     const found = r.vague.flatMap((v) => v.found).sort((a, b) => b.length - a.length).map((w) => escapeRe(esc(w)));
-  const marked = found.length ? esc(draft).replace(new RegExp(`(?<![\\p{L}&#])(?:${found.join("|")})(?![\\p{L};])`, "giu"), "<mark>$&</mark>") : "";
+  const wish = ownWords(draft), marked = found.length ? esc(draft.replace(new RegExp(`(?<!\\p{L})(?:${found.join("|")})(?!\\p{L})`, "giu"), (x, at) => (wish[at] === draft[at] ? `\u0001${x}\u0002` : x))).replaceAll("\u0001", "<mark>").replaceAll("\u0002", "</mark>") : "";
   document.querySelector("#review").innerHTML = `<div>${!r.english ? `<h2>Is this another language?</h2><p>This page knows only English words. Write the prompt in English, or copy the request below: the AI understands your language and answers with the English terms.</p>` : `${r.vague.length ? `<h2>Vague words</h2><p class="mine marked">${marked}</p><div id="vague"></div>` : `<div id="vague"></div><div id="open"></div>`}
   <form id="field"><fieldset><legend>What is it about?</legend><p class="note">This is a guess. Tap the right field to get better words.</p><div class="chips">${likely.map((id) => `<label class="chip"><input type="radio" name="field" value="${id}" ${id === field ? "checked" : ""}><span>${esc(area(id).name)}</span></label>`).join("")}</div><select name="other" aria-label="Another field"><option value="">Another field…</option>${AREAS.filter((x) => !likely.includes(x.id)).map((x) => `<option value="${x.id}" ${x.id === field ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></fieldset></form>
   <div id="fit"></div>`}

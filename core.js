@@ -415,8 +415,8 @@ export function listed(text, terms) {
   const from = headingAt(lines);
   const read = (part) => [...new Set(part.flatMap((line) => {
     const row = line.replace(/^[\s>|#*•–-]*(?:\[[ x]\]\s*|\d+[.)]\s*)?[*_`"“‘]*/i, ""), name = row.match(/^(.{2,60}?)[*_`"”’]*\s*(?::(?!\d)|[|(\t→=]|\s[–—-]\s|–|—|$)/)?.[1] ?? "";
-    const best = (x) => (x.length > 1 && search(line, terms, 1, (t) => x.includes(t))[0] || x[0]).id;
-    const whole = find(name), some = whole ? [whole] : name.split(from >= 0 ? /\s*[/,]\s*|\s+(?:and|or)\s+/ : /\s*[/,]\s*/).map(find).filter(Boolean), same = some[0]; if (from >= 0 && some.length > 1) return some.map(best); if (!same) { const near = inside(line, terms, names, from >= 0)?.t.id; return near ? [near] : []; }
+    const joined = from >= 0 && / and | or /i.test(name) ? name.split(/\s+(?:and|or)\s+/i).map(find) : [], best = (x) => (x.length > 1 && search(line, terms, 1, (t) => x.includes(t))[0] || x[0]).id;
+    const whole = find(name), some = whole ? [whole] : joined.length && joined.every(Boolean) ? joined : name.split(/\s*[/,]\s*/).map(find).filter(Boolean), same = some[0]; if (from >= 0 && some.length > 1) return some.map(best); if (!same) { const near = inside(line, terms, names, from >= 0)?.t.id; return near ? [near] : []; }
     // Two words share a name, such as Cooldown in games and in sport: the meaning beside it decides.
     return [best(same)];
   }))];
@@ -539,7 +539,7 @@ export function openAsk(typed, rows, start = null, field = "") {
 /** Phones type a curly apostrophe, the patterns know the straight one. The length stays. */
 const straight = (text) => text.replace(/[’‘]/g, "'");
 /** The prompt with the material taken out that the person hands over: "from this list: fixed login bug, faster search." Its words are no wishes. Same length, so that places stay. */
-const ownWords = (text) => text.replace(/(?<=\b(?:release notes|change ?log|summar(?:y|ize)|user stor(?:y|ies)|acceptance criteria)\b[^:.!?\n]{0,60}: *)[^\n]*?(?=[.!?](?:\s|$)|\n|$)/gi, (x) => " ".repeat(x.length));
+export const ownWords = (text) => text.replace(/(?<=\b(?:release notes|change ?log|summar(?:y|i[sz]e)|user stor(?:y|ies)|acceptance criteria)\b(?=[^:.!?\n]{0,60}:)[^:.!?\n]{0,40}\b(?:this|these|following|below|list|notes|story|summary|changes|commits)\b[^:.!?\n]{0,30}: *|\b(?:this|these) (?:summary|story|changelog|release notes): *)[^\n]*?(?=[.!?](?:\s|$)|\n|$)/gi, (x) => (/^\s*(?:please |then )?(?:make|keep|use|it|write|add|the \w+ (?:should|must))\b|\b(?:it|they|this|text|summary|page) (?:should|must|has to|needs? to)\b/i.test(x) ? x : " ".repeat(x.length)));
 export function review(typed, terms, vagueRows, own = []) {
   const text = straight(typed), wish = ownWords(text);
   const fields = fieldsOf(text, terms, own), plays = PLAYS.test(text) || groupId(fields[0]) === "games";
