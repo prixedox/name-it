@@ -127,7 +127,6 @@ Microcopy|ux writing
 Readability|visual readability,visual clarity
 Shader|vertex shader
 Document database|schemaless database
-Formative assessment|exit ticket
 Popover|hover card
 Sink and faucet|money sink
 Hallucination|confabulation

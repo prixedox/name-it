@@ -349,6 +349,30 @@ r 190 30 110 90 my essay
 > 138 75 184 75
 t 160 150 copied, and no name given
 
+Shift schedule ?
+t 60 16 Mon
+t 140 16 Tue
+t 220 16 Wed
+s 26 30 70 30 Petra
+b 106 30 70 30 Omar
+s 186 30 70 30 Petra
+b 26 80 70 30 Omar
+s 106 80 70 30 Petra
+b 186 80 70 30 Omar
+t 160 150 early on top, late below
+
+Exit ticket ?
+s 30 40 110 60 lesson
+> 142 70 186 70
+b 190 40 100 60 1 question
+t 160 140 the last 3 minutes
+
+Cash on delivery ?
+s 24 40 90 50 shop
+> 116 65 200 65 parcel
+b 204 40 90 50 door
+> 204 110 116 110 money
+
 Save point ?
 - 10 120 310 120
 s 100 84 44 34 save

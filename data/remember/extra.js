@@ -691,6 +691,9 @@ Spawn point|The arrival gate where all passengers come out.|To spawn is what fis
 Behavior tree|In Halo, small enemies shoot, take cover, and run away in panic when their leader dies.|Drawn on paper, the decisions spread out like the branches of a tree, from one trunk to many small actions.
 Gravity scale|In Super Mario, Mario goes up slowly and drops down fast, because his pull downwards is stronger on the way back.|A kitchen scale shows a bigger number for heavier things. Here you turn the number up, and the body falls as if it were heavier.
 Save point|In Resident Evil you save at a typewriter in a quiet room.|Like a bookmark: close the book, and next time open it at the same page.
+Cash on delivery|The driver stands at the door with a box and says: "That is 49 euros, please."|Delivery comes first, and cash follows at once at the door.
+Exit ticket|Before the bell, 24 pupils write on a small paper what 1/2 + 1/4 is. Nine write 2/6.|You need a ticket to get in. Here you hand one over to get out.
+Shift schedule|On the kitchen door hangs a table: Monday 6:00 Petra, 14:00 Omar, Tuesday the other way round.|A shift is the time until somebody takes over from you. The table shows each change.
 Plagiarism|Two students hand in the same paragraph about volcanoes, and it is also on Wikipedia.|From the Latin word for a kidnapper: somebody steals the child of another mind.
 Counterargument|"Some say that bike lanes hurt shops. Yet sales on this street rose by 8 % after a year."|Counter means against: it runs against your own argument.
 Thesis statement|The first paragraph ends: "Cities should close their centres to cars, because air, noise and shops all improve."|Greek "thesis" means something that you put down: you lay your claim on the table.

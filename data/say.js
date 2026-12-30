@@ -347,6 +347,9 @@ fitness/negative-split|save energy at first and speed up later in a marathon; la
 fitness/lactate-threshold|fastest pace i can hold for about an hour; point where my muscles turn sour on the bike; how hard can i go before i blow up
 fitness/eccentric-phase|slowly going down in a squat or pull up; walking downhill makes my legs so sore; three seconds down, one second up at the gym
 design/save-point|the game saves where you were; continue from the same place after I die; players lose their progress
+sales/cash-on-delivery|customer pays only when the package arrives; pay the postman; money to the driver at the door
+teaching/exit-ticket|small question at the end of the lesson; quick check before they leave the class; paper that pupils give me at the door
+people/shift-schedule|plan who works when in my shop; table with working hours of my people for next week; who is in the café on Saturday morning
 writing/plagiarism|copy text from the internet and say it is mine; teacher says I stole sentences; is my essay too similar to the website
 writing/counterargument|say what the other side thinks and then answer it; reason against my own opinion in the essay; what people could say against me
 writing/thesis-statement|the sentence at the start of an essay that says what I want to prove; main point of my essay; one sentence with my opinion that the text defends

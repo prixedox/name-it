@@ -1590,6 +1590,9 @@ Spawn point|After losing, you always start again next to the blue flag.
 Behavior tree|The shop owner serves a customer if there is one, otherwise cleans, and at eight in the evening closes the door.
 Gravity scale|A balloon in the game gets 0.1 and sinks slowly, a stone gets 3 and drops at once.
 Save point|The knight sits down at a campfire, and from now on the game always continues there.
+Cash on delivery|My grandmother orders shoes by phone. She has no card and gives the postman the money.
+Exit ticket|After a cooking class, each guest writes down one thing that is still unclear, and hangs it on the board by the way out.
+Shift schedule|A hospital ward plans in October which nurse has the nights at Christmas.
 Plagiarism|A band uses the melody of an old song and writes only its own name under it.
 Counterargument|A child asks for a dog: "I know, you think I will not walk him. I walked the neighbour's dog all summer."
 Thesis statement|A lawyer opens with: "My client was in Brno that night, and I will show you three proofs."

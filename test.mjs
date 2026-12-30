@@ -582,6 +582,11 @@ test("a vague word is read with its neighbours", async () => {
   for (const h of ["Here are the key concepts:", "## 2. Key concepts", "## 📚 Klíčové pojmy", "Hier sind die Fachbegriffe:", "Terminology (new for you):"]) for (const [x, y] of [["", ""], ["```\n", "\n```"]]) assert.deepEqual(listed(`Write a page.\n- Layout: two columns\n- State: saved\n\n${h}\n${x}Debounce: wait until the typing stops\nFoobar: nothing special${y}`, TERMS), ["frontend/debounce"], h + x);
   assert.ok(asks("Make the button click feel more satisfying", ["ui"]).includes("look/micro-interaction") && !asks("Make the button click feel more satisfying", ["ui"]).includes("feel/screen-shake"));
   assert.notEqual(open("Handle complaints about the shop", "sales")[0] + open("Handle complaints about the shop", "sales")[2], "prompting/contextsales/return-policy");
+  const cake = asks("recipe for gluten free banana bread for 20 pieces, easy one", ["cooking"]); assert.ok(cake.includes("cooking/yield") && !cake.includes("cooking/braising"), String(cake)); assert.ok(asks("the meat is too hard", ["cooking"]).includes("cooking/braising"));
+  assert.equal(open("calculate price for cappuccino, milk is more expensive now", "office")[0], "finance/cost-of-goods-sold");
+  for (const t of ["make a staff plan for next week", "need roster for my cafe", "plan shifts for the weekend"]) assert.equal(open(t, "people")[0], "people/shift-schedule", t);
+  assert.notEqual(open("work out a plan for my garden", "making")[0], "finance/cost-of-goods-sold");
+  assert.ok(!found("answer the review, waitress was rude", ["writing"]).includes("rude") && found("the text is too rude", ["writing"]).includes("rude"));
   const used = (text) => review(text, TERMS, VAGUE, []).used;
   assert.ok(!used("contract for renting the gym").includes("backend/api-contract")); assert.ok(!used("the menu slides in").includes("office/slide-deck")); assert.ok(used("five slides about bees").includes("office/slide-deck"));
   const term = (name) => TERMS.find((t) => t.term === name);
