@@ -34,6 +34,7 @@ export const TASKS = [
 // Things a vague word can describe, and where its advice comes from: the first key that the row in vague.js knows. The thing nearest to the vague word in the same sentence counts.
 const o = (things, ...keys) => [new RegExp(`(?<![a-z0-9])(?:${things})(?![a-z0-9])`, "gi"), keys];
 export const OBJECTS = [
+  o("cameras?(?= (?:is |should |that |which )*(?:follow|lag|mov|shak|jump|too|feel|to the))", "camera", "feel"),
   o("e-?mails?|reply|replies|letter", "email", "writing"),
   o("buttons?|icons?", "button", "ui"),
   o("landing pages?|web ?pages?|web ?sites?|home ?pages?|pages?|layout|header|footer", "look"),

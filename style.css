@@ -52,7 +52,7 @@ input[type=radio], input[type=checkbox] { accent-color: var(--tone); width: 18px
 .chip input { margin: 0; }
 label[for] { display: block; font-weight: 600; margin-bottom: 6px; }
 input:not([type]), input[type=search], textarea { width: 100%; min-height: 50px; padding: 11px 14px; border: 1.5px solid var(--mute); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; font-size: 18px; }
-.row input:not([type]) { flex: 1 1 200px; width: auto; }
+.row input:not([type]) { flex: 1 1 200px; width: auto; min-width: 0; }
 textarea { display: block; margin-bottom: 12px; resize: vertical; }
 ::placeholder { color: var(--mute); opacity: 1; }
 .error, .bad, .no { color: var(--red); }

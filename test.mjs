@@ -17,7 +17,7 @@ import tips from "./data/tips.js";
 import also from "./data/also.js";
 import { DEMOS, kit } from "./demos.js";
 import FIRST from "./data/first.js";
-import { LIMIT, openAsk, spelled, norm, fieldsOf, writingTask, sessionSeconds, writesFor, advise, asCases, reindex, unlisted, countUsed, rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
+import { newToday, LIMIT, openAsk, spelled, norm, fieldsOf, writingTask, sessionSeconds, writesFor, advise, asCases, reindex, unlisted, countUsed, rewrite, merge, listed, suggest, logAnswer, lookBack, cues, cueFor, hardWords, hint, picture, MINUTES, newPerDay, secondsFor, countToday, grade, stepsFor, buildSession, unsorted, knewIt, matches, mentions, checkPrompt, review, search, startOfDay, DAY } from "./core.js";
 
 const NOW = new Date(2026, 11, 25, 15).getTime();
 
@@ -466,6 +466,14 @@ test("a vague word is read with its neighbours", async () => {
   for (const text of ["Make it a bit under 100 words", "Make it a bit clever"]) assert.ok(!found(text, ["writing"]).includes("bit"), text);
   assert.match(ask("Create a presentation about our shop", "office"), /^Who gets it/); assert.match(ask("Create a lesson about fractions", "teaching"), /^Who gets it/);
   assert.ok(!asks("Write a cute story about a fox", ["story"]).includes("visuals/silhouette"));
+  assert.ok(!asks("Plan a jump rope workout, make it fun", ["fitness"]).some((id) => id.startsWith("design/")));
+  for (const [typed, term] of [["The Fold", "The Fold"], ["fold", "The Fold"], ["a priori", "a priori"]]) assert.ok(matches(typed, { term, aka: [], also: [] }) && spelled(typed, { term, aka: [], also: [] }), typed);
+  const noon = new Date(2027, 0, 5, 12).getTime(), night = new Date(2027, 0, 5).getTime(); assert.equal(newToday({ day: { start: night - 3600e3, count: 5 } }, noon), 5); assert.equal(newToday({ day: { start: night - 86400e3, count: 5 } }, noon), 0);
+  const G18 = ["feel", "design", "visuals"];
+  assert.ok(asks("when player kill enemy nothing really happens, i want it to feel strong", G18).includes("feel/hitstop"));
+  assert.ok(asks("camera is following my hero too hard", G18).includes("visuals/camera-dead-zone"));
+  for (const [text, word] of [["the background should move slower than the front", "slower"], ["he should pick up many of them", "many"], ["Choose a strong password", "strong"]]) assert.ok(!found(text, G18).includes(word), text);
+  assert.ok(!asks("My camera is hard to clean", ["image"]).includes("visuals/camera-dead-zone")); assert.ok(!asks("nothing happens when I press save", ["backend", "ui"]).includes("feel/hitstop"));
   const used = (text) => review(text, TERMS, VAGUE, []).used;
   assert.ok(!used("contract for renting the gym").includes("backend/api-contract")); assert.ok(!used("the menu slides in").includes("office/slide-deck")); assert.ok(used("five slides about bees").includes("office/slide-deck"));
   const term = (name) => TERMS.find((t) => t.term === name);

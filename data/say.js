@@ -151,7 +151,7 @@ look/swiss-style|helvetica poster look, very clean and ordered; old minimalist d
 look/vertical-rhythm|gaps above and below things look random; use 8 pixels, 16, 24 all the way down; page feels bumpy when i scroll through the text
 look/optical-alignment|play icon seems off though the math is right; logo looks crooked but the ruler says it is fine; nudge it a bit by feeling so it looks centered
 frontend/optimistic-update|heart turns red right away, even on slow internet; pretend it is saved and fix it if it fails; app feels slow because every tap waits
-frontend/list-virtualization|long chat history makes the page crawl; draw just what i can see and skip the rest; thousands of items kill my react page
+frontend/list-virtualization|long chat history makes the page crawl; draw just what i can see and skip the rest; thousands of items kill my react page; table with 10000 rows should scroll smoothly
 frontend/deep-link|url that brings you right to that product with size chosen; send friend a link to the exact minute of the video; everyone lands on the home page instead of the right screen
 frontend/container-query|same box looks different in sidebar and in main area; change the look by the space it has, not by phone or pc; media queries only know the window, i need the wrapper
 frontend/event-bubbling|pressing delete also opens the item; why does my click fire twice, on inner and outer; stop the tap from going up to the box around
@@ -373,8 +373,8 @@ prompting/scope|only fix this, don't touch anything else; AI changed things I di
 prompting/decomposition|break this huge job into smaller parts; too much at once, go one by one; divide the project into little tasks
 prompting/edge-case|crashes when user types something weird; what if the name has 300 letters; rare situation nobody thought about
 prompting/trade-off|faster but more expensive, what do I lose; pros and cons of each way; I can't have both, cheap and good
-prompting/grounding|use just the files I gave you; don't answer from your head, quote my PDF; every sentence must be backed by my material
-prompting/hallucination|ChatGPT makes things up; it gave me a book that isn't real; AI lies and sounds very sure; the AI invents facts and sources; AI says things that are not true
+prompting/grounding|use just the files I gave you; don't answer from your head, quote my PDF; every sentence must be backed by my material; chatbot answers with things that are not in the docs
+prompting/hallucination|ChatGPT makes things up; it gave me a book that isn't real; AI lies and sounds very sure; the AI invents facts and sources; AI says things that are not true; chatbot answers with things that are not in the docs; the model gives me false facts
 prompting/rubric|how many points for what, like at school; grade all essays in the same fair way; describe what is a 5 and what a 1
 prompting/system-prompt|hidden text that tells the bot how to behave; where do I set permanent rules for my chatbot; main orders the AI gets before users write
 prompting/role-prompting|pretend you are a lawyer; act like a senior developer; tell the AI who it should be
@@ -1011,7 +1011,7 @@ backend/correlation-id|follow one request across all services; which logs belong
 backend/repository-pattern|SQL is all over my code; hide database behind one class; getById and save in one place per entity
 backend/mutex|only one thread at a time here; other must wait until first is done; two threads overwrite each other's number
 data/database-index|make lookup in big table fast; search by surname is super slow; like the register at the back of a book
-data/n-1-query|page hits the db again for every item; hundreds of tiny selects in the log; why so many db calls for one list; query runs once per row; one more database call for every item in the list
+data/n-1-query|page hits the db again for every item; hundreds of tiny selects in the log; why so many db calls for one list; query runs once per row; one more database call for every item in the list; it loads each customer one by one and the endpoint is slow
 data/migration|change table structure without breaking existing records; script to update db layout between versions; my database is behind the new code
 data/transaction|do all steps or nothing; half of the changes got saved; undo everything if one step fails
 data/normalization|same info repeated in many tables; I must update the phone number everywhere; split big table so nothing repeats

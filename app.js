@@ -4,7 +4,7 @@ import { OPEN, START, VAGUE } from "./data/vague.js";
 import { PAIRS, pairsOf } from "./data/pairs.js";
 import { near } from "./data/near.js";
 import { SETS } from "./data/groups.js";
-import { LIMIT, openAsk, writingTask, sessionSeconds, writesFor, countToday, logAnswer, addDays, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, listed, unlisted, countUsed, reindex, merge, rewrite, matches, newPerDay, spelled, startOfDay, picture, review, search, stepsFor, suggest, unsorted, advise, asCases, words as wordsOf } from "./core.js";
+import { LIMIT, openAsk, writingTask, sessionSeconds, writesFor, countToday, logAnswer, addDays, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, listed, unlisted, countUsed, reindex, merge, rewrite, matches, newPerDay, spelled, startOfDay, sameDay, picture, review, search, stepsFor, suggest, unsorted, advise, asCases, words as wordsOf } from "./core.js";
 import { MINUTES } from "./data/areas.js";
 import { setupPage } from "./setup.js";
 import { mount } from "./demos.js";
@@ -129,7 +129,7 @@ const weekView = () => {
 };
 /** One filled dot for each of the last seven days with practice. */
 const sevenDays = (now) => {
-  const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(now); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - 6 + i); return d; }), on = days.map((d) => state.log.some((e) => e.d === d.getTime()));
+  const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(now); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - 6 + i); return d; }), on = days.map((d) => state.log.some((e) => sameDay(e.d, d.getTime())));
   return `<p class="week" role="img" aria-label="Practised on ${on.filter(Boolean).length} of the last 7 days">${days.map((d, i) => `<span class="${on[i] ? "on" : ""}">${d.toLocaleDateString("en-GB", { weekday: "narrow" })}</span>`).join("")}</p>`;
 };
 /** The same word all day, from the learner's areas, one that people say often and that has a drawing. */
@@ -215,7 +215,7 @@ function step() {
     // Another situation each time, and never the one whose answer the word's page shows. After those from the file comes the learner's own work.
     const list = situations?.get(t.id) ?? [], turn = ((session.prev?.n ?? 0) + (state.track === "beginner")) % (list.length + 1), task = list[turn];
     session.scene = { task, answer: task && answers?.get(t.id)?.[turn] };
-    show(`${head()}<div id="told">${verdict()}</div><h1 tabindex="-1" class="ask">Write a better prompt with <em>${esc(t.term)}</em></h1><p>${esc(t.def)}</p>${task ? `<p class="vague big"><span class="sr">Vague prompt: </span><s>${esc(task)}</s></p>` : `<p class="lead">Now for your own work. Think of something you make or want to make, and ask the AI for it with this word.</p>`}<form id="write"><label for="w">Your version</label><textarea id="w" rows="4" aria-describedby="told" autofocus></textarea><button class="btn">Compare</button> <button class="link" type="submit" name="skip">Skip writing</button></form>`, { tone });
+    show(`${head()}<div id="told">${verdict()}</div><h1 tabindex="-1" class="ask">Write a better prompt with <em>${esc(t.term)}</em></h1><p>${esc(t.def)}</p>${task ? `<p class="task big"><span class="sr">Vague prompt: </span>${esc(task)}</p>` : `<p class="lead">Now for your own work. Think of something you make or want to make, and ask the AI for it with this word.</p>`}<form id="write"><label for="w">Your version</label><textarea id="w" rows="4" aria-describedby="told" autofocus></textarea><button class="btn">Compare</button> <button class="link" type="submit" name="skip">Skip writing</button></form>`, { tone });
   } else reveal();
 }
 const gaps = (text) => esc(text).replace(/_____/g, `<span class="gap"><span class="sr">missing word</span></span>`);
@@ -482,7 +482,7 @@ async function fix() {
   if (location.hash !== here) return;
   if (!SCENES) return show(`<h1 tabindex="-1">Fix the prompt</h1><p>This exercise did not load. Check the connection and try again.</p><p><a class="btn" href="#/fix">Try again</a></p>`);
   const met = (x) => x.good.filter(([id]) => state.cards[id]).length, rank = (x) => (state.fixed.includes(x.key) ? 0 : 2 + state.areas.includes(x.area)), turn = new Map();
-  desk = { queue: shuffled(SCENES).sort((x, y) => state.fixed.indexOf(x.key) - state.fixed.indexOf(y.key) || met(y) - met(x)).map((x) => { const k = `${rank(x)} ${x.area}`, n = turn.get(k) ?? 0; turn.set(k, n + 1); return { ...x, n }; }).sort((x, y) => rank(y) - rank(x) || x.n - y.n).slice(0, 5), done: 0, right: 0, found: 0, of: 0, missed: [] };
+  desk = { queue: shuffled(SCENES).filter((x) => [...x.good, ...x.bad].every(([id]) => byId.has(id))).sort((x, y) => state.fixed.indexOf(x.key) - state.fixed.indexOf(y.key) || met(y) - met(x)).map((x) => { const k = `${rank(x)} ${x.area}`, n = turn.get(k) ?? 0; turn.set(k, n + 1); return { ...x, n }; }).sort((x, y) => rank(y) - rank(x) || x.n - y.n).slice(0, 5), done: 0, right: 0, found: 0, of: 0, missed: [] };
   drawFix();
 }
 function drawFix(picked = null) {
@@ -662,7 +662,9 @@ document.addEventListener("change", async (e) => {
   if (e.target.form?.id === "setup" && document.querySelector("#msg")) return setUp(e.target.form);
   if (e.target.id !== "import" || !e.target.files[0]) return;
   let s; try { s = JSON.parse(await e.target.files[0].text()); } catch { /* reported below */ }
-  const ok = valid(s); if (ok) { state = clean(s); paused = null; withOwn(); save(); settings(); }
+  const ok = valid(s);
+  if (ok && (Object.keys(state.cards).length || Object.keys(state.own).length) && !confirm("Replace the progress in this browser with the file? This cannot be undone.")) { e.target.value = ""; return; }
+  if (ok) { state = clean(s); paused = null; withOwn(); save(); settings(); }
   document.querySelector("#msg").textContent = ok ? "Progress loaded." : "This file is not a progress file from this app.";
 });
 // Entries fill in when opened, so 900 closed rows stay light.
@@ -702,6 +704,6 @@ if (standalone()) navigator.storage?.persist?.();
 if ("serviceWorker" in navigator && (!["localhost", "127.0.0.1"].includes(location.hostname) || location.search === "?sw")) {
   const update = !!navigator.serviceWorker.controller;
   // A new version is ready: show it now, unless the learner is in the middle of something.
-  navigator.serviceWorker.addEventListener("controllerchange", () => { if (update && !session && !paused && !duel && !sprint && !desk && !draft && !["#/improve", "#/settings"].includes(location.hash)) location.reload(); });
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (update && !session && !paused && !duel && !sprint && !desk && !draft && !unsent && !app.querySelector(".finished") && ![...app.querySelectorAll("textarea, input:not([type=checkbox], [type=radio], [type=file])")].some((x) => x.value !== x.defaultValue) && !["#/improve", "#/settings"].includes(location.hash)) location.reload(); });
   navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => { /* the app works without it */ });
 }

@@ -10,6 +10,8 @@ export const INTERVALS = [0, 1, 3, 7, 16, 35, 90];
 export const newPerDay = (minutes) => Math.round(minutes / 2);
 
 export const startOfDay = (ms) => { const d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); };
+/** Two midnights of one calendar day may differ by some hours after a journey to another time zone. */
+export const sameDay = (a, b) => Math.abs(a - b) < 12 * 3600e3;
 export const addDays = (ms, n) => { const d = new Date(startOfDay(ms)); d.setDate(d.getDate() + n); return d.getTime(); };
 
 /** How many times the word was reviewed. Progress saved before this was counted falls back to the level. */
@@ -109,11 +111,11 @@ export function lookBack(log, now) {
 
 export function isDue(card, now) { return !!card && card.due <= now; }
 
-export const newToday = (state, now) => (state.day?.start === startOfDay(now) ? state.day.count : 0);
+export const newToday = (state, now) => (sameDay(state.day?.start, startOfDay(now)) ? state.day.count : 0);
 
 /** Counts one answered word towards today's new words and today's time. */
 export function countToday(state, term, card, now, quick = false, task = false) {
-  const today = state.day?.start === startOfDay(now) ? state.day : { count: 0, spent: 0 };
+  const today = sameDay(state.day?.start, startOfDay(now)) ? state.day : { count: 0, spent: 0 };
   return { start: startOfDay(now), count: today.count + (card ? 0 : 1), spent: (today.spent ?? 0) + secondsFor(term, card, state.track, quick) + (task ? WRITE : 0) };
 }
 
@@ -126,7 +128,7 @@ export function sessionSeconds(list, state) {
 /** Fills the daily time: words the learner picked, then repeats, then new words if every repeat fits. While more repeats wait than there are minutes, only one picked word gets in, or a long list would push the repeats out for weeks. `extra` asks for one more round after today's time is used up. */
 export function buildSession(terms, state, now, extra = false) {
   const minutes = state.minutes ?? 10, most = newPerDay(minutes), share = extra ? most : Math.max(0, most - newToday(state, now));
-  let left = minutes * 60 - (extra || state.day?.start !== startOfDay(now) ? 0 : state.day.spent ?? 0);
+  let left = minutes * 60 - (extra || !sameDay(state.day?.start, startOfDay(now)) ? 0 : state.day.spent ?? 0);
   let writes = state.quick ? 0 : writesFor(minutes);
   const fits = (t) => { const card = state.cards[t.id], s = secondsFor(t, card, state.track, !writes); if (s > left) return false; left -= s; if (stepsFor(card, state.track, !writes).includes("write")) writes--; return true; };
   const inAreas = terms.filter((t) => state.areas.includes(t.area));
@@ -141,7 +143,7 @@ export function buildSession(terms, state, now, extra = false) {
   const next = () => { let best = -1; queues.forEach((q, i) => { if (q.length && (best < 0 || learned[i] < learned[best])) best = i; }); return best; };
   // One new word gets its time before the repeats, or a short practice would have none for a week. Not while many repeats wait.
   queues.forEach((q, i) => { queues[i] = q.filter((t) => !fresh.includes(t)); });
-  if (!fresh.length && share && (extra || state.day?.start !== startOfDay(now)) && waiting.length <= minutes * 2) { const i = next(); if (i >= 0 && fits(queues[i][0])) { fresh.push(queues[i].shift()); learned[i]++; } }
+  if (!fresh.length && share && (extra || !sameDay(state.day?.start, startOfDay(now))) && waiting.length <= minutes * 2) { const i = next(); if (i >= 0 && fits(queues[i][0])) { fresh.push(queues[i].shift()); learned[i]++; } }
   const stop = waiting.findIndex((t) => !fits(t)), due = stop < 0 ? waiting : waiting.slice(0, stop);
   while (stop < 0 && fresh.length < share && queues.some((q) => q.length)) {
     const best = next(); if (!fits(queues[best][0])) break;
@@ -188,17 +190,19 @@ const swapped = (a, b) => { if (a.length !== b.length || b.length < 5) return fa
 const same = (a, b) => a === b || a === b + "s" || a + "s" === b || (/(?:x|ch|sh|ss)$/.test(b) && a === b + "es") || (/[^aeiou]y$/.test(b) && a === b.slice(0, -1) + "ies");
 /** Real words one letter away from a term. They are another answer, not a typo. */
 const OTHER = new Set(["mindmap", "denounce", "framing", "boots", "singing", "trail", "content", "contest", "spring", "print", "translation", "reliability", "planning", "branching"]);
+/** Without the article, in the answer and in the name: an own word may be called "The Fold". */
+const plain = (s) => s.trim().replace(/^(?:an?|the)\s+/i, "");
 /** Accept the term, an alias or another right answer, with or without an article, plural s, and small typos in longer words. */
 export function matches(input, term) {
-  const a = norm(input.trim().replace(/^(?:an?|the)\s+/i, ""));
+  const a = norm(plain(input));
   if (!a) return false;
-  return [term.term, ...term.aka, ...term.also].map(norm).some((b) =>
+  return [term.term, ...term.aka, ...term.also].map((x) => norm(plain(x))).some((b) =>
     same(a, b) || (!OTHER.has(a) && swapped(a, b)) || (b.length >= 6 && !OTHER.has(a) && !opposite(a, b) && distance(a, b) <= (b.length >= 11 ? 2 : 1)));
 }
 
 /** Is it a name of the word without a typing mistake? */
 const american = (s) => norm(s).replace(/colour/g, "color").replace(/centre/g, "center").replace(/grey/g, "gray").replace(/isation/g, "ization");
-export const spelled = (input, term) => { const a = american(input.trim().replace(/^(?:an?|the)\s+/i, "")); return [term.term, ...term.aka, ...term.also].map(american).some((b) => same(a, b)); };
+export const spelled = (input, term) => { const a = american(plain(input)); return [term.term, ...term.aka, ...term.also].map((x) => american(plain(x))).some((b) => same(a, b)); };
 export function mentions(text, term) {
   const hay = norm(text);
   return [term.term, ...term.aka].some((w) => {
@@ -226,7 +230,8 @@ export function checkPrompt(text, term) {
 }
 
 const STOP = new Set("a an the and or but of to in on at for with is are was were be been it its i my me you your they them their that this these those so not do does did when what which who how want wants like have has had just very too more most make makes making made should would can cannot could from by as if then than there here some thing things something someone somebody people one get gets got no we us our he she his her him will about into out up also only every each all any go goes let lets need needs use used using put because while where call called".split(" "));
-export const words = (s) => s.toLowerCase().replace(/['’]s\b/g, "").replace(/n['’]t\b/g, "").replace(/[^a-z0-9+ ]/g, " ").split(/\s+/).filter((w) => w.length > 1 && !STOP.has(w));
+/** "Makes things up" consists of words that say nothing alone. */
+export const words = (s) => s.toLowerCase().replace(/\bma(?:kes?|king|de) (?:(?:things|stuff|facts|it|answers) )?up\b(?! (?:of|for)\b)/g, " invents ").replace(/['’]s\b/g, "").replace(/n['’]t\b/g, "").replace(/[^a-z0-9+ ]/g, " ").split(/\s+/).filter((w) => w.length > 1 && !STOP.has(w));
 const stem = (form) => {
   const w = FORMS.get(form) ?? form;
   let s = w.length > 4 ? w.replace(/ies$/, "y").replace(/(ss|sh|ch|x)es$/, "$1").replace(/([^s])s$/, "$1") : w.length === 4 ? w.replace(/([^su])s$/, "$1") : w;
@@ -378,7 +383,7 @@ export function countUsed(state, ids, now) {
 /** The dictionary is English. A text with few words that it knows is probably in another language. */
 function english(text, terms) { const { places } = indexOf(terms), all = words(text); return all.length < 4 || all.filter((w) => places.has(stem(w))).length / all.length > 0.5; }
 /** The thing that a vague word at `at` describes: the nearest one in its sentence, and the one behind it when two are equally near. */
-const PLAY = new Set(["fight", "feel", "design"]), PLAYS = /\b(?:games?|gameplay|players?|enem(?:y|ies)|boss(?:es)?|combat|platformer|shooter|rpg|jump(?:s|ing)?|swords?|guns?)\b/i;
+const PLAY = new Set(["fight", "feel", "design", "camera"]), PLAYS = /\b(?:games?|gameplay|players?|enem(?:y|ies)|boss(?:es)?|combat|platformer|shooter|rpg|(?:my|the|our) hero(?! (?:section|image|banner|text))|swords?|guns?)\b/i;
 function thingAt(text, at, length, plays) {
   const from = Math.max(...[".", "!", "?", "\n"].map((c) => text.lastIndexOf(c, at - 1))) + 1, rest = text.slice(at).search(/[.!?\n]/), sentence = text.slice(from, rest < 0 ? undefined : at + rest);
   let best = null, near = Infinity;
@@ -396,7 +401,7 @@ export function advise(v, field, chosen = false) {
   return { found: v.found, question, ids: own || SOFT.has(groupId(field)) ? ids : ids.filter((id) => !SOFTWARE.has(id.split("/")[0])) };
 }
 /** Words that are vague only sometimes: [word, what stands before it, what stands after it, what must not stand anywhere in the text]. "Two small kids" and "how many orders" need no number. */
-const CLEAR = [[/^some$/i, null, /^ (?:are|is|were|was|of (?:them|these|those))\b/i], [/^good$/i, /\b(?:english|czech|german|spelling|grammar) is not (?:so |very |that )?$/i, null], [/^(?:fast|quick)$/i, /\b(?:click|press|tap|type)(?:s|ed|ing)? $/i, null], [/^bit$/i, /\ba $/i, /^ (?!of\b|to\b|more\b|less\b|(?!(?:under|over|clever|bitter|tender|sober|eager|after)\b)[a-z]+er\b)[a-z]+/i], [/^(?:fast|quick|slow)$/i, /\b(?:(?:gets?|got|getting) (?:so |very |really |too )?(?:angry|bored|tired|hungry|sick|upset|nervous|cold|dirty)|angry|bored|tired|hungry|finish(?:es|ed)?|learns?|talks?|speaks?|grows?|eats?) (?:so |very |really )?$/i, null, /\b(?:apps?|pages?|(?:web)?sites?|screens?|lists?|quer(?:y|ies)|servers?|apis?|games?|players?|enem(?:y|ies)|characters?|cars?|animations?|videos?|code|scripts?|programs?|tests?|builds?|phones?|laptops?|computers?|wifi|internet|loads?|loading)\b/i], [/^simple$/i, /\b(?:present|past|future) $/i, null], [/^weak$/i, null, /^ (?:pupils?|students?|learners?|readers?|knees?|back|wifi|password|spots?|in )/i], [/^warm$/i, null, /^ (?:welcome|water|clothes|jacket|weather|meal|up)\b/i], [/^clean$/i, null, /^ (?:jokes?|water|clothes|up)\b/i], [/^(?:small|big|tiny)$/i, null, /^ (?:\w+ )?(?:kids?|child(?:ren)?|boys?|girls?|dogs?|cats?|business|company|shop|team|town|village|platformer|games?|studio|bakery)\b/i], [/^(?:many|long)$/i, /\bhow $/i, null], [/^long$/i, null, /^ (?:reports?|texts?|documents?|lists?|articles?|videos?|e-?mails?)\b/i], [/^boring$/i, /\blooks? (?:\w+ and |\w+, )?$/i, null]];
+const CLEAR = [[/^(?:faster|slower)$/i, null, /^ than (?:the|my|a|an)\b/i], [/^many$/i, null, /^ of (?:them|these|those)\b/i], [/^some$/i, null, /^ (?:are|is|were|was|of (?:them|these|those))\b/i], [/^good$/i, /\b(?:english|czech|german|spelling|grammar) is not (?:so |very |that )?$/i, null], [/^(?:fast|quick)$/i, /\b(?:click|press|tap|type)(?:s|ed|ing)? $/i, null], [/^bit$/i, /\ba $/i, /^ (?!of\b|to\b|more\b|less\b|(?!(?:under|over|clever|bitter|tender|sober|eager|after)\b)[a-z]+er\b)[a-z]+/i], [/^(?:fast|quick|slow)$/i, /\b(?:(?:gets?|got|getting) (?:so |very |really |too )?(?:angry|bored|tired|hungry|sick|upset|nervous|cold|dirty)|angry|bored|tired|hungry|finish(?:es|ed)?|learns?|talks?|speaks?|grows?|eats?) (?:so |very |really )?$/i, null, /\b(?:apps?|pages?|(?:web)?sites?|screens?|lists?|quer(?:y|ies)|servers?|apis?|games?|players?|enem(?:y|ies)|characters?|cars?|animations?|videos?|code|scripts?|programs?|tests?|builds?|phones?|laptops?|computers?|wifi|internet|loads?|loading)\b/i], [/^simple$/i, /\b(?:present|past|future) $/i, null], [/^weak$/i, null, /^ (?:pupils?|students?|learners?|readers?|knees?|back|wifi|password|spots?|in )/i], [/^warm$/i, null, /^ (?:welcome|water|clothes|jacket|weather|meal|up)\b/i], [/^clean$/i, null, /^ (?:jokes?|water|clothes|up)\b/i], [/^(?:small|big|tiny)$/i, null, /^ (?:\w+ )?(?:kids?|child(?:ren)?|boys?|girls?|dogs?|cats?|business|company|shop|team|town|village|platformer|games?|studio|bakery)\b/i], [/^(?:many|long)$/i, /\bhow $/i, null], [/^long$/i, null, /^ (?:reports?|texts?|documents?|lists?|articles?|videos?|e-?mails?)\b/i], [/^boring$/i, /\blooks? (?:\w+ and |\w+, )?$/i, null]];
 const clear = (text, at, word) => CLEAR.some(([w, before, after, unless]) => w.test(word) && !unless?.test(text) && (!before || before.test(text.slice(0, at))) && (!after || after.test(text.slice(at + word.length))));
 /** Terms that are everyday words too: an "epic" is planned work only where people plan, and a "warmer" is an exercise only in a class. */
 const ONLY = new Map([["prompting/interview-prompt", /\binterview (?:me|prompt)|\bask me\b|questions/i], ["image/white-balance", /photo|picture|image|camera|light|lamp|yellow|blue|orange/i], ["backend/api-contract", /\bapis?\b|endpoint|backend|frontend|json|schema/i], ["office/slide-deck", /presentation|deck|\bslides?\b(?! (?:in|out|up|down|to|across|over|along|under|into)\b)/i], ["product/rice-score", /RICE|\b[Rr]ice score|prioriti[sz]/], ["mobile/cross-platform", /cross.?platform|platforms|android|iphone|ios\b|windows|mac\b|linux|both/i], ["fitness/taper", /\b(?:taper|race|marathon|competition|event|match|tournament)\b/i], ["fitness/personal-best", /\b(?:personal best|run(?:ning)?|race|squat|bench|deadlift|lift(?:ing)?|workout|gym|km|kg|marathon)\b/i], ["office/meeting-minutes", /\bmeetings?\b|\b(?:write|take|the|our) minutes\b/i], ["product/epic", /\b(?:epics|backlog|sprint|jira|user stor(?:y|ies)|stories|tickets?|roadmap)\b/i], ["teaching/warm-up-activity", /\b(?:warm-?up|class|lesson|students?|pupils?|teach\w*)\b/i]]);

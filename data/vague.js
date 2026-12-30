@@ -46,6 +46,8 @@ export const VAGUE = [
   image: ["What should people see first, and where does the light come from?", ["image/key-light", "image/depth-of-field", "image/composition"]] }],
 ["dumb|stupid|brainless", "What does it do now, and what should a clever one do instead?", ["prompting/success-check", "prompting/few-shot-examples"], {
   [G]: ["What should an enemy notice, and how should it react?", ["design/behavior-tree", "design/telegraphing", "design/pathfinding"]] }],
+["(?<=\\bfeels? (?:more |very |so |really )?)(?:strong|stronger|powerful|heavy|heavier|satisfying)|nothing (?:really )?happens", "What should people see, hear or feel then? Name one example.", ["prompting/reference", "prompting/success-check"], {
+  [G]: ["What shows the power: a short pause, a shake, a sound or particles?", ["feel/hitstop", "feel/screen-shake", "visuals/particle-system", "sound/sound-effect"]] }],
 ["weak|weaker|no (?:power|punch)", "Weak in what exactly, and what shows it?", ["prompting/success-check"], {
   ai: ["Compared to what, and how should people notice the strength?", ["prompting/reference", "prompting/success-check"]],
   [G]: ["What should the player see, hear and feel at the moment of the hit?", ["feel/hitstop", "feel/screen-shake", "feel/knockback"]] }],
@@ -64,6 +66,7 @@ export const VAGUE = [
   [E]: ["Is it the names, the length or the nesting?", ["quality/refactoring", "agents/independent-review"]],
   writing: ["Are the sentences too long, or the words too rare?", ["writing/plain-language", "writing/active-voice"]] }],
 ["hard|harder|easy|easier|balanced|balance|unfair|too difficult", "For whom, and at which step exactly?", ["prompting/success-check"], {
+  camera: ["Should the camera lag behind, look ahead, or wait until the hero leaves the middle?", ["visuals/camera-dead-zone", "feel/look-ahead-camera", "feel/acceleration-curve"]],
   [G]: ["At which level or minute, and what should change: damage, warning or number of enemies?", ["design/difficulty-curve", "design/telegraphing", "design/power-curve"]],
   [W]: ["Which step is hard, and for whom?", ["product/usability-test", "product/pain-point", "ui/affordance"]],
   teaching: ["What do they know already, and where do they get stuck?", ["teaching/prior-knowledge", "teaching/scaffolding-learning", "teaching/learning-objective"]],
@@ -74,8 +77,9 @@ export const VAGUE = [
   sound: ["Which instruments, how loud, and which film sounds like that?", ["sound/instrumentation", "sound/compression-audio", "sound/reverb"]],
   story: ["What does the character want, and what can they lose?", ["story/stakes", "story/conflict"]] }],
 ["fast|faster|quick|slow|slower|laggy|optimize|optimise|performance", "What should be quicker, and how long may it take?", ["prompting/acceptance-criteria"], {
+  camera: ["How far may the hero move before the camera follows, and how long may it take?", ["visuals/camera-dead-zone", "feel/look-ahead-camera", "feel/acceleration-curve"]],
   ai: ["What is slow, how slow is it now, and what number is good enough?", ["quality/bottleneck", "prompting/acceptance-criteria"]],
-  [G]: ["Is it the picture or the controls, and how many frames per second do you get?", ["quality/profiling", "feel/frame-rate", "frontend/jank", "feel/input-buffering"]],
+  [G]: ["What is too slow or too fast: the picture, the controls or the hero? From which number to which?", ["feel/frame-rate", "feel/input-buffering", "feel/acceleration-curve"]],
   [W]: ["Which page, how many seconds now, and on which connection?", ["frontend/core-web-vitals", "frontend/lazy-loading", "ui/skeleton-screen", "quality/bottleneck"]],
   [E]: ["What is slow, how slow is it now, and what number is good enough?", ["quality/profiling", "quality/bottleneck", "quality/p95-latency", "backend/cache"]],
   fight: ["Is there too much waiting, or does every enemy live too long?", ["design/pacing", "design/time-to-kill", "feel/attack-windup", "feel/recovery-frames"]],
