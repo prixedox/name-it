@@ -83,6 +83,7 @@ const known = (id) => { const c = state.cards[id]; return !!c && (c.box >= 4 || 
 
 /** Every field has its own colour. `tone` colours the whole screen, data-tone one part of it. */
 const toneOf = (areaId) => slug(area(areaId).group);
+const HOME = document.title;
 function show(html, { focus = true, tone = "" } = {}) {
   stops.forEach((s) => s()); stops = [];
   app.innerHTML = html; document.body.dataset.tone = tone;
@@ -90,6 +91,8 @@ function show(html, { focus = true, tone = "" } = {}) {
   document.body.classList.toggle("busy", !!app.querySelector(".progress"));
   app.querySelectorAll("[data-demo]").forEach((el) => stops.push(mount(el, el.dataset.demo, { controls: el.dataset.controls !== "no", label: el.dataset.label })));
   const p = app.querySelector("progress[data-to]"); if (p) { lastBar = Number(p.dataset.to); requestAnimationFrame(() => requestAnimationFrame(() => { p.value = lastBar; })); }
+  // The browser history and a screen reader name the page by its title. A question is no title.
+  const name = location.hash.length > 2 && app.querySelector("h1:not(.ask)")?.textContent.trim(); document.title = name ? `${name} | Name It` : HOME;
   if (focus) { window.scrollTo(0, 0); (app.querySelector("[autofocus]") ?? app.querySelector("h1"))?.focus({ preventScroll: true }); }
 }
 /** The drawings are the largest file, so they load after the first screen. Until then an empty picture of the same size keeps the place. */

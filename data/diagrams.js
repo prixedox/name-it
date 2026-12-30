@@ -373,6 +373,12 @@ s 24 40 90 50 shop
 b 204 40 90 50 door
 > 204 110 116 110 money
 
+Preheader ?
+s 24 30 100 36 subject
+b 130 30 160 36 a bit more ...
+b 24 90 266 36 the next mail
+t 160 155 all of this before the click
+
 Save point ?
 - 10 120 310 120
 s 100 84 44 34 save

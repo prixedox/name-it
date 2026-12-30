@@ -455,6 +455,9 @@ export function openAsk(typed, rows, start = null, field = "") {
   // A reply to a customer needs the rule and an offer, whatever numbers it names.
   const reply = !/\b(?:offer|instead|voucher|discount|automat\w*|function|api|page|app|table|scripts?|website|contract|invoice|error|crash(?:es)?|bug|password)\b/i.test(text) && rows.find((x) => x[3] === "reply" && new RegExp(`(?<![a-z0-9])(?:${x[0]})(?![a-z0-9])`, "i").test(text));
   if (reply) return { question: reply[1], ids: reply[2] };
+  // A big task needs its questions, even when the text sets some limit.
+  const task = rows.find((x) => x[3] === "task" && new RegExp(`(?<![a-z0-9])(?:${x[0]})(?![a-z0-9])`, "i").test(text));
+  if (task) return { question: task[1], ids: task[2] };
   // An error report is long and full of numbers, and still lacks the case that causes it.
   const wish = /^\s*(?:please |can you |could you )?(?:add|build|create|make|write|implement|show|list|design|plan|generate|explain|handle|send)\b|\b(?:i|we|users?|they|customers?|players?) (?:need|want|would like)s?\b/i.test(text);
   // "I want to log in but the server crashes" reports a fault all the same.
@@ -462,7 +465,7 @@ export function openAsk(typed, rows, start = null, field = "") {
   const bug = (!wish || report) && (!field || SOFT.has(groupId(field))) && !/\b(?:(?:i|we) expected|expected (?:result|behaviou?r)|should (?:have|show|be|return|make|open|happen))\b/i.test(text) && rows.find((x) => x[3] === "bug" && new RegExp(`(?<![a-z0-9])(?:${x[0]})(?![a-z0-9])`, "i").test(text));
   if (bug) return { question: bug[1], ids: bug[2] };
   if (LIMIT.test(text.replace(/\b\d+ (?:lines|files)\b/g, "")) || text.split(/\s+/).length > 25 || /^\s*(?:why|what|how|when|where|which|who|does|do|did|is|are|was)\b/i.test(text)) return null;
-  const hits = rows.filter((x) => x[3] !== "bug" && x[3] !== "reply").filter((x) => !x[3] || !field || (SOFT.has(groupId(field)) && !["image", "sound", "story"].includes(field))).map(([verb, question, ids]) => ({ at: text.search(new RegExp(`(?<![a-z0-9])(?:${verb})(?![a-z0-9])`, "i")), question, ids })).filter((x) => x.at >= 0).sort((a, b) => a.at - b.at);
+  const hits = rows.filter((x) => !["bug", "reply", "task"].includes(x[3])).filter((x) => !x[3] || !field || (SOFT.has(groupId(field)) && !["image", "sound", "story"].includes(field))).map(([verb, question, ids]) => ({ at: text.search(new RegExp(`(?<![a-z0-9])(?:${verb})(?![a-z0-9])`, "i")), question, ids })).filter((x) => x.at >= 0).sort((a, b) => a.at - b.at);
   const row = start && (start[field] ?? start[groupId(field)] ?? start[""]), ofField = row && { question: row[0], ids: row[1] };
   // A contract for a musician and a menu with sound settings are no sounds.
   if (field === "sound" && start && /^\s*(?:please )?(?:add|build|create|make|write|design) (?:(?:me|us|a|an|the|my|our|simple|short|new) )*(?:contract|invoice|menu|settings|page|(?:web)?site|app|e-?mail|letter|button)s?\b(?! (?:music|sounds?|songs?|jingle|melody|loop|click))/i.test(text)) return hits[0] ?? { question: start[""][0], ids: start[""][1] };

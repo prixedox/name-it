@@ -1392,6 +1392,7 @@ Spawn point|They appear in the wrong place.|Check that the place is free first. 
 Behavior tree|Make the enemies smarter.|Start with three branches. A tree with fifty is as hard to understand as the code it replaced.
 Gravity scale|The jump feels floaty, fix it.|Change it only while the character falls. A higher value all the time also makes the jump lower.
 Save point|Do not make players start again.|Never save in the middle of a fall or a fight. The player would load a lost position again and again.
+Preheader|Write something nice for the beginning of the newsletter.|If you leave it empty, the inbox shows "Open in browser" there.
 Cash on delivery|Let people pay later in my e-shop.|Some people do not open the door. Say who pays for the way back.
 Exit ticket|Check if my pupils understood the lesson.|It gets no grade. With a grade, pupils copy instead of showing what they missed.
 Shift schedule|Plan work for my people next week.|Without the longest day and the free days, you get a plan that nobody may work.
