@@ -162,7 +162,9 @@ test("the most useful words of an area come first", () => {
     for (let i = 1; i < list.length; i++) assert.ok(!pairsOf(list[i]).some((p) => p.a === list[i - 1] || p.b === list[i - 1]), `${list[i].id} follows a similar word`);
     const st = { track: "beginner", minutes: 10, areas: [a.id], cards: {}, picked: [], day: null };
     assert.deepEqual(buildSession(TERMS, st, NOW).slice(0, 4), list.slice(0, 4).map((t) => t.id));
-    assert.equal(buildSession(TERMS, { ...st, track: "engineer" }, NOW)[0], list.find((t) => t.level === 2).id);
+    // Whoever builds software knows its basic words, but not those of a game or a photo.
+    const craft = ["prompting", "agents", "quality", "backend", "data", "cloud", "security", "frontend", "mobile"].includes(a.id);
+    assert.equal(buildSession(TERMS, { ...st, track: "engineer" }, NOW)[0], (craft ? list.find((t) => t.level === 2) : list[0]).id);
   }
 });
 test("the first hint is a picture that does not give the word away", () => {
@@ -515,6 +517,16 @@ test("a vague word is read with its neighbours", async () => {
   assert.equal(open("make a excel table for my monthly spending", "office")[0], "office/data-validation");
   for (const [t, f] of [["the test passes on my pc but fails in the pipeline", "quality"], ["page is blank after deploy, no error in console", "frontend"], ["login works in chrome but not in safari", "security"], ["memory grows until the server crashes after a few hours", "backend"], ["enemy gets stuck in the wall", "feel"]]) { assert.equal(open(t, f)[0], "quality/reproduction-steps", t); assert.deepEqual(found(t, [f]), [], t); }
   for (const [t, f] of [["add a page that shows failed payments", "frontend"], ["write a story about a plane that crashed", "story"], ["add a message for the user when login fails", "frontend"], ["help a pupil who failed the exam", "teaching"], ["add retry when a payment is refused", "backend"]]) assert.notEqual(open(t, f)[0], "quality/reproduction-steps", t);
+  for (const t of ["we need an alert when the server crashes", "I need a page with all failed payments", "Users need a warning when a payment failed", "List all jobs that failed last night", "my cake failed", "my tap leaks", "the stock market crashed"]) assert.notEqual(open(t, "backend")[0], "quality/reproduction-steps", t);
+  for (const t of ["I click the button and nothing happens", "I press Save and nothing happens"]) { assert.deepEqual(found(t, ["frontend"]), [], t); assert.equal(open(t, "frontend")[0], "quality/reproduction-steps", t); }
+  assert.equal(open("TypeError: expected string or bytes-like object", "backend")[0], "quality/stack-trace");
+  assert.notEqual(open("When the user clicks the card twice, flip it back", "frontend")[0], "backend/idempotency");
+  assert.deepEqual(found("I can’t read the text on the buttons", ["ui"]), ["can't read"]);
+  const log = "2026-12-30 05:12:44 INFO request handled in 32 ms by worker 7\n".repeat(400), from = performance.now(); openAsk(log, OPEN, START, "backend"); assert.ok(performance.now() - from < 200);
+  for (const t of ["find strange values in the orders table and clean it", "please clean the orders table, remove duplicates"]) assert.ok(asks(t, ["data"]).includes("analysis/data-cleaning") && !asks(t, ["data"]).includes("quality/refactoring"), t);
+  for (const t of ["make the code clean", "make a clean page with a table", "a clean table design", "clean the kitchen table"]) assert.ok(!asks(t, ["frontend"]).includes("analysis/data-cleaning"), t);
+  assert.doesNotMatch(ask("write me a contract for the musician who makes my music", "sound"), /mood/); assert.match(ask("music for the menu of my game", "sound"), /mood/);
+  assert.equal(open("clean up this csv", "office")[0], "analysis/data-cleaning");
   const used = (text) => review(text, TERMS, VAGUE, []).used;
   assert.ok(!used("contract for renting the gym").includes("backend/api-contract")); assert.ok(!used("the menu slides in").includes("office/slide-deck")); assert.ok(used("five slides about bees").includes("office/slide-deck"));
   const term = (name) => TERMS.find((t) => t.term === name);

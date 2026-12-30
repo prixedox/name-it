@@ -185,11 +185,12 @@ let situations = null, answers = null;
 const loadSituations = () => (situations ? null : Promise.all([import("./data/situations.js"), import("./data/answers.js").catch(() => ({}))]).then(([a, b]) => { situations = a.SITUATIONS; answers = b.ANSWERS; }, () => {}));
 function startSession(extra = false, drill = null, quick = false) { const ids = drill ?? buildSession(active(), quick ? { ...state, quick } : state, Date.now(), extra || quick); if (!ids.length) return home(); if (!drill) paused = null;
   const task = drill ? null : writingTask(ids, { ...state, quick });
-  session = { quick, writes: quick ? 0 : writesFor(state.minutes), task, drill: !!drill, queue: ids, total: ids.length, done: 0, right: 0, missed: [], again: new Set(), boxes: new Map(), drafts: new Map(), fails: new Map(), recalled: 0, i: 0 }; begin(); }
+  session = { quick, writes: quick ? 0 : writesFor(state.minutes), task, drill: !!drill, queue: ids, total: ids.length, done: 0, right: 0, missed: [], again: new Set(), boxes: new Map(), drafts: new Map(), fails: new Map(), recalled: 0, i: 0, dues: new Map(ids.map((id) => [id, state.cards[id]?.due])) }; begin(); }
 function begin() {
   loadSituations();
   // A word may have been removed or switched off meanwhile, here or on another device.
-  const ready = (x) => byId.has(x) && !isOff(x); while (session.queue.length && !ready(session.queue[0])) { session.again.delete(session.queue.shift()); session.total--; }
+  // Or another tab has practised it since this practice began.
+  const ready = (x) => byId.has(x) && !isOff(x) && (session.drill || session.again.has(x) || session.dues.get(x) === state.cards[x]?.due); while (session.queue.length && !ready(session.queue[0])) { session.again.delete(session.queue.shift()); session.total--; }
   const id = session.queue[0]; if (!id) return finish();
   const t = byId.get(id), retry = session.again.has(id);
   if (!retry) session.boxes.set(id, state.cards[id]);
@@ -475,7 +476,7 @@ function speedAnswer(id) {
 }
 function speedDone() {
   const s = sprint, left = unsorted(active(), state).length; if (!s.knew.length && !s.learn.length) { sprint = null; return home(); }
-  show(`<section class="today">${s.knew.length ? `<span class="confetti" aria-hidden="true">${"<i></i>".repeat(18)}</span>` : ""}<h1 tabindex="-1">Round finished</h1><p class="lead">You knew ${s.knew.length} of ${s.knew.length + s.learn.length} words.</p><p class="row">${left ? `<button class="btn" data-act="speed">Another round</button>` : ""}<a class="btn quiet" href="#/">Back to today</a></p></section>
+  show(`${warnUnsaved()}<section class="today">${s.knew.length ? `<span class="confetti" aria-hidden="true">${"<i></i>".repeat(18)}</span>` : ""}<h1 tabindex="-1">Round finished</h1><p class="lead">You knew ${s.knew.length} of ${s.knew.length + s.learn.length} words.</p><p class="row">${left ? `<button class="btn" data-act="speed">Another round</button>` : ""}<a class="btn quiet" href="#/">Back to today</a></p></section>
   ${s.knew.length ? `<h2>You knew these</h2><p>Practice skips them. Each comes back in two weeks or later, to check. Did you only guess one? Tap it to learn it.</p><p class="row">${s.knew.map((id) => `<button class="tag" data-guessed="${id}" data-tone="${toneOf(byId.get(id).area)}">${esc(byId.get(id).term)}</button>`).join("")}</p>` : ""}
   ${s.learn.length ? `<h2>Next in your practice</h2><p class="wordlist">${s.learn.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}
   <p class="note">${left ? `${left} words in your areas are not sorted yet.` : "Every word in your areas is sorted."}</p>`);

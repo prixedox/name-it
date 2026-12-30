@@ -109,6 +109,7 @@ export function lookBack(log, now) {
     known: [...last.values()].filter((e) => e.to >= 4 && reached.has(e.id)).map((e) => e.id), slipping: [...last.values()].filter((e) => !e.ok).map((e) => e.id) };
 }
 
+const CRAFT = new Set(["prompting", "agents", "quality", "backend", "data", "cloud", "security", "frontend", "mobile"]);
 export function isDue(card, now) { return !!card && card.due <= now; }
 
 export const newToday = (state, now) => (sameDay(state.day?.start, startOfDay(now)) ? state.day.count : 0);
@@ -132,8 +133,8 @@ export function buildSession(terms, state, now, extra = false) {
   let writes = state.quick ? 0 : writesFor(minutes);
   const fits = (t) => { const card = state.cards[t.id], s = secondsFor(t, card, state.track, !writes); if (s > left) return false; left -= s; if (stepsFor(card, state.track, !writes).includes("write")) writes--; return true; };
   const inAreas = terms.filter((t) => state.areas.includes(t.area));
-  // Take one word from each chosen area in turn, the most useful first, then by level. Engineers start at level 2 and get basic words last.
-  const rank = (t) => (state.track === "engineer" ? [0, 300, 100, 200][t.level] + (t.first < 0 ? 99 : t.first) : t.first < 0 ? t.level * 100 : t.first);
+  // Take one word from each chosen area in turn, the most useful first, then by level. Engineers know the basic words of software and prompting, so these come last. In a game, a kitchen or a photo they start like everybody.
+  const rank = (t) => (state.track === "engineer" && CRAFT.has(t.area) ? [0, 300, 100, 200][t.level] + (t.first < 0 ? 99 - t.use : t.first) : t.first < 0 ? t.level * 100 + 9 - t.use : t.first);
   const queues = state.areas.map((a) => inAreas.filter((t) => t.area === a && !state.cards[t.id]).sort((x, y) => rank(x) - rank(y)));
   const learned = state.areas.map((a) => inAreas.filter((t) => t.area === a && state.cards[t.id]).length);
   const waiting = terms.filter((t) => isDue(state.cards[t.id], now)).sort((a, b) => state.cards[a.id].due - state.cards[b.id].due);
@@ -437,13 +438,17 @@ const ONLY = new Map([["frontend/props", /^(?!.*\bpropert(?:y|ies) of (?:undefin
 const EXACT = /\b(?:big|huge|large) (?:pictures?|images?|photos?|files?|videos?)\b|\b(?:covers?|hides?|breaks?|blocks?|deletes?|loses?|forgets?) (?:everything|the whole|the full)\b/i;
 export const LIMIT = /(?<![a-z])\d(?!d\b)|\b(?:so that|must|should|only|at (?:most|least)|until|without|except|instead|because|never|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w{3,5}teen|twenty|thirty|forty|fifty|sixty|hundred|dozen|up to|(?:no )?(?:longer|more|less|fewer|shorter) than|by (?:\w+day|tomorrow|tonight|noon|the end)|half|max(?:imum)?|min(?:imum)?|do not|don['’]t|done when|under|within)\b/i;
 /** The open question of a prompt that has no vague word and sets no limit, or null. */
-export function openAsk(text, rows, start = null, field = "") {
+export function openAsk(typed, rows, start = null, field = "") {
+  const text = straight(typed);
   // An error report is long and full of numbers, and still lacks the case that causes it.
-  const bug = (!field || SOFT.has(groupId(field))) && !/\b(?:expected|should (?:have|show|be|return|make|open|happen))\b/i.test(text) && rows.find((x) => x[3] === "bug" && new RegExp(`(?<![a-z0-9])(?:${x[0]})(?![a-z0-9])`, "i").test(text));
+  const wish = /^\s*(?:please |can you |could you )?(?:add|build|create|make|write|implement|show|list|design|plan|generate|explain|handle|send)\b|\b(?:i|we|users?|they|customers?|players?) (?:need|want|would like)s?\b/i.test(text);
+  const bug = !wish && (!field || SOFT.has(groupId(field))) && !/\b(?:(?:i|we) expected|expected (?:result|behaviou?r)|should (?:have|show|be|return|make|open|happen))\b/i.test(text) && rows.find((x) => x[3] === "bug" && new RegExp(`(?<![a-z0-9])(?:${x[0]})(?![a-z0-9])`, "i").test(text));
   if (bug) return { question: bug[1], ids: bug[2] };
   if (LIMIT.test(text.replace(/\b\d+ (?:lines|files)\b/g, "")) || text.split(/\s+/).length > 25 || /^\s*(?:why|what|how|when|where|which|who|does|do|did|is|are|was)\b/i.test(text)) return null;
   const hits = rows.filter((x) => x[3] !== "bug").filter((x) => !x[3] || !field || (SOFT.has(groupId(field)) && !["image", "sound", "story"].includes(field))).map(([verb, question, ids]) => ({ at: text.search(new RegExp(`(?<![a-z0-9])(?:${verb})(?![a-z0-9])`, "i")), question, ids })).filter((x) => x.at >= 0).sort((a, b) => a.at - b.at);
   const row = start && (start[field] ?? start[groupId(field)] ?? start[""]), ofField = row && { question: row[0], ids: row[1] };
+  // A contract for a musician and a menu with sound settings are no sounds.
+  if (field === "sound" && start && !/\b(?:music|sounds?|songs?|jingle|melody|loop) (?:for|in|on)\b/i.test(text) && /\b(?:contracts?|invoices?|menus?|settings|pages?|(?:web)?sites?|apps?|emails?|letters?|buttons?)\b/i.test(text)) return hits[0] ?? { question: start[""][0], ids: start[""][1] };
   // "Write a newsletter" needs a reader, not a list of parts.
   if (hits[0]?.ids[0] === "prompting/acceptance-criteria" && ofField && (field === "look" || (["image", "sound", "writing", "office", "teaching"].includes(field) && !/\b(?:(?:web)?sites?|apps?|games?|tools?|bots?|plugins?|shops?)\b/i.test(text.slice(hits[0].at).split(/\s+/).slice(1, 5).join(" "))))) return ofField;
   if (hits[0] || !start || text.trim().split(/\s+/).length > 12) return hits[0] ?? null;
@@ -452,7 +457,10 @@ export function openAsk(text, rows, start = null, field = "") {
   return ofField;
 }
 /** Look through a real prompt: vague words, dictionary words already used, and the fields it may be about. */
-export function review(text, terms, vagueRows, own = []) {
+/** Phones type a curly apostrophe, the patterns know the straight one. The length stays. */
+const straight = (text) => text.replace(/[’‘]/g, "'");
+export function review(typed, terms, vagueRows, own = []) {
+  const text = straight(typed);
   const fields = fieldsOf(text, terms, own), plays = PLAYS.test(text) || groupId(fields[0]) === "games";
   const vague = vagueRows.flatMap(([pattern, question, ids, by]) => {
     // "Nicer" for a button and for an email in one prompt are two findings.
