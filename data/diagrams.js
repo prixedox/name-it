@@ -455,6 +455,28 @@ b 20 90 120 34 ice: - 50 %
 t 230 62 hardly reacts
 t 230 112 reacts strongly
 
+Absolute reference ?
+s 20 30 110 34 B2 * $F$1
+s 20 90 110 34 B3 * $F$1
+> 134 47 186 70
+> 134 107 186 84
+b 190 58 100 38 F1: 21 %
+t 160 156 the row moves, F1 stays
+
+Incremental load ?
+s 20 40 110 70 8,000,000 rows
+> 134 75 186 75 3,000
+b 190 40 110 70 reports
+t 160 136 only what changed since last night
+
+Bulk insert ?
+s 20 30 110 28 row
+s 20 62 110 28 row
+s 20 94 110 28 row
+> 134 76 186 76 one trip
+b 190 40 110 72 table
+t 160 150 many rows, one command
+
 Save point ?
 - 10 120 310 120
 s 100 84 44 34 save

@@ -691,6 +691,9 @@ Spawn point|The arrival gate where all passengers come out.|To spawn is what fis
 Behavior tree|In Halo, small enemies shoot, take cover, and run away in panic when their leader dies.|Drawn on paper, the decisions spread out like the branches of a tree, from one trunk to many small actions.
 Gravity scale|In Super Mario, Mario goes up slowly and drops down fast, because his pull downwards is stronger on the way back.|A kitchen scale shows a bigger number for heavier things. Here you turn the number up, and the body falls as if it were heavier.
 Save point|In Resident Evil you save at a typewriter in a quiet room.|Like a bookmark: close the book, and next time open it at the same page.
+Bulk insert|A shop loads 40,000 products from a file. Row by row it takes 20 minutes, in one go 6 seconds.|You carry the shopping home in one box, not one apple at a time.
+Incremental load|The stock table has 2 million items. At night only the 900 items sold today go to the reports.|You bring only the new letters from the mailbox, not all letters of your life.
+Absolute reference|All 50 prices are multiplied by the euro rate in cell E1. Written as $E$1, the address stays E1 in every row.|The dollar sign is a nail: what stands behind it stays where it is.
 Price elasticity|Salt gets twice as expensive, and you still buy one packet. Strawberries get twice as expensive, and you take apples.|An elastic band gives way when you pull. Buyers give way when the price pulls.
 Gross domestic product|Every bread, haircut and car made in the country this year goes on one long bill. The sum at the bottom is the number.|Domestic means "at home": it counts what is made inside the borders, no matter who owns the factory.
 Inflation|Grandfather paid 5 crowns for an ice cream. The same scoop costs 45 today, and it is no bigger.|A balloon gets bigger, but there is no more rubber in it. So it is with prices.

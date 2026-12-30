@@ -14,7 +14,8 @@ export const TASKS = [
   t("refactor|(?:make|keep) the code|unit tests?|codebase|(?:slow|down|crash(?:es)?) when (?:many|a lot of|too many) (?:users|people|visitors)|many users(?: \\w+){0,2} at (?:once|the same time)", "quality"),
   // A message to a person is about writing, whatever it asks for.
   [...t("(?:e-?mail|message|letter|note|reply|answer|text)(?: \\w+){0,3}? to (?:my|our|the|a|an|his|her) (?:\\w+ )?(?:boss|manager|colleagues?|co-?workers?|team|teacher|landlord|neighbou?rs?|friends?|parents|doctor|customers?|clients?|guests?)", "writing"), 2],
-  [...t("(?:python|javascript|typescript|java|c#|c\\+\\+|php|sql|bash|powershell|kotlin|swift|rust|golang) (?:\\w+ )?(?:programs?|functions?|scripts?|code|class(?:es)?|homework|methods?)|(?:programs?|functions?|scripts?|code|class(?:es)?|homework|methods?) in (?:python|javascript|typescript|java|c#|c\\+\\+|php|sql|bash|powershell|kotlin|swift|rust|golang)", "backend"), 4],
+  [...t("(?<!\\b(?:let's|lets|to) )go (?:programs?|functions?|scripts?|code)|(?:python|javascript|typescript|java|c#|c\\+\\+|php|sql|bash|powershell|kotlin|swift|rust|golang) (?:\\w+ )?(?:programs?|functions?|scripts?|code|class(?:es)?|homework|methods?)|(?:programs?|functions?|scripts?|code|class(?:es)?|homework|methods?) in (?:python|javascript|typescript|java|c#|c\\+\\+|php|sql|bash|powershell|kotlin|swift|rust|golang)", "backend"), 4],
+  [...t("(?:video|podcast|youtube|tiktok) scripts?|scripts? for (?:\\w+ ){0,3}(?:video|podcast|reel|tiktok|episode)(?!s)", "writing"), 5],
   [...t("(?:unit|integration) tests?|(?:hard|difficult|impossible) to (?:unit )?test", "quality"), 5],
   [...t("tests? for (?:my|the|this|our) class (?!about\\b|on\\b|from\\b|and\\b|with\\b|in\\b|of\\b|trip\\b|next\\b|tomorrow\\b|today\\b)[a-z_]\\w+|xunit|nunit|pytest|junit", "quality"), 5],
   [...t("(?:my|our|this|the|a|an|open|review|merge) prs?|pull requests?|merge conflicts?|(?:failing|flaky) tests?", "quality"), 3],

@@ -1590,6 +1590,9 @@ Spawn point|After losing, you always start again next to the blue flag.
 Behavior tree|The shop owner serves a customer if there is one, otherwise cleans, and at eight in the evening closes the door.
 Gravity scale|A balloon in the game gets 0.1 and sinks slowly, a stone gets 3 and drops at once.
 Save point|The knight sits down at a campfire, and from now on the game always continues there.
+Bulk insert|A sensor writes 1,000 values a second. The program collects them and saves them once a second.
+Incremental load|A phone book is not printed again for each new number. The office sends one page with the changes.
+Absolute reference|A bonus sheet has one percentage at the top. With $B$1 each row uses it. With B1 the second row already looks into B2.
 Price elasticity|The city raises the price of parking by a third. The street is as full as before, so drivers have no other choice.
 Gross domestic product|An island bakes 1,000 loaves and catches 500 fish a year. Price times amount, added up, gives its number.
 Inflation|A cinema keeps its ticket at 8 euros for ten years. In truth, the ticket got cheaper every year.

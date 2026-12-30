@@ -354,6 +354,9 @@ design/dynamic-difficulty-adjustment|When someone dies five times in my ninja ga
 design/output-randomness|My soldier aims from one meter with a 95 percent chance and still misses.|In my farming game, you plant perfect seeds and a dice roll destroys the harvest.
 design/save-scumming|In my casino game, people load the file from before each bet until they win.|My spy game loses all tension because players go back in time after every small mistake.
 design/save-point|When my hero dies in the ice cave, he walks twenty minutes from the village again.|My phone game is played on the bus, and people lose everything when they get off.
+data/bulk-insert|My script reads a list with 200,000 addresses and calls INSERT for each of them.|The import of our price list blocks the shop for a quarter of an hour.
+data/incremental-load|Our nightly job copies all invoices since 2015 and is still running when people come to work.|The weather station sends its whole history to my page every hour.
+office/absolute-reference|The first row of my price list is right, and all rows below it show zero.|My table of kilometres should use one fuel price from the top of the sheet for all trips.
 finance/price-elasticity|I want to raise the price of my haircut from 20 to 25 euros and fear that people stay away.|For the exam I must explain why taxes on petrol hardly change how much people drive.
 finance/gross-domestic-product|The news says that the economy shrank by 0.3 %, and I do not know what they measured.|My essay says that Germany is richer than Switzerland, because its number is bigger.
 finance/inflation|My salary went up by 3 %, and still I can buy less than last year.|The essay compares wages of 1990 with wages of today as if a euro were the same.

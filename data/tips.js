@@ -1392,6 +1392,9 @@ Spawn point|They appear in the wrong place.|Check that the place is free first. 
 Behavior tree|Make the enemies smarter.|Start with three branches. A tree with fifty is as hard to understand as the code it replaced.
 Gravity scale|The jump feels floaty, fix it.|Change it only while the character falls. A higher value all the time also makes the jump lower.
 Save point|Do not make players start again.|Never save in the middle of a fall or a fight. The player would load a lost position again and again.
+Bulk insert|Saving is too slow.|One bad row can stop the whole batch. Say what should happen with it.
+Incremental load|Make the nightly import faster.|Deleted rows are not in the new ones. Say how the target learns that a row is gone.
+Absolute reference|The formula is wrong when I copy it.|$F1 holds only the column and F$1 only the row. Say which of the two may move.
 Price elasticity|What happens if we raise the price?|It is different at each price. What was true from 3 to 4 euros need not be true from 6 to 7.
 Gross domestic product|Which country is the richest?|A big country has a big number. To compare people, divide it by the number of people.
 Inflation|Compare the prices from then and now.|A slower inflation does not mean lower prices. They still rise, only less.

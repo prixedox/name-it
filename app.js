@@ -4,7 +4,7 @@ import { OPEN, START, CHECK, VAGUE } from "./data/vague.js";
 import { PAIRS, pairsOf } from "./data/pairs.js";
 import { near } from "./data/near.js";
 import { SETS } from "./data/groups.js";
-import { CRAFT, fieldsOf, checkOf, weak as unlikely, LIMIT, norm, openAsk, writingTask, sessionSeconds, writesFor, countToday, logAnswer, addDays, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, listed, unlisted, longer, countUsed, reindex, merge, rewrite, matches, newPerDay, spelled, startOfDay, sameDay, picture, review, search, stepsFor, suggest, unsorted, advise, asCases, words as wordsOf } from "./core.js";
+import { CRAFT, fieldsOf, problemOf, checkOf, weak as unlikely, LIMIT, norm, openAsk, writingTask, sessionSeconds, writesFor, countToday, logAnswer, addDays, lookBack, buildSession, checkPrompt, cueFor, escapeRe, grade, hardWords, hint, isDue, knewIt, listed, unlisted, longer, countUsed, reindex, merge, rewrite, matches, newPerDay, spelled, startOfDay, sameDay, picture, review, search, stepsFor, suggest, unsorted, advise, asCases, words as wordsOf } from "./core.js";
 import { MINUTES } from "./data/areas.js";
 import { setupPage } from "./setup.js";
 import { mount } from "./demos.js";
@@ -385,9 +385,9 @@ const helpers = (() => { let p; return () => (p ??= Promise.all([addPhrases().th
 })), Promise.all([import("./data/scenes.js"), import("./data/situations.js")]).then(([a, b]) => { cases = asCases(a.SCENES, b.SITUATIONS); })]).catch(() => { p = null; })); })();
 /** The advice for the vague words depends on the field. */
 function drawVague(found, field, taken = new Set()) {
-  const offered = new Set(taken), rows = [...found.map((v) => advise(v, field, !!chosen.field)).reduce((m, v) => m.set(v.question, { ...v, found: [...new Set([...(m.get(v.question)?.found ?? []), ...v.found])] }), new Map()).values()].map((v) => ({ ...v, ids: v.ids.filter((id) => !offered.has(id) && offered.add(id)) })), box = document.querySelector("#vague"); if (!box) return;
+  const problem = problemOf(draft, OPEN, field), offered = new Set(taken), rows = [...[...(problem ? [{ ...problem, found: [] }] : []), ...found.map((v) => advise(v, field, !!chosen.field))].reduce((m, v) => m.set(v.question, { ...v, found: [...new Set([...(m.get(v.question)?.found ?? []), ...v.found])] }), new Map()).values()].map((v) => ({ ...v, ids: v.ids.filter((id) => !offered.has(id) && offered.add(id)) })), box = document.querySelector("#vague"); if (!box) return;
   const open = [...box.querySelectorAll("details")].map((d) => d.open);
-  box.innerHTML = rows.map((v, i) => `<details class="vague-item" ${open[i] ?? !i ? "open" : ""}><summary><span>${v.found.map((w) => `<s>${esc(w)}</s>`).join(" ")}</span><span>${esc(v.question)}</span></summary>${v.ids.length ? `<ul class="choices">${v.ids.map(choice).join("")}</ul>` : `<p class="note">Answer this question in your prompt.</p>`}</details>`).join("");
+  box.innerHTML = rows.map((v, i) => `<details class="vague-item" ${open[i] ?? !i ? "open" : ""}><summary><span>${v.found.length ? v.found.map((w) => `<s>${esc(w)}</s>`).join(" ") : "<strong>The problem itself</strong>"}</span><span>${esc(v.question)}</span></summary>${v.ids.length ? `<ul class="choices">${v.ids.map(choice).join("")}</ul>` : `<p class="note">Answer this question in your prompt.</p>`}</details>`).join("");
 }
 let vagueNow = [];
 /** `field` is one chosen area, or all of them, ranked, while it is only a guess. */
@@ -716,7 +716,15 @@ const places = new Map(); let place = 0, steps = Date.now();
 const number = () => { const been = history.state?.place; place = been ?? ++steps; if (!been) history.replaceState({ place }, ""); return been; };
 number(); addEventListener("scroll", () => { if (!app.querySelector(".progress, .finished, .answer")) places.set(place, scrollY); }, { passive: true });
 history.scrollRestoration = "manual";
-addEventListener("hashchange", () => { const been = number(), y = places.get(been) ?? 0; route(); if (y) scrollTo(0, y); });
+// Rows of the dictionary that were not drawn yet have an estimated height, so there the topmost row in sight and its position count, not the pixels.
+const rowsAt = new Map();
+addEventListener("hashchange", () => {
+  const top = scrollY && [...document.querySelectorAll("#results details[data-id]")].map((d) => [d.dataset.id, d.getBoundingClientRect()]).find(([, box]) => box.bottom > 0);
+  if (top) rowsAt.set(place, [top[0], top[1].top]); else rowsAt.delete(place);
+  const been = number(), y = places.get(been) ?? 0, [id, at] = rowsAt.get(been) ?? []; route(); if (!y) return;
+  const row = id && document.querySelector(`#results details[data-id="${CSS.escape(id)}"]`); if (!row) return scrollTo(0, y);
+  const settle = (times) => { if (!row.isConnected) return; scrollBy({ top: row.getBoundingClientRect().top - at, behavior: "instant" }); if (times) requestAnimationFrame(() => settle(times - 1)); }; settle(3);
+});
 // Another tab saved progress: take it over, or the next save here would erase it.
 addEventListener("storage", (e) => { if (e.key === KEY && e.newValue) { state = load(); withOwn(); if (location.hash === "#/settings" && app.querySelector("#remind")) { const at = app.querySelector("#at").value, y = scrollY; settings(); app.querySelector("#at").value = at; scrollTo(0, y); } } });
 // Enter moves on from an answer. A held key does not, so the Enter that sent the answer cannot skip it.

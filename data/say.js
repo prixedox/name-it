@@ -347,6 +347,9 @@ fitness/negative-split|save energy at first and speed up later in a marathon; la
 fitness/lactate-threshold|fastest pace i can hold for about an hour; point where my muscles turn sour on the bike; how hard can i go before i blow up
 fitness/eccentric-phase|slowly going down in a squat or pull up; walking downhill makes my legs so sore; three seconds down, one second up at the gym
 design/save-point|the game saves where you were; continue from the same place after I die; players lose their progress
+data/bulk-insert|save many rows at once; insert a big file into the database fast; saving row by row takes forever
+data/incremental-load|save only the rows which changed since last time; copy only new data every night; do not load the whole table again
+office/absolute-reference|dollar sign in formula so it does not move; formula changes the cell when I pull it down; keep one cell the same in all rows
 finance/price-elasticity|how many customers do I lose if I raise the price; do people buy less when it costs more; how strongly demand reacts to price
 finance/gross-domestic-product|value of everything a country makes in one year; number that says if the economy grows; how rich is a country in total
 finance/inflation|everything gets more expensive every year; money buys less than before; why prices in the shop go up
