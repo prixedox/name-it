@@ -1590,6 +1590,17 @@ Spawn point|After losing, you always start again next to the blue flag.
 Behavior tree|The shop owner serves a customer if there is one, otherwise cleans, and at eight in the evening closes the door.
 Gravity scale|A balloon in the game gets 0.1 and sinks slowly, a stone gets 3 and drops at once.
 Save point|The knight sits down at a campfire, and from now on the game always continues there.
+Data contract|The supplier promises the file until 5:00, with these 12 columns, and names a person for questions.
+Directed acyclic graph|Socks come before shoes, but the shirt does not wait for the socks.
+Slowly changing dimension|In April, the seller worked in team North, now in team South. The April report must still say North.
+Data lineage|The boss asks where this number comes from. The answer takes two minutes and not two days.
+Data quality check|The code has not changed for a year. The supplier has changed the file last night.
+Data freshness|The boss decides about staff with numbers from last Thursday and does not know it.
+Runbook|A new colleague restarts the service at night with the page in one hand.
+Heartbeat|A train driver must press a pedal again and again. If the foot is gone, the train stops.
+Alert rule|Forty messages come every night. In the second week, everybody mutes the channel, also for the real one.
+Monitoring|The server has 2 GB free on Monday, 1 GB on Wednesday. On Friday, nobody is surprised.
+React hook|A function useWindowWidth tells every component how wide the window is, and nobody writes the listener again.
 Transcreation|The funny name of a cheese works in Denmark. In France, it needs a new joke.
 Post-editing|A client pays half the price, because "the AI did it already". Then every second sentence is wrong.
 Back-translation|A study asks the same questions in four languages. All go back to English first and are compared.

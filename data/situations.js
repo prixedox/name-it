@@ -354,6 +354,17 @@ design/dynamic-difficulty-adjustment|When someone dies five times in my ninja ga
 design/output-randomness|My soldier aims from one meter with a 95 percent chance and still misses.|In my farming game, you plant perfect seeds and a dice roll destroys the harvest.
 design/save-scumming|In my casino game, people load the file from before each bet until they win.|My spy game loses all tension because players go back in time after every small mistake.
 design/save-point|When my hero dies in the ice cave, he walks twenty minutes from the village again.|My phone game is played on the bus, and people lose everything when they get off.
+data/data-contract|His table change broke our report for the second time.|We get a file from a partner, and every few months something in it is new.
+data/directed-acyclic-graph|Our seven scripts start by the clock, and when one is late, the next one reads old data.|The nightly run takes 4 hours, and all steps wait in one long line.
+data/slowly-changing-dimension|When a product changes its category, all our old reports change as well.|A seller changed the team in May, and the April numbers moved with him.
+data/data-lineage|A colleague changed a table, and our report was empty the next day.|Two reports show another profit for the same month.
+data/data-quality-check|Last month, 400 orders without a price made our result too low.|A supplier sends a file every night, and sometimes a column has moved.
+data/data-freshness|The sales page showed numbers from Friday for three days, and nobody noticed.|Our users ask every morning if the report is already from today.
+quality/runbook|I am the only one who can repair the import, and I want a holiday.|The same alarm came three times this month, and each person solved it in another way.
+quality/heartbeat|The server was switched off for a week, and our backup job never complained.|Forty sensors in the field send values, and some die without a word.
+quality/alert-rule|The pipeline failed at night, and nobody noticed until noon.|We get 40 warnings every night and read none of them.
+quality/monitoring|The nightly import stopped on Tuesday, and we saw it on Friday.|I have three small apps on one server and never know if they run.
+frontend/react-hook|The search page and the orders page both wait 300 ms after typing, with the same copied code.|Every page of my app asks if the user is logged in, each in its own way.
 writing/transcreation|Our children's book is full of rhymes, and a Polish publisher wants it.|The slogan of our bike shop is a pun that only works in English.
 writing/post-editing|A client sends 40 pages that a program has translated and asks what it costs to repair them.|Our help pages were translated by AI over night, and they go online on Friday.
 writing/back-translation|The warning on our toy is now also in Polish and Finnish, and nobody here speaks them.|An AI translated my wedding speech to Vietnamese for my new family.

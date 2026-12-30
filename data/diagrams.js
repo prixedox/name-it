@@ -766,6 +766,95 @@ b 24 50 116 50 Rest is best
 s 178 50 120 50 a new line
 t 160 138 same feeling, other words
 
+React hook ?
+s 110 20 100 44 useOrders
+> 130 68 84 98
+> 190 68 236 98
+b 30 102 104 40 Orders page
+b 186 102 104 40 Invoice page
+t 160 166 one logic, two components
+
+Monitoring ?
+b 30 80 34 40
+b 76 74 34 46
+b 122 78 34 42
+s 168 104 34 16
+b 214 76 34 44
+t 185 60 what happened here?
+t 160 150 every night, one bar
+
+Alert rule ?
+b 16 50 92 50 job fails
+> 112 75 134 75
+s 138 50 60 50 rule
+> 202 75 224 75
+b 228 50 80 50 message
+t 160 142 to one person, with a link
+
+Heartbeat ?
+o 40 80 9
+o 84 80 9
+o 128 80 9
+o 172 80 9
+d 206 56 90 48 silence
+t 160 140 no sign is the sign
+
+Runbook ?
+b 90 16 140 28 1 look here
+> 160 48 160 58
+b 90 62 140 28 2 run this
+> 160 94 160 104
+s 90 108 140 28 3 check
+t 160 160 for 3 o'clock at night
+
+Data freshness ?
+b 24 50 120 50 Friday 18:00
+> 150 75 176 75
+s 182 50 114 50 now Monday
+t 160 142 the report does not say it
+
+Data quality check ?
+b 16 50 76 50 file
+> 96 75 118 75
+s 122 50 80 50 rules
+> 206 75 228 75
+b 232 50 74 50 table
+d 122 120 80 32 stop
+> 162 102 162 118
+
+Data lineage ?
+b 16 60 78 44 shop
+> 98 74 124 52
+> 98 90 124 112
+b 128 28 76 40 orders
+b 128 98 76 40 clients
+> 208 52 230 72
+> 208 114 230 92
+s 234 60 72 44 report
+
+Slowly changing dimension ?
+b 40 36 240 38 Brno, until 3 May
+> 160 78 160 90
+s 40 94 240 38 Prague, from 3 May
+t 160 158 both rows stay
+
+Directed acyclic graph ?
+b 16 24 84 40 orders
+b 16 94 84 40 rates
+> 104 48 128 68
+> 104 110 128 90
+b 132 58 66 42 join
+> 202 79 224 79
+s 228 58 78 42 report
+
+Data contract ?
+b 16 50 84 50 shop team
+> 104 75 118 75
+s 122 44 76 62 promise
+> 202 75 216 75
+b 220 50 86 50 data team
+t 160 146 columns, types, notice
+
 Save point ?
 - 10 120 310 120
 s 100 84 44 34 save

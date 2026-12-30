@@ -1392,6 +1392,17 @@ Spawn point|They appear in the wrong place.|Check that the place is free first. 
 Behavior tree|Make the enemies smarter.|Start with three branches. A tree with fifty is as hard to understand as the code it replaced.
 Gravity scale|The jump feels floaty, fix it.|Change it only while the character falls. A higher value all the time also makes the jump lower.
 Save point|Do not make players start again.|Never save in the middle of a fall or a fight. The player would load a lost position again and again.
+Data contract|Tell them not to change the table.|Without an automatic test, it is only a nice document.
+Directed acyclic graph|Run the steps in the right order.|If A waits for B and B waits for A, nothing ever starts.
+Slowly changing dimension|Keep the history of the customer.|Join on the date too, not only on the customer number, or each sale counts twice.
+Data lineage|Where does this number come from?|A drawing made by hand is old after a month. Let a tool read it from the code.
+Data quality check|Make sure the data is right.|A check that only writes to a log changes nothing. Say what stops and who hears of it.
+Data freshness|Is the data up to date?|A green pipeline is no proof. It can run every night and load nothing.
+Runbook|Write down what to do.|Old commands are dangerous. Try the steps every few months.
+Heartbeat|Tell me if the job does not run.|The sign must come at the end of the work. At the start, it proves nothing.
+Alert rule|Tell me when something is wrong.|Each message must ask for an action. What only informs belongs on a page.
+Monitoring|Keep an eye on the server.|Twenty charts that nobody opens help nobody. Start with three values that hurt customers.
+React hook|Do not repeat this logic.|Never call it inside an if or a loop. React counts the calls and mixes them up.
 Transcreation|Translate the slogan.|Never use it for contracts or safety texts. There, each word counts.
 Post-editing|Fix the AI translation.|A smooth sentence can still be wrong. Read the original, not only the result.
 Back-translation|Is the translation right?|In the same chat, the AI remembers the original and simply repeats it. Use a new chat.

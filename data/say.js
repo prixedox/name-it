@@ -347,6 +347,17 @@ fitness/negative-split|save energy at first and speed up later in a marathon; la
 fitness/lactate-threshold|fastest pace i can hold for about an hour; point where my muscles turn sour on the bike; how hard can i go before i blow up
 fitness/eccentric-phase|slowly going down in a squat or pull up; walking downhill makes my legs so sore; three seconds down, one second up at the gym
 design/save-point|the game saves where you were; continue from the same place after I die; players lose their progress
+data/data-contract|agreement with the other team about the table; they change columns without telling us; promise what the file looks like
+data/directed-acyclic-graph|steps of the pipeline in the right order; which job waits for which; run two loads at the same time and then the join
+data/slowly-changing-dimension|table that keeps old versions of customer address; keep the history when a value changes; report must show the old team for old sales
+data/data-lineage|where does this number come from; which reports use this column; what breaks when I change this table
+data/data-quality-check|test the table for empty or strange values; stop the load when prices are missing; check the data and not the code
+data/data-freshness|how old is the data in the report; numbers are from yesterday and nobody saw it; is the table up to date
+quality/runbook|steps what to do when the server is stuck; instructions for the night when I am away; how to restart it for somebody who does not know the system
+quality/heartbeat|job did not start and no error came; notice when nothing happens; sign that the service is still alive
+quality/alert-rule|tell me when the pipeline fails; send a message on teams when the job breaks; I want to know next time before the customers do
+quality/monitoring|watch if the server is fine; see problems before the customers call; is the nightly job still running
+frontend/react-hook|share logic between components; function that starts with use; same loading code in every component
 writing/transcreation|translate a slogan so that it still works; new joke for another language; keep the feeling and not the words
 writing/post-editing|repair a machine translation; the AI translated it and I correct it after; check what DeepL made
 writing/back-translation|check a translation in a language I cannot read; translate it back and compare; does the Japanese text say what I mean; is this translation correct
@@ -549,7 +560,7 @@ image/image-to-image|turn my sketch into a real painting; upload photo and make 
 image/photorealism|make it look like a real photo; it looks fake, like a drawing; I want nobody to notice it's AI
 image/burned-in-subtitles|captions always visible, like on TikTok; put the spoken text into the video forever; viewer can't switch the captions off
 image/thumbnail|cover picture for my YouTube video; little preview image people click on; people scroll past, need catchier cover
-aiapps/rag|chatbot that answers from our company PDFs; look it up first, then reply; ask questions to my own documents
+aiapps/rag|chatbot that answers from our company PDFs; look it up first, then reply; ask questions to my own documents; answers questions from company documents and does not make things up
 aiapps/embedding|turn a sentence into a row of numbers; how computer knows two texts are similar; numbers that say what the text means
 aiapps/vector-database|where to store all those number lists; Pinecone or pgvector, what is that; storage that finds the most similar items
 aiapps/chunking|cut the PDF into smaller parts for search; how long should each piece of document be; whole book is too big, slice it
@@ -1023,16 +1034,16 @@ mobile/over-the-air-update|fix bug without waiting for Apple; phone downloads ne
 mobile/forced-update|users with ancient version must upgrade; block the app until they install newest; can't continue until I get newer version
 mobile/app-not-responding|Android says wait or close; app hangs and taps do nothing; ANR in Play Console
 backend/endpoint|which URL do I call to get users; make /orders on the server for my app; address where I send the data
-backend/idempotency|customer was charged two times; safe to retry without doing it again; double click made two orders; message processed twice when the consumer retries; same request sent twice should not do it twice; running the same import twice should not make duplicates; two workers process the same message and the customer gets two emails
+backend/idempotency|customer was charged two times; safe to retry without doing it again; double click made two orders; message processed twice when the consumer retries; same request sent twice should not do it twice; running the same import twice should not make duplicates; two workers process the same message and the customer gets two emails; run the same job again and get the same result
 backend/background-job|don't make user wait, do it later; big export blocks the website; send mails behind the scenes
 backend/rate-limiting|stop bots hammering my server; max 100 calls per minute; I get 429 too many requests
 backend/cache|remember the answer so it's faster; page shows old data after I changed it; don't ask database every time for same thing; old data shown because it was not refreshed; the exchange rate service is called on every request; do not ask the other api again and again
 backend/webhook|Stripe should ping my server when paid; let other system call me when done; notify my URL about new order
-backend/pagination|give only 20 results, then next 20; page 1, 2, 3 of results; server sends everything in one go, too much; the page with many rows is slow; only 50 orders on one page; load the list in parts, not all at once
+backend/pagination|give only 20 results, then next 20; page 1, 2, 3 of results; server sends everything in one go, too much; the page with many rows is slow; only 50 orders on one page; load the list in parts, not all at once; split long list to pages
 backend/race-condition|works sometimes, fails when two click together; same seat sold twice; bug appears only when timing is unlucky; two requests change the same data at once and one is lost; two players pick up the same item at the same time and both get it; two threads read and write the same value and the result depends on who is first; two processes change the same thing at once and the result is random; old search results come after the new ones; two requests at the same time overwrite each other
 backend/dependency-injection|how to swap real email sender for fake one; don't write new inside the class; hand over the database through constructor
 backend/api-contract|they send userName, we expect user_name; agree what the JSON looks like beforehand; frontend broke because backend changed a field
-backend/monolith|everything in one big program; one codebase, one deploy, keep it simple; huge old app where all is together
+backend/monolith|everything in one big program; one codebase, one deploy, keep it simple; huge old app where all is together; one big app instead of many small
 backend/rest-api|GET, POST, PUT on /users; standard way for apps to talk over web; let other programs read my data by URL
 backend/websocket|chat messages should come instantly both ways; keep line open between browser and server; live game moves without refreshing; server tells the client at once when something changes
 backend/polling|check every few seconds for news; are we there yet, again and again; browser keeps asking if report is ready
@@ -1177,7 +1188,7 @@ security/dependency-audit|are my npm libraries safe; scan installed packages for
 security/two-factor-authentication|confirm login with SMS or app; password alone is not enough; stolen password should not let them in
 security/single-sign-on|log in once and be everywhere; too many logins at work; use our Microsoft login in every program
 security/oauth|login with Google button; let other app use my account safely; app asks permission to see my contacts
-security/role-based-access-control|admin, editor, viewer with different permissions; permissions by job position; new accountant should get rights automatically
+security/role-based-access-control|admin, editor, viewer with different permissions; permissions by job position; new accountant should get rights automatically; check who can do what
 security/encryption-at-rest|stolen laptop, are files readable; scramble the database files on disk; saved data must be unreadable for thieves
 security/encryption-in-transit|can someone listen to our traffic; use https so nobody sees what I send; protect data on the way to server
 security/csrf|foreign page submits form in my name; clicked a link and my email got changed; hidden token in form against fake requests

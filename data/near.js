@@ -81,7 +81,6 @@ Insecure direct object reference|broken access control|Broken access control is 
 Password hashing|salted hash|The salt is a random addition, so that two equal passwords look different. Hashing is the one-way scramble itself.
 Graceful shutdown|connection draining|Draining is one part: no new requests, finish the old ones. A graceful shutdown also saves the work and closes files.
 Load test|stress testing,stress test|A stress test goes on until something breaks. A load test checks the traffic you expect.
-Observability|monitoring|Monitoring watches for problems you know. Observability lets you ask about those nobody expected.
 Backup and restore|snapshot|A snapshot is one copy at one moment. The restore is the half that people forget to test.
 Cost alert|spending cap|A cap stops the service. An alert only tells you.
 Income statement|cash flow forecast|The forecast says when money will come and go. The income statement says whether you earned in the past period.

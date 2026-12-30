@@ -691,6 +691,17 @@ Spawn point|The arrival gate where all passengers come out.|To spawn is what fis
 Behavior tree|In Halo, small enemies shoot, take cover, and run away in panic when their leader dies.|Drawn on paper, the decisions spread out like the branches of a tree, from one trunk to many small actions.
 Gravity scale|In Super Mario, Mario goes up slowly and drops down fast, because his pull downwards is stronger on the way back.|A kitchen scale shows a bigger number for heavier things. Here you turn the number up, and the body falls as if it were heavier.
 Save point|In Resident Evil you save at a typewriter in a quiet room.|Like a bookmark: close the book, and next time open it at the same page.
+Data contract|The file says: price is a number with two decimals and never empty. A change that breaks it does not pass the build.|A contract has two sides: one may not surprise, the other may trust.
+Directed acyclic graph|Two files load at the same time. The join waits for both.|Directed: arrows. Acyclic: no way leads back to the start.
+Slowly changing dimension|Row 1: Brno, until 3 May. Row 2: Prague, from 3 May.|The customer changes slowly, once in some years. But the old sales must not move house.
+Data lineage|The map shows it: the shop database feeds two tables, and those feed five reports.|A family tree for numbers: who are the parents?
+Data quality check|One line in the test file says: country must be one of 27 codes. On Tuesday, "Germnay" stops the run.|A customs officer for rows: he opens the bag before it enters the country.
+Data freshness|On top of the report stands: "Data from today, 6:00".|Like milk: it looks the same, so somebody must print the date on it.
+Runbook|Step 1: open this page. Step 2: if the number is over 1,000, run this command.|Pilots have one for each warning light. They read it even if they know it.
+Heartbeat|Every minute, the sensor sends "I am here". After three silent minutes, the map shows it in grey.|As long as the heart beats, all is fine. Silence is the alarm.
+Alert rule|More than 20 failed payments in 5 minutes: the phone of the person on duty rings.|A smoke detector is one: no smoke, no noise.
+Monitoring|A page shows the last 30 nights. One bar is much shorter: only half of the orders came.|A monitor beside a hospital bed: it looks all night, so that people can sleep.
+React hook|useState keeps the number of items. useEffect loads the orders when the page opens.|It hooks a plain function into the life of a component. The name always starts with "use".
 Transcreation|"Have a break, have a KitKat" is not translated word by word in most countries.|Translation plus creation: the feeling stays, the words may go.
 Post-editing|A light repair only removes what is wrong. A full one makes the page sound as if a person wrote it.|Post means after: first the machine, then you.
 Back-translation|The English "fresh" went to Japanese and came back as "raw". Now you know that something is wrong.|There and back again: if the same thing returns, the way was good.
