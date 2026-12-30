@@ -224,7 +224,7 @@ function step() {
   } else if (kind === "write") {
     // Another situation each time, and never the one whose answer the word's page shows. After those from the file comes the learner's own work.
     const list = situations?.get(t.id) ?? [], turn = ((session.prev?.n ?? 0) + (state.track === "beginner")) % (list.length + 1), { task } = session.scene ??= { task: list[turn], answer: list[turn] && answers?.get(t.id)?.[turn] }; // The same task after "Not yet, change my prompt".
-    show(`${head()}<div id="told">${verdict()}</div><h1 tabindex="-1" class="ask">Write a better prompt with <em>${esc(t.term)}</em></h1><p>${esc(t.def)}</p>${task ? `<p class="task big"><span class="sr">Vague prompt: </span>${esc(task)}</p>` : `<p class="lead">Now for your own work. Think of something you make or want to make, and ask the AI for it with this word.</p>`}<form id="write"><label for="w">Your version</label><textarea id="w" rows="4" aria-describedby="told" autofocus></textarea><button class="btn">Compare</button> <button class="link" type="submit" name="skip">Skip writing</button></form>`, { tone });
+    show(`${head()}<div id="told">${verdict()}</div><h1 tabindex="-1" class="ask">Write a better prompt with <em>${esc(t.term)}</em></h1><p>${esc(t.def)}</p>${task ? `<p class="task big"><span class="sr">Vague prompt: </span>${esc(task)}</p>` : `<p class="lead">Now for your own work. Think of something you make or want to make, and ask the AI for it with this word.</p>`}<form id="write"><label for="w">Your version</label><textarea id="w" rows="4" aria-describedby="told" autofocus>${esc(session.text ?? "")}</textarea><button class="btn">Compare</button> <button class="link" type="submit" name="skip">Skip writing</button></form>`, { tone }); session.text = "";
   } else reveal();
 }
 const gaps = (text) => esc(text).replace(/_____/g, `<span class="gap"><span class="sr">missing word</span></span>`);
@@ -286,11 +286,11 @@ function advance() {
 function finish() {
   if (!session.total) { session = null; return home(); }
   const s = session, here = (id) => byId.has(id); session = null; s.missed = s.missed.filter(here); toGrade = [...s.drafts].filter(([id]) => here(id));
-  const met = [...s.boxes.values()].filter((c) => !c).length, back = s.boxes.size - met;
+  const met = [...s.boxes.values()].filter((c) => !c).length, back = s.boxes.size - met, knew = [...s.boxes].filter(([id, card]) => !card && here(id) && known(id)).length;
   const now = [...s.boxes].filter(([id, card]) => card && card.box < 4 && !(card.box === 3 && card.n === 1) && here(id) && !isOff(id) && known(id)).map(([id]) => id), sum = active().filter((t) => known(t.id)).length;
   const close = now.length || s.drill ? null : [...s.boxes.keys()].filter((id) => here(id) && !isOff(id) && !known(id) && state.cards[id]?.box === 3)[0];
   const best = byId.get([...s.boxes.keys()].filter((id) => here(id) && !isOff(id)).sort((a, b) => (state.cards[a]?.n ?? 0) - (state.cards[b]?.n ?? 0) || s.missed.includes(a) - s.missed.includes(b))[0]);
-  show(`${warnUnsaved()}<section class="today finished">${s.right * 2 >= s.total || (!s.drill && s.recalled * 2 >= back) ? `<span class="confetti" aria-hidden="true">${"<i></i>".repeat(18)}</span>` : ""}<h1 tabindex="-1">Practice finished</h1><p class="lead">${s.drill ? `${s.right} of ${s.total} recalled on the first try.` : [back && `${s.recalled} of ${back} ${back === 1 ? "repeat" : "repeats"} recalled`, met && `${met} new ${met === 1 ? "word" : "words"} met`].filter(Boolean).join(", ") + "."}</p>${now.length ? `<p><strong>Now known: ${now.map((id) => esc(byId.get(id).term)).join(", ")}.</strong> ${sum} in total.</p>` : close ? `<p><strong>Nearly known: ${esc(byId.get(close).term)}.</strong> One more right answer on ${new Date(state.cards[close].due).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}.</p>` : ""}${sevenDays(Date.now())}</section>${best ? `<section class="daily use-now" data-tone="${toneOf(best.area)}"><div><p class="where">Use one today</p><h2>${esc(best.term)}</h2><p>${esc(best.def)}</p></div>${correction(best)}</section>` : ""}<p class="row"><a class="btn" href="#/improve">Try it in my own prompt</a><a class="btn quiet" href="#/">Back to today</a></p>${s.missed.length ? `<h2>${s.drill ? "Still hard" : "These come back tomorrow"}</h2><p class="wordlist">${s.missed.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}${s.drafts.size ? `<h2>Get feedback on your prompts</h2><p>You wrote ${s.drafts.size === 1 ? "one prompt" : `${s.drafts.size} prompts`}. An AI can tell you if you used the words correctly.</p>${feedback("Copy for the AI")}` : ""}`);
+  show(`${warnUnsaved()}<section class="today finished">${s.right * 2 >= s.total || (!s.drill && s.recalled * 2 >= back) ? `<span class="confetti" aria-hidden="true">${"<i></i>".repeat(18)}</span>` : ""}<h1 tabindex="-1">Practice finished</h1><p class="lead">${s.drill ? `${s.right} of ${s.total} recalled on the first try.` : [back && `${s.recalled} of ${back} ${back === 1 ? "repeat" : "repeats"} recalled`, met && `${met} new ${met === 1 ? "word" : "words"} met${knew ? `, ${knew} of them you already knew` : ""}`].filter(Boolean).join(", ") + "."}</p>${now.length ? `<p><strong>Now known: ${now.map((id) => esc(byId.get(id).term)).join(", ")}.</strong> ${sum} in total.</p>` : close ? `<p><strong>Nearly known: ${esc(byId.get(close).term)}.</strong> One more right answer on ${new Date(state.cards[close].due).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}.</p>` : ""}${sevenDays(Date.now())}</section>${best ? `<section class="daily use-now" data-tone="${toneOf(best.area)}"><div><p class="where">Use one today</p><h2>${esc(best.term)}</h2><p>${esc(best.def)}</p></div>${correction(best)}</section>` : ""}<p class="row"><a class="btn" href="#/improve">Try it in my own prompt</a><a class="btn quiet" href="#/">Back to today</a></p>${s.missed.length ? `<h2>${s.drill ? "Still hard" : "These come back tomorrow"}</h2><p class="wordlist">${s.missed.map((id) => wordLink(byId.get(id))).join(" ")}</p>` : ""}${s.drafts.size ? `<h2>Get feedback on your prompts</h2><p>You wrote ${s.drafts.size === 1 ? "one prompt" : `${s.drafts.size} prompts`}. An AI can tell you if you used the words correctly.</p>${feedback("Copy for the AI")}` : ""}`);
 }
 
 const GROUPS = [...new Set(AREAS.map((a) => a.group))].map((name) => ({ id: slug(name), name, areas: AREAS.filter((a) => a.group === name) }));
@@ -571,13 +571,31 @@ const standalone = () => matchMedia("(display-mode: standalone)").matches || nav
 const missing = () => show(`<h1 tabindex="-1">This page does not exist</h1><p><a href="#/">Back to today</a></p>`);
 
 const decode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
-/** Leaving a practice, also by the Back button, keeps it with the text written so far. Only until the tab closes or the day ends. */
+/** Leaving a practice, also by the Back button, keeps it with the text written so far. Only until the day ends. */
 function pause() {
   if (!session) return;
   if (session.drill) { session = null; return; } // Extra practice must not hide the daily one.
-  paused = { ...session, text: document.querySelector("#w")?.value ?? "", day: startOfDay(Date.now()) }; session = null;
+  paused = halfway(); session = null;
 }
+const halfway = () => ({ ...session, text: document.querySelector("#w")?.value ?? session.text ?? "", day: startOfDay(Date.now()) });
 const resumable = () => (paused?.queue.length && sameDay(paused.day, startOfDay(Date.now())) ? paused : null);
+/** A phone unloads this page while the learner is in the AI app. So the open practice and the open prompt are stored whenever the page is left, for the same day and only in this browser. */
+const OPEN_WORK = { practice: "name-it.practice", prompt: "name-it.prompt" }, MAPS = ["boxes", "drafts", "fails", "dues"], kept = new Set();
+function keep() {
+  const s = session && !session.drill ? halfway() : resumable(), work = {
+    practice: s && { ...s, t: { id: s.t.id }, again: [...s.again], ...Object.fromEntries(MAPS.map((k) => [k, [...s[k]]])) },
+    prompt: draft || unsent || pasted ? { day: startOfDay(Date.now()), draft, unsent, reply, pasted, chosen } : null };
+  // Another tab may have stored its own work: only remove what belongs to this one.
+  for (const [k, name] of Object.entries(OPEN_WORK)) try { if (work[k]) { localStorage.setItem(name, JSON.stringify(work[k])); kept.add(k); } else if (kept.delete(k)) localStorage.removeItem(name); } catch { /* it lasts until the tab closes */ }
+}
+function reopen() {
+  const read = (k) => { try { const x = JSON.parse(localStorage.getItem(OPEN_WORK[k])); if (x) kept.add(k); return x && sameDay(x.day, startOfDay(Date.now())) ? x : null; } catch { return null; } };
+  const p = read("practice"), w = read("prompt");
+  try { if (byId.has(p?.t?.id) && p.queue.length && p.steps.length && p.cue) paused = { ...p, again: new Set(p.again), ...Object.fromEntries(MAPS.map((k) => [k, new Map(p[k].map(([id, v]) => [id, v ?? undefined]))])) }; } catch { /* stored by another version: start again */ }
+  if (typeof w?.draft === "string" && Array.isArray(w.chosen?.ids)) ({ draft, unsent, reply, pasted, chosen } = w);
+}
+addEventListener("pagehide", keep);
+document.addEventListener("visibilitychange", () => { if (document.hidden) keep(); });
 function route() {
   pause(); duel = null; sprint = null; desk = null;
   const [, page = "", ...rest] = location.hash.split("/"), arg = decode(rest.join("/"));
@@ -649,13 +667,13 @@ document.addEventListener("click", async (e) => {
   else if (b.dataset.act === "install") { const i = installer; installer = null; await i.prompt(); await i.userChoice; if (location.hash === "#/settings") settings(); }
   else if (b.dataset.act === "again" && session?.draft) { const text = session.draft; session.i = session.steps.indexOf("write"); step(); const w = document.querySelector("#w"); if (w) { w.value = text; w.focus(); } }
   else if (b.dataset.act === "next") advance();
-  else if (b.dataset.act === "resume") { session = resumable(); paused = null; if (!session) return home(); const { id } = session.t; if (!byId.has(id) || isOff(id) || (!session.retry && !session.drill && session.ok === null && session.dues.get(id) !== state.cards[id]?.due)) return begin(); session.t = byId.get(session.t.id); step(); if (session.text) document.querySelector("#w").value = session.text; }
+  else if (b.dataset.act === "resume") { session = resumable(); paused = null; if (!session) return home(); const { id } = session.t; if (!byId.has(id) || isOff(id) || (!session.retry && !session.drill && session.ok === null && session.dues.get(id) !== state.cards[id]?.due)) return begin(); session.t = byId.get(session.t.id); step(); }
   else if (b.dataset.act === "quit") { pause(); home(); }
   else if (b.dataset.act === "sync") { document.querySelector("#synced").textContent = "Syncing…"; sync(); }
   else if (b.dataset.act === "unlink") { unlink(); settings(); }
   else if (b.dataset.act === "copy-link") { const box = document.querySelector("#synced"), url = `${location.origin}${location.pathname}#/sync/${link.host}/${link.key}`; try { await navigator.clipboard.writeText(url); box.textContent = "Copied. Send it only to yourself."; } catch { box.innerHTML = `Copying is blocked. Select the link: <textarea readonly rows="3" aria-label="Sync link">${esc(url)}</textarea>`; } }
   else if (b.dataset.act === "export") { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(state)], { type: "application/json" })); a.download = "name-it-progress.json"; a.click(); URL.revokeObjectURL(a.href); }
-  else if (b.dataset.act === "reset" && confirm(`Delete all progress in this browser? This cannot be undone.${link ? " Sync is turned off here. The synced copy stays." : ""}`)) { unlink(); for (const id in ownDrafts) delete ownDrafts[id]; state = blank(); withOwn(); paused = null; save(); location.hash = "#/"; route(); }
+  else if (b.dataset.act === "reset" && confirm(`Delete all progress in this browser? This cannot be undone.${link ? " Sync is turned off here. The synced copy stays." : ""}`)) { unlink(); for (const id in ownDrafts) delete ownDrafts[id]; state = blank(); withOwn(); paused = null; draft = reply = ""; unsent = pasted = null; chosen = { field: null, ids: [] }; save(); location.hash = "#/"; route(); }
 });
 document.addEventListener("submit", (e) => {
   e.preventDefault(); const f = e.target;
@@ -742,14 +760,14 @@ document.addEventListener("visibilitychange", () => { if (document.hidden ? wait
 // Today left open overnight shows the new day.
 let today = startOfDay(Date.now());
 document.addEventListener("visibilitychange", () => { const now = startOfDay(Date.now()); if (document.hidden || now === today) return; today = now; if (app.querySelector("#find") && !session && !app.querySelector("#f").value) home(); });
-route(); sync();
+reopen(); route(); sync();
 
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installer = e; if (location.hash === "#/settings") settings(); });
 if (standalone()) navigator.storage?.persist?.();
 // Offline copy. Off on the developer's own computer, where it would hide fresh edits (add ?sw to test it).
 if ("serviceWorker" in navigator && (!["localhost", "127.0.0.1"].includes(location.hostname) || location.search === "?sw")) {
   const update = !!navigator.serviceWorker.controller;
-  // A new version is ready: show it now, unless the learner is in the middle of something.
-  navigator.serviceWorker.addEventListener("controllerchange", () => { if (update && !session && !paused && !duel && !sprint && !desk && !draft && !unsent && !app.querySelector(".finished") && ![...app.querySelectorAll("textarea, input:not([type=checkbox], [type=radio], [type=file])")].some((x) => x.value !== x.defaultValue) && !["#/improve", "#/settings"].includes(location.hash)) location.reload(); });
+  // A new version is ready: show it now, unless the learner is in the middle of something. A practice or prompt left open is stored and survives it.
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (update && !session && !duel && !sprint && !desk && !app.querySelector(".finished") && ![...app.querySelectorAll("textarea, input:not([type=checkbox], [type=radio], [type=file])")].some((x) => x.value !== x.defaultValue) && !["#/improve", "#/settings"].includes(location.hash)) location.reload(); });
   navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => { /* the app works without it */ });
 }
