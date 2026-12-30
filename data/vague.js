@@ -66,6 +66,7 @@ export const VAGUE = [
   [E]: ["Is it the names, the length or the nesting?", ["quality/refactoring", "agents/independent-review"]],
   writing: ["Are the sentences too long, or the words too rare?", ["writing/plain-language", "writing/active-voice"]] }],
 ["hard|harder|easy|easier|balanced|balance|unfair|too difficult", "For whom, and at which step exactly?", ["prompting/success-check"], {
+  cooking: ["Which piece is it, how long did it cook, and at what heat?", ["cooking/braising", "cooking/resting", "cooking/internal-temperature"]],
   camera: ["Should the camera lag behind, look ahead, or wait until the hero leaves the middle?", ["visuals/camera-dead-zone", "feel/look-ahead-camera", "feel/acceleration-curve"]],
   [G]: ["At which level or minute, and what should change: damage, warning or number of enemies?", ["design/difficulty-curve", "design/telegraphing", "design/power-curve"]],
   [W]: ["Which step is hard, and for whom?", ["product/usability-test", "product/pain-point", "ui/affordance"]],
@@ -151,7 +152,7 @@ export const VAGUE = [
   writing: ["What should the reader notice first?", ["writing/headline", "writing/hook-writing", "writing/unique-selling-point"]],
   sound: ["Which instrument should come forward?", ["sound/mixing", "sound/equalization"]],
   interior: ["Which one thing should people see when they enter?", ["interior/accent-wall", "visuals/focal-point", "interior/task-lighting"]] }],
-["epic(?!s| and user stor| and stor)|powerful|intense|legendary", "Which moment, and what should people feel in it?", ["prompting/reference"], {
+["epic(?!s| and user stor| and stor)|(?<!\\bfeels? (?:more |very |so |really )?)powerful|intense|legendary", "Which moment, and what should people feel in it?", ["prompting/reference"], {
   [G]: ["Which moment, and what do the camera, the sound and the picture do in it?", ["feel/screen-shake", "feel/slow-motion", "visuals/particle-system", "feel/camera-punch"]],
   sound: ["Which instruments, and where is the loudest moment?", ["sound/crescendo", "sound/instrumentation", "sound/leitmotif"]],
   story: ["What is lost if the hero fails?", ["story/stakes", "story/climax", "story/antagonist"]],
@@ -186,7 +187,8 @@ export const VAGUE = [
 ["cheap|cheaply|not (?:too )?expensive|cheaper|affordable|inexpensive|low cost|low-cost|cost effective|cost-effective", "What is the highest price, and does it include running costs?", ["finance/budget", "finance/fixed-costs", "finance/variable-costs", "prompting/constraint"]],
 ["team player|right person|right candidate|strong candidate|culture fit|cultural fit|self-starter", "What did this person do in a past job that would prove it?", ["people/job-description", "people/structured-interview", "people/star-method"]],
 ["basics|the basics|basic knowledge|basic understanding|fundamentals", "What should the person be able to do afterwards, and what do they know already?", ["teaching/learning-objective", "teaching/prior-knowledge", "teaching/curriculum"]],
-["tasty|tastier|delicious|yummy|flavorful|flavourful", "Which taste should be stronger: salty, sour, sweet, bitter or savoury? Which dish do you like?", ["cooking/flavor-profile", "cooking/seasoning", "cooking/caramelization"]],
+["(?<=\\b(?:photos?|pictures?|images?)\\b[^.!?\\n]{0,60})(?:tasty|tastier|delicious|yummy)", "What makes it look fresh: steam, shine, crumbs or a cut? And where does the light come from?", ["image/macro-shot", "image/backlighting", "image/depth-of-field"]],
+["(?<!\\b(?:photos?|pictures?|images?)\\b[^.!?\\n]{0,60})(?:tasty|tastier|delicious|yummy|flavorful|flavourful)", "Which taste should be stronger: salty, sour, sweet, bitter or savoury? Which dish do you like?", ["cooking/flavor-profile", "cooking/seasoning", "cooking/caramelization"]],
 ["until it's done|until it is done|until it's ready|until it is ready|until ready|when it's ready|when it is ready", "Which sign or measurement shows that it is ready?", ["agents/stop-condition", "product/definition-of-done"], { cooking: ["Which sign or temperature shows that it is ready?", ["cooking/internal-temperature", "cooking/resting"]] }],
 ["cozy|cosy|cozier|cosier|homely|inviting|welcoming", "What makes it feel that way: light, color, material or words?", ["look/mood-board", "prompting/reference"], { interior: ["What makes it feel that way: light, color, material or the way the furniture stands?", ["interior/ambient-lighting", "interior/color-temperature", "interior/dimmer", "look/mood-board"]] }],
 ["spacious|roomy|airy|cramped|cluttered|crowded|too much on", "What is there too much of, and what is the one important thing?", ["ui/visual-hierarchy"], {
@@ -210,7 +212,7 @@ export const VAGUE = [
 ["user data|user info|customer info", "Which fields exactly, who may see them, and how long are they kept?", ["data/schema", "data/data-type", "data/data-retention", "security/personal-data"]],
 ["smart|smarter|intelligent|ai powered|ai-powered|with ai|use ai", "What goes in, what should come out, and what happens when the answer is wrong?", ["aiapps/classification", "aiapps/entity-extraction", "aiapps/evals", "aiapps/fallback"], {
   [G]: ["What should the enemy notice, decide and do?", ["threed/animation-state-machine", "design/pathfinding", "design/telegraphing", "design/behavior-tree"]] }],
-["accurate|accurately|reliable|reliably|trustworthy|makes things up|made up", "How many mistakes in 100 are acceptable, and which kind of mistake is worse?", ["aiapps/evals", "prompting/success-check"], {
+["accurate|accurately|reliable|reliably|trustworthy|makes things up|made up(?! of\\b)", "How many mistakes in 100 are acceptable, and which kind of mistake is worse?", ["aiapps/evals", "prompting/success-check"], {
   [J]: ["How would a stranger notice it? Name something that can be checked.", ["prompting/success-check", "prompting/acceptance-criteria"]],
   [H]: ["How would you notice it? Name something that can be checked.", ["prompting/success-check"]],
   aiapps: ["How many wrong answers in 100 are acceptable, and where must the facts come from?", ["prompting/grounding", "prompting/hallucination", "aiapps/evals", "aiapps/golden-dataset"]],

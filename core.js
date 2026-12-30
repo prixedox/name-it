@@ -271,6 +271,8 @@ function rank(query, terms) {
     take(w, 1); for (const x of NEAR.get(w) ?? []) take(x, 0.45);
     // An unfinished or unknown word: take what begins like it.
     if (!places.has(w) && w.length > 3) for (const x of places.keys()) if (x.startsWith(w) || (x.length > 3 && w.startsWith(x))) take(x, 0.7);
+    // Nothing begins like it: a typing mistake.
+    if (!best.size && w.length > 3) for (const x of places.keys()) if (x[0] === w[0] && Math.abs(x.length - w.length) < 2 && (distance(w, x) < 2 || swapped(w, x))) take(x, 0.6);
     for (const [i, s] of best) { score[i] += s; covered[i] += Math.min(own, s); }
   }
   return docs.flatMap((d, i) => (score[i] ? [{ d, s: score[i] * (0.4 + 0.6 * covered[i] / all) * (1 + 0.04 * d.t.use) }] : []));
@@ -353,13 +355,26 @@ const linesOf = (text) => {
     return !cells[at] || !rest || /^[*_`]*(?:terms?|words?|name)[*_`]*$/i.test(cells[at]) ? [] : [`- ${cells[at]}: ${rest}`];
   });
 };
+const namesOf = (terms) => { const names = new Map(); for (const t of terms) for (const n of new Set([t.term.replace(/ \([^)]*\)/, ""), ...t.aka].map(norm))) names.set(n, [...(names.get(n) ?? []), t]); return names; };
+/** A list line "- Term: meaning", or null. Under a heading such as "Professional terms" it needs no bullet. */
+const termLine = (line, headed) => { const m = line.match(/^\s*([-*•]|\d+[.)])?\s*[*_`"“]*((?:[^:*_`"”]|:(?=\d)){2,60}?)[*_`"”]*\s*(?::(?!\d)[*_]*|\s[–—-])\s+(.{5,300})$/); return m && (m[1] || headed) && m[2].split(/\s+/).length <= (headed ? 6 : 4) ? { term: m[2].trim(), def: m[3].replace(/[*_`]/g, "").trim() } : null; };
+/** The dictionary word inside a longer name: the longest name of two words or more, or a last word whose meaning fits as well. */
+function inside(line, terms, names, headed) {
+  const l = termLine(line, headed); if (!l) return null;
+  const parts = l.term.replace(/\([^)]*\)/g, " ").split(/[\s-]+/).map(norm).filter(Boolean), find = (n) => names.get(norm(n)) ?? names.get(norm(n).replace(/s$/, ""));
+  for (let size = parts.length - 1; size > 1; size--) for (let i = parts.length - size; i >= 0; i--) { const same = find(parts.slice(i, i + size).join(" ")); if (same) return { term: l.term, t: (same.length > 1 && search(line, terms, 1, (t) => same.includes(t))[0]) || same[0] }; }
+  const last = parts.length > 1 && find(parts.at(-1)), fit = last && search(l.def, terms, 3).find((t) => last.includes(t)); return fit ? { term: l.term, t: fit } : null;
+}
+/** Names in an AI answer that are longer than the word of the dictionary: [{ term, t }]. */
+export function longer(text, terms) { const names = namesOf(terms), lines = linesOf(text), from = headingAt(lines); return lines.slice(from + 1).filter((l) => !exact(l, names)).map((l) => inside(l, terms, names, from >= 0)).filter(Boolean); }
+const exact = (line, names) => { const l = termLine(line, true); return !!l && (names.has(norm(l.term)) || names.has(norm(l.term).replace(/s$/, ""))); };
 export function listed(text, terms) {
-  const names = new Map(); for (const t of terms) for (const n of new Set([t.term.replace(/ \([^)]*\)/, ""), ...t.aka].map(norm))) names.set(n, [...(names.get(n) ?? []), t]);
+  const names = namesOf(terms);
   const find = (n) => names.get(norm(n)) ?? names.get(norm(n).replace(/s$/, "")), lines = linesOf(text);
   const from = headingAt(lines);
   const read = (part) => [...new Set(part.flatMap((line) => {
-    const row = line.replace(/^[\s>|#*•–-]*(?:\[[ x]\]\s*|\d+[.)]\s*)?[*_`"“‘]*/i, ""), name = row.match(/^(.{2,60}?)[*_`"”’]*\s*(?:[:|(\t→=]|\s[–—-]\s|–|—|$)/)?.[1] ?? "";
-    const same = [name, ...name.split(/\s*[/,]\s*/)].map(find).find(Boolean); if (!same) return [];
+    const row = line.replace(/^[\s>|#*•–-]*(?:\[[ x]\]\s*|\d+[.)]\s*)?[*_`"“‘]*/i, ""), name = row.match(/^(.{2,60}?)[*_`"”’]*\s*(?::(?!\d)|[|(\t→=]|\s[–—-]\s|–|—|$)/)?.[1] ?? "";
+    const same = [name, ...name.split(/\s*[/,]\s*/)].map(find).find(Boolean); if (!same) { const near = inside(line, terms, names, from >= 0)?.t.id; return near ? [near] : []; }
     // Two words share a name, such as Cooldown in games and in sport: the meaning beside it decides.
     return [(same.length > 1 && search(line, terms, 1, (t) => same.includes(t))[0] || same[0]).id];
   }))];
@@ -369,9 +384,7 @@ export function listed(text, terms) {
 export function unlisted(text, terms) {
   const lines = linesOf(text), from = headingAt(lines);
   return lines.slice(from + 1).flatMap((line) => {
-    // Under a heading such as "Professional terms" the lines need no bullet.
-    const m = line.match(/^\s*([-*•]|\d+[.)])?\s*[*_`"“]*([^:*_`"”]{2,50}?)[*_`"”]*\s*(?::[*_]*|\s[–—-])\s+(.{5,300})$/);
-    return m && (m[1] || from >= 0) && m[2].split(/\s+/).length <= 4 && !listed(line, terms).length ? [{ term: m[2].trim(), def: m[3].replace(/[*_`]/g, "").trim() }] : [];
+    const l = termLine(line, from >= 0); return l && !listed(from >= 0 ? `Terms:\n${line}` : line, terms).length ? [l] : [];
   }).slice(0, 12);
 }
 /** Counts words from a real prompt, only those the learner has started or waits for: many terms are everyday words too. */
@@ -397,7 +410,8 @@ const groupId = (id) => slug(AREAS.find((a) => a.id === id)?.group ?? "");
 const SOFT = new Set(["ai", "games", "web-and-apps", "engineering"]), SOFTWARE = new Set(["quality", "backend", "data", "aiapps", "cloud", "security", "frontend", "agents", "ml", "mobile"]);
 export function advise(v, field, chosen = false) {
   const own = !chosen && v.thing ? v.thing.map((k) => v.by?.[k] ?? v.by?.[groupId(k)]).find(Boolean) : null;
-  const [question, ids] = own ?? v.by?.[field] ?? v.by?.[groupId(field)] ?? [v.question, v.ids];
+  const loose = !chosen && !own && !SOFT.has(groupId(field)) && /^(?:big|bigger|small|smaller|huge|tiny|hard|harder)$/.test(v.found[0]);
+  const [question, ids] = own ?? (loose ? null : v.by?.[field] ?? v.by?.[groupId(field)]) ?? [v.question, v.ids];
   return { found: v.found, question, ids: own || SOFT.has(groupId(field)) ? ids : ids.filter((id) => !SOFTWARE.has(id.split("/")[0])) };
 }
 /** Words that are vague only sometimes: [word, what stands before it, what stands after it, what must not stand anywhere in the text]. "Two small kids" and "how many orders" need no number. */

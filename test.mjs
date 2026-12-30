@@ -478,6 +478,15 @@ test("a vague word is read with its neighbours", async () => {
   assert.ok(words("it makes things up").includes("invents") && words("make up a story").includes("invents")); for (const text of ["make up tutorial for beginners", "make up a team", "women make up half of the users", "the team is made up of 5 people"]) assert.ok(!words(text).includes("invents"), text);
   assert.ok(asks("Our order is late and the customer is angry. Write a nice mail and offer something.", ["office"]).includes("writing/tone-of-voice"));
   assert.ok(!found("in my list some customers are twice", ["office"]).includes("some"));
+  assert.ok(!found("The team is made up of five people", ["people"]).includes("made up"));
+  assert.equal(found("The sword feels powerful", G18).filter((w) => w === "powerful").length, 1);
+  const answer20 = "Final prompt: x\n\nProfessional terms:\n- Shallow depth of field: only the cake is sharp\n- Golden-hour light: warm light before sunset\n- **Warm color grading**: orange tones\n- 4:5 aspect ratio: the shape for a feed\n- Clear call to action (CTA): what to do next\n- Design token: a named value for a color or a space in a design\n- Golden path: the one main way";
+  assert.deepEqual(listed(answer20, TERMS), ["image/depth-of-field", "image/golden-hour", "image/color-grading", "image/aspect-ratio", "ui/call-to-action", "ui/design-tokens"]);
+  assert.ok(!listed("Terms:\n- Access token: a key that lets a program in", TERMS).includes("prompting/token"));
+  assert.deepEqual(unlisted(answer20, TERMS).map((x) => x.term).at(-1), "Golden path");
+  for (const [q, id] of [["aperature", "image/aperture"], ["bokhe", "image/bokeh"]]) assert.equal(search(q, TERMS, 1)[0]?.id, id);
+  assert.ok(!asks("write to my landlord that there are small scratches on the floor from before", ["image", "writing"]).some((id) => /^(?:look|interior|visuals)/.test(id)));
+  assert.ok(asks("photo of chocolate cake, make it look tasty", ["image", "cooking"]).includes("image/backlighting"));
   const used = (text) => review(text, TERMS, VAGUE, []).used;
   assert.ok(!used("contract for renting the gym").includes("backend/api-contract")); assert.ok(!used("the menu slides in").includes("office/slide-deck")); assert.ok(used("five slides about bees").includes("office/slide-deck"));
   const term = (name) => TERMS.find((t) => t.term === name);
