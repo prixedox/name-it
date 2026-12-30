@@ -1590,6 +1590,8 @@ Spawn point|After losing, you always start again next to the blue flag.
 Behavior tree|The shop owner serves a customer if there is one, otherwise cleans, and at eight in the evening closes the door.
 Gravity scale|A balloon in the game gets 0.1 and sinks slowly, a stone gets 3 and drops at once.
 Save point|The knight sits down at a campfire, and from now on the game always continues there.
+Testimonial|A gym shows a photo of Petr and his sentence about how he can climb the stairs again.
+Open rate|The school sends 60 letters by email, and 45 parents look at them. That is 75 %.
 Return policy|The sign at the cash desk says: 14 days, only with the receipt, no underwear.
 Object pooling|A bowling alley does not buy new pins for each throw. It puts the same ten back.
 Atmospheric perspective|From the tower you see the near roofs in strong red, and the last village is only a pale stripe.

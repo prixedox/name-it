@@ -86,7 +86,6 @@ Observability|monitoring|Monitoring watches for problems you know. Observability
 Backup and restore|snapshot|A snapshot is one copy at one moment. The restore is the half that people forget to test.
 Service level objective|sla,service level agreement|The SLA is a contract with a penalty. The objective is your own target, usually a stricter one.
 Cost alert|spending cap|A cap stops the service. An alert only tells you.
-Subject line|open rate|The open rate is what you measure. The subject line is what changes it.
 Copy editing|proofreading|Proofreading is the last look for typos. Copy editing comes earlier and also repairs style and unclear sentences.
 Income statement|cash flow forecast|The forecast says when money will come and go. The income statement says whether you earned in the past period.
 Burn rate|runway|The runway is how many months are left. The burn rate is how much disappears each month.
@@ -191,7 +190,6 @@ Lead|prospect|In many firms a prospect was already checked and fits. This is any
 Sales pipeline|sales funnel|A funnel shows how many people remain after each step. This shows the open deals and the stage of each one.
 Quote|estimate|An estimate is a rough guess, and the price can still change. This is an exact offer that is usually fixed for some time.
 Commission|bonus|A bonus can be paid for many reasons, for example a good year. This is a share of what you sold.
-Referral|testimonial|A testimonial is a quote from a happy customer that you publish. Here the customer sends you a new customer.
 Curriculum|syllabus|A syllabus usually covers one course. This covers a whole programme or school.
 Concept map|mind map|A mind map grows from one topic in the middle, usually without words on the lines. Here the lines say how the ideas are related.
 Mnemonic|acronym|An acronym is a word from first letters, and it is only one kind of memory trick. A rhyme or a picture can help too.

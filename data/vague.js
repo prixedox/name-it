@@ -230,6 +230,7 @@ export const START = {
   sound: ["Where does it play, how long is it, and which mood should it have?", ["prompting/reference", "prompting/constraint", "prompting/context"]],
   look: ["What is it for, what should a visitor do there, and which page do you like?", ["ui/call-to-action", "prompting/reference", "ui/visual-hierarchy"]],
   sales: ["What happened, what does the customer want, and what do you offer?", ["prompting/context", "writing/tone-of-voice", "sales/de-escalation"]],
+  people: ["Who is it about, what happened so far, and what should come out of it?", ["prompting/context", "prompting/role-prompting", "prompting/output-format"]],
   "home-and-hobbies": ["What do you have there, what may it cost, and what should the result look like?", ["prompting/context", "prompting/constraint", "prompting/success-check"]],
   "other-jobs": ["Who gets it, how long may it be, and what should they do afterwards?", ["writing/target-audience", "writing/tone-of-voice", "prompting/output-format"]],
   "": ["What should be there at the end, for whom, and how will you know that it is done?", ["prompting/context", "prompting/constraint", "prompting/acceptance-criteria"]],

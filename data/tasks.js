@@ -2,7 +2,7 @@
 const t = (words, area) => [new RegExp(`(?<![a-z0-9])(?:${words})(?![a-z0-9])`, "gi"), area];
 const make = "(?:write|draft|rewrite|create|make|generate|draw|need|want|plan)(?: (?!and |but )[\\w'-]+){0,4}? ";
 export const TASKS = [
-  [...t("answers? (?:are|is) (?:sometimes |often )?(?:made up|wrong|invented)|(?:uses?|from|reads?) (?:only )?(?:our|my|the) (?:own )?(?:docs|documents|documentation|handbook)", "aiapps"), 2],
+  [...t("answers? (?:are|is) (?:sometimes |often )?(?:made up|wrong|invented)|(?:bot|assistant|ai|answers?|it)\\b[^.!?]{0,60}\\b(?:uses?|from|reads?) (?:only )?(?:our|my|the) (?:own )?(?:docs|documents|documentation|handbook)", "aiapps"), 2],
   [...t("rewrite (?:this|it|my)(?! (?:code|function|class|script|app|service))|sounds? (?:so |too |more |less |very |a bit |not |really )*(?:rude|polite|angry|formal|friendly|professional|natural|nice|good|human|stupid|arrogant|like)", "writing"), 3],
   t(`${make}(?:blog post|article|e-?mail|newsletter|post|slogan|headline|product description|press release|caption|advert|ad)`, "writing"),
   t(`${make}(?:image|picture|photo|video|portrait|illustration)|midjourney`, "image"),

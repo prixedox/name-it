@@ -691,6 +691,8 @@ Spawn point|The arrival gate where all passengers come out.|To spawn is what fis
 Behavior tree|In Halo, small enemies shoot, take cover, and run away in panic when their leader dies.|Drawn on paper, the decisions spread out like the branches of a tree, from one trunk to many small actions.
 Gravity scale|In Super Mario, Mario goes up slowly and drops down fast, because his pull downwards is stronger on the way back.|A kitchen scale shows a bigger number for heavier things. Here you turn the number up, and the body falls as if it were heavier.
 Save point|In Resident Evil you save at a typewriter in a quiet room.|Like a bookmark: close the book, and next time open it at the same page.
+Testimonial|On the page of a plumber: "He came at 7 pm on a Sunday and fixed it in 20 minutes. Jana, Brno".|It comes from the Latin word for witness: somebody tells what they saw themselves.
+Open rate|800 people got the email, and 200 opened it. That is 25 %.|Think of real letters: it counts the opened envelopes, not the read pages.
 Return policy|A clothes shop takes back a dress within 30 days, with the label still on it.|Return means to come back, and a policy is a rule for everybody. So nobody has to argue about each case.
 Object pooling|A shooter keeps 200 bullets ready. A bullet that hits the wall disappears and is the next one fired.|Like a car pool: the cars stand ready, you take one and bring it back.
 Atmospheric perspective|In the Mona Lisa, the hills behind her fade into blue mist.|Atmosphere is the air: more air in between, less color.

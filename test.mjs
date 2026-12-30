@@ -451,6 +451,14 @@ test("a vague word is read with its neighbours", async () => {
   const { VAGUE } = await import("./data/vague.js"), found = (text, own = ["prompting", "teaching"]) => review(text, TERMS, VAGUE, own).vague.flatMap((v) => v.found);
   for (const text of ["explain the present simple", "she gets angry fast", "help a weak pupil", "two small kids", "how many orders came", "a clean joke"]) assert.deepEqual(found(text), [], text);
   for (const [text, word] of [["My app gets really slow after login", "slow"], ["The page gets very slow when I scroll", "slow"], ["The enemy walks slow", "slow"], ["my laptop gets slow", "slow"], ["the skin looks plastic in my photo", "plastic"], ["the export runs slow", "slow"], ["the game runs slow", "slow"], ["the menu slides in too fast", "fast"], ["make the code simple", "simple"], ["the hit feels weak", "weak"]]) assert.ok(found(text, ["feel"]).includes(word), text);
+  for (const [text, word] of [["Make the text a bit wider", "bit"], ["move it a bit to the left", "bit"], ["The voiceover speaks too fast", "fast"], ["The export finishes too slow", "slow"]]) assert.ok(found(text, ["feel"]).includes(word), text);
+  const { OPEN, START } = await import("./data/vague.js"), ask = (text, field) => openAsk(text, OPEN, START, field).question;
+  for (const [text, field] of [["Build a website for my bakery", "sales"], ["Create a training plan", "fitness"], ["Write a small app for my shop", "writing"]]) assert.match(ask(text, field), /^Which parts/, text);
+  assert.match(ask("Write a newsletter for our autumn sale", "writing"), /^Who gets it/);
+  assert.notEqual(review("Rewrite the text from the handbook", TERMS, VAGUE, ["prompting", "writing"]).fields[0], "aiapps");
+  // The page is slow, whatever the rest of the text is about: the words for a page stay.
+  const slowPage = review("The page is slow and the email is boring", TERMS, VAGUE, ["writing"]).vague.find((v) => v.found.some((w) => /slow/i.test(w)));
+  assert.ok(advise(slowPage, "writing").ids.length >= 3);
   const used = (text) => review(text, TERMS, VAGUE, []).used;
   assert.ok(!used("contract for renting the gym").includes("backend/api-contract")); assert.ok(!used("the menu slides in").includes("office/slide-deck")); assert.ok(used("five slides about bees").includes("office/slide-deck"));
   const term = (name) => TERMS.find((t) => t.term === name);

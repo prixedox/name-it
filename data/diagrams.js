@@ -255,6 +255,24 @@ t 160 58 goods back
 t 160 114 money back
 t 160 150 14 days, unused, with receipt
 
+Open rate ?
+b 16 40 60 40 sent
+t 46 100 800
+> 80 60 126 60
+s 130 40 60 40 opened
+t 160 100 200
+t 250 66 200 of 800
+t 250 92 = 25 %
+t 160 150 opened mails out of all mails
+
+Testimonial ?
+b 40 24 240 74
+t 160 52 "Fixed in 20 minutes,
+t 160 76 on a Sunday!"
+o 60 124 12
+t 126 130 Jana, Brno
+t 160 164 real words, real name
+
 Save point ?
 - 10 120 310 120
 s 100 84 44 34 save

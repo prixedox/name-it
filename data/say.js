@@ -347,6 +347,8 @@ fitness/negative-split|save energy at first and speed up later in a marathon; la
 fitness/lactate-threshold|fastest pace i can hold for about an hour; point where my muscles turn sour on the bike; how hard can i go before i blow up
 fitness/eccentric-phase|slowly going down in a squat or pull up; walking downhill makes my legs so sore; three seconds down, one second up at the gym
 design/save-point|the game saves where you were; continue from the same place after I die; players lose their progress
+writing/testimonial|customer says something nice about us and we put it on web; kind words from a happy client with name and photo; show that other people were satisfied
+writing/open-rate|how many people opened the email; nobody looks at my newsletter; share of readers who click on the mail to see it
 sales/return-policy|customer wants money back; people send things back and I need rules; how many days can they give it back
 feel/object-pooling|too many bullets on screen make the game slow; use the same enemies again instead of making new ones; lag when many things spawn and disappear
 image/atmospheric-perspective|far mountains look blue and pale; make the landscape look deep; distant things fade into the mist
@@ -588,7 +590,7 @@ feel/lock-on|camera should stay on the enemy I pick; keep looking at the boss li
 feel/friction|character slides like on soap; he doesn't stop when I release the key; ice slippery, carpet not
 feel/fixed-timestep|physics behaves differently on every PC; calculate movement 50 times per second always; jump height changes with FPS
 design/core-loop|what does the player do over and over; fight, collect, upgrade, and again; the heart of the game in one circle
-design/telegraphing|let me see the attack is coming; red circle on floor before explosion; I died and couldn't know it; enemy shows what he will do before the attack
+design/telegraphing|let me see the attack is coming; red circle on floor before explosion; I died and couldn't know it; enemy shows what he will do before the attack; enemy shows what he will do before he hits
 design/difficulty-curve|game should get harder little by little; how hard is each level, draw it; first too easy, later too hard
 design/progression|I play for hours and nothing improves; give players something new to earn; getting better and opening new stuff
 design/risk-and-reward|dangerous way has better treasure; do I dare to go for more gold; double or nothing feeling
@@ -785,7 +787,7 @@ story/subplot|side story about her brother; something else should go on besides 
 story/hero-s-journey|farm boy goes on adventure and comes back wiser; same pattern like Star Wars and Lord of Rings; mentor, trials, reward, return home
 story/breaking-the-fourth-wall|Deadpool talks to us; actor winks at the viewers; he knows he is in a movie
 ui/visual-hierarchy|my eyes don't know where to go; important thing is lost among the rest; make main info pop, rest quieter
-ui/call-to-action|visitors read but nobody signs up; big Buy now thing; make people click and order; landing page for my game; landing page for my bakery; page that sells my product; sentence that makes people click buy
+ui/call-to-action|visitors read but nobody signs up; big Buy now thing; make people click and order; landing page for my game; landing page for my bakery; page that sells my product; sentence that makes people click buy; the line at the end of a post that tells people what to do
 ui/empty-state|nothing here yet, what to show; fresh account looks broken with no items; friendly picture and hint when list has zero
 ui/skeleton-screen|gray boxes blinking before the text comes; fake outline of page during loading; like Facebook shows gray bars at first
 ui/toast|little popup says Saved and vanishes; short notice at the bottom, no clicking needed; brief info bubble after I send
@@ -1012,7 +1014,7 @@ data/normalization|same info repeated in many tables; I must update the phone nu
 data/foreign-key|stop deleting parent while children use it; column which points to other table's id; db should refuse nonexistent user id
 data/primary-key|main id of the table; what makes each record different; I need one field to recognise every entry
 data/schema|plan how my database looks; list of all fields and their kinds; blueprint for storing the information
-data/deduplication|remove double entries; Jan Novak and J. Novak are one person; clean repeated contacts from my list
+data/deduplication|remove double entries; Jan Novak and J. Novak are one person; clean repeated contacts from my list; some rows are there twice in my excel, remove them
 data/etl-pipeline|nightly job which copies and reshapes data; collect stuff from many systems automatically; pull, convert and store numbers every day
 data/soft-delete|hide the record but keep it; trash bin for database items; let me undelete things later
 data/sql-query|write me a select command; how to ask the db something; get list from database with a command
