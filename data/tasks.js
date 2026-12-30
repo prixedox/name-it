@@ -13,6 +13,7 @@ export const TASKS = [
   t("refactor|(?:make|keep) the code|unit tests?|codebase|(?:slow|down|crash(?:es)?) when (?:many|a lot of|too many) (?:users|people|visitors)|many users(?: \\w+){0,2} at (?:once|the same time)", "quality"),
   // A message to a person is about writing, whatever it asks for.
   [...t("(?:e-?mail|message|letter|note|reply|answer|text)(?: \\w+){0,3}? to (?:my|our|the|a|an|his|her) (?:\\w+ )?(?:boss|manager|colleagues?|co-?workers?|team|teacher|landlord|neighbou?rs?|friends?|parents|doctor|customers?|clients?|guests?)", "writing"), 2],
+  [...t("(?:unit|integration) tests?|(?:hard|difficult|impossible) to (?:unit )?test", "quality"), 5],
   [...t("tests? for (?:my|the|this|our) class (?!about\\b|on\\b|from\\b|and\\b|with\\b|in\\b|of\\b|trip\\b|next\\b|tomorrow\\b|today\\b)[a-z_]\\w+|xunit|nunit|pytest|junit", "quality"), 5],
   [...t("(?:my|our|this|the|a|an|open|review|merge) prs?|pull requests?|merge conflicts?|(?:failing|flaky) tests?", "quality"), 3],
   [...t("(?:angry|unhappy|upset) (?:customer|client|guest)s?|money back|(?:package|parcel|order) (?:came|arrived)|refunds?|complain(?:s|ed|ts?)?", "sales"), 3],
@@ -38,6 +39,10 @@ export const TASKS = [
 // Things a vague word can describe, and where its advice comes from: the first key that the row in vague.js knows. The thing nearest to the vague word in the same sentence counts.
 const o = (things, ...keys) => [new RegExp(`(?<![a-z0-9])(?:${things})(?![a-z0-9])`, "gi"), keys];
 export const OBJECTS = [
+  o("(?<!\\b(?:songs?|music|mix|track|audio|guitar|drums?|voice|vocals?|podcast|recording)\\b[^.!?\\n]{0,80})(?<=\\b(?:it|this|that|should|must|to|which|we) )sounds?(?! (?:effects?|design|track|file|on|off))", "writing"),
+  o("(?<=\\b(?:nice|nicer|good|better|great|modern|elegant|beautiful|pretty|cool|friendly|natural|professional) (?:\\w+ )?)colou?rs?(?! (?:blind|picker|printer))", "colors", "look"),
+  o("logos?|wordmarks?", "logo", "image", "look"),
+  o("(?:imports?|imported|importing|loads?|etl|ingest\\w*)(?= (?:\\w+ ){0,3}(?:csv|excel|xml|json|files?|data|orders|rows))", "import", "data"),
   o("expl(?:ai|ia)n|describe", "explain"),
   o("(?:lists?|rows|tables?|feeds?|items)\\b[^.!?\\n]{0,60}\\bscroll(?:s|ing)?|scroll(?:s|ing)?\\b[^.!?\\n]{0,40}\\b(?:lists?|rows|tables?|feeds?|items)", "scroll"),
   o("posters?|flyers?|leaflets?|brochures?", "print", "image", "look"),
@@ -60,7 +65,7 @@ export const OBJECTS = [
   o("(?<!(?:meeting|chat|conference|class|show|waiting) ?)rooms?|living room|bedroom|kitchen|bathroom|hallway|(?:my|our|the|a) (?:\\w+ )?flat(?! \\w)|apartment", "interior"),
   o("fights?|fighting|(?<!(?:my|our|your|his|her|their) )boss|boss fight|bosses|combat|battles?", "fight", "design"),
   o("enemy|enemies|levels?|quests?|puzzles?|gameplay", "design"),
-  o("jumps?|jumping", "jump", "feel"),
+  o("(?:jumps?|jumping)(?! ?-?scares?)", "jump", "feel"),
   o("(?:recipes?|dinners?|lunch(?:es)?|meals?|breakfasts?)(?! (?:\\w+ )?(?:apps?|pages?|(?:web)?sites?|search|shop|list|query|import|service|api)\\b)", "recipe", "cooking"),
   o("swords?|punch|punches|guns?|shots?|shooting|explosions?|hits?|attacks?", "feel"),
   o("music|songs?|(?<!\\b(?:it|that|this|which|text|copy|page|he|she|still|also|always|just|all) )sounds?(?! (?:so |too |more |less |very |a bit |not |really )*(?:bad|better|worse|boring|wrong|off|strange|weird|stiff|cold|robotic|rude|polite|angry|formal|friendly|professional|natural|nice|good|human|stupid|arrogant|like)\\b)|soundtrack|melody|beat|voice", "sound"),

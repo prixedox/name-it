@@ -520,7 +520,7 @@ aiapps/golden-dataset|list of questions with correct replies to test; answers ou
 aiapps/llm-as-judge|let another AI grade the replies; one AI checks the other's homework; too many answers, no human can mark them
 aiapps/fine-tuning|teach the model our style with own data; train ChatGPT on my emails; prompt isn't enough, adjust the model itself
 aiapps/prompt-caching|don't pay again for the same long beginning; reuse the unchanged part to be cheaper; API bill is high because of repeated instructions
-aiapps/streaming|text appears gradually like in ChatGPT; show reply while it is being written; don't wait for the full message
+aiapps/streaming|text appears gradually like in ChatGPT; show reply while it is being written; don't wait for the full message; the answer of the model comes word by word
 aiapps/guardrails|stop the bot from saying stupid things; forbidden topics for our assistant; customers trick the chatbot, protect it
 aiapps/fallback|OpenAI is down, use another one; plan B if the AI fails; switch automatically when there's an error
 aiapps/model-routing|use cheap AI for simple stuff; automatically decide which AI gets the question; why pay the big expensive one for hello
@@ -811,7 +811,7 @@ story/subplot|side story about her brother; something else should go on besides 
 story/hero-s-journey|farm boy goes on adventure and comes back wiser; same pattern like Star Wars and Lord of Rings; mentor, trials, reward, return home
 story/breaking-the-fourth-wall|Deadpool talks to us; actor winks at the viewers; he knows he is in a movie
 ui/visual-hierarchy|my eyes don't know where to go; important thing is lost among the rest; make main info pop, rest quieter
-ui/call-to-action|visitors read but nobody signs up; big Buy now thing; make people click and order; landing page for my game; landing page for my bakery; page that sells my product; sentence that makes people click buy; the line at the end of a post that tells people what to do; sentence at the end of a letter which says what the parents should do; button text that says what to do
+ui/call-to-action|visitors read but nobody signs up; big Buy now thing; make people click and order; landing page for my game; landing page for my bakery; page that sells my product; sentence that makes people click buy; the line at the end of a post that tells people what to do; sentence at the end of a letter which says what the parents should do; button text that says what to do; the line where people decide to click the button
 ui/empty-state|nothing here yet, what to show; fresh account looks broken with no items; friendly picture and hint when list has zero
 ui/skeleton-screen|gray boxes blinking before the text comes; fake outline of page during loading; like Facebook shows gray bars at first
 ui/toast|little popup says Saved and vanishes; short notice at the bottom, no clicking needed; brief info bubble after I send
@@ -1298,7 +1298,7 @@ product/backlog|pile of things to do someday; where to write all future tasks; e
 product/sprint|what we finish in next two weeks; short work cycle in scrum; fixed period, then we show results; team picks a few jobs and has two weeks for them; why do programmers work in two-week rounds
 product/milestone|big checkpoint in the project; first version done by June, mark it; key dates we must reach; day when the roof is on and we can celebrate; big moments on the way that show we are on time
 product/dependency|I am waiting for other team; can't start until they finish; what blocks this task; painter can't come before the walls are dry; my job hangs on somebody else's job
-product/scope-creep|client always adds one more thing; it was small job, now it's huge; how to stop endless extra requests; we agreed on a small website, now they want a shop too; customer keeps saying "just one more little thing"
+product/scope-creep|client always adds one more thing; it was small job, now it's huge; how to stop endless extra requests; we agreed on a small website, now they want a shop too; customer keeps saying "just one more little thing"; client keeps adding more work for free
 product/product-market-fit|does market really need our thing; customers love it and tell friends; found what people truly want to buy; people pull it out of our hands, we made the right thing; how do I know enough people really want what I make
 product/hypothesis|I guess shorter form brings more orders; assumption we should verify; if we do this, that will happen; I think a lower price will help, how do I check it; smart guess that can turn out true or false
 product/customer-interview|ask people what troubles them; which questions to ask potential users; talk with buyers face to face; sit down with a shopper and hear about his daily troubles; what to ask people before I make something for them

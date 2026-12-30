@@ -219,12 +219,11 @@ function step() {
     show(`${head()}<p class="where">${esc(areaName(t))}</p><div id="question">${ask()}</div><form id="type"><label for="a">${session.cue.kind === "gap" ? "Which word is missing?" : "What is this called?"}</label><div class="row"><input id="a" required aria-describedby="question" autocomplete="off" autocapitalize="off" spellcheck="false" ${session.cue.kind === "demo" ? "" : "autofocus"}><button class="btn">Check</button></div><p id="hint" role="status">${help}</p>${help ? "" : `<button class="link" type="button" data-act="hint">Hint</button> &nbsp; `}<button class="link" type="submit" name="dunno" formnovalidate>I don’t know</button></form>`, { tone });
   } else if (kind === "write" && !situations && !session.waited) {
     // The tasks are still on their way. Without them everybody would get "your own work".
-    session.waited = true; show(`${head()}<p id="wait" role="status">One moment…</p>`, { tone });
-    Promise.race([loadSituations(), new Promise((done) => setTimeout(done, 3000))]).then(() => { if (document.querySelector("#wait")) step(); });
+    const now = session; show(`${head()}<p id="wait" role="status">One moment…</p>`, { tone });
+    Promise.race([loadSituations(), new Promise((done) => setTimeout(done, 3000))]).then(() => { now.waited = true; if (session === now && document.querySelector("#wait")) step(); });
   } else if (kind === "write") {
     // Another situation each time, and never the one whose answer the word's page shows. After those from the file comes the learner's own work.
-    const list = situations?.get(t.id) ?? [], turn = ((session.prev?.n ?? 0) + (state.track === "beginner")) % (list.length + 1), task = list[turn];
-    session.scene = { task, answer: task && answers?.get(t.id)?.[turn] };
+    const list = situations?.get(t.id) ?? [], turn = ((session.prev?.n ?? 0) + (state.track === "beginner")) % (list.length + 1), { task } = session.scene ??= { task: list[turn], answer: list[turn] && answers?.get(t.id)?.[turn] }; // The same task after "Not yet, change my prompt".
     show(`${head()}<div id="told">${verdict()}</div><h1 tabindex="-1" class="ask">Write a better prompt with <em>${esc(t.term)}</em></h1><p>${esc(t.def)}</p>${task ? `<p class="task big"><span class="sr">Vague prompt: </span>${esc(task)}</p>` : `<p class="lead">Now for your own work. Think of something you make or want to make, and ask the AI for it with this word.</p>`}<form id="write"><label for="w">Your version</label><textarea id="w" rows="4" aria-describedby="told" autofocus></textarea><button class="btn">Compare</button> <button class="link" type="submit" name="skip">Skip writing</button></form>`, { tone });
   } else reveal();
 }
@@ -342,10 +341,10 @@ function addOwn({ term, def, plain = "", precise = "", area: at = "" }, old = ""
   if (!state.cards[id] && !state.picked.includes(id)) state.picked.unshift(id);
   withOwn(); save(); return id;
 }
-let ownDraft = {};
+const ownDrafts = {};
 function ownWord(id) {
   const o = state.own[id] && !state.own[id].gone ? state.own[id] : null; if (id && !o) return missing();
-  const v = o ?? ownDraft, at = v.area ?? (AREAS.some((x) => x.id === dict.filter) ? dict.filter : "");
+  const v = ownDrafts[o ? id : ""] ?? o ?? {}, at = v.area ?? (AREAS.some((x) => x.id === dict.filter) ? dict.filter : "");
   show(`<h1 tabindex="-1">${o ? "Edit your word" : "Add your own word"}</h1><p class="lead">A word from your work that is not in the dictionary. You practise it like the others.</p><form id="own" data-id="${o ? id : ""}">
   <label for="ot">Word</label><input id="ot" name="term" required maxlength="50" value="${esc(v.term ?? "")}" autocomplete="off"><p class="error" role="alert" hidden></p>
   <label for="od">What it means</label><textarea id="od" name="def" rows="2" required maxlength="300">${esc(v.def ?? "")}</textarea>
@@ -429,10 +428,13 @@ function drawReview() {
   if (reply && pasted === null) drawReply();
 }
 /** What the AI answered: its words go to the practice. */
+let got = [];
 function drawReply(fresh = false) {
+  if (fresh) got = [];
   const f = document.querySelector("#reply"), text = reply, ids = listed(text, TERMS), inside = ids.length ? [] : review(text, TERMS, []).used, news = unlisted(text, TERMS);
   f.querySelector("#found").innerHTML = ids.length ? `<p>${fresh ? esc(learn(ids)) : "These words were in the answer."}</p><p class="wordlist">${ids.map((id) => wordLink(byId.get(id))).join(" ")}</p>${longer(text, TERMS).map((x) => `<p class="note">${esc(x.term)} stands here as <strong>${esc(x.t.term)}</strong>.</p>`).join("")}`
     : inside.length ? `<p>This answer has no list of terms, but these words are in it. Tick those you want to learn.</p><ul class="choices">${inside.map((id) => choice(id).replace('name="use"', 'name="got"')).join("")}</ul><p><button class="btn quiet" type="button" data-act="learn">Practise ticked words</button> <span role="status"></span></p>` : news.length ? "" : "<p>No words from the dictionary found in this text.</p>";
+  f.querySelectorAll("[name=got]").forEach((x) => { x.checked = got.includes(x.value); });
   if (news.length) f.querySelector("#found").insertAdjacentHTML("beforeend", `<p><strong>Not in the dictionary yet:</strong></p><ul class="choices">${news.map((n) => `<li><span><strong>${esc(n.term)}</strong> ${esc(n.def)}</span><button class="link" type="button" data-add-own="${esc(JSON.stringify(n))}">Add as my word</button></li>`).join("")}</ul>`);
 }
 const countTicked = () => { const any = !!document.querySelector("#review [name=use]"); for (const [id, on] of [["tick", any], ["ticked", any], ["only", !any]]) { const el = document.getElementById(id); if (el) el.hidden = !on; }
@@ -674,19 +676,20 @@ document.addEventListener("submit", (e) => {
   if (f.id === "own") {
     const d = Object.fromEntries([...new FormData(f)].map(([k, x]) => [k, k === "precise" ? x.trim() : x.replace(/\s+/g, " ").trim()])), plainName = (x) => x.toLowerCase().replace(/\s+/g, " ").trim(), same = TERMS.find((t) => t.id !== f.dataset.id && [t.term, ...t.aka].some((x) => plainName(x) === plainName(d.term)))?.id, error = f.querySelector(".error");
     if (same) { error.hidden = false; error.innerHTML = `This word is already here: ${wordLink(byId.get(same))}.`; f.querySelector("#ot").focus(); error.scrollIntoView({ block: "center" }); return; }
-    const id = d.term && d.def && addOwn(d, f.dataset.id); if (id && !f.dataset.id) ownDraft = {}; if (id) location.hash = `#/word/${id}`; else { error.hidden = false; error.textContent = "Write the word in Latin letters, and what it means."; } return;
+    const id = d.term && d.def && addOwn(d, f.dataset.id); if (id) delete ownDrafts[f.dataset.id]; if (id) location.hash = `#/word/${id}`; else { error.hidden = false; error.textContent = "Write the word in Latin letters, and what it means."; } return;
   }
   if (f.id === "recall") { const q = desk.queue[0]; q.wrote = f.querySelector("textarea").value.trim(); q.named = review(q.wrote, TERMS, []).used.filter((id) => q.order.some(([x]) => x === id)); return drawFix(); }
   if (f.id === "type") { const v = f.querySelector("input").value.trim(); if (e.submitter?.name === "dunno" || /^(?:no idea|(?:i )?don['’]?t know|dunno|idk|\?+)$/i.test(v)) return answer(false, ""); if (v) answer(matches(v, session.t) && (spelled(v, session.t) || !TERMS.some((x) => x !== session.t && spelled(v, x))), v, true); }
   if (f.id === "write") { const v = f.querySelector("textarea").value.trim(); if (e.submitter?.name !== "skip" && !v) return; session.draft = e.submitter?.name === "skip" ? "" : v; if (session.draft) { if (!session.drafts.has(session.t.id)) session.before = state.mine[session.t.id]; session.drafts.set(session.t.id, v); state.mine[session.t.id] = v; save(); } session.i++; step(); }
 });
-document.addEventListener("input", (e) => { const mine = e.target.closest("#own"); if (mine && !mine.dataset.id) ownDraft = Object.fromEntries(new FormData(mine)); if (e.target.id === "p") unsent = e.target.value; if (e.target.id === "r") pasted = e.target.value; if (e.target.id === "q") { dict.q = e.target.value; drawDictionary(); } });
+document.addEventListener("input", (e) => { const mine = e.target.closest("#own"); if (mine) ownDrafts[mine.dataset.id] = Object.fromEntries(new FormData(mine)); if (e.target.id === "p") unsent = e.target.value; if (e.target.id === "r") pasted = e.target.value; if (e.target.id === "q") { dict.q = e.target.value; drawDictionary(); } });
 // A tap on the field that is already guessed confirms it. The browser reports no change then.
 document.addEventListener("click", (e) => { if (e.target.name === "field" && !chosen.field && e.target.checked) drawFit(chosen.field = e.target.value); });
 document.addEventListener("change", async (e) => {
   if (e.target.name === "field") { e.target.form.other.value = ""; inSight(); return drawFit(chosen.field = e.target.value); }
   if (e.target.name === "other" && !e.target.value) { chosen.field = null; return drawReview(); }
   if (e.target.name === "other") { e.target.form.querySelectorAll("[name=field]").forEach((x) => { x.checked = false; }); return drawFit(chosen.field = e.target.value); }
+  if (e.target.name === "got") { got = [...document.querySelectorAll("[name=got]:checked")].map((x) => x.value); return; }
   if (e.target.name === "use") { document.querySelectorAll(`[name=use][value="${e.target.value}"]`).forEach((x) => { x.checked = e.target.checked; }); chosen.ids = ticked(); countTicked(); return; }
   if (e.target.form?.id === "setup" && document.querySelector("#msg")) return setUp(e.target.form);
   if (e.target.id !== "import" || !e.target.files[0]) return;
